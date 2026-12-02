@@ -118,7 +118,7 @@
   border-radius: 4px;
   box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
   border: 1px solid #cbd5e1;
-  z-index: 9999; /* Higher layer index value ensures visibility above records list */
+  z-index: 9999;
   padding: 4px 0;
 }
 
@@ -242,29 +242,20 @@
 
 /* 2. JAB MAIN RIGHT PANEL SE STAR "SELECT" BUTTON DABAYA HO */
 .contact-list .contact-card.starred-card {
-  background-color: #fef9c3 !important; /* Rich light gold/yellow tint background */
-  border-left: 4px solid #eab308 !important; /* Premium gold accent bar */
+  background-color: #fef9c3 !important;
+  border-left: 4px solid #eab308 !important;
 }
 
-/* Status text conversion inside gold selection */
 .contact-list .contact-card.starred-card h4 {
-  color: #854d0e !important; /* Distinct deep amber heading text */
+  color: #854d0e !important;
 }
 
-/* 3. CURRENT ACTIVE CLICK HIGHLIGHT (BLUE OVERRIDE LOOK) */
+/* 3. CURRENT ACTIVE CLICK HIGHLIGHT */
 .contact-list .contact-card.active-selected-card {
-  background-color: #0284c7 !important; /* High contrast blue active block */
+  background-color: #0284c7 !important;
   border-left: 4px solid #0369a1 !important;
   color: #000 !important;
 }
-
-/* White typography switch for high contrast readability */
-/* .contact-list .contact-card.active-selected-card h4,
-.contact-list .contact-card.active-selected-card p,
-.contact-list .contact-card.active-selected-card .date,
-.contact-list .contact-card.active-selected-card .assignee {
-  color: #ffffff !important;
-} */
 
 /* Small inline indicators icons */
 .gold-star-indicator {
@@ -283,6 +274,7 @@
 .top-actions button.is-starred i {
   color: #eab308 !important;
 }
+
 /* Pill status tag component classes styling options */
 .tag {
   color: #ffffff;
@@ -307,22 +299,16 @@
   width: 100%;
 }
 
-/* Upper core actions panel background track styling block */
-
-
-.action-dropdown-wrapper{
-  position: relative;
-  display: inline-block;
-  margin-left: 0;   /* auto hata do */
-}
-
+/* ==========================================================================
+   TOP ACTION BAR: all buttons same size / font / spacing
+   ========================================================================== */
 .top-actions{
   height:72px;
   background:#ffffff;
   border-bottom:1px solid #e5e7eb;
   display:flex;
   align-items:center;
-  gap:12px;
+  gap:8px;
   padding:0 25px;
   box-shadow:0 2px 12px rgba(0,0,0,.05);
   position:sticky;
@@ -330,63 +316,90 @@
   z-index:100;
 }
 
-/* left buttons */
-
-.top-actions > button{
-  height:42px;
-  padding:0 18px;
-  border:none;
-  color:#000;
-  font-size:14px;
-  display:flex;
-  align-items:center;
-  gap:8px;
-  transition:.3s;
-  background: none;
+/* When a popup is open, lift the bar above the site header so backdrop covers everything */
+.top-actions:has(.menu-modal-backdrop) {
+  z-index: 100000;
 }
 
-.top-actions > button:hover{
-  transform:translateY(-2px);
-  box-shadow:0 8px 18px rgba(6,43,27,.25);
+.top-actions > button,
+.folder-btn,
+.action-trigger-btn {
+  height: 42px;
+  padding: 0 18px;
+  border: none;
+  border-bottom: none;
+  border-radius: 10px;
+  background: transparent;
+  color: #162D25;
+  font-size: 14px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.3px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background 0.2s ease, color 0.2s ease, transform 0.15s ease;
 }
 
+/* ADD CONTACT / GROUP TRANSFER (and other plain bar buttons): simple button, NO pop-up / white box / shadow */
+.top-actions > button,
+.top-actions > button:hover,
+.top-actions > button:active,
+.top-actions > button:focus,
+.top-actions > button:focus-visible {
+  background: transparent !important;
+  box-shadow: none !important;
+  transform: none !important;
+  transition: none !important;
+  outline: none !important;
+  color: #162D25;
+}
 
+/* FOLDERS / ACTIONS hover (small tint only) */
+.folder-btn:hover,
+.action-trigger-btn:hover {
+  background: #e8f5ee;
+  color: #0d5a38;
+  box-shadow: none;
+}
+
+.folder-btn.active-btn {
+  background: #e8f5ee;
+  color: #0d5a38 !important;
+  border-bottom: none;
+}
+
+.top-actions i,
+.folder-arrow {
+  font-size: 14px;
+}
+
+.folder-dropdown-wrapper,
+.action-dropdown-wrapper {
+  display: inline-flex;
+  align-items: center;
+  position: relative;
+  margin: 0;
+  outline: none;
+}
 
 /* ==========================================================================
-   CLEAN FILTER DROPDOWNS (PURE CLICK-BASED VIA FOCUS-WITHIN)
+   SIDEBAR SORT / ORDER FILTER DROPDOWNS (click via focus-within)
    ========================================================================== */
 .custom-filter-dropdown {
   position: relative;
   flex: 1;
-  outline: none; /* क्लिक करने पर डिफ़ॉल्ट आउटलाइन बॉक्स हटाने के लिए */
+  outline: none;
 }
-
-/* फ़िल्टर बटन्स का बेस स्टाइल */
-.dropdown-btn {
-  width: 100%;
-  height: 34px;
-  padding: 0 12px;
-  border: none;
-  background: #0284c7; /* UI Blueprint Blue */
-  color: #ffffff;
-  border-radius: 4px;
-  cursor: pointer;
-  font-size: 12px;
-  font-weight: 600;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 6px;
-}
-
 
 .filter-arrow {
   font-size: 11px;
-  /* color: #062b1b !important; */
   transition: transform 0.2s ease-in-out;
   display: inline-block;
 }
-
 
 .custom-filter-menu {
   display: none; 
@@ -403,16 +416,13 @@
   padding: 4px 0;
 }
 
-
 .custom-filter-dropdown:focus-within .custom-filter-menu {
   display: block;
 }
 
-
 .custom-filter-dropdown:focus-within .filter-arrow {
   transform: rotate(180deg);
 }
-
 
 .custom-filter-menu p {
   padding: 10px 12px;
@@ -429,6 +439,166 @@
   color: #062b1b; 
 }
 
+/* ==========================================================================
+   FOLDERS + ACTIONS: centre modal popup
+   ========================================================================== */
+.menu-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(15, 23, 42, 0.55);
+  backdrop-filter: blur(2px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  z-index: 999999;
+  animation: backdropIn 0.18s ease-out;
+}
+
+.menu-modal {
+  width: 420px;
+  max-width: 100%;
+  max-height: 85vh;
+  display: flex;
+  flex-direction: column;
+  background: #fff;
+  border-radius: 18px;
+  overflow: hidden;
+  box-shadow: 0 25px 60px rgba(0, 0, 0, 0.35);
+  animation: modalIn 0.2s ease-out;
+}
+
+.menu-modal.wide {
+  width: 680px;
+}
+
+.menu-modal-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 16px 20px;
+  background: linear-gradient(135deg, #162D25, #0d5a38);
+}
+
+.menu-modal-header h4 {
+  margin: 0;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: #fff;
+  font-size: 16px;
+  font-weight: 700;
+}
+
+.menu-modal-close {
+  width: 34px;
+  height: 34px;
+  padding: 0;
+  border: none;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.15);
+  color: #fff;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background 0.2s ease;
+}
+
+.menu-modal-close:hover {
+  background: #dc2626;
+}
+
+.menu-modal-list {
+  list-style: none;
+  margin: 0;
+  padding: 16px;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 10px;
+  overflow-y: auto;
+}
+
+.menu-modal.wide .menu-modal-list {
+  grid-template-columns: repeat(2, 1fr);
+}
+
+.menu-modal-list li a {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 12px 14px;
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+  color: #334155;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease, transform 0.15s ease;
+}
+
+.menu-modal-list li a:hover {
+  background: #e8f5ee;
+  border-color: #0d5a38;
+  color: #0d5a38;
+  transform: translateY(-1px);
+}
+
+.menu-modal-list .icon {
+  width: 42px;
+  height: 42px;
+  margin: 0;
+  border-radius: 10px;
+  background: #e8f5ee;
+  color: #0d5a38;
+  font-size: 17px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.menu-modal-list li a:hover .icon {
+  background: #0d5a38;
+  color: #fff;
+}
+
+.menu-text {
+  display: flex;
+  flex-direction: column;
+}
+
+.menu-modal-list .menu-text b {
+  display: block;
+  font-size: 14px;
+  font-weight: 600;
+  color: #111;
+}
+
+.menu-modal-list .menu-text p {
+  margin: 2px 0 0;
+  font-size: 12px;
+  color: #777;
+}
+
+@media (max-width: 640px) {
+  .menu-modal.wide .menu-modal-list {
+    grid-template-columns: 1fr;
+  }
+}
+
+@keyframes backdropIn {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+@keyframes modalIn {
+  from { opacity: 0; transform: translateY(14px) scale(0.97); }
+  to   { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+/* ==========================================================================
+   MAIN CENTER / SEARCH / STATS
+   ========================================================================== */
 .main-center {
   flex: 1;
   display: flex;
@@ -522,17 +692,9 @@
   background: #dc2626 !important;
 }
 
-/* Horizontal track container row styling cards layout block definition rules */
-.stats-grid {
-  width: 100%;
-  max-width: 680px;
-  display: flex;
-  gap: 15px;
-}
-
 .stats-card, .panel-card {
   flex: 1;
-  background: #787878; /* Authentic muted dark gray color match to mockups screenshots */
+  background: #787878;
   padding: 14px 16px;
   border-radius: 4px;
   display: flex;
@@ -594,178 +756,9 @@
   }
 }
 
-
 /* ==========================================================================
-   FOLDER DROPDOWN ARCHITECTURE
+   GENERIC ICON / WELCOME / PROFILE STYLES
    ========================================================================== */
-.folder-dropdown-wrapper {
-  position: relative;
-  outline: none; /* फोकस पर आने वाली डिफ़ॉल्ट आउटलाइन हटाने के लिए */
-  display: inline-block;
-}
-
-/* फ़ोल्डर बटन का बेस स्टाइल (टॉप एक्शन बार के अनुरूप) */
-.folder-btn {
-  border: none;
-  background: none;
-  font-size: 14px;
-  cursor: pointer;
-  display: flex;
-  align-items: center;
-  gap: 6px;
-  padding: 16px 0;
-  height: 50px;
-  border-bottom: 2px solid transparent;
-  transition: all 0.2s ease;
-}
-
-.folder-btn:hover {
-  color: #0284c7;
-}
-
-/* जब यह बटन एक्टिव स्टेट में हो */
-.folder-btn.active-btn {
-  color: #0284c7 !important;
-  border-bottom: 2px solid #0284c7;
-  border-radius: 0;
-}
-
-/* फ़ोल्डर का एरो आइकॉन */
-.folder-arrow {
-  font-size: 11px;
-  transition: transform 0.2s ease-in-out;
-}
-
-/* 📂 ड्रॉपडाउन लिस्ट: जो FOLDERS बटन पर क्लिक करते ही नीचे खुलेगी */
-.folder-menu-list {
-  display: none; /* शुरू में छिपी रहेगी */
-  position: absolute;
-  top: 100%; /* बटन के ठीक नीचे सेट करने के लिए */
-  left: 0;
-  min-width: 160px;
-  background: #ffffff;
-  border-radius: 4px;
-  box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
-  border: 1px solid #e2e8f0;
-  z-index: 9999; /* सबसे ज़रूरी: ताकि राइट सेक्शन के फॉर्म या कंटेंट के ऊपर तैरती हुई दिखे */
-  margin-top: 2px;
-  padding: 6px 0;
-}
-
-/* 🎯 जादुई क्लिक इफ़ेक्ट: जैसे ही यूजर FOLDERS बटन पर क्लिक (Focus) करेगा, लिस्ट खुल जाएगी */
-.folder-dropdown-wrapper:focus-within .folder-menu-list {
-  display: block;
-}
-
-/* क्लिक होते ही डाउन एरो ऊपर की तरफ (180 डिग्री) घूम जाएगा */
-.folder-dropdown-wrapper:focus-within .folder-arrow {
-  transform: rotate(180deg);
-}
-
-/* ड्रॉपडाउन के अंदर का 'Create Folder' लिंक लिंक */
-.folder-menu-list a {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  padding: 10px 16px;
-  font-size: 13px;
-  color: #334155;
-  text-decoration: none;
-  cursor: pointer;
-  transition: background-color 0.2s, color 0.2s;
-}
-
-/* 'Create Folder' लिंक पर होवर करने पर ब्लू थीम इफ़ेक्ट */
-.folder-menu-list a:hover {
-  background-color: #f1f5f9;
-  color: #0284c7;
-}
-
-
-/* ==========================================================================
-   ACTIONS DROPDOWN STYLES (PURE CLICK-BASED)
-   ========================================================================== */
-
-.dropdown-menu-list{
-  position:absolute;
-  top:55px;
-  right:0;
-  width:320px;
-}
-
-.action-trigger-btn{
-  height:44px;
-  padding:0 20px;
-  border:none;
-  border-radius:12px;
-  color:#000;
-  display:flex;
-  align-items:center;
-  gap:10px;
-  background:none;
-}
-
-.dropdown-menu-list{
-  width:320px;
-  border:none;
-  border-radius:18px;
-  padding:10px;
-  background:#fff;
-  box-shadow:0 20px 40px rgba(0,0,0,.15);
-}
-
-.dropdown-menu-list li a{
-    display:flex;
-    align-items:center;
-    gap:14px;
-    padding:12px 16px;
-    text-decoration:none;
-}
-
-.dropdown-menu-list .icon{
-    width:42px;
-    height:42px;
-    border-radius:10px;
-    display:flex;
-    align-items:center;
-    justify-content:center;
-    background:#eef6ff;
-    color:#062b1b;
-    font-size:18px;
-    flex-shrink:0;
-}
-
-.dropdown-menu-list li:hover .icon{
-    background:#062b1b;
-    color:#fff;
-}
-
-.menu-text b{
-    display:block;
-    font-size:14px;
-    font-weight:600;
-}
-
-.menu-text p{
-    margin:2px 0 0;
-    font-size:12px;
-}
-
-
-/* List items inside dropdown */
-.dropdown-menu-list li a {
-  display: flex;
-  align-items: flex-start;
-  padding: 10px 16px;
-  text-decoration: none;
-  color: #333333;
-  transition: background 0.2s ease;
-}
-
-.dropdown-menu-list li a:hover {
-  background-color: #f5f5f5;
-}
-
 .welcome-banner{
   min-height:180px;
   display:flex;
@@ -789,56 +782,22 @@
   color:#062b1b;
 }
 
-/* Icon style spacing */
-.dropdown-menu-list .icon {
-  margin-right: 12px;
-  margin-top: 3px;
-  font-size: 16px;
-  color: #666;
-}
-
-/* Menu Text layout */
-.menu-text {
-  display: flex;
-  flex-direction: column;
-}
-
-.menu-text b {
-  font-size: 14px;
-  color: #111111;
-}
-
-.menu-text p {
-  margin: 2px 0 0 0;
-  font-size: 12px;
-  color: #777777;
-}
-
-
 /* Profiles detail workspace setup */
 .profile-details-workspace {
   width: 100%;
   flex: 1;
-    padding:30px;
+  padding:30px;
   background:#f7f9fc;
   overflow-y: auto;
 }
 
-
 .lead-hero-section{
   background: #062b1b;
-
   border-radius: 24px;
-
   padding: 40px;
-
   position: relative;
-
   overflow: hidden;
-
-  box-shadow:
-      0 15px 35px rgba(190,158,97,.25);
-
+  box-shadow: 0 15px 35px rgba(190,158,97,.25);
   margin-bottom: 30px;
 }
 
@@ -847,32 +806,22 @@
   position:absolute;
   top:-100px;
   right:-100px;
-
   width:250px;
   height:250px;
-
   border-radius:50%;
-
   background:rgba(255,255,255,.08);
 }
 
 .hero-avatar{
   width:130px;
   height:130px;
-
   margin:auto;
-
   border-radius:50%;
-
   border:5px solid rgba(255,255,255,.4);
-
   overflow:hidden;
-
   background:#fff;
-
   box-shadow:0 10px 25px rgba(0,0,0,.15);
 }
-
 
 .hero-name {
   font-size: 20px;
@@ -888,86 +837,78 @@
 .font-warning-strip{
   color:#fff !important;
   background:rgba(255,255,255,.12);
-
   display:inline-block;
-
   padding:10px 16px;
-
   border-radius:30px;
-
   margin-top:14px;
 }
 
-
-
-.hero-name { font-size: 20px; color: #fff; font-weight: 600; }
-.hero-phone { font-size: 13.5px; color: #64748b; margin-top: 3px; }
-.font-warning-strip { font-size: 13px; color: #ef4444; margin-top: 8px; font-weight: 500; }
+.hero-phone { font-size: 13.5px; margin-top: 3px; }
+.font-warning-strip { font-size: 13px; margin-top: 8px; font-weight: 500; }
 
 /* Horizontal Pill Stack badges */
-.hero-badges-row { display: flex; gap: 6px; margin-top: 12px; }
 .pill-badge-dark { background: #555555; color: #ffffff; padding: 3px 9px; border-radius: 4px; font-size: 11px; font-weight: 500; }
 .pill-badge-outline { border: 1px solid #cbd5e1; color: #475569; padding: 2px 9px; border-radius: 4px; font-size: 11px; }
 .pill-badge-hash { color: #cbd5e1; font-size: 11px; letter-spacing: 1px; }
 
 /* Micro Round Communication Knobs */
-.utility-circular-bar { display: flex; gap: 10px; margin-top: 20px; }
-.circle-btn {
-  width: 36px; height: 36px; border-radius: 50%; border: 1px solid #e2e8f0;
-  background: #ffffff; color: #64748b; font-size: 13px; cursor: pointer;
-  display: flex; align-items: center; justify-content: center; transition: all 0.15s ease;
-}
-.circle-btn:hover { background: #f8fafc; transform: translateY(-1px); }
 .circle-btn.phone-color { color: #22c55e; }
 .circle-btn.sms-color { color: #3b82f6; }
 .circle-btn.email-color { color: #ea4335; }
 .circle-btn.whatsapp-color { color: #25d366; }
+.circle-btn:hover { background: #f8fafc; transform: translateY(-1px); }
 
-/* 📋 High-Density Separate Vertical Rows */
-
+/* High-Density Separate Vertical Rows */
 .lead-info-table-sheet{
   display:grid;
-  grid-template-columns:repeat(auto-fit,minmax(350px,1fr));
-  gap:18px;
+  grid-template-columns:repeat(auto-fit,minmax(360px,1fr));
+  gap:20px;
 }
+
 .nested-section-divider-title{
   grid-column:1/-1;
-  background:#062b1b;
+  background: linear-gradient(135deg, #BE9E61, #a88445);
   color:white;
-  border-radius:10px;
-  padding:12px 18px;
+  border-radius:16px;
+  padding:16px 24px;
+  font-size:18px;
+  font-weight:700;
+  margin-top:20px;
   border:none;
+  box-shadow: 0 8px 20px rgba(190,158,97,.25);
 }
+
 .table-info-row{
   background:#fff;
-  border-radius:16px;
-  padding:18px;
+  border:1px solid #eee;
+  border-radius:18px;
+  padding:20px;
   display:flex;
   gap:15px;
   align-items:flex-start;
-  box-shadow:0 4px 15px rgba(0,0,0,.06);
   transition:.3s;
+  box-shadow: 0 6px 20px rgba(0,0,0,.05);
 }
 
 .table-info-row:hover{
-  transform:translateY(-3px);
+  transform:translateY(-4px);
+  border-color:#BE9E61;
+  box-shadow: 0 15px 30px rgba(190,158,97,.15);
 }
 
 .info-cell-icon{
-  width:50px;
-  height:50px;
+  width:55px;
+  height:55px;
   border-radius:14px;
-  background:#eef4f1;
-  color:#062b1b;
-
+  background:#f8f2e8;
+  color:#BE9E61 !important;
+  font-size:20px;
   display:flex;
   align-items:center;
   justify-content:center;
-
-  font-size:18px;
+  flex-shrink:0;
 }
 
-.info-cell-icon { color: #a1a1aa; font-size: 13px; margin-top: 3px; width: 18px; text-align: center; }
 .info-cell-content { display: flex; flex-direction: column; text-align: left; }
 
 .row-title-lbl { font-size: 10.5px; text-transform: uppercase; color: #94a3b8; font-weight: 600; letter-spacing: 0.3px; }
@@ -977,7 +918,6 @@
 .token-highlight { font-family: monospace; color: #0f766e; font-weight: 600; }
 .keyword-pill-text { color: #b45309; font-weight: 500; }
 .url-link-color { color: #2563eb; text-decoration: underline; cursor: pointer; }
-
 
 .stats-grid{
   width:100%;
@@ -993,7 +933,6 @@
   padding:25px;
   box-shadow:0 10px 25px rgba(0,0,0,.08);
 }
-
 
 .crm-dashboard-home{
   width:100%;
@@ -1011,12 +950,12 @@
 .welcome-banner h2{
   font-size:32px;
   margin-bottom:10px;
-   align-items:center;
+  align-items:center;
 }
 
 .welcome-banner p{
   opacity:.9;
-   align-items:center;
+  align-items:center;
 }
 
 .add-contact-btn{
@@ -1086,21 +1025,6 @@
   margin-bottom:5px;
 }
 
-.nested-section-divider-title{
-  grid-column:1/-1;
-
-  background:#062b1b;
-  color:#fff;
-
-  padding:14px 20px;
-  border-radius:12px;
-
-  font-size:18px;
-  font-weight:600;
-
-  margin-top:20px;
-}
-
 .hero-badges-row{
   display:flex;
   flex-wrap:wrap;
@@ -1112,36 +1036,25 @@
 .pill-badge-dark{
   background:#fff;
   color:#8b6b32;
-
   border-radius:30px;
-
   padding:10px 18px;
-
   font-size:12px;
   font-weight:700;
 }
 
 .pill-badge-outline{
   background:rgba(255,255,255,.12);
-
   border:1px solid rgba(255,255,255,.35);
-
   color:#fff;
-
   padding:10px 18px;
-
   border-radius:30px;
 }
 
 .pill-badge-hash{
   background:#fff8eb;
-
   color:#8b6b32;
-
   padding:10px 18px;
-
   border-radius:30px;
-
   font-weight:700;
 }
 
@@ -1159,80 +1072,8 @@
   border-radius:50%;
   background:#fff;
   color:#062b1b;
-}
-
-.lead-info-table-sheet{
-  display:grid;
-  grid-template-columns:repeat(auto-fit,minmax(360px,1fr));
-  gap:20px;
-}
-
-.table-info-row{
-
-  background:#fff;
-
-  border:1px solid #eee;
-
-  border-radius:18px;
-
-  padding:20px;
-
-  transition:.3s;
-
-  box-shadow:
-      0 6px 20px rgba(0,0,0,.05);
-}
-
-.table-info-row:hover{
-
-  transform:translateY(-4px);
-
-  border-color:#BE9E61;
-
-  box-shadow:
-      0 15px 30px rgba(190,158,97,.15);
-}
-
-.info-cell-icon{
-
-  width:55px;
-  height:55px;
-
-  border-radius:14px;
-
-  background:#f8f2e8;
-
-  color:#BE9E61 !important;
-
-  font-size:20px;
-
-  display:flex;
-  align-items:center;
-  justify-content:center;
-
-  flex-shrink:0;
-}
-
-.nested-section-divider-title{
-
-  background: linear-gradient(
-      135deg,
-      #BE9E61,
-      #a88445
-  );
-
-  color:white;
-
-  border-radius:16px;
-
-  padding:16px 24px;
-
-  font-size:18px;
-
-  font-weight:700;
-
-  box-shadow:
-      0 8px 20px rgba(190,158,97,.25);
+  cursor:pointer;
+  transition: all 0.15s ease;
 }
 
 .selected-active h4,
@@ -1242,44 +1083,44 @@
 }
 
 .welcome-banner{
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    text-align: center;
-    padding: 40px 20px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  padding: 40px 20px;
 }
 
 .text-center{
-    display: flex;
-    flex-direction: column;
-    align-items: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
 }
 
 .welcome-icon{
-    width: 70px;
-    height: 70px;
-    border-radius: 50%;
-    background: #eef4ff;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    margin-bottom: 18px;
-    box-shadow: 0 8px 20px rgba(13,110,253,.15);
+  width: 70px;
+  height: 70px;
+  border-radius: 50%;
+  background: #eef4ff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 18px;
+  box-shadow: 0 8px 20px rgba(13,110,253,.15);
 }
 
 .welcome-icon i{
-    font-size: 30px;
-    color: #062b1b;
+  font-size: 30px;
+  color: #062b1b;
 }
 
 .text-center h2{
-    font-size: 34px;
-    font-weight: 700;
-    margin-bottom: 10px;
+  font-size: 34px;
+  font-weight: 700;
+  margin-bottom: 10px;
 }
 
 .text-center p{
-    font-size: 16px;
-    color: #6b7280;
-    max-width: 550px;
+  font-size: 16px;
+  color: #6b7280;
+  max-width: 550px;
 }

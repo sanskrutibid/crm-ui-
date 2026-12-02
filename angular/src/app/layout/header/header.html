@@ -12,21 +12,11 @@
 
     </button>
 
-    <div class="logo-box">
+    <a class="logo-box" routerLink="/dashboard" title="Dashboard">
       <img src="assets/logo/logo.png" alt="Logo">
-    </div>
+    </a>
 
     <div class="header-icons">
-
-      <!-- Sidebar Toggle -->
-      <a (click)="onToggleSidebar()">
-        <i class="fas fa-exchange-alt"></i>
-      </a>
-
-      <!-- Fullscreen -->
-      <!-- <a>
-    <i class="fas fa-expand-arrows-alt"></i>
-  </a> -->
 
       <!-- GPS / Location -->
       <a title="GPS Punching & Location" (click)="openGpsModal()" class="location-btn-link" style="position: relative;">
@@ -34,25 +24,20 @@
         <span class="pulse-dot" *ngIf="gpsTrackingService.trackingActive$ | async"></span>
       </a>
 
-      <!-- Mail -->
-      <a title="Mail">
+      <!-- Mail / Gmail Web Compose -->
+      <a href="https://mail.google.com/mail/?view=cm&fs=1" target="_blank" rel="noopener noreferrer" title="Compose Mail (Gmail)">
         <i class="fas fa-envelope"></i>
       </a>
 
-      <!-- Agent Network -->
-      <!-- <a title="Agent Network">
-    <i class="fas fa-users"></i>
-  </a> -->
-
       <!-- Notification -->
       <div class="notification-wrapper">
-        <a class="notification-icon" title="Notifications" (click)="toggleNotifications()">
+        <a class="notification-icon" title="Notifications" (click)="toggleNotifications($event)">
           <i class="fas fa-bell"></i>
           <span class="notify-badge" *ngIf="(notificationService.unreadCount$ | async) as count"
             [class.hidden]="count === 0">{{count}}</span>
         </a>
 
-        <div class="notification-dropdown" *ngIf="isNotificationOpen">
+        <div class="notification-dropdown" *ngIf="isNotificationOpen" (click)="$event.stopPropagation()">
           <div class="notif-header">
             <span>Notifications</span>
             <div class="notif-actions">
@@ -86,14 +71,9 @@
         <i class="fas fa-phone-alt"></i>
       </a>
 
-      <!-- User Contact -->
-      <a>
+      <!-- WhatsApp -->
+      <a href="https://web.whatsapp.com" target="_blank" rel="noopener noreferrer" title="WhatsApp">
         <i class="fab fa-whatsapp"></i>
-      </a>
-
-      <!-- Address Book -->
-      <a title="Contact">
-        <i class="fas fa-address-book"></i>
       </a>
 
     </div>
@@ -105,7 +85,7 @@
     <div class="search-input-wrapper">
       <i class="fas fa-search search-icon" (click)="onSearchSubmit()" style="cursor: pointer;" title="Search"></i>
       <input #searchInput type="text" [(ngModel)]="searchQuery" (keydown.enter)="onSearchSubmit()"
-        placeholder="Search keywords (e.g. Nagpur, Flat, Ramesh)..." aria-label="Global Search" />
+        placeholder="Search Nagpur, Flat, Ramesh..." aria-label="Global Search" />
       <button *ngIf="searchQuery" class="clear-btn" (click)="clearSearch()" title="Clear search">
         <i class="fas fa-times"></i>
       </button>
@@ -119,7 +99,7 @@
     <div class="theme-switcher-wrapper" style="position: relative; display: inline-block;">
 
       <button class="theme-btn" (click)="onThemeButtonClick()" style="background: none; border: none; cursor: pointer;">
-        <i class="fas fa-palette" style="font-size: 20px; color: #555;"></i>
+        <i class="fas fa-palette"></i>
       </button>
 
       <div class="theme-menu-popup" *ngIf="isThemeMenuOpen">
@@ -204,7 +184,7 @@
   </a>
 
     <!-- First Dropdown -->
-    <div class="dropdown-menu-custom show"
+    <div class="dropdown-menu-custom"
        [class.show]="openMenu === 'dashboard'">
 
       <!-- <div class="submenu-wrapper">
@@ -242,7 +222,7 @@
         </a>
 
 
-        <div class="submenu-level-2" lass="submenu-level-2"
+        <div class="submenu-level-2"
          [class.show]="openSubMenu === 'todo'" *ngIf="permissionService.hasModulePermission('Task Management')">
 
           <a routerLink="/open-tasks" *ngIf="permissionService.hasPermission('Task Management', 'View')">
@@ -518,7 +498,7 @@
             All Audience
           </a>
 
-          <a routerLink="/all-campaign">
+          <a routerLink="/all-campaigns">
             All Campaign
           </a>
 
@@ -585,7 +565,7 @@
           </a>
 
 
-          <a routerLink="//all-documents" *ngIf="permissionService.hasPermission('Document Management', 'View')">
+          <a routerLink="/all-documents" *ngIf="permissionService.hasPermission('Document Management', 'View')">
             All Document
           </a>
 
@@ -669,7 +649,7 @@
             Scheduled SMS
           </a>
 
-          <a routerLink="/sms-delivery-reports">
+          <a routerLink="/delivery-reports">
             Delivery Reports
           </a>
 

@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { Component, signal } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 
@@ -17,6 +17,10 @@ export class ActiveSessions {
   searchText = '';
 
   deviceFilter = 'All';
+
+  isRefreshing = signal<boolean>(false);
+
+  lastRefreshed = signal<string>('');
 
   sessions = [
 
@@ -118,10 +122,33 @@ export class ActiveSessions {
   }
 
   // =============================
+  // REFRESH: spinner dikhata hai, list dobara load karta hai,
+  // aur "Last refreshed" time update karta hai.
+  // Jab backend API ready ho, to setTimeout ki jagah API call yahan lagana.
 
   refreshSessions() {
 
-    alert('Session list refreshed.');
+    if (this.isRefreshing()) return;
+
+    console.log('REFRESH CLICKED');
+
+    this.isRefreshing.set(true);
+
+    setTimeout(() => {
+
+      this.sessions = [...this.sessions];
+
+      this.lastRefreshed.set(
+        new Date().toLocaleTimeString('en-IN', {
+          hour: '2-digit',
+          minute: '2-digit',
+          second: '2-digit'
+        })
+      );
+
+      this.isRefreshing.set(false);
+
+    }, 800);
 
   }
 

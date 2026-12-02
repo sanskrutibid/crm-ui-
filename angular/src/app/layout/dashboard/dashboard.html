@@ -1,13 +1,6 @@
-
-
-
-
-<!-- ================= PAGE HEADER ================= -->
-
-
 <div class="page-banner">
 
-  <!-- Left -->
+  
   <div class="banner-left">
     @if(currentUser$ | async; as user){
 
@@ -27,14 +20,14 @@
     }
   </div>
 
-  <!-- Center -->
+  
   <div class="banner-center">
-    <h2>Welcome to Vaultstone</h2>
+    <h2 class="welcome-title">Welcome to Vaultstone</h2>
   </div>
 
-  <!-- Right -->
+  
   <div class="banner-right">
-    <div class="breadcrumb-pill pb-4">
+    <div class="breadcrumb-pill">
       <i class="fas fa-home"></i>
       <span>Vaultstone</span>
       <span>/</span>
@@ -43,13 +36,12 @@
   </div>
 
 </div>
-<!-- ================= DASHBOARD CARDS ================= -->
 
 <div class="dashboard-content">
 
 <div class="row dashboard-cards mt-3">
 
-  <!-- 1. CONTACTS -->
+  
   <div class="col-xl-2 col-md-6 mb-4">
     <div class="stats-card" routerLink="/all-contacts" role="button" title="View All Contacts">
       <div class="card-top">
@@ -70,7 +62,7 @@
     </div>
   </div>
 
-  <!-- 2. LEADS -->
+  
   <div class="col-xl-2 col-md-6 mb-4">
     <div class="stats-card" routerLink="/all-leads" role="button" title="View All Leads">
       <div class="card-top">
@@ -91,7 +83,7 @@
     </div>
   </div>
 
-  <!-- 3. OPPORTUNITIES -->
+  
   <div class="col-xl-2 col-md-6 mb-4">
     <div class="stats-card" routerLink="/all-opp" role="button" title="View All Opportunities">
       <div class="card-top">
@@ -112,7 +104,7 @@
     </div>
   </div>
 
-  <!-- 4. WON -->
+  
   <div class="col-xl-2 col-md-6 mb-4">
     <div class="stats-card" routerLink="/all-opp" role="button" title="View Won Deals">
       <div class="card-top">
@@ -133,7 +125,7 @@
     </div>
   </div>
 
-  <!-- 5. PROPERTIES -->
+  
   <div class="col-xl-2 col-md-6 mb-4">
     <div class="stats-card" routerLink="/all-properties" role="button" title="View All Properties">
       <div class="card-top">
@@ -154,7 +146,7 @@
     </div>
   </div>
 
-  <!-- 6. PROJECTS -->
+  
   <div class="col-xl-2 col-md-6 mb-4">
     <div class="stats-card" routerLink="/all-projects" role="button" title="View All Projects">
       <div class="card-top">
@@ -176,8 +168,6 @@
   </div>
 
 </div>
-
-<!-- ================= QUICK ACTIONS ================= -->
 
 <div class="quick-actions-card mt-2">
 
@@ -234,7 +224,7 @@
 
 <div class="row mt-4">
 
-    <!-- Sales Pipeline -->
+    
     <div class="col-lg-4 mb-4">
 
        <div class="dashboard-card chart-card">
@@ -269,9 +259,9 @@
 
     </div>
 
-    <!-- Revenue -->
+    
 
-  <!-- Revenue Trend -->
+  
 
 <div class="col-lg-4 mb-4">
 
@@ -308,7 +298,7 @@
 
 </div>
 
-    <!-- Lead Source -->
+    
 
     <div class="col-lg-4 mb-4">
 
@@ -345,10 +335,9 @@
 
 </div>
 
-
 <div class="row mt-4">
 
-    <!-- Property Status -->
+    
     <div class="col-lg-4 mb-4">
 
         <div class="table-card">
@@ -387,7 +376,7 @@
 
     </div>
 
-    <!-- Project Performance -->
+    
 
     <div class="col-lg-4 mb-4">
 
@@ -429,7 +418,7 @@
 
     </div>
 
-    <!-- Today's Follow Up -->
+    
 
     <div class="col-lg-4 mb-4">
 
@@ -473,10 +462,9 @@
 
 </div>
 
-
 <div class="row mt-4">
 
-    <!-- Recent Activity -->
+    
 
     <div class="col-lg-4 mb-4">
 
@@ -518,9 +506,7 @@
 
     </div>
 
-
-
-    <!-- Upcoming Meetings -->
+    
 
     <div class="col-lg-4 mb-4">
 
@@ -564,9 +550,7 @@
 
     </div>
 
-
-
-    <!-- Top Performing Employees -->
+    
 
     <div class="col-lg-4 mb-4">
 
@@ -612,10 +596,9 @@
 
 </div>
 
-
 <div class="row mt-4">
 
-    <!-- Top Projects -->
+    
     <div class="col-xl-3 col-lg-6 mb-4">
 
         <div class="table-card">
@@ -654,9 +637,7 @@
 
     </div>
 
-
-
-    <!-- Recent Customers -->
+    
 
     <div class="col-xl-3 col-lg-6 mb-4">
 
@@ -696,9 +677,7 @@
 
     </div>
 
-
-
-    <!-- Pending Approvals -->
+    
 
     <div class="col-xl-3 col-lg-6 mb-4">
 
@@ -742,9 +721,7 @@
 
     </div>
 
-
-
-    <!-- Notifications -->
+    
 
     <div class="col-xl-3 col-lg-6 mb-4">
 
@@ -786,7 +763,7 @@
 
 <div class="row mt-4">
 
-    <!-- Calendar -->
+    
 
     <div class="col-lg-4 mb-4">
 
@@ -807,9 +784,7 @@
 
     </div>
 
-
-
-    <!-- Goal Progress -->
+    
 
     <div class="col-lg-4 mb-4">
 
@@ -853,9 +828,7 @@
 
     </div>
 
-
-
-    <!-- Performance Comparison -->
+    
 
     <div class="col-lg-4 mb-4">
 
@@ -889,541 +862,4 @@
 
 </div>
 
-
-<!-- ================= CHART SECTION ================= -->
-
-<!-- <div class="dashboard-content mt-5">
-
-  <div class="row mt-4">
-
- 
-    <div class="col-xl-4 mb-4">
-
-      <div class="chart-card">
-
-        <div class="card-title">
-          <span class="title-line"></span>
-
-          <h4>
-            <span>Total</span> Properties
-          </h4>
-        </div>
-
-        <apx-chart
-          [series]="donutChartOptions.series"
-          [chart]="donutChartOptions.chart"
-          [labels]="donutChartOptions.labels"
-          [colors]="donutChartOptions.colors"
-          [legend]="donutChartOptions.legend"
-          [dataLabels]="donutChartOptions.dataLabels"
-          [stroke]="donutChartOptions.stroke">
-        </apx-chart>
-
-      </div>
-
-    </div>
-
-    <div class="col-xl-8 mb-4">
-
-      <div class="chart-card">
-
-        <div class="card-title">
-          <span class="title-line"></span>
-
-          <h4>
-            <span>Graph</span> this year
-          </h4>
-        </div>
-
-        <apx-chart
-          [series]="barChartOptions.series"
-          [chart]="barChartOptions.chart"
-          [xaxis]="barChartOptions.xaxis"
-          [plotOptions]="barChartOptions.plotOptions"
-          [colors]="barChartOptions.colors"
-          [legend]="barChartOptions.legend"
-          [dataLabels]="barChartOptions.dataLabels"
-          [grid]="barChartOptions.grid">
-        </apx-chart>
-
-      </div>
-
-    </div>
-
-  </div>
-
-</div> -->
-
-<!-- ================= TOP STATS ================= -->
-
-<!-- <div class="row mt-4">
-
-  <div class="col-xl-3 col-md-6 mb-4">
-
-    <div class="mini-stats-card">
-
-      <div class="icon yellow">
-        <i class="fas fa-eye"></i>
-      </div>
-
-      <h3>15,453</h3>
-
-      <p>View</p>
-
-    </div>
-
-  </div>
-
- 
-  <div class="col-xl-3 col-md-6 mb-4">
-
-    <div class="mini-stats-card">
-
-      <div class="icon blue">
-        <i class="fas fa-thumbs-up"></i>
-      </div>
-
-      <h3>921</h3>
-
-      <p>Likes</p>
-
-    </div>
-
-  </div>
-
-
-  <div class="col-xl-3 col-md-6 mb-4">
-
-    <div class="mini-stats-card">
-
-      <div class="icon pink">
-        <i class="fas fa-comment-alt"></i>
-      </div>
-
-      <h3>215</h3>
-
-      <p>Comments</p>
-
-    </div>
-
-  </div>
-
-
-  <div class="col-xl-3 col-md-6 mb-4">
-
-    <div class="mini-stats-card">
-
-      <div class="icon green">
-        <i class="fas fa-user"></i>
-      </div>
-
-      <h3>2,55</h3>
-
-      <p>Total Agent</p>
-
-    </div>
-
-  </div>
-
-</div> -->
-
-<!-- ================= CHART SECTION ================= -->
-
-<!-- <div class="row">
-
-  <div class="col-xl-8 mb-4">
-
-    <div class="analytics-card">
-
-     
-      <div class="analytics-header">
-
-        <h4>
-          <span>Total</span> Revenue
-        </h4>
-
-        <div class="actions">
-
-          <i class="fas fa-ellipsis-h"></i>
-
-          <i class="fas fa-times"></i>
-
-        </div>
-
-      </div>
-
-     
-      <div class="analytics-body">
-
-        <div class="revenue-left">
-
-          <h2>Total Sale</h2>
-
-          <h3>2,45,124</h3>
-
-          <div class="progress-circle">
-
-            <div class="circle-inner">
-              66
-            </div>
-
-          </div>
-
-          <h5>SATISFACTION RATE</h5>
-
-          <p>47% Average</p>
-
-        </div>
-
-        <div class="revenue-right">
-
-          <div class="revenue-item">
-
-            <div class="revenue-top">
-
-              <div>
-                <h3>240</h3>
-                <p>New Feedbacks</p>
-              </div>
-
-              <i class="fas fa-expand-arrows-alt"></i>
-
-            </div>
-
-            <div class="progress-line">
-              <span class="line red-line"></span>
-            </div>
-
-            <small>Change 15%</small>
-
-          </div>
-
-      
-          <div class="revenue-item">
-
-            <div class="revenue-top">
-
-              <div>
-                <h3>50.5 Gb</h3>
-                <p>Traffic this month</p>
-              </div>
-
-              <i class="fas fa-expand-arrows-alt"></i>
-
-            </div>
-
-            <div class="progress-line">
-              <span class="line cyan-line"></span>
-            </div>
-
-            <small>Change 5%</small>
-
-          </div>
-
-        </div>
-
-      </div>
-
-    </div>
-
-  </div>
-
-
-
-
-  <div class="col-xl-4 mb-4">
-
-    <div class="analytics-card">
-
-     
-      <div class="analytics-header">
-
-        <h4>
-          <span>Browser</span> Usage
-        </h4>
-
-        <div class="actions">
-
-          <i class="fas fa-ellipsis-h"></i>
-
-          <i class="fas fa-times"></i>
-
-        </div>
-
-      </div>
-
-    
-      <div class="browser-chart">
-
-        <div class="donut-chart"></div>
-
-      </div>
-
-      <div class="browser-legend">
-
-        <div class="legend-item">
-          <span class="dot chrome"></span>
-          Chrome
-        </div>
-
-        <div class="legend-item">
-          <span class="dot safari"></span>
-          Safari
-        </div>
-
-        <div class="legend-item">
-          <span class="dot firefox"></span>
-          Firefox
-        </div>
-
-        <div class="legend-item">
-          <span class="dot edge"></span>
-          Edge
-        </div>
-
-      </div>
-
-    
-      <div class="browser-table">
-
-        <div class="browser-row">
-          <span>Chrome</span>
-          <span>6985</span>
-        </div>
-
-        <div class="browser-row">
-          <span>Other</span>
-          <span>2697</span>
-        </div>
-
-        <div class="browser-row">
-          <span>Safari</span>
-          <span>3597</span>
-        </div>
-
-      </div>
-
-    </div>
-
-  </div> 
-
-</div> -->
-
-<!-- <div class="row mt-4 mb-5">
-  
-  <div class="col-md-4 mb-3 d-flex align-items-stretch">
-    <div class="card dashboard-card w-100 p-3">
-      <h6 class="text-muted mb-4 table-header-title">Opportunities Stage</h6>
-      
-      <div class="d-flex flex-column gap-3">
-        <div class="d-flex align-items-center justify-content-between text-muted fs-7">
-          <div class="d-flex align-items-center gap-3">
-            <span class="index-num">1</span>
-            <span class="source-name">Initiated</span>
-          </div>
-          <div class="d-flex align-items-center gap-3">
-            <span class="fw-bold text-dark">1</span>
-            <div class="progress-bar-wrapper">
-              <div class="custom-progress" style="width: 25%;"></div>
-            </div>
-          </div>
-        </div>
-      </div>
-
-    </div>
-  </div>
-
-  <div class="col-md-4 mb-3 d-flex align-items-stretch">
-    <div class="card dashboard-card w-100 p-3">
-      <h6 class="text-muted mb-4 table-header-title">Property Source</h6>
-      <div class="d-flex align-items-center justify-content-center h-100 text-muted fs-7 italic">
-        No records found
-      </div>
-    </div>
-  </div>
-
-  <div class="col-md-4 mb-3 d-flex align-items-stretch">
-    <div class="card dashboard-card w-100 p-3">
-      <h6 class="text-muted mb-4 table-header-title">Top Lead Sources</h6>
-      
-      <div class="d-flex flex-column gap-3">
-        
-        <div class="d-flex align-items-center justify-content-between text-muted fs-7">
-          <div class="d-flex align-items-center gap-3">
-            <span class="index-num">1</span>
-            <span class="source-name">FaceBook</span>
-          </div>
-          <div class="d-flex align-items-center gap-3">
-            <span class="fw-bold text-dark">28</span>
-            <div class="progress-bar-wrapper">
-              <div class="custom-progress" style="width: 85%;"></div>
-            </div>
-          </div>
-        </div>
-
-        <div class="d-flex align-items-center justify-content-between text-muted fs-7">
-          <div class="d-flex align-items-center gap-3">
-            <span class="index-num">2</span>
-            <span class="source-name">99acres.com</span>
-          </div>
-          <div class="d-flex align-items-center gap-3">
-            <span class="fw-bold text-dark">15</span>
-            <div class="progress-bar-wrapper">
-              <div class="custom-progress" style="width: 45%;"></div>
-            </div>
-          </div>
-        </div>
-
-      </div>
-    </div>
-  </div>
-
-</div> -->
-
 </div>
-
-<!-- ================= VISITOR STATISTICS ================= -->
-
-<!-- <div class="row mt-4">
-
-  <div class="col-12">
-
-    <div class="visitor-card">
-
-     
-      <div class="visitor-header">
-
-        <h4>
-          <span>Visitors</span> Statistics
-        </h4>
-
-        <div class="visitor-actions">
-
-          <i class="fas fa-ellipsis-h"></i>
-
-          <i class="fas fa-times"></i>
-
-        </div>
-
-      </div>
-
-     
-      <div class="map-wrapper">
-
-   <img src="https://img.magnific.com/premium-vector/state-map-india_500034-368.jpg?semt=ais_hybrid&w=740&q=80" alt="india-map"
->
-
-      
-        <span class="map-dot maharashtra"></span>
-        <span class="map-dot madhyapradesh"></span>
-        <span class="map-dot chhattisgarh"></span>
-        <span class="map-dot gujarat"></span>
-        <span class="map-dot goa"></span>
-        <span class="map-dot bihar"></span>
-
-      </div>
-
-     
-      <div class="row">
-
-     
-        <div class="col-md-6">
-
-       
-          <div class="country-item">
-
-            <div class="country-top">
-              <span>VISITOR FROM MAHARASHTRA</span>
-              <span>86%</span>
-            </div>
-
-            <div class="country-line">
-              <span class="line purple-line"></span>
-            </div>
-
-          </div>
-
-        
-          <div class="country-item">
-
-            <div class="country-top">
-              <span>VISITOR FROM MADHYA PRADESH</span>
-              <span>86%</span>
-            </div>
-
-            <div class="country-line">
-              <span class="line red-line"></span>
-            </div>
-
-          </div>
-
-        
-          <div class="country-item">
-
-            <div class="country-top">
-              <span>VISITOR FROM CHHATTISGARH</span>
-              <span>86%</span>
-            </div>
-
-            <div class="country-line">
-              <span class="line blue-line"></span>
-            </div>
-
-          </div>
-
-        </div>
-
-      
-        <div class="col-md-6">
-
-      
-          <div class="country-item">
-
-            <div class="country-top">
-              <span>VISITOR FROM GUJARAT</span>
-              <span>86%</span>
-            </div>
-
-            <div class="country-line">
-              <span class="line gray-line"></span>
-            </div>
-
-          </div>
-
-      
-          <div class="country-item">
-
-            <div class="country-top">
-              <span>VISITOR FROM GOA</span>
-              <span>86%</span>
-            </div>
-
-            <div class="country-line">
-              <span class="line violet-line"></span>
-            </div>
-
-          </div>
-
-      
-          <div class="country-item">
-
-            <div class="country-top">
-              <span>VISITOR FROM BIHAR</span>
-              <span>86%</span>
-            </div>
-
-            <div class="country-line">
-              <span class="line orange-line"></span>
-            </div>
-
-          </div>
-
-        </div>
-
-      </div>
-
-    </div>
-
-  </div>
-
-</div> -->

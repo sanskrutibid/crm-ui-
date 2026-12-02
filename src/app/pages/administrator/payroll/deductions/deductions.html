@@ -1,182 +1,118 @@
 <div class="deductions-page">
 
-    <div class="page-header">
-
-        <div>
-
-            <h2>Deductions</h2>
-
-            <p>Manage employee salary deductions</p>
-
-        </div>
-
-        <button class="btn btn-primary">
-
-            <i class="fas fa-plus me-2"></i>
-
-            Add Deduction
-
-        </button>
-
+  <div class="page-header">
+    <div>
+      <h2>Deductions</h2>
+      <p>Manage employee salary deductions</p>
     </div>
 
-    <!-- Filters -->
+    <button type="button" class="btn btn-primary" (click)="addDeduction()">
+      <i class="fas fa-plus me-2"></i>
+      Add Deduction
+    </button>
+  </div>
 
-    <div class="filter-card">
+  <!-- Filters -->
+  <div class="filter-card">
+    <div class="row">
 
-        <div class="row">
+      <div class="col-lg-3 mb-3">
+        <label>Department</label>
+        <select class="form-select">
+          <option>All Departments</option>
+          <option>IT</option>
+          <option>HR</option>
+          <option>Sales</option>
+          <option>Accounts</option>
+        </select>
+      </div>
 
-            <div class="col-lg-3 mb-3">
+      <div class="col-lg-3 mb-3">
+        <label>Deduction Type</label>
+        <select class="form-select">
+          <option>All</option>
+          <option>Professional Tax</option>
+          <option>Loan</option>
+          <option>Advance Salary</option>
+          <option>Late Penalty</option>
+          <option>Other</option>
+        </select>
+      </div>
 
-                <label>Department</label>
+      <div class="col-lg-3 mb-3">
+        <label>Month</label>
+        <select class="form-select">
+          <option>January</option>
+          <option selected>July</option>
+        </select>
+      </div>
 
-                <select class="form-select">
-
-                    <option>All Departments</option>
-                    <option>IT</option>
-                    <option>HR</option>
-                    <option>Sales</option>
-                    <option>Accounts</option>
-
-                </select>
-
-            </div>
-
-            <div class="col-lg-3 mb-3">
-
-                <label>Deduction Type</label>
-
-                <select class="form-select">
-
-                    <option>All</option>
-                    <option>Professional Tax</option>
-                    <option>Loan</option>
-                    <option>Advance Salary</option>
-                    <option>Late Penalty</option>
-                    <option>Other</option>
-
-                </select>
-
-            </div>
-
-            <div class="col-lg-3 mb-3">
-
-                <label>Month</label>
-
-                <select class="form-select">
-
-                    <option>January</option>
-                    <option selected>July</option>
-
-                </select>
-
-            </div>
-
-            <div class="col-lg-3 mb-3">
-
-                <label>Employee</label>
-
-                <input
-                    class="form-control"
-                    placeholder="Search Employee">
-
-            </div>
-
-        </div>
+      <div class="col-lg-3 mb-3">
+        <label>Employee</label>
+        <input class="form-control" placeholder="Search Employee">
+      </div>
 
     </div>
+  </div>
 
-    <!-- Table -->
+  <!-- Table -->
+  <div class="table-card">
+    <table class="table table-hover align-middle">
 
-    <div class="table-card">
+      <thead>
+        <tr>
+          <th>Employee</th>
+          <th>Department</th>
+          <th>Deduction Type</th>
+          <th>Amount</th>
+          <th>Month</th>
+          <th>Status</th>
+          <th>Action</th>
+        </tr>
+      </thead>
 
-        <table class="table table-hover align-middle">
+      <tbody>
+        <tr *ngFor="let item of deductions()">
 
-            <thead>
+          <td>
+            <div class="employee-info">
+              <img [src]="item.image" [alt]="item.name">
+              <div>
+                <h6>{{item.name}}</h6>
+                <span>{{item.id}}</span>
+              </div>
+            </div>
+          </td>
 
-                <tr>
+          <td>{{item.department}}</td>
+          <td>{{item.type}}</td>
+          <td>₹ {{item.amount}}</td>
+          <td>{{item.month}}</td>
 
-                    <th>Employee</th>
+          <td>
+            <span class="badge bg-success">{{item.status}}</span>
+          </td>
 
-                    <th>Department</th>
+          <td>
+            <button type="button" class="btn btn-primary btn-sm me-2"
+                    title="Edit" (click)="editDeduction(item)">
+              <i class="fas fa-edit"></i>
+            </button>
 
-                    <th>Deduction Type</th>
+            <button type="button" class="btn btn-danger btn-sm"
+                    title="Delete" (click)="deleteDeduction(item)">
+              <i class="fas fa-trash"></i>
+            </button>
+          </td>
 
-                    <th>Amount</th>
+        </tr>
 
-                    <th>Month</th>
+        <tr *ngIf="deductions().length === 0">
+          <td colspan="7" class="text-center text-muted">No deductions found</td>
+        </tr>
+      </tbody>
 
-                    <th>Status</th>
-
-                    <th>Action</th>
-
-                </tr>
-
-            </thead>
-
-            <tbody>
-
-                <tr *ngFor="let item of deductions">
-
-                    <td>
-
-                        <div class="employee-info">
-
-                            <img [src]="item.image">
-
-                            <div>
-
-                                <h6>{{item.name}}</h6>
-
-                                <span>{{item.id}}</span>
-
-                            </div>
-
-                        </div>
-
-                    </td>
-
-                    <td>{{item.department}}</td>
-
-                    <td>{{item.type}}</td>
-
-                    <td>₹ {{item.amount}}</td>
-
-                    <td>{{item.month}}</td>
-
-                    <td>
-
-                        <span
-                            class="badge bg-success">
-
-                            {{item.status}}
-
-                        </span>
-
-                    </td>
-
-                    <td>
-
-                        <button class="btn btn-primary btn-sm me-2">
-
-                            <i class="fas fa-edit"></i>
-
-                        </button>
-
-                        <button class="btn btn-danger btn-sm">
-
-                            <i class="fas fa-trash"></i>
-
-                        </button>
-
-                    </td>
-
-                </tr>
-
-            </tbody>
-
-        </table>
-
-    </div>
+    </table>
+  </div>
 
 </div>

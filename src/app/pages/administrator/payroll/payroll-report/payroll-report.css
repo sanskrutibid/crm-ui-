@@ -1,73 +1,43 @@
 .payroll-report-page{
-
-    padding:20px;
-
+  padding:20px;
 }
 
 .page-header{
-
-    display:flex;
-
-    justify-content:space-between;
-
-    align-items:center;
-
-    margin-bottom:25px;
-
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  margin-bottom:25px;
 }
 
 .page-header h2{
-
-    margin:0;
-
-    font-size:30px;
-
-    font-weight:700;
-
+  margin:0;
+  font-size:30px;
+  font-weight:700;
 }
 
 .page-header p{
-
-    color:#6b7280;
-
+  color:#6b7280;
 }
 
 .report-card{
-
-    background:#fff;
-
-    border-radius:18px;
-
-    padding:25px;
-
-    display:flex;
-
-    align-items:center;
-
-    gap:18px;
-
-    box-shadow:0 5px 20px rgba(0,0,0,.08);
-
+  background:#fff;
+  border-radius:18px;
+  padding:25px;
+  display:flex;
+  align-items:center;
+  gap:18px;
+  box-shadow:0 5px 20px rgba(0,0,0,.08);
 }
 
 .icon{
-
-    width:65px;
-
-    height:65px;
-
-    border-radius:50%;
-
-    display:flex;
-
-    align-items:center;
-
-    justify-content:center;
-
-    color:#fff;
-
-    font-size:24px;
-
+  width:65px;
+  height:65px;
+  border-radius:50%;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  color:#fff;
+  font-size:24px;
 }
 
 .blue{background:#2563eb;}
@@ -76,124 +46,113 @@
 .red{background:#ef4444;}
 
 .report-card h3{
-
-    margin:0;
-
-    font-weight:700;
-
+  margin:0;
+  font-weight:700;
 }
 
 .report-card p{
-
-    margin:5px 0 0;
-
-    color:#6b7280;
-
+  margin:5px 0 0;
+  color:#6b7280;
 }
 
 .filter-card{
-
-    background:#fff;
-
-    padding:25px;
-
-    border-radius:18px;
-
-    margin:25px 0;
-
-    box-shadow:0 5px 20px rgba(0,0,0,.08);
-
+  background:#fff;
+  padding:25px;
+  border-radius:18px;
+  margin:25px 0;
+  box-shadow:0 5px 20px rgba(0,0,0,.08);
 }
 
 .filter-card label{
-
-    display:block;
-
-    margin-bottom:8px;
-
-    font-weight:600;
-
+  display:block;
+  margin-bottom:8px;
+  font-weight:600;
 }
 
 .form-control,
 .form-select{
-
-    height:46px;
-
-    border-radius:10px;
-
+  height:46px;
+  border-radius:10px;
 }
 
 .table-card{
-
-    background:#fff;
-
-    border-radius:18px;
-
-    overflow:hidden;
-
-    box-shadow:0 5px 20px rgba(0,0,0,.08);
-
+  background:#fff;
+  border-radius:18px;
+  overflow:hidden;
+  box-shadow:0 5px 20px rgba(0,0,0,.08);
 }
 
 .table{
-
-    margin:0;
-
+  margin:0;
 }
 
 .table th{
-
-    background:#f5f7fb;
-
-    padding:16px;
-
-    font-weight:700;
-
+  background:#f5f7fb;
+  padding:16px;
+  font-weight:700;
+  white-space:nowrap;
 }
 
 .table td{
-
-    padding:16px;
-
+  padding:16px;
 }
 
 .table tbody tr:hover{
-
-    background:#f8fbff;
-
+  background:#f8fbff;
 }
 
 .badge{
+  padding:8px 16px;
+  border-radius:20px;
+  white-space:nowrap;
+}
 
-    padding:8px 16px;
+/* ===== Buttons ===== */
 
-    border-radius:20px;
+.payroll-report-page .btn{
+  border-radius:8px;
+  cursor:pointer;
+  pointer-events:auto;
+  position:relative;
+  z-index:1;
+}
 
+body .payroll-report-page .btn.btn-success{
+  background:#198754 !important;
+  border:none !important;
+  color:#fff !important;
+}
+
+body .payroll-report-page .btn.btn-danger{
+  background:#dc3545 !important;
+  border:none !important;
+  color:#fff !important;
+}
+
+body .payroll-report-page .btn.btn-primary{
+  background:#2563eb !important;
+  border:none !important;
+  color:#fff !important;
+}
+
+.payroll-report-page .btn:hover{
+  opacity:.9;
 }
 
 @media(max-width:768px){
 
-.page-header{
+  .page-header{
+    flex-direction:column;
+    align-items:flex-start;
+    gap:15px;
+  }
 
-flex-direction:column;
+  .table-card{
+    overflow:auto;
+  }
 
-align-items:flex-start;
-
-gap:15px;
-
-}
-
-.table-card{
-
-overflow:auto;
-
-}
-
-.table{
-
-min-width:1000px;
-
-}
+  .table{
+    min-width:1000px;
+  }
 
 }

@@ -55,6 +55,8 @@
   color:#fff;
   font-size:22px;
   font-weight:600;
+  cursor: pointer;
+  text-decoration: none;
 }
 
 .logo-box i{
@@ -1482,4 +1484,136 @@ app-sidebar{
     display:block !important;
     opacity:1 !important;
     visibility:visible !important;
+}
+
+
+/* ==========================================================================
+   CRM HEADER OVERRIDES  (added at the end - these win over the rules above)
+   ========================================================================== */
+
+/* Logo bigger (Vaultstone) */
+.header-left{
+  gap:16px;
+}
+.logo-box img{
+  height:48px;
+  width:auto;
+  max-width:none;
+  object-fit:contain;
+}
+
+/* Search bar exactly in the centre (desktop) */
+@media (min-width:993px){
+  .top-header{
+    display:grid;
+    grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);
+    align-items:center;
+  }
+
+  .header-left{  justify-self:start; }
+  .header-right{ justify-self:end; }
+
+  .header-search{
+    position:relative;
+    left:auto;
+    transform:none;
+    width:380px;
+    justify-self:center;
+  }
+}
+
+/* Mobile / tablet: search full width */
+@media (max-width:992px){
+  .header-search{
+    position:relative;
+    left:auto;
+    transform:none;
+    width:100%;
+  }
+}
+
+/* Placeholder text must not go behind the "Ctrl K" badge */
+.header-search input{
+  padding-right:80px;
+  text-overflow:ellipsis;
+}
+.header-search input::placeholder{
+  text-overflow:ellipsis;
+  white-space:nowrap;
+  overflow:hidden;
+}
+
+/* Green theme: hover, active, selected (no blue) */
+.nav-link.active{
+  background:var(--crm-green, #0d5a38);
+  color:#fff;
+}
+.nav-link:hover{
+  background:var(--crm-green-light, #e8f5ee);
+  color:var(--crm-green, #0d5a38);
+}
+.dropdown-menu-custom a:hover,
+.submenu-parent:hover,
+.submenu-level-2 a:hover,
+.settings-menu a:hover{
+  background:var(--crm-green-light, #e8f5ee);
+  color:var(--crm-green, #0d5a38);
+}
+.submenu-level-2{
+  border-left:3px solid var(--crm-green, #0d5a38);
+}
+.search-input-wrapper input:focus,
+.header-search input:focus{
+  border-color:var(--crm-green, #0d5a38);
+}
+
+/* Same font size in whole menu */
+.nav-link{ font-size:var(--font-sm, 13px); }
+.dropdown-menu-custom a,
+.submenu-parent,
+.submenu-level-2 a,
+.settings-menu a{ font-size:var(--font-base, 14px); }
+
+/* Menu text on one line */
+.nav-link,
+.dropdown-menu-custom a,
+.submenu-parent{ white-space:nowrap; }
+
+/* Palette icon white */
+.theme-btn i{ color:#fff !important; }
+
+/* ==========================================================================
+   NAVBAR: items end to end (desktop only)
+   ========================================================================== */
+@media (min-width: 993px) {
+
+  .top-navbar {
+    display: flex;
+    align-items: stretch;
+    width: 100%;
+    overflow: visible;
+    padding: 0;
+  }
+
+  /* Har item bachi hui jagah barabar baant le */
+  .top-navbar > .nav-item {
+    flex: 1 1 auto;
+    min-width: 0;
+    display: flex;
+  }
+
+  /* Icon + text + arrow beech me, poori item width me */
+  .top-navbar > .nav-item > .nav-link {
+    flex: 1;
+    width: 100%;
+    justify-content: center;
+    gap: 8px;
+    padding: 0 12px;
+    white-space: nowrap;
+  }
+
+  /* Last item ke baad extra line nahi */
+  .top-navbar > .nav-item:last-child > .nav-link {
+    border-right: none;
+  }
 }

@@ -82,6 +82,19 @@
   font-weight: 600;
 }
 
+/* Clickable breadcrumb links */
+.breadcrumbs .crumb-link {
+  color: #94a3b8;
+  text-decoration: none;
+  cursor: pointer;
+  transition: color 0.15s ease;
+}
+
+.breadcrumbs .crumb-link:hover {
+  color: #0f7a55;
+  text-decoration: underline;
+}
+
 .page-header h2 {
   margin: 0;
   font-size: 24px;

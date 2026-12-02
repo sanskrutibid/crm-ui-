@@ -24,7 +24,16 @@
 
 .page-header p{
     margin-top:5px;
+    margin-bottom:0;
     color:#888;
+}
+
+.last-refreshed{
+    display:inline-block;
+    margin-top:6px;
+    color:#157347;
+    font-size:12px;
+    font-weight:600;
 }
 
 .refresh-btn{
@@ -36,10 +45,21 @@
     font-weight:600;
     cursor:pointer;
     transition:.3s;
+    display:inline-flex;
+    align-items:center;
+    gap:8px;
+    pointer-events:auto;
+    position:relative;
+    z-index:1;
 }
 
-.refresh-btn:hover{
+.refresh-btn:hover:not(:disabled){
     background:#0f5f3b;
+}
+
+.refresh-btn:disabled{
+    opacity:.7;
+    cursor:not-allowed;
 }
 
 /* ================= DASHBOARD CARDS ================= */
@@ -189,6 +209,7 @@
     border-radius:30px;
     font-size:12px;
     font-weight:700;
+    white-space:nowrap;
 }
 
 .online{

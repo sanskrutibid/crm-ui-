@@ -2346,3 +2346,261 @@ background:#F44336;
     height:38px;
     font-size:14px;
 }
+
+/* =========================================================
+   DASHBOARD HEADER / CARDS OVERLAP FIX
+   Keep the header text and dashboard cards in separate rows.
+   Added at the end so these rules override earlier duplicates.
+   ========================================================= */
+
+.dashboard-content {
+  margin-top: 0 !important;
+  padding: 25px 25px 25px;
+  position: relative;
+  z-index: 1;
+}
+
+.dashboard-cards {
+  margin-top: 25px !important;
+  padding: 0 15px;
+  position: relative;
+  z-index: 1;
+}
+
+/* Keep the banner content above the cards and allow its height to grow. */
+.page-banner {
+  position: relative;
+  height: auto;
+  min-height: 150px;
+  box-sizing: border-box;
+  z-index: 2;
+}
+
+@media (max-width: 768px) {
+  .dashboard-content {
+    margin-top: 0 !important;
+    padding: 15px 15px 20px;
+  }
+
+  .dashboard-cards {
+    margin-top: 15px !important;
+    padding: 0;
+  }
+
+  .page-banner {
+    height: auto;
+    min-height: 150px;
+  }
+}
+/* =========================================
+   LIGHT GREY BACKGROUND BEHIND DASHBOARD CARDS
+   ========================================= */
+
+body {
+  background-color: #f3f4f6 !important;
+}
+
+.dashboard-content {
+  background-color: #f3f4f6 !important;
+  min-height: 100vh;
+  padding: 25px 25px 30px !important;
+  margin-top: 0 !important;
+  position: relative;
+  z-index: 1;
+}
+
+.dashboard-cards {
+  background-color: #f3f4f6 !important;
+  padding: 20px 15px !important;
+  margin-top: 20px !important;
+}
+
+/* Cards remain white */
+.stats-card,
+.chart-card,
+.dashboard-card,
+.quick-actions-card,
+.analytics-card,
+.mini-stats-card,
+.table-card {
+  background-color: #ffffff !important;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .dashboard-content {
+    padding: 15px !important;
+  }
+
+  .dashboard-cards {
+    padding: 15px 0 !important;
+  }
+}
+/* =====================================
+   QUICK ACTIONS - EQUAL ALIGNMENT
+   ===================================== */
+
+.quick-actions-card {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 25px 30px;
+}
+
+.quick-actions-card .row {
+    display: grid !important;
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    gap: 20px;
+    margin: 0 !important;
+}
+
+.quick-actions-card .row > [class*="col-"] {
+    width: auto !important;
+    max-width: none !important;
+    padding: 0 !important;
+    min-width: 0;
+}
+
+.quick-btn {
+    width: 100%;
+    min-height: 105px !important;
+    height: 105px;
+    padding: 20px 12px;
+    box-sizing: border-box;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    border-radius: 10px;
+}
+
+/* Heading spacing */
+.quick-actions-card .section-header {
+    margin-bottom: 15px;
+}
+
+/* =====================================
+   RESPONSIVE ALIGNMENT
+   ===================================== */
+
+@media (max-width: 1100px) {
+    .quick-actions-card .row {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 768px) {
+    .quick-actions-card {
+        padding: 20px 15px;
+    }
+
+    .quick-actions-card .row {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 15px;
+    }
+
+    .quick-btn {
+        height: 95px;
+        min-height: 95px !important;
+    }
+}
+
+@media (max-width: 480px) {
+    .quick-actions-card .row {
+        grid-template-columns: 1fr;
+    }
+}
+/* =========================================
+   DASHBOARD BACKGROUND
+   ========================================= */
+
+.dashboard-content {
+    background-color: #f0f1f2 !important;
+}
+
+/* =========================================
+   QUICK ACTIONS MAIN CARD
+   ========================================= */
+
+.quick-actions-card {
+    background-color: #ffffff !important;
+    width: 100%;
+    box-sizing: border-box;
+    padding: 20px 22px !important;
+    border-radius: 12px;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.06);
+    margin-bottom: 20px;
+}
+
+/* Heading */
+.quick-actions-card .section-header {
+    margin-bottom: 12px !important;
+}
+
+/* =========================================
+   QUICK ACTION BOXES SPACING
+   ========================================= */
+
+.quick-actions-card .row {
+    display: grid !important;
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    gap: 12px !important;
+    margin: 0 !important;
+}
+
+.quick-actions-card .row > [class*="col-"] {
+    width: auto !important;
+    max-width: none !important;
+    min-width: 0;
+    padding: 0 !important;
+}
+
+/* Individual Boxes */
+.quick-actions-card .quick-btn {
+    width: 100%;
+    height: 105px !important;
+    min-height: 105px !important;
+    padding: 15px 8px !important;
+    margin: 0 !important;
+    box-sizing: border-box;
+    background: #ffffff;
+    border: 1px solid #eeeeee;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+}
+
+/* Hover */
+.quick-actions-card .quick-btn:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 5px 12px rgba(0, 0, 0, 0.10);
+}
+
+/* =========================================
+   RESPONSIVE
+   ========================================= */
+
+@media (max-width: 1100px) {
+    .quick-actions-card .row {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 768px) {
+    .quick-actions-card {
+        padding: 18px 15px !important;
+    }
+
+    .quick-actions-card .row {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px !important;
+    }
+}
+
+@media (max-width: 480px) {
+    .quick-actions-card .row {
+        grid-template-columns: 1fr;
+    }
+}

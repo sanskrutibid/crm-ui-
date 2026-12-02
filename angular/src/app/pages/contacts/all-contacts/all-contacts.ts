@@ -61,14 +61,26 @@ export class AllContacts implements OnInit {
 
   routeQueryParams: any = {};
 
+  // ===== Popup menus (centre modal) =====
   isActionDropdownOpen = false;
+  isFolderDropdownOpen = false;
 
   toggleActionDropdown() {
+    this.isFolderDropdownOpen = false;
     this.isActionDropdownOpen = !this.isActionDropdownOpen;
   }
 
   closeActionDropdown() {
     this.isActionDropdownOpen = false;
+  }
+
+  openFolderDropdown() {
+    this.isActionDropdownOpen = false;
+    this.isFolderDropdownOpen = true;
+  }
+
+  closeFolderDropdown() {
+    this.isFolderDropdownOpen = false;
   }
 
   ngOnInit() {
@@ -125,6 +137,7 @@ export class AllContacts implements OnInit {
   selectContact(contact: any) {
 
     this.isActionDropdownOpen = false;
+    this.isFolderDropdownOpen = false;
     this.closeAllPopups();
     if (typeof contact === 'string') {
       this.selectedContact = this.rawContactsList.find(c => c.id === contact) || null;
@@ -137,6 +150,7 @@ export class AllContacts implements OnInit {
 
   clearSelection() {
     this.isActionDropdownOpen = false;
+    this.isFolderDropdownOpen = false;
     this.selectedContact = null;
     this.router.navigate([], { queryParams: { returnTo: null }, queryParamsHandling: 'merge' });
   }
@@ -261,6 +275,7 @@ export class AllContacts implements OnInit {
 
   closeAllPopups() {
     this.isActionDropdownOpen = false;
+    this.isFolderDropdownOpen = false;
     this.showAdvancedSearch = false;
     this.showCreateAudience = false;
     this.showSendSms = false;

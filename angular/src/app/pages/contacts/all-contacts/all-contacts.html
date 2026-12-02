@@ -1,3 +1,80 @@
+<!-- ===== ACTIONS popup (used in both top bars) ===== -->
+<ng-template #actionsMenu>
+  <div class="action-dropdown-wrapper">
+    <button type="button" class="action-trigger-btn" (click)="toggleActionDropdown()">
+      <i class="fas fa-bars"></i> ACTIONS <i class="fas fa-caret-down action-arrow"></i>
+    </button>
+
+    <div class="menu-modal-backdrop" *ngIf="isActionDropdownOpen" (click)="closeActionDropdown()">
+      <div class="menu-modal wide" (click)="$event.stopPropagation()">
+        <div class="menu-modal-header">
+          <h4><i class="fas fa-bars"></i> Actions</h4>
+          <button type="button" class="menu-modal-close" (click)="closeActionDropdown()">
+            <i class="fas fa-times"></i>
+          </button>
+        </div>
+
+        <ul class="menu-modal-list">
+          <li>
+            <a (click)="openCreateAudience()">
+              <i class="fas fa-bullhorn icon"></i>
+              <div class="menu-text"><b>Create Audience</b><p>Marketing & Promotions.</p></div>
+            </a>
+          </li>
+          <li>
+            <a (click)="openSendSms()">
+              <i class="fas fa-comment-dots icon"></i>
+              <div class="menu-text"><b>Send Group SMS</b><p>Send SMS to contacts.</p></div>
+            </a>
+          </li>
+          <li>
+            <a (click)="openSendEmail()">
+              <i class="fas fa-envelope icon"></i>
+              <div class="menu-text"><b>Send Group Email</b><p>Send email to contacts.</p></div>
+            </a>
+          </li>
+          <li>
+            <a (click)="openGroupDelete()">
+              <i class="fas fa-trash-alt icon"></i>
+              <div class="menu-text"><b>Group Delete</b><p>Delete your search contacts.</p></div>
+            </a>
+          </li>
+          <li>
+            <a (click)="openDownload()">
+              <i class="fas fa-file-excel icon"></i>
+              <div class="menu-text"><b>Download</b><p>Download contacts in Excel.</p></div>
+            </a>
+          </li>
+          <li>
+            <a (click)="openImportContacts()">
+              <i class="fas fa-file-import icon"></i>
+              <div class="menu-text"><b>Import Contacts</b><p>Import contact sheets.</p></div>
+            </a>
+          </li>
+          <li>
+            <a (click)="openMarkDndNumbers()">
+              <i class="fas fa-ban icon"></i>
+              <div class="menu-text"><b>Mark DND Numbers</b><p>Update DND numbers.</p></div>
+            </a>
+          </li>
+          <li>
+            <a (click)="openEmailVerification()">
+              <i class="fas fa-check-circle icon"></i>
+              <div class="menu-text"><b>Email Verification</b><p>Smarter Email Verification.</p></div>
+            </a>
+          </li>
+          <li>
+            <a (click)="openMergeContacts()">
+              <i class="fas fa-code-branch icon"></i>
+              <div class="menu-text"><b>Merge Contacts</b><p>Merge duplicate contacts.</p></div>
+            </a>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</ng-template>
+
 <div class="all-contacts-page">
 
   <div class="contacts-sidebar">
@@ -62,126 +139,47 @@
 
   <div class="contacts-main">
 
+    <!-- ===== TOP BAR (no contact selected) ===== -->
     <div class="top-actions" *ngIf="!selectedContact && !showAdvancedSearch">
-      <!-- <button routerLink="/all-contacts"><i class="fas fa-home"></i> HOME</button> -->
       <button routerLink="/create-contact"><i class="fas fa-plus-circle"></i> ADD CONTACT</button>
+
       <button (click)="openGroupTransfer()">
         <i class="fas fa-exchange-alt"></i>
         GROUP TRANSFER
       </button>
 
-      <div class="folder-dropdown-wrapper" tabindex="0">
-        <button class="folder-btn"><i class="fas fa-folder"></i> FOLDERS <i
-            class="fas fa-caret-down folder-arrow"></i></button>
-        <div class="folder-menu-list"><a (click)="openCreateFolder()" style="cursor:pointer;"><i
-              class="fas fa-plus"></i> Create Folder</a></div>
-      </div>
-
-      <div class="action-dropdown-wrapper" tabindex="0">
-        <button type="button" class="action-trigger-btn" (click)="toggleActionDropdown()">
-
-          <i class="fas fa-bars"></i>
-          ACTIONS
-          <i class="fas fa-caret-down action-arrow"></i>
-
+      <!-- FOLDERS popup -->
+      <div class="folder-dropdown-wrapper">
+        <button type="button" class="folder-btn" (click)="openFolderDropdown()">
+          <i class="fas fa-folder"></i> FOLDERS <i class="fas fa-caret-down folder-arrow"></i>
         </button>
 
-     <ul class="dropdown-menu-list" *ngIf="isActionDropdownOpen">
+        <div class="menu-modal-backdrop" *ngIf="isFolderDropdownOpen" (click)="closeFolderDropdown()">
+          <div class="menu-modal" (click)="$event.stopPropagation()">
+            <div class="menu-modal-header">
+              <h4><i class="fas fa-folder"></i> Folders</h4>
+              <button type="button" class="menu-modal-close" (click)="closeFolderDropdown()">
+                <i class="fas fa-times"></i>
+              </button>
+            </div>
 
-  <li>
-    <a (click)="openCreateAudience()" style="cursor:pointer;">
-      <i class="fas fa-bullhorn icon"></i>
-      <div class="menu-text">
-        <b>Create Audience</b>
-        <p>Marketing & Promotions.</p>
+            <ul class="menu-modal-list">
+              <li>
+                <a (click)="openCreateFolder()">
+                  <i class="fas fa-plus icon"></i>
+                  <div class="menu-text"><b>Create Folder</b><p>Create a folder for contacts.</p></div>
+                </a>
+              </li>
+            </ul>
+          </div>
+        </div>
       </div>
-    </a>
-  </li>
 
-  <li>
-    <a (click)="openSendSms()" style="cursor:pointer;">
-      <i class="fas fa-comment-dots icon"></i>
-      <div class="menu-text">
-        <b>Send Group SMS</b>
-        <p>Send SMS to contacts.</p>
-      </div>
-    </a>
-  </li>
-
-  <li>
-    <a (click)="openSendEmail()" style="cursor:pointer;">
-      <i class="fas fa-envelope icon"></i>
-      <div class="menu-text">
-        <b>Send Group Email</b>
-        <p>Send email to contacts.</p>
-      </div>
-    </a>
-  </li>
-
-  <li>
-    <a (click)="openGroupDelete()" style="cursor:pointer;">
-      <i class="fas fa-trash-alt icon"></i>
-      <div class="menu-text">
-        <b>Group Delete</b>
-        <p>Delete your search contacts.</p>
-      </div>
-    </a>
-  </li>
-
-  <li>
-    <a (click)="openDownload()" style="cursor:pointer;">
-      <i class="fas fa-file-excel icon"></i>
-      <div class="menu-text">
-        <b>Download</b>
-        <p>Download contacts in Excel.</p>
-      </div>
-    </a>
-  </li>
-
-  <li>
-    <a (click)="openImportContacts()" style="cursor:pointer;">
-      <i class="fas fa-file-import icon"></i>
-      <div class="menu-text">
-        <b>Import Contacts</b>
-        <p>Import contact sheets.</p>
-      </div>
-    </a>
-  </li>
-
-  <li>
-    <a (click)="openMarkDndNumbers()" style="cursor:pointer;">
-      <i class="fas fa-ban icon"></i>
-      <div class="menu-text">
-        <b>Mark DND Numbers</b>
-        <p>Update DND numbers.</p>
-      </div>
-    </a>
-  </li>
-
-  <li>
-    <a (click)="openEmailVerification()" style="cursor:pointer;">
-      <i class="fas fa-check-circle icon"></i>
-      <div class="menu-text">
-        <b>Email Verification</b>
-        <p>Smarter Email Verification.</p>
-      </div>
-    </a>
-  </li>
-
-  <li>
-    <a (click)="openMergeContacts()" style="cursor:pointer;">
-      <i class="fas fa-code-branch icon"></i>
-      <div class="menu-text">
-        <b>Merge Contacts</b>
-        <p>Merge duplicate contacts.</p>
-      </div>
-    </a>
-  </li>
-
-</ul>
-      </div>
+      <!-- ACTIONS popup -->
+      <ng-container *ngTemplateOutlet="actionsMenu"></ng-container>
     </div>
 
+    <!-- ===== TOP BAR (contact selected) ===== -->
     <div class="top-actions contact-active-navbar" *ngIf="selectedContact">
       <button (click)="clearSelection()" class="back-btn-highlight"><i class="fas fa-arrow-left"></i> BACK</button>
       <button><i class="fas fa-user-circle"></i> PROFILE</button>
@@ -197,110 +195,8 @@
       <button (click)="navigateToEdit(selectedContact?.id)"><i class="fas fa-edit"></i> EDIT</button>
       <button><i class="fas fa-ban"></i> BAN</button>
 
-      <div class="action-dropdown-wrapper" tabindex="0">
-
-        <button type="button" class="action-trigger-btn" (click)="toggleActionDropdown()">
-
-          <i class="fas fa-bars"></i>
-          ACTIONS
-          <i class="fas fa-caret-down action-arrow"></i>
-
-        </button>
-
-      <ul class="dropdown-menu-list" *ngIf="isActionDropdownOpen">
-
-  <li>
-    <a (click)="openCreateAudience()" style="cursor:pointer;">
-      <i class="fas fa-bullhorn icon"></i>
-      <div class="menu-text">
-        <b>Create Audience</b>
-        <p>Marketing & Promotions.</p>
-      </div>
-    </a>
-  </li>
-
-  <li>
-    <a (click)="openSendSms()" style="cursor:pointer;">
-      <i class="fas fa-comment-dots icon"></i>
-      <div class="menu-text">
-        <b>Send Group SMS</b>
-        <p>Send SMS to contacts.</p>
-      </div>
-    </a>
-  </li>
-
-  <li>
-    <a (click)="openSendEmail()" style="cursor:pointer;">
-      <i class="fas fa-envelope icon"></i>
-      <div class="menu-text">
-        <b>Send Group Email</b>
-        <p>Send email to contacts.</p>
-      </div>
-    </a>
-  </li>
-
-  <li>
-    <a (click)="openGroupDelete()" style="cursor:pointer;">
-      <i class="fas fa-trash-alt icon"></i>
-      <div class="menu-text">
-        <b>Group Delete</b>
-        <p>Delete your search contacts.</p>
-      </div>
-    </a>
-  </li>
-
-  <li>
-    <a (click)="openDownload()" style="cursor:pointer;">
-      <i class="fas fa-file-excel icon"></i>
-      <div class="menu-text">
-        <b>Download</b>
-        <p>Download contacts in Excel.</p>
-      </div>
-    </a>
-  </li>
-
-  <li>
-    <a (click)="openImportContacts()" style="cursor:pointer;">
-      <i class="fas fa-file-import icon"></i>
-      <div class="menu-text">
-        <b>Import Contacts</b>
-        <p>Import contact sheets.</p>
-      </div>
-    </a>
-  </li>
-
-  <li>
-    <a (click)="openMarkDndNumbers()" style="cursor:pointer;">
-      <i class="fas fa-ban icon"></i>
-      <div class="menu-text">
-        <b>Mark DND Numbers</b>
-        <p>Update DND numbers.</p>
-      </div>
-    </a>
-  </li>
-
-  <li>
-    <a (click)="openEmailVerification()" style="cursor:pointer;">
-      <i class="fas fa-check-circle icon"></i>
-      <div class="menu-text">
-        <b>Email Verification</b>
-        <p>Smarter Email Verification.</p>
-      </div>
-    </a>
-  </li>
-
-  <li>
-    <a (click)="openMergeContacts()" style="cursor:pointer;">
-      <i class="fas fa-code-branch icon"></i>
-      <div class="menu-text">
-        <b>Merge Contacts</b>
-        <p>Merge duplicate contacts.</p>
-      </div>
-    </a>
-  </li>
-
-</ul>
-      </div>
+      <!-- ACTIONS popup -->
+      <ng-container *ngTemplateOutlet="actionsMenu"></ng-container>
     </div>
 
     <div class="crm-dashboard-home" *ngIf="!selectedContact
@@ -319,11 +215,10 @@
 
       <div class="welcome-banner">
 
-
         <div class="text-center">
           <div class="welcome-icon">
-      <i class="fas fa-address-book"></i> 
-    </div>
+            <i class="fas fa-address-book"></i>
+          </div>
 
           <h2>Contact Management</h2>
 
@@ -388,9 +283,6 @@
 
     </div>
 
-
-
-
     <app-advanced-search *ngIf="showAdvancedSearch" (searchPerformed)="onAdvancedSearch($event)"
       (closeSearch)="hideAdvancedSearch()">
     </app-advanced-search>
@@ -407,7 +299,6 @@
     <app-send-group-email *ngIf="showSendEmail" [filters]="routeQueryParams" [totalRecords]="totalRecords"
       (closeSms)="hideSendEmail()">
     </app-send-group-email>
-
 
     <app-group-delete *ngIf="showGroupDelete" (close)="hideGroupDelete()">
     </app-group-delete>
@@ -431,18 +322,12 @@
   (close)="hideMergeContacts()">
 </app-merge-contacts> -->
 
-
-
     <!-- grouptransfer -->
-
     <app-group-transfer *ngIf="showGroupTransfer" [title]="'Transfer for All Contacts'" [totalRecords]="totalRecords"
       [transferLabel]="'Customer Transfer'" (close)="hideGroupTransfer()">
     </app-group-transfer>
 
-
-
     <!-- createfolder -->
-
     <app-create-folder *ngIf="showCreateFolder" [title]="'Create Folder for All Contacts'" [totalRecords]="totalRecords"
       (close)="hideCreateFolder()">
     </app-create-folder>
@@ -450,9 +335,6 @@
     <!-- customer history timeline modal -->
     <app-customer-history *ngIf="showCustomerHistory" [contact]="selectedContact" (close)="hideCustomerHistory()">
     </app-customer-history>
-
-
-
 
     <div class="profile-details-workspace" *ngIf="selectedContact">
 

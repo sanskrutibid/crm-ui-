@@ -22,4 +22,5 @@ export class DashboardService {
     }
     return this.http.get<any>(url);
   }
+  
 }

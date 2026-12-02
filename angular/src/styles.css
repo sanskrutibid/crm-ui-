@@ -252,3 +252,16 @@ body.theme-dark .mic-btn i {
   width: 100%;
   height: 650px;
 }
+
+/* All Contacts top bar: simple buttons, no pop-up / white box / shadow */
+.all-contacts-page .top-actions > button,
+.all-contacts-page .top-actions > button:hover,
+.all-contacts-page .top-actions > button:active,
+.all-contacts-page .top-actions > button:focus,
+.all-contacts-page .top-actions > button:focus-visible {
+  background: transparent !important;
+  box-shadow: none !important;
+  transform: none !important;
+  transition: none !important;
+  outline: none !important;
+}

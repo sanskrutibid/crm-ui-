@@ -11,7 +11,7 @@
   --primary-color: #2563eb;
   --primary-glow: rgba(37, 99, 235, 0.15);
   --primary-hover: #1d4ed8;
-  --bg-app: #f8fafc;
+  --bg-app: #cfd4db;
   --bg-card: #ffffff;
   --text-main: #0f172a;
   --text-muted: #64748b;
@@ -23,11 +23,41 @@
   --shadow-sm: 0 1px 3px rgba(15, 23, 42, 0.05);
   --shadow-md: 0 4px 12px rgba(15, 23, 42, 0.03);
   --shadow-lg: 0 10px 30px rgba(15, 23, 42, 0.05);
+
+  /* ---- CRM design tokens (use these in every component css) ---- */
+  --crm-green: #0d5a38;
+  --crm-green-hover: #0a4a2e;
+  --crm-green-light: #e8f5ee;
+  --crm-white: #ffffff;
+  --page-bg: #cfd4db;          /* GREY page background (full page) */
+  --card-border: #e2e8f0;
+  --card-shadow: 0 2px 8px rgba(15, 23, 42, 0.06);
+  --card-shadow-hover: 0 8px 20px rgba(15, 23, 42, 0.10);
+  --font-xs: 12px;
+  --font-sm: 13px;
+  --font-base: 14px;
+  --font-lg: 16px;
+  --font-xl: 20px;
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 24px;
+}
+
+/* FULL PAGE GREY BACKGROUND */
+html,
+body,
+app-root {
+  background-color: var(--page-bg);
+  min-height: 100vh;
 }
 
 body {
   font-family: 'Plus Jakarta Sans', 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif !important;
-  background-color: #f1f5f9;
+  background-color: var(--page-bg);
+  font-size: var(--font-base);
+  color: var(--text-main);
 }
 
 /* Premium Scrollbar */
@@ -96,8 +126,8 @@ body.theme-red .contact-card.active-card,
 body.theme-red .contact-card.selected-active,
 body.theme-red .contact-card.selected-active {
   background: linear-gradient(135deg,
-      #062b1b,
-      #0d5a38) !important;
+      #e53935,
+      #b71c1c) !important;
 
   color: #fff !important;
 }
@@ -173,7 +203,7 @@ body.theme-blue .contact-card.selected-active,
 body.theme-blue .contact-card.selected-active {
   background: linear-gradient(135deg,
       #0b94d8,
-      #0d5a38) !important;
+      #0a84c3) !important;
 
   color: #fff !important;
 }
@@ -202,7 +232,7 @@ body.theme-dark .dropdown-btn,
 body.theme-dark .action-blue-btn,
 body.theme-dark .continue-btn,
 body.theme-dark .save-btn,
-body.theme-dark .step-circle .active-step,
+body.theme-dark .active-step .step-circle,
 body.theme-dark .btn-primary,
 body.theme-dark .step-item.active .step-icon,
 body.theme-dark .step-node.active .circle-icon,
@@ -224,8 +254,8 @@ body.theme-dark .header-create-btn,
 body.theme-dark .empty-action-btn,
 body.theme-dark .transfer-btn,
 body.theme-dark .submit-btn {
-  background: #162D25;
-  border-color: #162D25;
+  background: #162D25 !important;
+  border-color: #162D25 !important;
 }
 
 
@@ -423,4 +453,106 @@ body.theme-dark .mic-btn i {
 @keyframes fadeIn {
   from { opacity: 0; transform: scale(0.98); }
   to { opacity: 1; transform: scale(1); }
-}
+}
+
+
+/* ==========================================================================
+   CRM SHARED UI (same colour / font / box effect across whole CRM)
+   Use these classes in html, or copy the same variables in component css.
+   ========================================================================== */
+
+/* Box / card - same effect everywhere */
+.crm-card,
+.stat-box-mini-card {
+  background: var(--bg-card);
+  border: 1px solid var(--card-border);
+  border-radius: var(--radius-md);
+  box-shadow: var(--card-shadow);
+  transition: box-shadow 0.2s ease, transform 0.2s ease;
+}
+.crm-card:hover,
+.stat-box-mini-card:hover {
+  box-shadow: var(--card-shadow-hover);
+  transform: translateY(-2px);
+}
+
+/* Green + white buttons */
+.crm-btn,
+.crm-btn-outline {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  padding: 8px 16px;
+  font-size: var(--font-sm);
+  font-weight: 600;
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  transition: background 0.2s ease, color 0.2s ease, transform 0.15s ease, box-shadow 0.2s ease;
+}
+.crm-btn {
+  background: var(--crm-green);
+  color: var(--crm-white);
+  border: 1px solid var(--crm-green);
+}
+.crm-btn:hover:not(:disabled) {
+  background: var(--crm-green-hover);
+  transform: translateY(-1px);
+  box-shadow: 0 4px 10px rgba(13, 90, 56, 0.25);
+}
+.crm-btn-outline {
+  background: var(--crm-white);
+  color: var(--crm-green);
+  border: 1px solid var(--crm-green);
+}
+.crm-btn-outline:hover:not(:disabled) {
+  background: var(--crm-green-light);
+  transform: translateY(-1px);
+}
+.crm-btn:disabled,
+.crm-btn-outline:disabled { opacity: 0.55; cursor: not-allowed; }
+
+/* Existing button classes: same hover animation everywhere */
+.btn-primary,
+.action-blue-btn,
+.save-btn,
+.continue-btn,
+.submit-btn,
+.header-create-btn,
+.transfer-btn,
+.empty-action-btn {
+  transition: background 0.2s ease, transform 0.15s ease, box-shadow 0.2s ease;
+}
+.btn-primary:hover:not(:disabled),
+.action-blue-btn:hover:not(:disabled),
+.save-btn:hover:not(:disabled),
+.continue-btn:hover:not(:disabled),
+.submit-btn:hover:not(:disabled),
+.header-create-btn:hover:not(:disabled),
+.transfer-btn:hover:not(:disabled),
+.empty-action-btn:hover:not(:disabled) {
+  transform: translateY(-1px);
+  box-shadow: 0 4px 10px rgba(15, 23, 42, 0.18);
+}
+
+/* Selected box = green (documents, legal documents, reports) */
+.legal-list-item-card.item-card-active,
+.report-list li.active,
+.clickable-row.row-selected-active td {
+  background: var(--crm-green-light);
+  border-color: var(--crm-green);
+  color: var(--crm-green);
+}
+
+/* Page title / heading sizes - same everywhere */
+h1 { font-size: var(--font-xl); }
+h2 { font-size: var(--font-lg); }
+h3, h4 { font-size: var(--font-base); }
+table, th, td, input, select, textarea, label { font-size: var(--font-base); }
+
+/* Status pills (Active / Inactive) must stay on one line */
+.status-badge,
+.status-pill,
+.badge {
+  white-space: nowrap;
+}
