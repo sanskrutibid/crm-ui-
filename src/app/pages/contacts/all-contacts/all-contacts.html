@@ -342,11 +342,11 @@
         <input type="text" [(ngModel)]="searchQuery" (keyup.enter)="onSearch()"
           placeholder="Search by name, phone, email...">
 
-        <button (click)="onSearch()">
+        <button class="btn-search-blue" (click)="onSearchNewTab()">
           Search
         </button>
 
-        <button (click)="openAdvancedSearch()">
+        <button class="btn-search-blue" (click)="openAdvancedSearch()">
           Advanced Search
         </button>
 

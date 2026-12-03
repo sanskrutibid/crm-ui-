@@ -161,3 +161,110 @@
         min-width: 900px;
     }
 }
+
+
+
+/* BONUS-FORM4-START */
+/* modal ka card: navbar ke neeche, screen ke andar, andar scroll */
+:has(> .modal-header) {
+  display: flex !important;
+  flex-direction: column !important;
+  max-height: calc(100vh - 210px) !important;
+  overflow: hidden !important;
+}
+.modal-header { flex: 0 0 auto !important; padding: 10px 20px !important; }
+.modal-footer { flex: 0 0 auto !important; padding: 10px 20px !important; }
+.modal-body {
+  flex: 1 1 auto !important;
+  min-height: 0 !important;
+  overflow-y: auto !important;
+  padding: 16px 20px 24px !important;
+}
+
+/* scrollbar saaf dikhe */
+.modal-body::-webkit-scrollbar { width: 10px; }
+.modal-body::-webkit-scrollbar-thumb { background: #94a3b8; border-radius: 8px; }
+.modal-body::-webkit-scrollbar-track { background: #e2e8f0; }
+
+.modal-body .row.g-3 { --bs-gutter-x: 16px; --bs-gutter-y: 14px; }
+
+.modal-body .form-label {
+  display: block;
+  margin-bottom: 6px !important;
+  font-size: 14px !important;
+  font-weight: 600 !important;
+  line-height: 20px;
+  color: #334155 !important;
+}
+
+.modal-body input.form-control,
+.modal-body select.form-select {
+  height: 42px !important;
+  padding: 0 12px !important;
+  line-height: 42px;
+  box-sizing: border-box;
+}
+.modal-body select.form-select { padding-right: 36px !important; }
+
+.modal-body textarea.form-control {
+  height: auto !important;
+  min-height: 80px !important;
+  padding: 10px 12px !important;
+  line-height: 1.5 !important;
+  resize: vertical;
+  display: block;
+}
+
+.modal-body .input-group { flex-wrap: nowrap; align-items: stretch; }
+.modal-body .input-group.mb-2 { margin-bottom: 0 !important; }
+.modal-body .input-group-text {
+  height: 42px !important;
+  padding: 0 12px !important;
+  display: flex;
+  align-items: center;
+  box-sizing: border-box;
+}
+
+.modal-body .btn-group { display: flex; }
+.modal-body .btn-group .btn {
+  flex: 1 1 0;
+  height: 42px;
+  padding: 0 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+}
+
+.modal-body small.text-muted {
+  display: block;
+  margin-top: 4px;
+  font-size: 12px;
+  line-height: 16px;
+}
+/* BONUS-FORM4-END */
+/* BONUS-FORM5-START */
+/* Remarks wala column: poori width, baaki fields ke saath seedha */
+.modal-body [class*="col-"]:has(> textarea.form-control) {
+  flex: 0 0 100% !important;
+  max-width: 100% !important;
+}
+
+/* Remarks box: fixed height, border poora dikhe */
+.modal-body textarea.form-control {
+  display: block !important;
+  width: 100% !important;
+  height: 90px !important;
+  min-height: 90px !important;
+  padding: 10px 14px !important;
+  line-height: 1.5 !important;
+  box-sizing: border-box !important;
+  resize: none !important;
+  margin: 0 !important;
+}
+
+/* scroll ke end mein neeche khaali jagah, taaki last box kate nahi */
+.modal-body { padding-bottom: 32px !important; }
+.modal-body form { padding-bottom: 24px; }
+.modal-body::after { content: ""; display: block; height: 16px; }
+/* BONUS-FORM5-END */

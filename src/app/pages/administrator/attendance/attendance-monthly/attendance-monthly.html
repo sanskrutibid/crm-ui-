@@ -1,4 +1,4 @@
-<div class="monthly-attendance-page">
+﻿<div class="monthly-attendance-page">
 
     <div class="page-header">
 
@@ -12,12 +12,12 @@
 
         <div class="header-actions">
 
-            <button class="btn btn-success">
+            <button type="button" class="btn btn-success" (click)="openReport('excel')">
                 <i class="fas fa-file-excel me-2"></i>
                 Export Excel
             </button>
 
-            <button class="btn btn-danger ms-2">
+            <button type="button" class="btn btn-danger ms-2" (click)="openReport('pdf')">
                 <i class="fas fa-file-pdf me-2"></i>
                 PDF
             </button>

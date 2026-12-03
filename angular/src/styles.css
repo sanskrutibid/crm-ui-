@@ -3,7 +3,6 @@
 
 
 @import url('https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css');
-@import "leaflet/dist/leaflet.css";
 
 /* ==========================================================================
    GLOBAL VARIABLES & PREMIUM TYPOGRAPHY
@@ -12,7 +11,7 @@
   --primary-color: #2563eb;
   --primary-glow: rgba(37, 99, 235, 0.15);
   --primary-hover: #1d4ed8;
-  --bg-app: #f8fafc;
+  --bg-app: #cfd4db;
   --bg-card: #ffffff;
   --text-main: #0f172a;
   --text-muted: #64748b;
@@ -24,11 +23,41 @@
   --shadow-sm: 0 1px 3px rgba(15, 23, 42, 0.05);
   --shadow-md: 0 4px 12px rgba(15, 23, 42, 0.03);
   --shadow-lg: 0 10px 30px rgba(15, 23, 42, 0.05);
+
+  /* ---- CRM design tokens (use these in every component css) ---- */
+  --crm-green: #0d5a38;
+  --crm-green-hover: #0a4a2e;
+  --crm-green-light: #e8f5ee;
+  --crm-white: #ffffff;
+  --page-bg: #cfd4db;          /* GREY page background (full page) */
+  --card-border: #e2e8f0;
+  --card-shadow: 0 2px 8px rgba(15, 23, 42, 0.06);
+  --card-shadow-hover: 0 8px 20px rgba(15, 23, 42, 0.10);
+  --font-xs: 12px;
+  --font-sm: 13px;
+  --font-base: 14px;
+  --font-lg: 16px;
+  --font-xl: 20px;
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 24px;
+}
+
+/* FULL PAGE GREY BACKGROUND */
+html,
+body,
+app-root {
+  background-color: var(--page-bg);
+  min-height: 100vh;
 }
 
 body {
   font-family: 'Plus Jakarta Sans', 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif !important;
-  background-color: #f1f5f9;
+  background-color: var(--page-bg);
+  font-size: var(--font-base);
+  color: var(--text-main);
 }
 
 /* Premium Scrollbar */
@@ -97,8 +126,8 @@ body.theme-red .contact-card.active-card,
 body.theme-red .contact-card.selected-active,
 body.theme-red .contact-card.selected-active {
   background: linear-gradient(135deg,
-      #062b1b,
-      #0d5a38) !important;
+      #e53935,
+      #b71c1c) !important;
 
   color: #fff !important;
 }
@@ -174,7 +203,7 @@ body.theme-blue .contact-card.selected-active,
 body.theme-blue .contact-card.selected-active {
   background: linear-gradient(135deg,
       #0b94d8,
-      #0d5a38) !important;
+      #0a84c3) !important;
 
   color: #fff !important;
 }
@@ -203,7 +232,7 @@ body.theme-dark .dropdown-btn,
 body.theme-dark .action-blue-btn,
 body.theme-dark .continue-btn,
 body.theme-dark .save-btn,
-body.theme-dark .step-circle .active-step,
+body.theme-dark .active-step .step-circle,
 body.theme-dark .btn-primary,
 body.theme-dark .step-item.active .step-icon,
 body.theme-dark .step-node.active .circle-icon,
@@ -225,8 +254,8 @@ body.theme-dark .header-create-btn,
 body.theme-dark .empty-action-btn,
 body.theme-dark .transfer-btn,
 body.theme-dark .submit-btn {
-  background: #162D25;
-  border-color: #162D25;
+  background: #162D25 !important;
+  border-color: #162D25 !important;
 }
 
 
@@ -243,25 +272,999 @@ body.theme-dark .mic-btn i {
 
 
 
-.leaflet-container {
-  width: 100%;
-  height: 650px;
-}
 
 #map {
   width: 100%;
   height: 650px;
 }
 
-/* All Contacts top bar: simple buttons, no pop-up / white box / shadow */
-.all-contacts-page .top-actions > button,
-.all-contacts-page .top-actions > button:hover,
-.all-contacts-page .top-actions > button:active,
-.all-contacts-page .top-actions > button:focus,
-.all-contacts-page .top-actions > button:focus-visible {
-  background: transparent !important;
+/* ==========================================================================
+   MEDIA SLIDER LIGHTBOX MODAL STYLES (Global)
+   ========================================================================== */
+.media-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(15, 23, 42, 0.92);
+  backdrop-filter: blur(8px);
+  z-index: 999999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  animation: fadeIn 0.2s ease-out;
+}
+
+.media-modal-dialog {
+  background: #0f172a;
+  border-radius: 16px;
+  width: 95vw;
+  max-width: 1100px;
+  max-height: 92vh;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.7);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  position: relative;
+}
+
+.media-modal-header {
+  padding: 14px 20px;
+  background: rgba(30, 41, 59, 0.95);
+  color: #f8fafc;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-weight: 600;
+  font-size: 15px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.media-modal-title {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.media-badge {
+  font-size: 11px;
+  padding: 3px 8px;
+  border-radius: 20px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+.media-badge.image { background: rgba(14, 165, 233, 0.2); color: #38bdf8; border: 1px solid rgba(56, 189, 248, 0.3); }
+.media-badge.video { background: rgba(236, 72, 153, 0.2); color: #f472b6; border: 1px solid rgba(244, 114, 182, 0.3); }
+
+.media-counter {
+  background: rgba(255, 255, 255, 0.1);
+  color: #cbd5e1;
+  padding: 4px 10px;
+  border-radius: 12px;
+  font-size: 12px;
+  font-weight: 500;
+}
+
+.media-modal-body {
+  position: relative;
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 380px;
+  max-height: calc(88vh - 140px);
+  background: #020617;
+  overflow: hidden;
+}
+
+.media-modal-body img,
+.media-modal-body video {
+  max-width: 100%;
+  max-height: calc(88vh - 150px);
+  object-fit: contain;
+  border-radius: 8px;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+  transition: transform 0.2s ease, opacity 0.2s ease;
+}
+
+.media-nav-btn {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background: rgba(15, 23, 42, 0.75);
+  color: #ffffff;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 18px;
+  cursor: pointer;
+  z-index: 10;
+  transition: all 0.2s ease;
+  backdrop-filter: blur(4px);
+}
+
+.media-nav-btn:hover {
+  background: rgba(37, 99, 235, 0.9);
+  color: #ffffff;
+  border-color: #3b82f6;
+  transform: translateY(-50%) scale(1.1);
+}
+
+.media-nav-btn.prev { left: 16px; }
+.media-nav-btn.next { right: 16px; }
+
+.media-thumbs-strip {
+  display: flex;
+  gap: 8px;
+  padding: 10px 16px;
+  background: #0f172a;
+  overflow-x: auto;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  justify-content: center;
+}
+
+.media-thumb-item {
+  width: 60px;
+  height: 44px;
+  border-radius: 6px;
+  overflow: hidden;
+  cursor: pointer;
+  opacity: 0.5;
+  border: 2px solid transparent;
+  transition: all 0.2s ease;
+  flex-shrink: 0;
+  position: relative;
+  background: #1e293b;
+}
+
+.media-thumb-item.active {
+  opacity: 1;
+  border-color: #38bdf8;
+  box-shadow: 0 0 10px rgba(56, 189, 248, 0.5);
+  transform: scale(1.05);
+}
+
+.media-thumb-item img,
+.media-thumb-item video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.media-thumb-icon {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #fff;
+  font-size: 12px;
+  background: rgba(0,0,0,0.3);
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: scale(0.98); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+
+/* ==========================================================================
+   CRM SHARED UI (same colour / font / box effect across whole CRM)
+   Use these classes in html, or copy the same variables in component css.
+   ========================================================================== */
+
+/* Box / card - same effect everywhere */
+.crm-card,
+.stat-box-mini-card {
+  background: var(--bg-card);
+  border: 1px solid var(--card-border);
+  border-radius: var(--radius-md);
+  box-shadow: var(--card-shadow);
+  transition: box-shadow 0.2s ease, transform 0.2s ease;
+}
+.crm-card:hover,
+.stat-box-mini-card:hover {
+  box-shadow: var(--card-shadow-hover);
+  transform: translateY(-2px);
+}
+
+/* Green + white buttons */
+.crm-btn,
+.crm-btn-outline {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  padding: 8px 16px;
+  font-size: var(--font-sm);
+  font-weight: 600;
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  transition: background 0.2s ease, color 0.2s ease, transform 0.15s ease, box-shadow 0.2s ease;
+}
+.crm-btn {
+  background: var(--crm-green);
+  color: var(--crm-white);
+  border: 1px solid var(--crm-green);
+}
+.crm-btn:hover:not(:disabled) {
+  background: var(--crm-green-hover);
+  transform: translateY(-1px);
+  box-shadow: 0 4px 10px rgba(13, 90, 56, 0.25);
+}
+.crm-btn-outline {
+  background: var(--crm-white);
+  color: var(--crm-green);
+  border: 1px solid var(--crm-green);
+}
+.crm-btn-outline:hover:not(:disabled) {
+  background: var(--crm-green-light);
+  transform: translateY(-1px);
+}
+.crm-btn:disabled,
+.crm-btn-outline:disabled { opacity: 0.55; cursor: not-allowed; }
+
+/* Existing button classes: same hover animation everywhere */
+.btn-primary,
+.action-blue-btn,
+.save-btn,
+.continue-btn,
+.submit-btn,
+.header-create-btn,
+.transfer-btn,
+.empty-action-btn {
+  transition: background 0.2s ease, transform 0.15s ease, box-shadow 0.2s ease;
+}
+.btn-primary:hover:not(:disabled),
+.action-blue-btn:hover:not(:disabled),
+.save-btn:hover:not(:disabled),
+.continue-btn:hover:not(:disabled),
+.submit-btn:hover:not(:disabled),
+.header-create-btn:hover:not(:disabled),
+.transfer-btn:hover:not(:disabled),
+.empty-action-btn:hover:not(:disabled) {
+  transform: translateY(-1px);
+  box-shadow: 0 4px 10px rgba(15, 23, 42, 0.18);
+}
+
+/* Selected box = green (documents, legal documents, reports) */
+.legal-list-item-card.item-card-active,
+.report-list li.active,
+.clickable-row.row-selected-active td {
+  background: var(--crm-green-light);
+  border-color: var(--crm-green);
+  color: var(--crm-green);
+}
+
+/* Page title / heading sizes - same everywhere */
+h1 { font-size: var(--font-xl); }
+h2 { font-size: var(--font-lg); }
+h3, h4 { font-size: var(--font-base); }
+table, th, td, input, select, textarea, label { font-size: var(--font-base); }
+
+/* Status pills (Active / Inactive) must stay on one line */
+.status-badge,
+.status-pill,
+.badge {
+  white-space: nowrap;
+}
+/* ==========================================================================
+   VAULTSTONE - DASHBOARD + HEADER FIXES
+   Is poore block ko src/styles.css ke BILKUL END me paste karo.
+   ========================================================================== */
+
+/* ---------- 1. DASHBOARD: grey page background ---------- */
+app-dashboard {
+  display: block;
+  background: #cfd4db;
+  min-height: 100vh;
+}
+
+/* ---------- 2. DASHBOARD: card pehle jaisa, sirf number ka alignment proper ---------- */
+app-dashboard .stats-card .card-top {
+  grid-template-columns: minmax(0, 1fr) auto !important;   /* number card ke bahar nahi jayega */
+  column-gap: 8px !important;
+}
+
+app-dashboard .stats-card .card-top h5 {
+  min-width: 0 !important;
+  overflow: hidden !important;
+  text-overflow: ellipsis !important;
+  white-space: nowrap !important;
+}
+
+app-dashboard .stats-card .card-top h2 {
+  align-self: center !important;     /* title ke saath vertically middle */
+  justify-self: end !important;
+  min-width: 0 !important;
+  max-width: 100% !important;
+  font-size: 28px !important;
+  line-height: 1 !important;
+  text-align: right !important;
+  white-space: nowrap !important;
+}
+
+/* ---------- 3. DASHBOARD: "Vaultstone / Dashboard" pill thodi middle me ---------- */
+app-dashboard .banner-right {
+  display: flex !important;
+  justify-content: flex-end !important;
+  padding-right: 60px !important;      /* kam/zyada karke adjust karo */
+}
+
+@media (max-width: 992px) {
+  app-dashboard .banner-right {
+    justify-content: flex-start !important;
+    padding-right: 0 !important;
+  }
+}
+
+/* ---------- 4. HEADER: menu bar end to end (desktop) ---------- */
+@media (min-width: 993px) {
+
+  app-header .top-navbar {
+    display: flex !important;
+    align-items: stretch !important;
+    left: 0 !important;
+    right: 0 !important;
+    width: 100% !important;
+    overflow: visible !important;
+    padding: 0 !important;
+    border-left: none !important;
+    border-right: none !important;
+  }
+
+  app-header .top-navbar > .nav-item {
+    flex: 1 1 0 !important;
+    min-width: 0 !important;
+    display: flex !important;
+  }
+
+  app-header .top-navbar > .nav-item > .nav-link {
+    flex: 1 1 auto !important;
+    width: 100% !important;
+    justify-content: center !important;
+    gap: 8px !important;
+    padding: 0 10px !important;
+    white-space: nowrap !important;
+  }
+
+  app-header .top-navbar > .nav-item:last-child > .nav-link {
+    border-right: none !important;
+  }
+}
+
+/* ---------- 5. HEADER: search bar right side me + poora text dikhe ---------- */
+@media (min-width: 993px) {
+
+  app-header .top-header {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: flex-start !important;
+  }
+
+  app-header .header-search {
+    margin-left: auto !important;      /* right side me */
+    margin-right: 24px !important;     /* icons se gap */
+    width: 420px !important;
+  }
+}
+
+app-header .header-search input {
+  padding-left: 38px !important;
+  padding-right: 70px !important;      /* "Ctrl K" badge ke liye jagah */
+  text-overflow: ellipsis;
+  /* text-align: right !important; */  /* text bhi right-align chahiye to ye line uncomment karo */
+}
+
+
+/* ---------- 6. HEADER: logo bada ---------- */
+app-header .logo-box img {
+  height: 56px !important;           /* pehle 48px; header 60px ka hai to 56px tak safe hai */
+  width: auto !important;
+  max-width: none !important;
+  object-fit: contain;
+}
+
+
+/* ==========================================================================
+   ALL TASKS PAGE  (app-all-tasks)
+   - Search / Advance Search / Apply / Reset buttons: green (yellow aur grey nahi)
+   - Right side stats boxes: alignment ke andar
+   - Progress ring: grey ki jagah green
+   ========================================================================== */
+
+/* ---------- Buttons: naya class btn-task-green (HTML me lagaya hai) ---------- */
+.btn-task-green {
+  flex: 1 1 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 12px 16px;
+  font-size: 15px;
+  font-weight: 700;
+  line-height: 1.2;
+  color: #ffffff;
+  background: #0d513b;               /* Search button wala green */
+  border: 1px solid #0d513b;
+  border-radius: 10px;
+  cursor: pointer;
+  transition: background 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease, transform 0.15s ease;
+}
+
+.btn-task-green i {
+  color: inherit;
+}
+
+.btn-task-green:hover:not(:disabled),
+.btn-task-green:focus-visible,
+.btn-task-green.is-open {
+  background: #083d2c;               /* hover / open par thoda gehra green */
+  border-color: #083d2c;
+  color: #ffffff;
+  box-shadow: 0 4px 12px rgba(13, 81, 59, 0.28);
+  transform: translateY(-1px);
+}
+
+.btn-task-green:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+/* Reset button: white + green border, hover par green */
+.btn-task-green.btn-task-outline {
+  background: #ffffff;
+  color: #0d513b;
+}
+
+.btn-task-green.btn-task-outline:hover:not(:disabled) {
+  background: #0d513b;
+  border-color: #0d513b;
+  color: #ffffff;
+}
+
+app-all-tasks .search-buttons,
+app-all-tasks .adv-actions {
+  display: flex !important;
+  gap: 12px !important;
+}
+
+/* ---------- Right side boxes: sab sidebar ke andar fit ---------- */
+app-all-tasks .stats-sidebar {
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 14px !important;
+  padding: 16px !important;
+  box-sizing: border-box !important;
+  min-height: 0 !important;
+  overflow: hidden !important;       /* koi box bahar nahi niklega */
+}
+
+app-all-tasks .stats-sidebar .progress-card {
+  flex: 0 0 auto !important;
+  margin: 0 !important;
+}
+
+app-all-tasks .stats-sidebar .progress-circle {
+  position: relative !important;
+  width: 110px !important;
+  height: 110px !important;
+  margin: 10px auto 0 !important;
+}
+
+app-all-tasks .stats-sidebar .progress-circle svg {
+  width: 100% !important;
+  height: 100% !important;
+}
+
+app-all-tasks .stats-sidebar .stats-card {
+  flex: 1 1 0 !important;            /* teeno box bachi hui jagah barabar baant lete hain */
+  min-height: 0 !important;
+  margin: 0 !important;
+  padding: 12px 18px !important;
+  box-sizing: border-box !important;
+  display: flex !important;
+  flex-direction: column !important;
+  justify-content: center !important;
+}
+
+app-all-tasks .stats-sidebar .stats-card h5 {
+  margin: 0 !important;
+}
+
+app-all-tasks .stats-sidebar .stats-card h2 {
+  margin: 4px 0 0 !important;
+  font-size: 30px !important;
+  line-height: 1.1 !important;
+  color: #0d5a38 !important;
+}
+
+/* ---------- Progress ring: grey ki jagah green ---------- */
+app-all-tasks .progress-circle .bg-circle {
+  stroke: #d1fae5 !important;        /* halka green track */
+}
+
+app-all-tasks .progress-circle .progress {
+  stroke: #0d5a38 !important;        /* dark green progress */
+}
+/* ==========================================================================
+   ALL TASKS - RIGHT STATS SIDEBAR (boxes andar fit, proper align)
+   ========================================================================== */
+app-all-tasks .stats-sidebar {
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 14px !important;
+  flex: 0 0 280px !important;
+  min-width: 280px !important;
+  height: calc(100vh - 40px) !important;
+  align-self: flex-start !important;
+  padding: 16px !important;
+  box-sizing: border-box !important;
+  overflow-x: hidden !important;
+  overflow-y: auto !important;
+}
+
+app-all-tasks .stats-sidebar .progress-card {
+  flex: 0 0 auto !important;
+  margin: 0 !important;
+  text-align: center;
+}
+
+app-all-tasks .stats-sidebar .progress-card h4 {
+  margin: 0 0 6px !important;
+}
+
+app-all-tasks .stats-sidebar .progress-circle {
+  position: relative !important;
+  width: 110px !important;
+  height: 110px !important;
+  margin: 8px auto 0 !important;
+}
+
+app-all-tasks .stats-sidebar .progress-circle svg {
+  width: 100% !important;
+  height: 100% !important;
+}
+
+app-all-tasks .stats-sidebar .progress-text {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 20px;
+  font-weight: 700;
+  color: #0d5a38;
+}
+
+/* teeno box bachi hui jagah barabar baant lete hain */
+app-all-tasks .stats-sidebar .stats-card {
+  flex: 1 1 90px !important;
+  min-height: 90px !important;
+  height: auto !important;
+  margin: 0 !important;
+  padding: 12px 20px !important;
+  box-sizing: border-box !important;
+  display: flex !important;
+  flex-direction: column !important;
+  justify-content: center !important;
+  background: #fff;
+  border: 1px solid #e2e8f0;
+  border-radius: 14px;
+}
+
+app-all-tasks .stats-sidebar .stats-card h5 {
+  margin: 0 !important;
+  font-size: 15px !important;
+  color: #64748b;
+}
+
+app-all-tasks .stats-sidebar .stats-card h2 {
+  margin: 6px 0 0 !important;
+  font-size: 30px !important;
+  line-height: 1.1 !important;
+  color: #0d5a38 !important;
+}
+
+/* Progress ring green */
+app-all-tasks .progress-circle .bg-circle {
+  fill: none;
+  stroke: #d1fae5 !important;
+  stroke-width: 10;
+}
+
+app-all-tasks .progress-circle .progress {
+  fill: none;
+  stroke: #0d5a38 !important;
+  stroke-width: 10;
+  stroke-linecap: round;
+  stroke-dasharray: 377;
+  transform: rotate(-90deg);
+  transform-origin: 50% 50%;
+  transition: stroke-dashoffset 0.6s ease;
+}
+/* ==========================================================================
+   BACK TO ALL LEADS BUTTON - halka green background, dark green text
+   ========================================================================== */
+html body .back-btn.back-btn.back-btn {
+  display: flex !important;
+  align-items: center !important;
+  gap: 10px !important;
+  padding: 12px 20px !important;
+  border-radius: 12px !important;
+
+  background: #e8f5ee !important;          /* halka green */
+  background-color: #e8f5ee !important;
+  color: #0d5a38 !important;               /* dark green text */
+  border: 1px solid #0d5a38 !important;
+
+  font-size: 14px !important;
+  font-weight: 600 !important;
+  cursor: pointer;
+  transition: all 0.25s ease !important;
+}
+
+html body .back-btn.back-btn.back-btn i {
+  color: inherit !important;
+  font-size: 14px;
+}
+
+html body .back-btn.back-btn.back-btn:hover,
+html body .top-actions .back-btn.back-btn.back-btn:hover {
+  background: #062b1b !important;          /* hover par dark green */
+  background-color: #062b1b !important;
+  color: #ffffff !important;               /* hover par WHITE text */
+  -webkit-text-fill-color: #ffffff !important;
+  border-color: #062b1b !important;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 10px rgba(13, 90, 56, 0.18) !important;
+}
+
+/* Back button ke andar ka icon / span / text bhi white */
+html body .back-btn.back-btn.back-btn:hover *,
+html body .top-actions .back-btn.back-btn.back-btn:hover * {
+  color: #ffffff !important;
+  -webkit-text-fill-color: #ffffff !important;
+}
+/* ==========================================================================
+   TOP ACTION BAR - HOVER: dark green background + WHITE text
+   HOME, ADD LEAD, GROUP TRANSFER, FOLDERS, ACTIONS, BACK, PROFILE ...
+   ========================================================================== */
+html body .top-actions button:hover,
+html body .top-actions .folder-btn:hover,
+html body .top-actions .action-trigger-btn:hover,
+html body .top-actions .folder-dropdown-wrapper:hover .folder-btn,
+html body .top-actions .action-dropdown-wrapper:hover .action-trigger-btn,
+html body .top-actions.profile-mode-actions button:hover {
+  background: #062b1b !important;
+  background-color: #062b1b !important;
+  color: #ffffff !important;
+}
+
+/* Icon aur arrow bhi white */
+html body .top-actions button:hover i,
+html body .top-actions .folder-dropdown-wrapper:hover .folder-btn i,
+html body .top-actions .action-dropdown-wrapper:hover .action-trigger-btn i {
+  color: #ffffff !important;
+}
+
+/* Dropdown ke andar ki list ko is rule se bachane ke liye (white hi na ho jaye)
+   NOTE: blue hover text (#0284c7) hata diya gaya hai */
+html body .top-actions .dropdown-menu-list a:hover,
+html body .top-actions .folder-menu-list a:hover {
+  background: #f1f5f9 !important;
+}
+html body .contacts-main .top-actions button:hover,
+html body .contacts-main .top-actions .folder-dropdown-wrapper:hover .folder-btn,
+html body .contacts-main .top-actions .action-dropdown-wrapper:hover .action-trigger-btn,
+html body .contacts-main .top-actions .action-dropdown-wrapper:focus-within .action-trigger-btn,
+html body .contacts-main .top-actions .folder-dropdown-wrapper:focus-within .folder-btn {
+  background: #062b1b !important;
+  background-color: #062b1b !important;
+  color: #ffffff !important;
+}
+
+html body .contacts-main .top-actions button:hover i,
+html body .contacts-main .top-actions .folder-dropdown-wrapper:hover .folder-btn i,
+html body .contacts-main .top-actions .action-dropdown-wrapper:hover .action-trigger-btn i,
+html body .contacts-main .top-actions .action-dropdown-wrapper:focus-within .action-trigger-btn i,
+html body .contacts-main .top-actions .folder-dropdown-wrapper:focus-within .folder-btn i {
+  color: #ffffff !important;
+}
+html body .contacts-main .top-actions button {
+  outline: 3px solid red !important;
+}
+
+/* ==========================================================================
+   ACTIONS / FOLDERS button hover - kisi bhi page par (My Lead included)
+   Button aur uske andar ke span / i / text sab WHITE, blue nahi
+   ========================================================================== */
+html body .action-trigger-btn:hover,
+html body .action-dropdown-wrapper:hover .action-trigger-btn,
+html body .action-dropdown-wrapper:focus-within .action-trigger-btn,
+html body .folder-btn:hover,
+html body .folder-dropdown-wrapper:hover .folder-btn,
+html body .folder-dropdown-wrapper:focus-within .folder-btn {
+  background: #062b1b !important;
+  background-color: #062b1b !important;
+}
+
+html body .action-trigger-btn:hover,
+html body .action-trigger-btn:hover *,
+html body .action-trigger-btn:hover *::before,
+html body .action-trigger-btn:hover *::after,
+html body .action-dropdown-wrapper:hover .action-trigger-btn,
+html body .action-dropdown-wrapper:hover .action-trigger-btn *,
+html body .action-dropdown-wrapper:hover .action-trigger-btn *::before,
+html body .action-dropdown-wrapper:hover .action-trigger-btn *::after,
+html body .action-dropdown-wrapper:focus-within .action-trigger-btn,
+html body .action-dropdown-wrapper:focus-within .action-trigger-btn *,
+html body .folder-btn:hover,
+html body .folder-btn:hover *,
+html body .folder-btn:hover *::before,
+html body .folder-btn:hover *::after,
+html body .folder-dropdown-wrapper:hover .folder-btn,
+html body .folder-dropdown-wrapper:hover .folder-btn *,
+html body .folder-dropdown-wrapper:hover .folder-btn *::before,
+html body .folder-dropdown-wrapper:hover .folder-btn *::after,
+html body .folder-dropdown-wrapper:focus-within .folder-btn,
+html body .folder-dropdown-wrapper:focus-within .folder-btn * {
+  color: #ffffff !important;
+  -webkit-text-fill-color: #ffffff !important;
+}
+
+/* ---- Extra strong version (component css ke blue !important ko bhi override karega) ---- */
+html body .action-dropdown-wrapper.action-dropdown-wrapper.action-dropdown-wrapper:hover .action-trigger-btn.action-trigger-btn.action-trigger-btn,
+html body .action-dropdown-wrapper.action-dropdown-wrapper.action-dropdown-wrapper:hover .action-trigger-btn.action-trigger-btn.action-trigger-btn *,
+html body .action-dropdown-wrapper.action-dropdown-wrapper.action-dropdown-wrapper:hover .action-trigger-btn.action-trigger-btn.action-trigger-btn *::before,
+html body .action-dropdown-wrapper.action-dropdown-wrapper.action-dropdown-wrapper:hover .action-trigger-btn.action-trigger-btn.action-trigger-btn *::after,
+html body .action-trigger-btn.action-trigger-btn.action-trigger-btn:hover,
+html body .action-trigger-btn.action-trigger-btn.action-trigger-btn:hover *,
+html body .action-trigger-btn.action-trigger-btn.action-trigger-btn:hover *::before,
+html body .action-trigger-btn.action-trigger-btn.action-trigger-btn:hover *::after {
+  color: #ffffff !important;
+  -webkit-text-fill-color: #ffffff !important;
+  fill: #ffffff !important;
+}
+/* ==========================================================================
+   CALENDAR PAGE (FullCalendar) - grey day numbers (bigger) + grey event strip
+   ========================================================================== */
+
+/* Day numbers: GREY + BIGGER */
+.fc .fc-daygrid-day-number,
+.fc .fc-daygrid-day-top a {
+  color: #6c757d !important;
+  font-size: 18px !important;
+  font-weight: 500 !important;
+  text-decoration: none !important;
+  padding: 4px 8px !important;
+}
+
+/* Event strip: GREY (blue ki jagah) */
+.fc .fc-event,
+.fc-event-blue {
+  background-color: #6c757d !important;
+  border: none !important;
+  color: white !important;
+  border-radius: 3px !important;
+  padding: 2px 6px !important;
+  font-size: 12px !important;
+  font-weight: bold !important;
+  margin: 2px 4px !important;
+  cursor: pointer;
+  display: block;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+/* ==========================================================================
+   CONTACTS TOP BAR - 4 buttons: same green + white text, NO popup / animation
+   (ADD CONTACT, GROUP TRANSFER, FOLDERS, ACTIONS)
+   ========================================================================== */
+html body .contacts-main .top-actions > button.top-actions-btn-fix,
+html body .contacts-main .top-actions > button,
+html body .contacts-main .top-actions .folder-btn,
+html body .contacts-main .top-actions .action-trigger-btn,
+html body .contacts-main .top-actions > button:hover,
+html body .contacts-main .top-actions > button:focus,
+html body .contacts-main .top-actions > button:active,
+html body .contacts-main .top-actions .folder-btn:hover,
+html body .contacts-main .top-actions .folder-btn:focus,
+html body .contacts-main .top-actions .folder-btn.active-btn,
+html body .contacts-main .top-actions .action-trigger-btn:hover,
+html body .contacts-main .top-actions .action-trigger-btn:focus,
+html body .contacts-main .top-actions .folder-dropdown-wrapper:hover .folder-btn,
+html body .contacts-main .top-actions .action-dropdown-wrapper:hover .action-trigger-btn,
+html body .contacts-main .top-actions .folder-dropdown-wrapper:focus-within .folder-btn,
+html body .contacts-main .top-actions .action-dropdown-wrapper:focus-within .action-trigger-btn {
+  background: #062b1b !important;
+  background-color: #062b1b !important;
+  color: #ffffff !important;
+  -webkit-text-fill-color: #ffffff !important;
+  height: 42px !important;
+  padding: 0 18px !important;
+  border: none !important;
+  border-radius: 10px !important;
+  font-size: 14px !important;
+  font-weight: 600 !important;
+  text-transform: uppercase !important;
+  letter-spacing: 0.3px !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 8px !important;
+  white-space: nowrap !important;
   box-shadow: none !important;
   transform: none !important;
   transition: none !important;
   outline: none !important;
+  text-shadow: none !important;
+  filter: none !important;
+  opacity: 1 !important;
+}
+
+/* Icon, arrow aur andar ka text bhi white */
+html body .contacts-main .top-actions > button *,
+html body .contacts-main .top-actions .folder-btn *,
+html body .contacts-main .top-actions .action-trigger-btn *,
+html body .contacts-main .top-actions > button i,
+html body .contacts-main .top-actions .folder-btn i,
+html body .contacts-main .top-actions .action-trigger-btn i {
+  color: #ffffff !important;
+  -webkit-text-fill-color: #ffffff !important;
+  fill: #ffffff !important;
+  font-size: 14px !important;
+  transform: none !important;
+  transition: none !important;
+}
+@'
+
+/* ==========================================================================
+   BACK TO ALL LEADS - light green button, dark green text (hover par bhi)
+   ========================================================================== */
+html body .top-actions .back-btn.back-btn.back-btn.back-btn,
+html body .back-btn.back-btn.back-btn.back-btn {
+  background: #e8f5ee !important;
+  background-color: #e8f5ee !important;
+  color: #0d5a38 !important;
+  -webkit-text-fill-color: #0d5a38 !important;
+  border: 1px solid #0d5a38 !important;
+  transform: none !important;
+  box-shadow: none !important;
+}
+
+html body .top-actions .back-btn.back-btn.back-btn.back-btn:hover,
+html body .top-actions .back-btn.back-btn.back-btn.back-btn:focus-visible,
+html body .back-btn.back-btn.back-btn.back-btn:hover,
+html body .back-btn.back-btn.back-btn.back-btn:focus-visible {
+  background: #c9ebd7 !important;
+  background-color: #c9ebd7 !important;
+  color: #062b1b !important;
+  -webkit-text-fill-color: #062b1b !important;
+  border-color: #0d5a38 !important;
+  transform: none !important;
+  box-shadow: none !important;
+}
+
+html body .back-btn.back-btn.back-btn.back-btn *,
+html body .top-actions .back-btn.back-btn.back-btn.back-btn * {
+  color: inherit !important;
+  -webkit-text-fill-color: inherit !important;
+}
+/* ==========================================================================
+   GLOBAL SEARCH BUTTONS (Search / Advanced Search / Apply / Reset)
+   Har page par kaam karega jahan class "btn-task-green" ho
+   ========================================================================== */
+.search-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 24px;
+  margin: 10px 0;
+}
+
+.adv-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  margin-top: 16px;
+}
+
+.btn-task-green {
+  flex: 0 0 auto;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 18px 42px;
+  font-size: 18px;
+  font-weight: 600;
+  line-height: 1;
+  color: #ffffff !important;
+  background: #062b1b !important;
+  border: 2px solid #062b1b !important;
+  border-radius: 16px;
+  cursor: pointer;
+  text-decoration: none !important;
+  box-sizing: border-box;
+  user-select: none;
+  transition: background-color 0.2s ease, transform 0.1s ease;
+}
+
+.btn-task-green:hover:not(:disabled),
+.btn-task-green:focus-visible {
+  background: #0b4a2f !important;
+  border-color: #0b4a2f !important;
+  color: #ffffff !important;
+  text-decoration: none !important;
+}
+
+.btn-task-green:active {
+  transform: scale(0.97);
+}
+
+.btn-task-green:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+/* Icons hide (Image 2 me sirf text hai) */
+.btn-task-green i,
+.btn-task-green svg {
+  display: none !important;
+}
+
+/* Reset / outline button */
+.btn-task-green.btn-task-outline {
+  background: #ffffff !important;
+  color: #062b1b !important;
+}
+
+.btn-task-green.btn-task-outline:hover:not(:disabled) {
+  background: #062b1b !important;
+  color: #ffffff !important;
+}
+
+/* Apply / Reset advance panel ke andar chhote */
+.adv-actions .btn-task-green {
+  padding: 12px 28px;
+  font-size: 16px;
+  border-radius: 12px;
+}
+/* ==========================================================================
+   GLOBAL: btn-search-blue (Opportunities, Project, Property, Prospects, Open Tasks)
+   ========================================================================== */
+.btn-search-blue {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  padding: 18px 42px !important;
+  font-size: 18px !important;
+  font-weight: 600 !important;
+  line-height: 1 !important;
+  color: #ffffff !important;
+  background: #062b1b !important;
+  border: 2px solid #062b1b !important;
+  border-radius: 16px !important;
+  cursor: pointer;
+  text-decoration: none !important;
+  box-sizing: border-box;
+  transition: background-color 0.2s ease, transform 0.1s ease;
+}
+
+.btn-search-blue:hover {
+  background: #0b4a2f !important;
+  border-color: #0b4a2f !important;
+  color: #ffffff !important;
+}
+
+.btn-search-blue:active {
+  transform: scale(0.97);
 }

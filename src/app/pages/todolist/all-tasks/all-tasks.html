@@ -128,19 +128,26 @@
 
   <div class="search-buttons">
 
-    <button
-      class="search-btn"
-      (click)="loadTasks()">
-      <i class="fas fa-search"></i>
-      Search
-    </button>
+    <a class="btn-task-green"
+       [routerLink]="[]"
+       [queryParams]="{ search: searchQuery.trim() || null }"
+       target="_blank">
+      <i class="fas fa-search"></i> Search
+    </a>
 
-    <button
-      class="advance-search-btn"
-      (click)="onAdvanceSearch()">
-      <i class="fas fa-sliders-h"></i>
-      Advance Search
-    </button>
+    <a class="btn-task-green"
+       routerLink="/advanced-search"
+       [queryParams]="{
+         type: 'tasks',
+         search: searchQuery.trim() || null,
+         status: advStatus || null,
+         assignee: advAssignee.trim() || null,
+         from: advFromDate || null,
+         to: advToDate || null
+       }"
+       target="_blank">
+      <i class="fas fa-sliders-h"></i> Advance Search
+    </a>
 
   </div>
 

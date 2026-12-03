@@ -1513,11 +1513,12 @@ app-sidebar{
   .header-left{  justify-self:start; }
   .header-right{ justify-self:end; }
 
+  /* CHANGED: search box thoda chauda (380px -> 420px) taaki poora text dikhe */
   .header-search{
     position:relative;
     left:auto;
     transform:none;
-    width:380px;
+    width:420px !important;
     justify-self:center;
   }
 }
@@ -1532,10 +1533,12 @@ app-sidebar{
   }
 }
 
-/* Placeholder text must not go behind the "Ctrl K" badge */
+/* CHANGED: Placeholder poora dikhe, "Ctrl K" badge ke peeche na jaye */
 .header-search input{
-  padding-right:80px;
+  padding-left:38px !important;
+  padding-right:70px !important;   /* Ctrl K badge ke liye jagah */
   text-overflow:ellipsis;
+  /* text-align:right; */          /* agar text right-align chahiye to ye line uncomment karo */
 }
 .header-search input::placeholder{
   text-overflow:ellipsis;
@@ -1584,36 +1587,77 @@ app-sidebar{
 
 /* ==========================================================================
    NAVBAR: items end to end (desktop only)
+   CHANGED: flex-basis 0 + side borders hata diye, taaki line left se right
+   tak poori width me aaye aur har page par same dikhe
    ========================================================================== */
 @media (min-width: 993px) {
 
   .top-navbar {
-    display: flex;
-    align-items: stretch;
-    width: 100%;
-    overflow: visible;
-    padding: 0;
+    display: flex !important;
+    align-items: stretch !important;
+    justify-content: stretch !important;
+    left: 0 !important;
+    right: 0 !important;
+    width: 100% !important;
+    overflow: visible !important;
+    padding: 0 !important;
+    border-left: none !important;             /* side ke border hata diye */
+    border-right: none !important;
   }
 
-  /* Har item bachi hui jagah barabar baant le */
+  /* Har item poori bachi hui jagah barabar baant le */
   .top-navbar > .nav-item {
-    flex: 1 1 auto;
-    min-width: 0;
-    display: flex;
+    flex: 1 1 0 !important;
+    min-width: 0 !important;
+    display: flex !important;
   }
 
   /* Icon + text + arrow beech me, poori item width me */
   .top-navbar > .nav-item > .nav-link {
-    flex: 1;
-    width: 100%;
-    justify-content: center;
-    gap: 8px;
-    padding: 0 12px;
-    white-space: nowrap;
+    flex: 1 1 auto !important;
+    width: 100% !important;
+    justify-content: center !important;
+    gap: 8px !important;
+    padding: 0 10px !important;
+    white-space: nowrap !important;
   }
 
   /* Last item ke baad extra line nahi */
   .top-navbar > .nav-item:last-child > .nav-link {
-    border-right: none;
+    border-right: none !important;
   }
+}
+
+
+/* ==========================================================================
+   SEARCH BAR RIGHT ALIGN (desktop) - HTML me change nahi chahiye
+   ========================================================================== */
+@media (min-width: 993px) {
+
+  .top-header {
+    display: flex !important;
+    justify-content: flex-start !important;
+    align-items: center !important;
+  }
+
+  /* search bar ko right side me dhakel do (header-right icons ke just pehle) */
+  .header-search {
+    margin-left: auto !important;
+    margin-right: 24px !important;   /* icons se gap: kam/zyada karke adjust karo */
+    justify-self: auto !important;
+    width: 420px !important;
+  }
+
+  .header-right {
+    margin-left: 0 !important;
+  }
+}
+
+
+/* ---------- 6. HEADER: logo bada ---------- */
+app-header .logo-box img {
+  height: 56px !important;           /* pehle 48px; header 60px ka hai to 56px tak safe hai */
+  width: auto !important;
+  max-width: none !important;
+  object-fit: contain;
 }

@@ -48,9 +48,11 @@ body:has(.dashboard-content),
   text-align: center;
 }
 
+/* CHANGED: pill thoda middle ki taraf (padding-right se adjust karo: 60px -> kam/zyada) */
 .banner-right {
-  display: flex;
-  justify-content: flex-end;
+  display: flex !important;
+  justify-content: flex-end !important;
+  padding-right: 60px !important;
 }
 
 .user-info {
@@ -138,10 +140,11 @@ body:has(.dashboard-content),
   box-shadow: var(--card-shadow-hover, 0 10px 24px rgba(15, 23, 42, 0.22));
 }
 
-/* Title left, number right, badges full width below */
+/* Title left, number right, badges full width below (ORIGINAL layout)
+   CHANGED: sirf number ka alignment - ab 3/4 digit number bhi card ke andar rahega */
 .card-top {
   display: grid;
-  grid-template-columns: 1fr auto;
+  grid-template-columns: minmax(0, 1fr) auto;   /* title shrink ho sakta hai, number kabhi bahar nahi jayega */
   align-items: start;
   column-gap: 8px;
   row-gap: 12px;
@@ -156,6 +159,10 @@ body:has(.dashboard-content),
 .card-top h5 {
   grid-column: 1;
   grid-row: 1;
+  min-width: 0;                /* title ko shrink hone do */
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
   font-size: var(--font-lg, 16px);
   font-weight: 600;
   color: var(--text-main, #0f172a);
@@ -167,12 +174,17 @@ body:has(.dashboard-content),
 .card-top h2 {
   grid-column: 2;
   grid-row: 1;
-  font-size: 30px;
+  align-self: center;          /* number title ke saath vertically middle */
+  justify-self: end;
+  min-width: 0;
+  max-width: 100%;
+  font-size: 28px;
   font-weight: 700;
   color: var(--text-main, #0f172a);
   margin: 0;
   line-height: 1;
   text-align: right;
+  white-space: nowrap;
 }
 
 .badge-group {
@@ -514,7 +526,8 @@ body:has(.dashboard-content),
   }
 
   .banner-right {
-    justify-content: flex-start;
+    justify-content: flex-start !important;
+    padding-right: 0 !important;   /* CHANGED: mobile par offset hata diya */
   }
 
   .welcome-title {

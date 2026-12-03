@@ -335,3 +335,48 @@
   <button type="button" class="btn btn-search" (click)="onAdvancedSearch(searchType)">Search</button>
 </div>
 </div>
+<!-- tasks -->
+<div *ngIf="searchType === 'tasks'" class="search-container">
+  <div class="search-header">
+    <h3 class="left-heading">Task Advanced Search</h3>
+    <button type="button" class="btn-back-right" (click)="hideAdvancedSearch()">
+      <i class="fas fa-arrow-left"></i> Back
+    </button>
+  </div>
+  <div class="search-grid">
+    <div class="filter-group full-width">
+      <label>Search</label>
+      <input type="text" [(ngModel)]="taskSearch.search" name="taskSearchText" (keyup.enter)="onTaskSearch()" placeholder="Task title, description, branch...">
+    </div>
+    <div class="filter-group">
+      <label>Status</label>
+      <select [(ngModel)]="taskSearch.status" name="taskStatus">
+        <option value="">All</option>
+        <option value="Open">Open</option>
+        <option value="Closed">Closed</option>
+      </select>
+    </div>
+    <div class="filter-group">
+      <label>Assigned To</label>
+      <input type="text" [(ngModel)]="taskSearch.assignee" name="taskAssignee" placeholder="Employee name">
+    </div>
+    <div class="date-section full-width">
+      <h4>Date Filters</h4>
+      <div class="date-grid">
+        <div class="date-group">
+          <label>Scheduled Date</label>
+          <div class="range-inputs">
+            <input type="date" [(ngModel)]="taskSearch.from" name="taskFrom">
+            <span>to</span>
+            <input type="date" [(ngModel)]="taskSearch.to" name="taskTo">
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <p *ngIf="taskError" style="color:#dc2626; font-size:13px; margin-top:12px;">{{ taskError }}</p>
+  <div class="action-buttons">
+    <button type="button" class="btn btn-clear" (click)="clearTaskSearch()">Clear</button>
+    <button type="button" class="btn btn-search" (click)="onTaskSearch()">Search</button>
+  </div>
+</div>

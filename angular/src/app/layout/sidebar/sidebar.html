@@ -1071,3 +1071,41 @@
 
   </div>
 </div>
+$css = "src\styles.css"
+$sel = Select-String -Path "src\app\pages\templates\create-template\create-template.ts" -Pattern "selector:" | ForEach-Object { $_.Line.Trim() }
+Write-Host "Component selector: $sel"
+
+$block = @'
+
+/* === Create Template header spacing (auto-added) === */
+app-create-template {
+  display: block !important;
+}
+
+app-create-template .page-title,
+app-create-template .page-subtitle {
+  margin: 0 !important;
+}
+
+app-create-template .page-title {
+  display: block !important;
+  padding: 36px 32px 6px 32px !important;
+  line-height: 1.2 !important;
+}
+
+app-create-template .page-subtitle {
+  display: block !important;
+  padding: 0 32px 28px 32px !important;
+  line-height: 1.4 !important;
+}
+'@
+
+$p = Resolve-Path $css
+$text = [IO.File]::ReadAllText($p)
+if ($text -match 'Create Template header spacing') {
+  Write-Host "Pehle se add hai"
+} else {
+  Copy-Item $p "$p.bak" -Force
+  [IO.File]::AppendAllText($p, $block, (New-Object Text.UTF8Encoding($false)))
+  Write-Host "styles.css me add ho gaya"
+}

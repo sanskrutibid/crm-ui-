@@ -1,4 +1,4 @@
-<div class="roles-page">
+﻿<div class="roles-page">
 
    <!-- LEFT SIDEBAR -->
     <div class="contacts-sidebar">
@@ -43,7 +43,7 @@
         No Roles Found
 
         <button
-class="link-btn"
+class="link-btn roles-tab-green"
 (click)="createRole()">
 
 <i class="fa fa-plus-circle"></i>
@@ -64,13 +64,13 @@ ADD ROLE
 
 <div class="top-bar">
 
-    <button class="link-btn">
+    <button class="link-btn roles-tab-green">
         <i class="fa fa-home"></i>
         HOME
     </button>
 
     <button
-        class="link-btn"
+        class="link-btn roles-tab-green"
         routerLink="/create-role">
 
         <i class="fa fa-plus-circle"></i>
@@ -80,7 +80,7 @@ ADD ROLE
     </button>
 
     <button
-        class="link-btn"
+        class="link-btn roles-tab-green"
         (click)="editRole()"
         [disabled]="!selectedRole">
 
@@ -91,7 +91,7 @@ ADD ROLE
     </button>
 
     <button
-        class="link-btn"
+        class="link-btn roles-tab-green"
         (click)="deleteRole()"
         [disabled]="!selectedRole">
 
@@ -172,7 +172,7 @@ ADD ROLE
 
         </div>
 
-        <button class="search-btn">
+        <button class="search-btn roles-search-green">
             SEARCH
         </button>
 
@@ -185,3 +185,4 @@ ADD ROLE
     </div>
 
 </div>
+

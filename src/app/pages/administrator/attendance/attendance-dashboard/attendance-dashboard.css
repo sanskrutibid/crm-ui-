@@ -1,4 +1,4 @@
-/* ==========================================================
+﻿/* ==========================================================
    ATTENDANCE DASHBOARD
 ========================================================== */
 
@@ -402,3 +402,14 @@
     }
 
 }
+
+/* ATT-BIG-START */
+.att-grid-big {
+  zoom: 1.2;
+}
+.att-grid-big th,
+.att-grid-big td {
+  padding-top: 14px !important;
+  padding-bottom: 14px !important;
+}
+/* ATT-BIG-END */

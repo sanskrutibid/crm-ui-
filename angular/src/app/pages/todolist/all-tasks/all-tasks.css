@@ -94,128 +94,204 @@
   font-size: var(--font-base, 14px);
   margin: 0;
 }
-/* ==========================================
-   SEARCH BUTTON - GREEN HOVER
-   ========================================== */
 
-.search-btn {
-    background: #0d513b;
-    color: #ffffff;
-    border: 1px solid #0d513b;
-    transition: all 0.3s ease;
+/* ==========================================================================
+   BUTTONS - SEARCH / ADVANCED SEARCH / APPLY / RESET
+   Big dark-green rounded buttons (same as design image)
+   Normal : #062b1b     Hover : #0b4a2f
+   ========================================================================== */
+.all-contacts-page .search-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 24px;
+  margin: 10px 0;
 }
 
-.search-btn:hover {
-    background: #083d2c !important;
-    color: #ffffff !important;
-    border-color: #083d2c !important;
+.all-contacts-page .adv-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  margin-top: 16px;
 }
 
-/* ==========================================
-   ADVANCE SEARCH BUTTON
-   ========================================== */
-
-.advance-search-btn {
-    background: #dda916 !important;
-    color: #092f20 !important;
-    border: 1px solid #dda916 !important;
-    transition: all 0.3s ease !important;
-    cursor: pointer;
-}
-
-/* ADVANCE SEARCH MOUSE HOVER */
-
-.advance-search-btn:hover,
-.advance-search-btn:focus,
-.advance-search-btn:active,
-.advance-search-btn.is-open {
-    background: #0d513b !important;
-    color: #ffffff !important;
-    border-color: #0d513b !important;
-    box-shadow: 0 4px 12px rgba(13, 81, 59, 0.20) !important;
-}
-
-/* ICON HOVER */
-
-.advance-search-btn:hover i,
-.advance-search-btn.is-open i {
-    color: #ffffff !important;
-}
-
-/* SMOOTH TRANSITION */
-
-.search-btn,
-.advance-search-btn {
-    transition: all 0.3s ease !important;
-}
-/* ==========================================
-   FORCE GREEN HOVER - ADVANCE SEARCH
-   ========================================== */
-
-.all-contacts-page .workspace-panel .search-section .search-buttons button.advance-search-btn:hover,
-.all-contacts-page .workspace-panel .search-section .search-buttons button.advance-search-btn:focus,
-.all-contacts-page .workspace-panel .search-section .search-buttons button.advance-search-btn:active,
-.all-contacts-page .workspace-panel .search-section .search-buttons button.advance-search-btn.is-open {
-
-    background: #0d513b !important;
-    background-color: #0d513b !important;
-    color: #ffffff !important;
-    border: 1px solid #0d513b !important;
-    opacity: 1 !important;
-    box-shadow: 0 4px 12px rgba(13, 81, 59, 0.25) !important;
-}
-
-/* Icon */
-.all-contacts-page .workspace-panel .search-section .search-buttons button.advance-search-btn:hover i,
-.all-contacts-page .workspace-panel .search-section .search-buttons button.advance-search-btn.is-open i {
-    color: #ffffff !important;
-}
-
-/* Smooth transition */
-.all-contacts-page .workspace-panel .search-section .search-buttons button.advance-search-btn {
-    transition: all 0.3s ease !important;
-}
-
-/* =========================================
-   ALL TASKS - ADVANCE SEARCH GREEN HOVER
-   ========================================= */
-
-/* Normal state */
-.all-contacts-page .search-buttons .advance-search-btn {
-  background: #dca817 !important;
-  color: #073b28 !important;
-  border: 1px solid #dca817 !important;
-  transition: all 0.25s ease !important;
+.all-contacts-page .btn-task-green {
+  flex: 0 0 auto;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 18px 42px;
+  font-size: 18px;
+  font-weight: 600;
+  line-height: 1;
+  color: #ffffff !important;
+  background: #062b1b !important;
+  border: 2px solid #062b1b !important;
+  border-radius: 16px;
   cursor: pointer;
+  text-decoration: none !important;
+  box-sizing: border-box;
+  user-select: none;
+  transition: background-color 0.2s ease, transform 0.1s ease;
 }
 
-/* Mouse hover - GREEN */
-.all-contacts-page .search-buttons .advance-search-btn:hover,
-.all-contacts-page .search-buttons .advance-search-btn:focus,
-.all-contacts-page .search-buttons .advance-search-btn:active {
-  background: #0d5a38 !important;
-  background-color: #0d5a38 !important;
-  
-  border-color: #0d5a38 !important;
-  box-shadow: 0 5px 14px rgba(13, 90, 56, 0.25) !important;
-  transform: translateY(-2px);
+.all-contacts-page .btn-task-green:hover:not(:disabled),
+.all-contacts-page .btn-task-green:focus-visible {
+  background: #0b4a2f !important;
+  border-color: #0b4a2f !important;
+  color: #ffffff !important;
 }
 
-
-/* FORCE ADVANCE SEARCH BUTTON GREEN */
-
-body .all-contacts-page .workspace-panel .search-section .search-buttons button.advance-search-btn,
-body .all-contacts-page .workspace-panel .search-section .search-buttons button.advance-search-btn:hover,
-body .all-contacts-page .workspace-panel .search-section .search-buttons button.advance-search-btn:focus,
-body .all-contacts-page .workspace-panel .search-section .search-buttons button.advance-search-btn:active {
-  background: #0d5a38 !important;
-  background-color: #0d5a38 !important;
-  border: 1px solid #0d5a38 !important;
-  color: #073b28 !important;
-  box-shadow: none !important;
+.all-contacts-page .btn-task-green:active {
+  transform: scale(0.97);
 }
 
-/* Keep icon same dark green */
-body .all-contacts-page .workspace-panel .search-section .search-buttons button.advance-search-btn i {
-  color: #073b28 !important;
+.all-contacts-page .btn-task-green:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+/* Reset button: white + green border, hover par green */
+.all-contacts-page .btn-task-green.btn-task-outline {
+  background: #ffffff !important;
+  color: #062b1b !important;
+}
+
+.all-contacts-page .btn-task-green.btn-task-outline:hover:not(:disabled) {
+  background: #062b1b !important;
+  border-color: #062b1b !important;
+  color: #ffffff !important;
+}
+
+/* Apply / Reset advance panel ke andar thode chhote */
+.all-contacts-page .adv-actions .btn-task-green {
+  padding: 12px 28px;
+  font-size: 16px;
+  border-radius: 12px;
+}
+
+/* ==========================================================================
+   RIGHT STATS SIDEBAR
+   ========================================================================== */
+.all-contacts-page .stats-sidebar {
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 14px !important;
+  flex: 0 0 280px !important;
+  min-width: 280px !important;
+  height: calc(100vh - 40px) !important;
+  align-self: flex-start !important;
+  padding: 16px !important;
+  box-sizing: border-box !important;
+  overflow-x: hidden !important;
+  overflow-y: auto !important;
+}
+
+.all-contacts-page .stats-sidebar .progress-card {
+  flex: 0 0 auto !important;
+  margin: 0 !important;
+  text-align: center;
+}
+
+.all-contacts-page .stats-sidebar .progress-card h4 {
+  margin: 0 0 6px !important;
+}
+
+.all-contacts-page .stats-sidebar .progress-circle {
+  position: relative !important;
+  width: 110px !important;
+  height: 110px !important;
+  margin: 8px auto 0 !important;
+}
+
+.all-contacts-page .stats-sidebar .progress-circle svg {
+  width: 100% !important;
+  height: 100% !important;
+}
+
+.all-contacts-page .stats-sidebar .progress-text {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 20px;
+  font-weight: 700;
+  color: #0d5a38;
+}
+
+.all-contacts-page .stats-sidebar .stats-card {
+  flex: 1 1 90px !important;
+  min-height: 90px !important;
+  height: auto !important;
+  margin: 0 !important;
+  padding: 12px 20px !important;
+  box-sizing: border-box !important;
+  display: flex !important;
+  flex-direction: column !important;
+  justify-content: center !important;
+  border: 1px solid #e2e8f0;
+  border-radius: 14px;
+  background: #fff;
+}
+
+.all-contacts-page .stats-sidebar .stats-card h5 {
+  margin: 0 !important;
+  font-size: 15px !important;
+  color: #64748b;
+}
+
+.all-contacts-page .stats-sidebar .stats-card h2 {
+  margin: 6px 0 0 !important;
+  font-size: 30px !important;
+  line-height: 1.1 !important;
+  color: #0d5a38 !important;
+}
+
+/* Progress ring green */
+.all-contacts-page .progress-circle .bg-circle {
+  fill: none;
+  stroke: #d1fae5 !important;
+  stroke-width: 10;
+}
+
+.all-contacts-page .progress-circle .progress {
+  fill: none;
+  stroke: #0d5a38 !important;
+  stroke-width: 10;
+  stroke-linecap: round;
+  stroke-dasharray: 377;
+  transform: rotate(-90deg);
+  transform-origin: 50% 50%;
+  transition: stroke-dashoffset 0.6s ease;
+}
+/* Image jaisa look: dark green, normal-weight text, rounded */
+.all-contacts-page .search-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 24px;
+  margin: 10px 0;
+}
+
+.all-contacts-page .btn-task-green {
+  padding: 20px 36px !important;
+  font-size: 20px !important;
+  font-weight: 400 !important;
+  letter-spacing: 0.2px;
+  color: #ffffff !important;
+  background: #05281a !important;
+  border: none !important;
+  border-radius: 14px !important;
+  text-decoration: none !important;
+  text-transform: none !important;
+}
+
+.all-contacts-page .btn-task-green:hover:not(:disabled) {
+  background: #0b4a2f !important;
+  color: #ffffff !important;
+}
+
+.all-contacts-page .btn-task-green i {
+  display: none !important;
 }

@@ -1,0 +1,992 @@
+﻿/* You can add global styles to this file, and also import other style files */
+/* src/styles.css - Sabse top par import karein */
+
+
+@import url('https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css');
+
+/* ==========================================================================
+   GLOBAL VARIABLES & PREMIUM TYPOGRAPHY
+   ========================================================================== */
+:root {
+  --primary-color: #2563eb;
+  --primary-glow: rgba(37, 99, 235, 0.15);
+  --primary-hover: #1d4ed8;
+  --bg-app: #cfd4db;
+  --bg-card: #ffffff;
+  --text-main: #0f172a;
+  --text-muted: #64748b;
+  --border-color: rgba(226, 232, 240, 0.8);
+  --border-focus: #2563eb;
+  --radius-lg: 20px;
+  --radius-md: 12px;
+  --radius-sm: 8px;
+  --shadow-sm: 0 1px 3px rgba(15, 23, 42, 0.05);
+  --shadow-md: 0 4px 12px rgba(15, 23, 42, 0.03);
+  --shadow-lg: 0 10px 30px rgba(15, 23, 42, 0.05);
+
+  /* ---- CRM design tokens (use these in every component css) ---- */
+  --crm-green: #0d5a38;
+  --crm-green-hover: #0a4a2e;
+  --crm-green-light: #e8f5ee;
+  --crm-white: #ffffff;
+  --page-bg: #cfd4db;          /* GREY page background (full page) */
+  --card-border: #e2e8f0;
+  --card-shadow: 0 2px 8px rgba(15, 23, 42, 0.06);
+  --card-shadow-hover: 0 8px 20px rgba(15, 23, 42, 0.10);
+  --font-xs: 12px;
+  --font-sm: 13px;
+  --font-base: 14px;
+  --font-lg: 16px;
+  --font-xl: 20px;
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 24px;
+}
+
+/* FULL PAGE GREY BACKGROUND */
+html,
+body,
+app-root {
+  background-color: var(--page-bg);
+  min-height: 100vh;
+}
+
+body {
+  font-family: 'Plus Jakarta Sans', 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif !important;
+  background-color: var(--page-bg);
+  font-size: var(--font-base);
+  color: var(--text-main);
+}
+
+/* Premium Scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #cbd5e1;
+  border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #94a3b8;
+}
+
+body.theme-red {
+  --primary-color: #e53935;
+  --primary-glow: rgba(229, 57, 53, 0.15);
+  --primary-hover: #d32f2f;
+}
+
+body.theme-green {
+  --primary-color: #28a745;
+  --primary-glow: rgba(40, 167, 69, 0.15);
+  --primary-hover: #218838;
+}
+
+body.theme-blue {
+  --primary-color: #0b94d8;
+  --primary-glow: rgba(11, 148, 216, 0.15);
+  --primary-hover: #0a84c3;
+}
+
+body.theme-dark {
+  --primary-color: #162D25;
+  --primary-glow: rgba(22, 45, 37, 0.15);
+  --primary-hover: #0e2019;
+}
+
+
+
+/* ================= RED ================= */
+
+body.theme-red .top-header,
+body.theme-red .sidebar,
+body.theme-red .logo-section,
+/* body.theme-red .filter-btns, */
+body.theme-red .mic-btn,
+body.theme-red .btn-search-blue,
+body.theme-red .dropdown-btn,
+body.theme-red .action-blue-btn,
+body.theme-red .continue-btn,
+body.theme-red .save-btn,
+body.theme-red .active-step .step-circle,
+/* body.theme-red .step-circle, */
+body.theme-red .btn-primary,
+body.theme-red .step-item.active .step-icon,
+body.theme-red .step-node.active .circle-icon,
+body.theme-red .contact-card.active-card,
+body.theme-red .contact-card.selected-active,
+body.theme-red .contact-card.selected-active {
+  background: linear-gradient(135deg,
+      #e53935,
+      #b71c1c) !important;
+
+  color: #fff !important;
+}
+
+body.theme-red .clickable-row.row-selected-active td,
+body.theme-red .legal-list-item-card.item-card-active,
+body.theme-red .report-list li.active,
+body.theme-red .action-buttons button,
+body.theme-red .header-create-btn,
+body.theme-red .empty-action-btn,
+body.theme-red .transfer-btn,
+body.theme-red .submit-btn {
+  background: #e53935 !important;
+  border-color: #e53935 !important;
+}
+
+/* ================= GREEN ================= */
+
+body.theme-green .top-header,
+body.theme-green .sidebar,
+body.theme-green .logo-section,
+/* body.theme-green .filter-btns, */
+body.theme-green .mic-btn,
+body.theme-green .btn-search-blue,
+body.theme-green .dropdown-btn,
+body.theme-green .action-blue-btn,
+body.theme-green .continue-btn,
+body.theme-green .save-btn,
+body.theme-green .active-step .step-circle,
+body.theme-green .btn-primary,
+body.theme-green .step-item.active .step-icon,
+body.theme-green .step-node.active .circle-icon,
+body.theme-green .contact-card.active-card,
+body.theme-green .contact-card.selected-active,
+body.theme-green .contact-card.selected-active {
+  background: linear-gradient(135deg,
+      #28a745,
+      #0d5a38) !important;
+
+  color: #fff !important;
+}
+
+body.theme-green .clickable-row.row-selected-active td,
+body.theme-green .legal-list-item-card.item-card-active,
+body.theme-green .report-list li.active,
+body.theme-green .action-buttons button,
+body.theme-green .header-create-btn,
+body.theme-green .empty-action-btn,
+body.theme-green .transfer-btn,
+body.theme-green .submit-btn {
+  background: #28a745 !important;
+  border-color: #28a745 !important;
+}
+
+/* ================= BLUE ================= */
+
+body.theme-blue .top-header,
+body.theme-blue .sidebar,
+body.theme-blue .logo-section,
+/* body.theme-blue .filter-btns, */
+body.theme-blue .mic-btn,
+body.theme-blue .btn-search-blue,
+body.theme-blue .dropdown-btn,
+body.theme-blue .action-blue-btn,
+body.theme-blue .continue-btn,
+body.theme-blue .save-btn,
+body.theme-blue .active-step .step-circle,
+body.theme-blue .btn-primary,
+body.theme-blue .step-item.active .step-icon,
+body.theme-blue .step-node.active .circle-icon,
+body.theme-blue .contact-card.active-card,
+body.theme-blue .contact-card.selected-active,
+body.theme-blue .contact-card.selected-active {
+  background: linear-gradient(135deg,
+      #0b94d8,
+      #0a84c3) !important;
+
+  color: #fff !important;
+}
+
+body.theme-blue .clickable-row.row-selected-active td,
+body.theme-blue .legal-list-item-card.item-card-active,
+body.theme-blue .report-list li.active,
+body.theme-blue .action-buttons button,
+body.theme-blue .header-create-btn,
+body.theme-blue .empty-action-btn,
+body.theme-blue .transfer-btn,
+body.theme-blue .submit-btn {
+  background: #0b94d8 !important;
+  border-color: #0b94d8 !important;
+}
+
+/* ================= DARK ================= */
+
+body.theme-dark .top-header,
+body.theme-dark .sidebar,
+body.theme-dark .logo-section,
+/* body.theme-dark .filter-btns, */
+body.theme-dark .mic-btn,
+body.theme-dark .btn-search-blue,
+body.theme-dark .dropdown-btn,
+body.theme-dark .action-blue-btn,
+body.theme-dark .continue-btn,
+body.theme-dark .save-btn,
+body.theme-dark .active-step .step-circle,
+body.theme-dark .btn-primary,
+body.theme-dark .step-item.active .step-icon,
+body.theme-dark .step-node.active .circle-icon,
+body.theme-dark .contact-card.active-card,
+body.theme-dark .contact-card.selected-active,
+body.theme-dark .contact-card.selected-active {
+  background: linear-gradient(135deg,
+      #162D25,
+      #0d5a38) !important;
+
+  color: #fff !important;
+}
+
+body.theme-dark .clickable-row.row-selected-active td,
+body.theme-dark .legal-list-item-card.item-card-active,
+body.theme-dark .report-list li.active,
+body.theme-dark .action-buttons button,
+body.theme-dark .header-create-btn,
+body.theme-dark .empty-action-btn,
+body.theme-dark .transfer-btn,
+body.theme-dark .submit-btn {
+  background: #162D25 !important;
+  border-color: #162D25 !important;
+}
+
+
+/* mic */
+body.theme-red .mic-btn i,
+body.theme-green .mic-btn i,
+body.theme-blue .mic-btn i,
+body.theme-dark .mic-btn i {
+  color: white !important;
+}
+
+
+
+
+
+
+
+#map {
+  width: 100%;
+  height: 650px;
+}
+
+/* ==========================================================================
+   MEDIA SLIDER LIGHTBOX MODAL STYLES (Global)
+   ========================================================================== */
+.media-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(15, 23, 42, 0.92);
+  backdrop-filter: blur(8px);
+  z-index: 999999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  animation: fadeIn 0.2s ease-out;
+}
+
+.media-modal-dialog {
+  background: #0f172a;
+  border-radius: 16px;
+  width: 95vw;
+  max-width: 1100px;
+  max-height: 92vh;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.7);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  position: relative;
+}
+
+.media-modal-header {
+  padding: 14px 20px;
+  background: rgba(30, 41, 59, 0.95);
+  color: #f8fafc;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-weight: 600;
+  font-size: 15px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.media-modal-title {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.media-badge {
+  font-size: 11px;
+  padding: 3px 8px;
+  border-radius: 20px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+.media-badge.image { background: rgba(14, 165, 233, 0.2); color: #38bdf8; border: 1px solid rgba(56, 189, 248, 0.3); }
+.media-badge.video { background: rgba(236, 72, 153, 0.2); color: #f472b6; border: 1px solid rgba(244, 114, 182, 0.3); }
+
+.media-counter {
+  background: rgba(255, 255, 255, 0.1);
+  color: #cbd5e1;
+  padding: 4px 10px;
+  border-radius: 12px;
+  font-size: 12px;
+  font-weight: 500;
+}
+
+.media-modal-body {
+  position: relative;
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 380px;
+  max-height: calc(88vh - 140px);
+  background: #020617;
+  overflow: hidden;
+}
+
+.media-modal-body img,
+.media-modal-body video {
+  max-width: 100%;
+  max-height: calc(88vh - 150px);
+  object-fit: contain;
+  border-radius: 8px;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+  transition: transform 0.2s ease, opacity 0.2s ease;
+}
+
+.media-nav-btn {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background: rgba(15, 23, 42, 0.75);
+  color: #ffffff;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 18px;
+  cursor: pointer;
+  z-index: 10;
+  transition: all 0.2s ease;
+  backdrop-filter: blur(4px);
+}
+
+.media-nav-btn:hover {
+  background: rgba(37, 99, 235, 0.9);
+  color: #ffffff;
+  border-color: #3b82f6;
+  transform: translateY(-50%) scale(1.1);
+}
+
+.media-nav-btn.prev { left: 16px; }
+.media-nav-btn.next { right: 16px; }
+
+.media-thumbs-strip {
+  display: flex;
+  gap: 8px;
+  padding: 10px 16px;
+  background: #0f172a;
+  overflow-x: auto;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  justify-content: center;
+}
+
+.media-thumb-item {
+  width: 60px;
+  height: 44px;
+  border-radius: 6px;
+  overflow: hidden;
+  cursor: pointer;
+  opacity: 0.5;
+  border: 2px solid transparent;
+  transition: all 0.2s ease;
+  flex-shrink: 0;
+  position: relative;
+  background: #1e293b;
+}
+
+.media-thumb-item.active {
+  opacity: 1;
+  border-color: #38bdf8;
+  box-shadow: 0 0 10px rgba(56, 189, 248, 0.5);
+  transform: scale(1.05);
+}
+
+.media-thumb-item img,
+.media-thumb-item video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.media-thumb-icon {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #fff;
+  font-size: 12px;
+  background: rgba(0,0,0,0.3);
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: scale(0.98); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+
+/* ==========================================================================
+   CRM SHARED UI (same colour / font / box effect across whole CRM)
+   Use these classes in html, or copy the same variables in component css.
+   ========================================================================== */
+
+/* Box / card - same effect everywhere */
+.crm-card,
+.stat-box-mini-card {
+  background: var(--bg-card);
+  border: 1px solid var(--card-border);
+  border-radius: var(--radius-md);
+  box-shadow: var(--card-shadow);
+  transition: box-shadow 0.2s ease, transform 0.2s ease;
+}
+.crm-card:hover,
+.stat-box-mini-card:hover {
+  box-shadow: var(--card-shadow-hover);
+  transform: translateY(-2px);
+}
+
+/* Green + white buttons */
+.crm-btn,
+.crm-btn-outline {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  padding: 8px 16px;
+  font-size: var(--font-sm);
+  font-weight: 600;
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  transition: background 0.2s ease, color 0.2s ease, transform 0.15s ease, box-shadow 0.2s ease;
+}
+.crm-btn {
+  background: var(--crm-green);
+  color: var(--crm-white);
+  border: 1px solid var(--crm-green);
+}
+.crm-btn:hover:not(:disabled) {
+  background: var(--crm-green-hover);
+  transform: translateY(-1px);
+  box-shadow: 0 4px 10px rgba(13, 90, 56, 0.25);
+}
+.crm-btn-outline {
+  background: var(--crm-white);
+  color: var(--crm-green);
+  border: 1px solid var(--crm-green);
+}
+.crm-btn-outline:hover:not(:disabled) {
+  background: var(--crm-green-light);
+  transform: translateY(-1px);
+}
+.crm-btn:disabled,
+.crm-btn-outline:disabled { opacity: 0.55; cursor: not-allowed; }
+
+/* Existing button classes: same hover animation everywhere */
+.btn-primary,
+.action-blue-btn,
+.save-btn,
+.continue-btn,
+.submit-btn,
+.header-create-btn,
+.transfer-btn,
+.empty-action-btn {
+  transition: background 0.2s ease, transform 0.15s ease, box-shadow 0.2s ease;
+}
+.btn-primary:hover:not(:disabled),
+.action-blue-btn:hover:not(:disabled),
+.save-btn:hover:not(:disabled),
+.continue-btn:hover:not(:disabled),
+.submit-btn:hover:not(:disabled),
+.header-create-btn:hover:not(:disabled),
+.transfer-btn:hover:not(:disabled),
+.empty-action-btn:hover:not(:disabled) {
+  transform: translateY(-1px);
+  box-shadow: 0 4px 10px rgba(15, 23, 42, 0.18);
+}
+
+/* Selected box = green (documents, legal documents, reports) */
+.legal-list-item-card.item-card-active,
+.report-list li.active,
+.clickable-row.row-selected-active td {
+  background: var(--crm-green-light);
+  border-color: var(--crm-green);
+  color: var(--crm-green);
+}
+
+/* Page title / heading sizes - same everywhere */
+h1 { font-size: var(--font-xl); }
+h2 { font-size: var(--font-lg); }
+h3, h4 { font-size: var(--font-base); }
+table, th, td, input, select, textarea, label { font-size: var(--font-base); }
+
+/* Status pills (Active / Inactive) must stay on one line */
+.status-badge,
+.status-pill,
+.badge {
+  white-space: nowrap;
+}
+/* ==========================================================================
+   VAULTSTONE - DASHBOARD + HEADER FIXES
+   Is poore block ko src/styles.css ke BILKUL END me paste karo.
+   ========================================================================== */
+
+/* ---------- 1. DASHBOARD: grey page background ---------- */
+app-dashboard {
+  display: block;
+  background: #cfd4db;
+  min-height: 100vh;
+}
+
+/* ---------- 2. DASHBOARD: card pehle jaisa, sirf number ka alignment proper ---------- */
+app-dashboard .stats-card .card-top {
+  grid-template-columns: minmax(0, 1fr) auto !important;   /* number card ke bahar nahi jayega */
+  column-gap: 8px !important;
+}
+
+app-dashboard .stats-card .card-top h5 {
+  min-width: 0 !important;
+  overflow: hidden !important;
+  text-overflow: ellipsis !important;
+  white-space: nowrap !important;
+}
+
+app-dashboard .stats-card .card-top h2 {
+  align-self: center !important;     /* title ke saath vertically middle */
+  justify-self: end !important;
+  min-width: 0 !important;
+  max-width: 100% !important;
+  font-size: 28px !important;
+  line-height: 1 !important;
+  text-align: right !important;
+  white-space: nowrap !important;
+}
+
+/* ---------- 3. DASHBOARD: "Vaultstone / Dashboard" pill thodi middle me ---------- */
+app-dashboard .banner-right {
+  display: flex !important;
+  justify-content: flex-end !important;
+  padding-right: 60px !important;      /* kam/zyada karke adjust karo */
+}
+
+@media (max-width: 992px) {
+  app-dashboard .banner-right {
+    justify-content: flex-start !important;
+    padding-right: 0 !important;
+  }
+}
+
+/* ---------- 4. HEADER: menu bar end to end (desktop) ---------- */
+@media (min-width: 993px) {
+
+  app-header .top-navbar {
+    display: flex !important;
+    align-items: stretch !important;
+    left: 0 !important;
+    right: 0 !important;
+    width: 100% !important;
+    overflow: visible !important;
+    padding: 0 !important;
+    border-left: none !important;
+    border-right: none !important;
+  }
+
+  app-header .top-navbar > .nav-item {
+    flex: 1 1 0 !important;
+    min-width: 0 !important;
+    display: flex !important;
+  }
+
+  app-header .top-navbar > .nav-item > .nav-link {
+    flex: 1 1 auto !important;
+    width: 100% !important;
+    justify-content: center !important;
+    gap: 8px !important;
+    padding: 0 10px !important;
+    white-space: nowrap !important;
+  }
+
+  app-header .top-navbar > .nav-item:last-child > .nav-link {
+    border-right: none !important;
+  }
+}
+
+/* ---------- 5. HEADER: search bar right side me + poora text dikhe ---------- */
+@media (min-width: 993px) {
+
+  app-header .top-header {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: flex-start !important;
+  }
+
+  app-header .header-search {
+    margin-left: auto !important;      /* right side me */
+    margin-right: 24px !important;     /* icons se gap */
+    width: 420px !important;
+  }
+}
+
+app-header .header-search input {
+  padding-left: 38px !important;
+  padding-right: 70px !important;      /* "Ctrl K" badge ke liye jagah */
+  text-overflow: ellipsis;
+  /* text-align: right !important; */  /* text bhi right-align chahiye to ye line uncomment karo */
+}
+/* ==========================================================================
+   ALL TASKS - SAARE BUTTONS DARK GREEN (class naam se independent)
+   ========================================================================== */
+app-all-tasks .search-buttons,
+app-all-tasks .adv-actions {
+  display: flex !important;
+  gap: 12px !important;
+}
+
+app-all-tasks .search-buttons button,
+app-all-tasks .adv-actions button {
+  flex: 1 1 0 !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 8px !important;
+  padding: 12px 16px !important;
+  font-size: 15px !important;
+  font-weight: 700 !important;
+  color: #ffffff !important;
+  background: #0d513b !important;
+  background-color: #0d513b !important;
+  border: 1px solid #0d513b !important;
+  border-radius: 10px !important;
+  cursor: pointer;
+  transition: all 0.25s ease !important;
+}
+
+app-all-tasks .search-buttons button i,
+app-all-tasks .adv-actions button i {
+  color: inherit !important;
+}
+
+app-all-tasks .search-buttons button:hover:not(:disabled),
+app-all-tasks .search-buttons button:focus,
+app-all-tasks .search-buttons button.is-open,
+app-all-tasks .adv-actions button:hover:not(:disabled),
+app-all-tasks .adv-actions button:focus {
+  background: #083d2c !important;
+  background-color: #083d2c !important;
+  border-color: #083d2c !important;
+  color: #ffffff !important;
+  box-shadow: 0 4px 12px rgba(13, 81, 59, 0.28) !important;
+  transform: translateY(-1px);
+}
+
+app-all-tasks .search-buttons button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+/* Reset button (Apply ke baad wala) : white + green border */
+app-all-tasks .adv-actions button:last-child {
+  background: #ffffff !important;
+  background-color: #ffffff !important;
+  color: #0d513b !important;
+}
+
+app-all-tasks .adv-actions button:last-child:hover:not(:disabled) {
+  background: #0d513b !important;
+  background-color: #0d513b !important;
+  color: #ffffff !important;
+}
+
+/* ==========================================================================
+   CONTACTS TOP BAR - 4 buttons: same green + white text, NO popup / animation
+   (ADD CONTACT, GROUP TRANSFER, FOLDERS, ACTIONS)
+   ========================================================================== */
+html body .contacts-main .top-actions > button,
+html body .contacts-main .top-actions .folder-btn,
+html body .contacts-main .top-actions .action-trigger-btn,
+html body .contacts-main .top-actions > button:hover,
+html body .contacts-main .top-actions > button:focus,
+html body .contacts-main .top-actions > button:active,
+html body .contacts-main .top-actions .folder-btn:hover,
+html body .contacts-main .top-actions .folder-btn:focus,
+html body .contacts-main .top-actions .folder-btn.active-btn,
+html body .contacts-main .top-actions .action-trigger-btn:hover,
+html body .contacts-main .top-actions .action-trigger-btn:focus,
+html body .contacts-main .top-actions .folder-dropdown-wrapper:hover .folder-btn,
+html body .contacts-main .top-actions .action-dropdown-wrapper:hover .action-trigger-btn,
+html body .contacts-main .top-actions .folder-dropdown-wrapper:focus-within .folder-btn,
+html body .contacts-main .top-actions .action-dropdown-wrapper:focus-within .action-trigger-btn {
+  background: #062b1b !important;
+  background-color: #062b1b !important;
+  color: #ffffff !important;
+  -webkit-text-fill-color: #ffffff !important;
+  height: 42px !important;
+  padding: 0 18px !important;
+  border: none !important;
+  border-radius: 10px !important;
+  font-size: 14px !important;
+  font-weight: 600 !important;
+  text-transform: uppercase !important;
+  letter-spacing: 0.3px !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 8px !important;
+  white-space: nowrap !important;
+  box-shadow: none !important;
+  transform: none !important;
+  transition: none !important;
+  outline: none !important;
+  text-shadow: none !important;
+  filter: none !important;
+  opacity: 1 !important;
+}
+
+/* Icon, arrow aur andar ka text bhi white */
+html body .contacts-main .top-actions > button *,
+html body .contacts-main .top-actions .folder-btn *,
+html body .contacts-main .top-actions .action-trigger-btn *,
+html body .contacts-main .top-actions > button i,
+html body .contacts-main .top-actions .folder-btn i,
+html body .contacts-main .top-actions .action-trigger-btn i {
+  color: #ffffff !important;
+  -webkit-text-fill-color: #ffffff !important;
+  fill: #ffffff !important;
+  font-size: 14px !important;
+  transform: none !important;
+  transition: none !important;
+}
+
+/* BACK TO ALL LEADS - light green button, dark green text */
+html body .back-btn.back-btn.back-btn.back-btn {
+  background: #e8f5ee !important;
+  color: #0d5a38 !important;
+  -webkit-text-fill-color: #0d5a38 !important;
+  border: 1px solid #0d5a38 !important;
+  transform: none !important;
+  box-shadow: none !important;
+}
+html body .back-btn.back-btn.back-btn.back-btn:hover,
+html body .back-btn.back-btn.back-btn.back-btn:focus-visible {
+  background: #c9ebd7 !important;
+  color: #062b1b !important;
+  -webkit-text-fill-color: #062b1b !important;
+}
+html body .back-btn.back-btn.back-btn.back-btn * {
+  color: inherit !important;
+  -webkit-text-fill-color: inherit !important;
+}
+
+/* TODAYS LEADS / STATS CARDS - grey card par text saaf dikhe */
+html body .stats-grid .panel-card,
+html body .panel-card.grey-style {
+  background: #787878 !important;
+  color: #ffffff !important;
+}
+html body .stats-grid .panel-card .panel-icon-circle,
+html body .panel-card.grey-style .panel-icon-circle {
+  background: #ffffff !important;
+  color: #062b1b !important;
+}
+html body .stats-grid .panel-card .panel-icon-circle i,
+html body .panel-card.grey-style .panel-icon-circle i {
+  color: #062b1b !important;
+}
+html body .stats-grid .panel-card .panel-data p,
+html body .panel-card.grey-style .panel-data p {
+  color: #ffffff !important;
+  font-size: 15px !important;
+  font-weight: 600 !important;
+}
+html body .stats-grid .panel-card .panel-data h2,
+html body .panel-card.grey-style .panel-data h2 {
+  color: #ffffff !important;
+  font-size: 38px !important;
+  font-weight: 700 !important;
+}
+
+/* SEARCH / ADVANCED SEARCH buttons - dark green + white text (grey nahi) */
+html body .search-btns-row button,
+html body .search-buttons button,
+html body .search-actions button,
+html body button.btn-search-blue,
+html body button.btn-search,
+html body button.btn-advanced-search,
+html body button.advanced-search-btn {
+  background: #062b1b !important;
+  background-color: #062b1b !important;
+  color: #ffffff !important;
+  -webkit-text-fill-color: #ffffff !important;
+  border: 1px solid #062b1b !important;
+  border-radius: 12px !important;
+  padding: 12px 28px !important;
+  font-size: 15px !important;
+  font-weight: 600 !important;
+  cursor: pointer !important;
+  pointer-events: auto !important;
+  transition: background 0.2s ease, box-shadow 0.2s ease !important;
+}
+html body .search-btns-row button:hover,
+html body .search-buttons button:hover,
+html body .search-actions button:hover,
+html body button.btn-search-blue:hover,
+html body button.btn-search:hover,
+html body button.btn-advanced-search:hover,
+html body button.advanced-search-btn:hover {
+  background: #0d5a38 !important;
+  background-color: #0d5a38 !important;
+  color: #ffffff !important;
+  -webkit-text-fill-color: #ffffff !important;
+  box-shadow: 0 4px 12px rgba(13, 90, 56, 0.3) !important;
+}
+
+/* SEARCH / ADVANCE SEARCH buttons - hamesha clickable */
+html body .search-buttons button,
+html body .search-btns-row button,
+html body button.search-btn,
+html body button.advance-search-btn,
+html body button.btn-search-blue,
+html body button.btn-task-green {
+  cursor: pointer !important;
+  pointer-events: auto !important;
+  position: relative !important;
+  z-index: 5 !important;
+}
+html body .search-buttons button *,
+html body .search-btns-row button * {
+  pointer-events: none !important;
+}
+/* ==========================================================================
+   ALL TASKS: Search / Advance Search buttons (dark green, no icon)
+   ========================================================================== */
+.search-section .search-buttons {
+  display: flex !important;
+  flex-wrap: wrap !important;
+  align-items: center !important;
+  gap: 24px !important;
+  margin: 10px 0 !important;
+}
+
+.search-section .search-buttons a,
+.search-section .search-buttons a:visited,
+.search-section .search-buttons button {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  padding: 20px 36px !important;
+  font-size: 20px !important;
+  font-weight: 400 !important;
+  line-height: 1 !important;
+  color: #ffffff !important;
+  background: #05281a !important;
+  border: none !important;
+  border-radius: 14px !important;
+  text-decoration: none !important;
+  text-transform: none !important;
+  cursor: pointer;
+  box-sizing: border-box;
+  transition: background-color 0.2s ease, transform 0.1s ease;
+}
+
+.search-section .search-buttons a:hover,
+.search-section .search-buttons button:hover {
+  background: #0b4a2f !important;
+  color: #ffffff !important;
+  text-decoration: none !important;
+}
+
+.search-section .search-buttons a:active,
+.search-section .search-buttons button:active {
+  transform: scale(0.97);
+}
+
+/* icons chhupa do (magnifier, sliders) */
+.search-section .search-buttons a i,
+.search-section .search-buttons a svg,
+.search-section .search-buttons button i,
+.search-section .search-buttons button svg {
+  display: none !important;
+}
+/* ==========================================================================
+   Opportunities stat cards: icon ko box ke bilkul beech me rakho
+   ========================================================================== */
+.panel-card .panel-icon-circle {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  flex-shrink: 0 !important;
+  padding: 0 !important;
+  text-align: center !important;
+  line-height: 1 !important;
+}
+
+.panel-card .panel-icon-circle i,
+.panel-card .panel-icon-circle svg {
+  display: block !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  line-height: 1 !important;
+}
+/* ==========================================================================
+   "Next target followup..." / "Managed by..." text (Opportunities + Properties)
+   Dark green background par saaf dikhe
+   ========================================================================== */
+.status-sub-line .next-follow,
+.next-follow {
+  color: #d1fae5 !important;     /* halka green-white */
+  opacity: 1 !important;
+  font-weight: 500;
+}
+/* ===== All Documents: highlighted row text fix ===== */
+.doc-row:hover,
+.doc-row.active {
+  background-color: #e6f4ea;
+}
+
+.doc-row:hover .doc-title,
+.doc-row.active .doc-title {
+  color: #0f2a1d !important;
+}
+
+.doc-row:hover .doc-meta,
+.doc-row.active .doc-meta {
+  color: #4b5b52 !important;
+}
+
+.doc-row:hover .doc-icon,
+.doc-row.active .doc-icon {
+  color: #0f2a1d !important;
+}
+
+.doc-row .edit-btn   { color: #1e88e5 !important; }
+.doc-row .delete-btn { color: #e53935 !important; }

@@ -1,4 +1,4 @@
-import { Component, OnInit, inject, ChangeDetectorRef } from '@angular/core';
+﻿import { Component, OnInit, inject, ChangeDetectorRef } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { AuthService } from '../../../auth/auth.service';
@@ -152,4 +152,55 @@ export class AttendanceMonthly implements OnInit {
 
     this.cdr.detectChanges();
   }
-}
+
+  openReport(mode: 'pdf' | 'excel') {
+    const table = document.querySelector('table');
+    if (!table) { alert('Report table nahi mili'); return; }
+
+    const w = window.open('', '_blank');
+    if (!w) { alert('Popup block hua hai, browser mein popups allow karo'); return; }
+
+    const csvRows: string[] = [];
+    table.querySelectorAll('tr').forEach(tr => {
+      const cells = Array.from(tr.querySelectorAll('th,td')).map(c => {
+        const v = (c.textContent || '').replace(/\s+/g, ' ').trim().replace(/"/g, '""');
+        return '"' + v + '"';
+      });
+      csvRows.push(cells.join(','));
+    });
+    const csv = csvRows.join('\n');
+
+    const title = 'User Monthly Attendance Report';
+    w.document.write(`<!DOCTYPE html><html><head><meta charset="utf-8"><title>${title}</title>
+<style>
+  body{font-family:Arial,sans-serif;margin:20px;color:#111}
+  h2{margin:0 0 12px}
+  .bar{margin-bottom:14px}
+  .bar button{padding:8px 16px;margin-right:8px;border:0;border-radius:6px;color:#fff;cursor:pointer;font-size:14px}
+  .pdf{background:#dc3545}.xls{background:#198754}
+  table{border-collapse:collapse;width:100%;font-size:12px}
+  th,td{border:1px solid #ccc;padding:6px;text-align:center}
+  th:first-child,td:first-child{text-align:left}
+  @media print{.bar{display:none}}
+</style></head><body>
+<h2>${title}</h2>
+<div class="bar">
+  <button class="pdf" onclick="window.print()">Print / Save as PDF</button>
+  <button class="xls" onclick="downloadCsv()">Download Excel (CSV)</button>
+</div>
+${table.outerHTML}
+<script>
+  var csvData = ${JSON.stringify(csv)};
+  function downloadCsv(){
+    var b = new Blob(["\\ufeff" + csvData], {type:"text/csv;charset=utf-8;"});
+    var a = document.createElement("a");
+    a.href = URL.createObjectURL(b);
+    a.download = "attendance-report.csv";
+    a.click();
+  }
+  ${mode === 'pdf' ? 'window.onload = function(){ window.print(); };' : ''}
+<\/script>
+</body></html>`);
+    w.document.close();
+  }}
+

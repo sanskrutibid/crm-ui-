@@ -1,4 +1,4 @@
-/* ================= PAGE CONTAINER ================= */
+﻿/* ================= PAGE CONTAINER ================= */
 .source-page {
   display: flex;
   height: calc(100vh - 72px);
@@ -997,3 +997,14 @@ textarea.form-control {
     flex-direction: column;
   }
 }
+
+/* SOURCE-FULL-START */
+:host { display: block !important; width: 100% !important; max-width: none !important; }
+.source-page { max-width: none !important; width: 100% !important; margin-left: 0 !important; margin-right: 0 !important; box-sizing: border-box !important; }
+.source-content { max-width: none !important; width: 100% !important; margin-left: 0 !important; margin-right: 0 !important; box-sizing: border-box !important; }
+.form-container { max-width: none !important; width: 100% !important; margin-left: 0 !important; margin-right: 0 !important; box-sizing: border-box !important; }
+.form-card { max-width: none !important; width: 100% !important; margin-left: 0 !important; margin-right: 0 !important; box-sizing: border-box !important; }
+.form-section-title { max-width: none !important; width: 100% !important; margin-left: 0 !important; margin-right: 0 !important; box-sizing: border-box !important; }
+.title-left { max-width: none !important; width: 100% !important; margin-left: 0 !important; margin-right: 0 !important; box-sizing: border-box !important; }
+/* SOURCE-FULL-END */
+

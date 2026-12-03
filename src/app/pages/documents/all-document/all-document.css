@@ -522,3 +522,15 @@
     min-width: 0;
   }
 }
+/* ===== hover / selected row: dark text (Certificate Of Title jaisa) ===== */
+:host ::ng-deep :is(div, li, tr, article, a, mat-list-item):is(:hover, .selected, .active, .clicked, .highlight) :is(h1, h2, h3, h4, h5, h6, p, span, strong, b, td, svg, mat-icon, i):not(button *):not([class*="edit"]):not([class*="delete"]):not([class*="trash"]):not([class*="badge"]):not([class*="status"]):not([class*="visib"]) {
+  color: #0b1f14 !important;
+  fill: #0b1f14;
+  text-shadow: none !important;
+  transition: none !important;
+}
+
+/* "Legal • 5.2 MB" thoda halka */
+:host ::ng-deep :is(div, li, tr, article, a):is(:hover, .selected, .active, .clicked, .highlight) :is(small, [class*="meta"], [class*="sub"]):not([class*="badge"]) {
+  color: #4b5b52 !important;
+}

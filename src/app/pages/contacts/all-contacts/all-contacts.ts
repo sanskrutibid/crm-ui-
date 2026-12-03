@@ -71,6 +71,14 @@ export class AllContacts implements OnInit {
     this.isActionDropdownOpen = false;
   }
 
+  // Search button: naye tab me search ke saath same page kholo
+  onSearchNewTab() {
+    const tree = this.router.createUrlTree([], {
+      relativeTo: this.route,
+      queryParams: { search: this.searchQuery.trim() || null }
+    });
+    window.open(this.router.serializeUrl(tree), '_blank');
+  }
   ngOnInit() {
     this.route.queryParams.subscribe(params => {
       this.routeQueryParams = { ...params };

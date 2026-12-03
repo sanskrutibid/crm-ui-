@@ -396,3 +396,21 @@
   from { opacity: 0; transform: translateY(4px); }
   to { opacity: 1; transform: translateY(0); }
 }
+
+/* ===== Empty state "Send SMS" button: dark green + white text ===== */
+.empty-action-btn,
+:host ::ng-deep .empty-action-btn {
+  background-color: #0f2a1d !important;
+  background-image: none !important;
+  border: 1px solid #0f2a1d !important;
+  color: #ffffff !important;
+}
+
+.empty-action-btn:hover,
+.empty-action-btn:focus,
+:host ::ng-deep .empty-action-btn:hover,
+:host ::ng-deep .empty-action-btn:focus {
+  background-color: #1a4230 !important;
+  border-color: #1a4230 !important;
+  color: #ffffff !important;
+}

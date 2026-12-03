@@ -19,7 +19,7 @@ import { RouterModule } from '@angular/router';
 @Component({
   selector: 'app-dashboard',
   standalone: true,
-  imports: [NgApexchartsModule,RouterModule, CommonModule, FormsModule, FullCalendarModule],
+  imports: [NgApexchartsModule, RouterModule, CommonModule, FormsModule, FullCalendarModule],
   templateUrl: './dashboard.html',
   styleUrls: ['./dashboard.css']
 })
@@ -189,8 +189,6 @@ export class Dashboard implements OnInit {
 
   currentUser$ = this.authService.currentUser$;
 
-
-
   ngOnInit(): void {
     this.isBrowser = isPlatformBrowser(this.platformId);
     if (this.isBrowser) {
@@ -335,144 +333,144 @@ export class Dashboard implements OnInit {
   }
 
   pipelineFilter = 'month';
-revenueFilter = 'month';
-leadFilter = 'month';
+  revenueFilter = 'month';
+  leadFilter = 'month';
 
-changePipelineFilter() {
+  changePipelineFilter() {
 
-  if (this.pipelineFilter === 'day') {
+    if (this.pipelineFilter === 'day') {
 
-    this.pipelineChart.series = [{
-      data: [15,12,8,5,2]
-    }];
+      this.pipelineChart.series = [{
+        data: [15, 12, 8, 5, 2]
+      }];
 
-    this.pipelineChart.xaxis.categories = [
-      '9 AM',
-      '11 AM',
-      '1 PM',
-      '3 PM',
-      '5 PM'
-    ];
+      this.pipelineChart.xaxis.categories = [
+        '9 AM',
+        '11 AM',
+        '1 PM',
+        '3 PM',
+        '5 PM'
+      ];
 
-  }
+    }
 
-  if (this.pipelineFilter === 'month') {
+    if (this.pipelineFilter === 'month') {
 
-    this.pipelineChart.series = [{
-      data: [120,90,65,40,25]
-    }];
+      this.pipelineChart.series = [{
+        data: [120, 90, 65, 40, 25]
+      }];
 
-    this.pipelineChart.xaxis.categories = [
-      'Lead',
-      'Qualified',
-      'Visit',
-      'Negotiation',
-      'Won'
-    ];
+      this.pipelineChart.xaxis.categories = [
+        'Lead',
+        'Qualified',
+        'Visit',
+        'Negotiation',
+        'Won'
+      ];
 
-  }
+    }
 
-  if (this.pipelineFilter === 'year') {
+    if (this.pipelineFilter === 'year') {
 
-    this.pipelineChart.series = [{
-      data: [1200,850,620,420,250]
-    }];
+      this.pipelineChart.series = [{
+        data: [1200, 850, 620, 420, 250]
+      }];
 
-    this.pipelineChart.xaxis.categories = [
-      '2022',
-      '2023',
-      '2024',
-      '2025',
-      '2026'
-    ];
+      this.pipelineChart.xaxis.categories = [
+        '2022',
+        '2023',
+        '2024',
+        '2025',
+        '2026'
+      ];
 
-  }
+    }
 
-  this.pipelineChart = { ...this.pipelineChart };
-
-}
-
-changeRevenueFilter() {
-
-  if (this.revenueFilter === 'day') {
-
-    this.revenueChart.series = [{
-      name: 'Revenue',
-      data: [2,4,5,3,6,8]
-    }];
-
-    this.revenueChart.xaxis.categories = [
-      'Mon',
-      'Tue',
-      'Wed',
-      'Thu',
-      'Fri',
-      'Sat'
-    ];
+    this.pipelineChart = { ...this.pipelineChart };
 
   }
 
-  if (this.revenueFilter === 'month') {
+  changeRevenueFilter() {
 
-    this.revenueChart.series = [{
-      name: 'Revenue',
-      data: [12,18,15,28,34,42]
-    }];
+    if (this.revenueFilter === 'day') {
 
-    this.revenueChart.xaxis.categories = [
-      'Jan',
-      'Feb',
-      'Mar',
-      'Apr',
-      'May',
-      'Jun'
-    ];
+      this.revenueChart.series = [{
+        name: 'Revenue',
+        data: [2, 4, 5, 3, 6, 8]
+      }];
+
+      this.revenueChart.xaxis.categories = [
+        'Mon',
+        'Tue',
+        'Wed',
+        'Thu',
+        'Fri',
+        'Sat'
+      ];
+
+    }
+
+    if (this.revenueFilter === 'month') {
+
+      this.revenueChart.series = [{
+        name: 'Revenue',
+        data: [12, 18, 15, 28, 34, 42]
+      }];
+
+      this.revenueChart.xaxis.categories = [
+        'Jan',
+        'Feb',
+        'Mar',
+        'Apr',
+        'May',
+        'Jun'
+      ];
+
+    }
+
+    if (this.revenueFilter === 'year') {
+
+      this.revenueChart.series = [{
+        name: 'Revenue',
+        data: [120, 180, 240, 310, 420]
+      }];
+
+      this.revenueChart.xaxis.categories = [
+        '2022',
+        '2023',
+        '2024',
+        '2025',
+        '2026'
+      ];
+
+    }
+
+    this.revenueChart = { ...this.revenueChart };
 
   }
 
-  if (this.revenueFilter === 'year') {
+  changeLeadFilter() {
 
-    this.revenueChart.series = [{
-      name: 'Revenue',
-      data: [120,180,240,310,420]
-    }];
+    if (this.leadFilter === 'day') {
 
-    this.revenueChart.xaxis.categories = [
-      '2022',
-      '2023',
-      '2024',
-      '2025',
-      '2026'
-    ];
+      this.leadChart.series = [12, 18, 25, 20, 25];
 
-  }
+    }
 
-  this.revenueChart = { ...this.revenueChart };
+    if (this.leadFilter === 'month') {
 
-}
-changeLeadFilter() {
+      this.leadChart.series = [35, 25, 20, 12, 8];
 
-  if (this.leadFilter === 'day') {
+    }
 
-    this.leadChart.series = [12,18,25,20,25];
+    if (this.leadFilter === 'year') {
+
+      this.leadChart.series = [250, 180, 120, 90, 60];
+
+    }
+
+    this.leadChart = { ...this.leadChart };
 
   }
-
-  if (this.leadFilter === 'month') {
-
-    this.leadChart.series = [35,25,20,12,8];
-
-  }
-
-  if (this.leadFilter === 'year') {
-
-    this.leadChart.series = [250,180,120,90,60];
-
-  }
-
-  this.leadChart = { ...this.leadChart };
-
-}
-
 
 }

@@ -15,6 +15,8 @@ import { CommonModule } from '@angular/common';
 export class AdvancedSearch implements OnInit {
 
   searchType = '';
+  taskSearch = { search: '', status: '', assignee: '', from: '', to: '' };
+  taskError = '';
   private authService = inject(AuthService);
   private route = inject(ActivatedRoute);
   private router = inject(Router);
@@ -93,6 +95,13 @@ export class AdvancedSearch implements OnInit {
   ngOnInit() {
     this.route.queryParams.subscribe(params => {
       this.searchType = params['type'];
+      if (this.searchType === 'tasks') {
+        this.taskSearch.search = params['search'] || '';
+        this.taskSearch.status = params['status'] || '';
+        this.taskSearch.assignee = params['assignee'] || '';
+        this.taskSearch.from = params['from'] || '';
+        this.taskSearch.to = params['to'] || '';
+      }
     });
     this.loadAgents();
   }
@@ -112,6 +121,10 @@ export class AdvancedSearch implements OnInit {
   hideAdvancedSearch() {
    
     this.closeSearch.emit();
+    if (this.searchType === 'tasks') {
+      this.router.navigate(['/all-tasks']);
+      return;
+    }
 
     if (this.searchType === 'contacts') {
       console.log('Redirecting to All Contacts...');
@@ -134,6 +147,30 @@ export class AdvancedSearch implements OnInit {
       assignedDateFrom: '', assignedDateTo: '', updateDateFrom: '', updateDateTo: ''
     };
     console.log('🔄 Leads form cleared');
+  }
+
+  clearTaskSearch() {
+    this.taskSearch = { search: '', status: '', assignee: '', from: '', to: '' };
+    this.taskError = '';
+  }
+
+  onTaskSearch() {
+    this.taskError = '';
+    const t = this.taskSearch;
+    if (t.from && t.to && t.from > t.to) {
+      this.taskError = 'From Date cannot be later than To Date.';
+      return;
+    }
+    this.router.navigate(['/all-tasks'], {
+      queryParams: {
+        search: t.search.trim() || null,
+        status: t.status || null,
+        assignee: t.assignee.trim() || null,
+        from: t.from || null,
+        to: t.to || null,
+        adv: '1'
+      }
+    });
   }
 
   onAdvancedSearch(type: string) {

@@ -579,8 +579,9 @@
   transition: all 0.2s ease;
 }
 
+/* FIX: hover par text white (pehle blue tha) */
 .folder-btn:hover {
-  color: #0284c7;
+  color: #ffffff;
 }
 
 /* जब यह बटन एक्टिव स्टेट में हो */
@@ -685,8 +686,9 @@
   transition: all 0.2s ease;
 }
 
+/* FIX: hover par text white (pehle blue tha) */
 .action-dropdown-wrapper:hover .action-trigger-btn {
-  color: #0284c7;
+  color: #ffffff;
 }
 
 .action-arrow {
@@ -875,8 +877,9 @@
   color: #475569 !important;
   font-weight: 500;
 }
+/* FIX: hover par text white (pehle blue tha) */
 .profile-mode-actions button:hover {
-  color: #0284c7 !important;
+  color: #ffffff !important;
 }
 
 /* Master Workspace Container for Details */
@@ -1443,4 +1446,55 @@ margin-bottom:10px;
 
 }
 
+}
+
+/* ==========================================================================
+   TOP ACTION BAR - HOVER: dark green background + WHITE text (sab buttons)
+   HOME, ADD LEAD, GROUP TRANSFER, FOLDERS, ACTIONS, BACK, PROFILE ...
+   ========================================================================== */
+.top-actions button:hover,
+.top-actions .folder-btn:hover,
+.top-actions .action-trigger-btn:hover,
+.top-actions .folder-dropdown-wrapper:hover .folder-btn,
+.top-actions .action-dropdown-wrapper:hover .action-trigger-btn,
+.top-actions.profile-mode-actions button:hover {
+  background: #062b1b !important;
+  color: #ffffff !important;
+}
+
+/* Icon aur arrow bhi text ke saath white ho jayein */
+.top-actions button:hover i,
+.top-actions .folder-dropdown-wrapper:hover .folder-btn i,
+.top-actions .action-dropdown-wrapper:hover .action-trigger-btn i {
+  color: #ffffff !important;
+}
+
+/* ==========================================================================
+   FINAL OVERRIDE - ACTIONS / FOLDERS hover: dark green + WHITE text
+   (sabse strong selectors, neeche koi aur rule inhe override nahi karega)
+   ========================================================================== */
+html body .contacts-main .top-actions .action-dropdown-wrapper:hover > .action-trigger-btn,
+html body .contacts-main .top-actions .action-dropdown-wrapper:focus-within > .action-trigger-btn,
+html body .contacts-main .top-actions .action-dropdown-wrapper .action-trigger-btn:hover,
+html body .contacts-main .top-actions .folder-dropdown-wrapper:hover > .folder-btn,
+html body .contacts-main .top-actions .folder-dropdown-wrapper:focus-within > .folder-btn,
+html body .contacts-main .top-actions .folder-dropdown-wrapper .folder-btn:hover {
+  background: #062b1b !important;
+  background-color: #062b1b !important;
+  color: #ffffff !important;
+}
+
+html body .contacts-main .top-actions .action-dropdown-wrapper:hover > .action-trigger-btn *,
+html body .contacts-main .top-actions .action-dropdown-wrapper:focus-within > .action-trigger-btn *,
+html body .contacts-main .top-actions .folder-dropdown-wrapper:hover > .folder-btn *,
+html body .contacts-main .top-actions .folder-dropdown-wrapper:focus-within > .folder-btn * {
+  color: #ffffff !important;
+}
+
+/* Dono buttons ka size baaki buttons jaisa rahe */
+html body .contacts-main .top-actions .action-trigger-btn,
+html body .contacts-main .top-actions .folder-btn {
+  height: 44px;
+  padding: 0 18px;
+  border-radius: 12px;
 }

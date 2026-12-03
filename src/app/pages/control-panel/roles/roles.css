@@ -1,4 +1,4 @@
-.roles-page{
+﻿.roles-page{
     display:flex;
     height:100vh;
     background:#fafafa;
@@ -624,3 +624,45 @@
     flex: 1;
     overflow-y: auto;
 }
+
+
+/* ROLES-SEARCH-START */
+button.roles-search-green,
+.roles-search-green {
+  background: #0f2a1d !important;
+  background-image: none !important;
+  color: #ffffff !important;
+  border: 1px solid #0f2a1d !important;
+}
+button.roles-search-green:hover,
+button.roles-search-green:focus,
+.roles-search-green:hover {
+  background: #1a4230 !important;
+  color: #ffffff !important;
+}
+/* ROLES-SEARCH-END */
+
+
+/* ROLES-TABSFIX-START */
+.roles-tab-green {
+  background: #0f2a1d !important;
+  background-image: none !important;
+  color: #ffffff !important;
+  border: 1px solid #0f2a1d !important;
+  border-radius: 12px !important;
+  padding: 10px 18px !important;
+  font-weight: 700 !important;
+  transition: none !important;
+}
+.roles-tab-green *, .roles-tab-green i, .roles-tab-green svg {
+  color: #ffffff !important;
+  fill: #ffffff !important;
+}
+.roles-tab-green:hover,
+.roles-tab-green:focus,
+.roles-tab-green:active {
+  background: #1a4230 !important;
+  border-color: #1a4230 !important;
+  color: #ffffff !important;
+}
+/* ROLES-TABSFIX-END */

@@ -84,7 +84,11 @@ export class AdvancedSearch implements OnInit {
     assignedDateFrom: '', assignedDateTo: '', updateDateFrom: '', updateDateTo: ''
   };
 
- @Output() searchPerformed = new EventEmitter<any>();
+  // ---------- TASKS ----------
+  taskSearch = { search: '', status: '', assignee: '', from: '', to: '' };
+  taskError = '';
+
+  @Output() searchPerformed = new EventEmitter<any>();
   @Output() closeSearch = new EventEmitter<void>();
 
   
@@ -93,6 +97,15 @@ export class AdvancedSearch implements OnInit {
   ngOnInit() {
     this.route.queryParams.subscribe(params => {
       this.searchType = params['type'];
+
+      // All Tasks se aaye hue filters pehle se bhar do
+      if (this.searchType === 'tasks') {
+        this.taskSearch.search = params['search'] || '';
+        this.taskSearch.status = params['status'] || '';
+        this.taskSearch.assignee = params['assignee'] || '';
+        this.taskSearch.from = params['from'] || '';
+        this.taskSearch.to = params['to'] || '';
+      }
     });
     this.loadAgents();
   }
@@ -119,6 +132,8 @@ export class AdvancedSearch implements OnInit {
     } else if (this.searchType === 'leads') {
       console.log('Redirecting to All Leads...');
       this.router.navigate(['/all-leads']);
+    } else if (this.searchType === 'tasks') {
+      this.router.navigate(['/all-tasks']);
     } else {
       
       this.router.navigate(['/']); 
@@ -134,6 +149,32 @@ export class AdvancedSearch implements OnInit {
       assignedDateFrom: '', assignedDateTo: '', updateDateFrom: '', updateDateTo: ''
     };
     console.log('🔄 Leads form cleared');
+  }
+
+  clearTaskSearch() {
+    this.taskSearch = { search: '', status: '', assignee: '', from: '', to: '' };
+    this.taskError = '';
+  }
+
+  onTaskSearch() {
+    this.taskError = '';
+    const t = this.taskSearch;
+
+    if (t.from && t.to && t.from > t.to) {
+      this.taskError = 'From Date cannot be later than To Date.';
+      return;
+    }
+
+    this.router.navigate(['/all-tasks'], {
+      queryParams: {
+        search: t.search.trim() || null,
+        status: t.status || null,
+        assignee: t.assignee.trim() || null,
+        from: t.from || null,
+        to: t.to || null,
+        adv: '1'
+      }
+    });
   }
 
   onAdvancedSearch(type: string) {

@@ -141,15 +141,15 @@
   border: 1px solid #ddd !important;
 }
 .fc-daygrid-day-number {
-  color: #0b94d8;
-  font-size: 14px;
+  color: #6c757d;
+  font-size: 18px;
   text-decoration: none !important;
   padding: 4px 8px !important;
 }
 
 /* Blue Event Strip element design layout matching image */
 .fc-event-blue {
-  background-color: #0b94d8 !important;
+  background-color: #6c757d !important;
   border: none !important;
   color: white !important;
   border-radius: 3px !important;

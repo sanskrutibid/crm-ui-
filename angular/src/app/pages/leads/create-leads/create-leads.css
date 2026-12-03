@@ -568,29 +568,53 @@ select.form-control{
   margin-bottom:20px;
 }
 
-.back-btn{
-  display:flex;
-  align-items:center;
-  gap:10px;
+/* ==========================================================================
+   BACK TO ALL LEADS BUTTON
+   Normal : halka green background + dark green text
+   Hover  : dark green background + WHITE text (text saaf dikhega)
+   ========================================================================== */
+.back-btn {
+  display: flex;
+  align-items: center;
+  gap: 10px;
 
-  padding:12px 20px;
-  border:none;
-  border-radius:12px;
+  padding: 12px 20px;
+  border-radius: 12px;
 
-  color:#000;
+  background: #e8f5ee !important;        /* halka green */
+  color: #0d5a38 !important;             /* dark green text */
+  border: 1px solid #0d5a38 !important;
 
-  font-size:14px;
-  font-weight:600;
-  cursor:pointer;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
 
-  transition:.3s ease;
+  transition: .3s ease;
 }
 
-.back-btn:hover{
-  background:#0b3d27;
-  transform:translateY(-2px);
+.back-btn i {
+  font-size: 14px;
+  color: inherit !important;
 }
 
-.back-btn i{
-  font-size:14px;
+/* Hover: dark green bg + white text.
+   Selector bahut strong hai taaki styles.css ka koi rule isse override na kare */
+html body .top-actions .back-btn.back-btn.back-btn:hover,
+html body .back-btn.back-btn.back-btn:hover,
+html body .back-btn.back-btn.back-btn:focus-visible {
+  background: #062b1b !important;
+  background-color: #062b1b !important;
+  color: #ffffff !important;
+  -webkit-text-fill-color: #ffffff !important;
+  border-color: #062b1b !important;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 10px rgba(13, 90, 56, 0.18);
+}
+
+/* Button ke andar ka icon / span / text sab white */
+html body .top-actions .back-btn.back-btn.back-btn:hover *,
+html body .back-btn.back-btn.back-btn:hover *,
+html body .back-btn.back-btn.back-btn:focus-visible * {
+  color: #ffffff !important;
+  -webkit-text-fill-color: #ffffff !important;
 }

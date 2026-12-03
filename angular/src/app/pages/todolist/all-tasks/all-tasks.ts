@@ -1,4 +1,3 @@
-
 import {
   Component,
   OnInit,
@@ -6,9 +5,9 @@ import {
   ElementRef
 } from '@angular/core';
 
-import { CommonModule } from '@angular/common';
+import { CommonModule, Location } from '@angular/common';
 import { FormsModule } from '@angular/forms';
-import { RouterModule } from '@angular/router';
+import { ActivatedRoute, Router, RouterModule } from '@angular/router';
 import { TasksService } from '../tasks.service';
 
 @Component({
@@ -46,10 +45,23 @@ export class AllTasks implements OnInit {
 
   constructor(
     private eRef: ElementRef,
-    private tasksService: TasksService
+    private tasksService: TasksService,
+    private route: ActivatedRoute,
+    private router: Router,
+    private location: Location
   ) {}
 
   ngOnInit(): void {
+    // New tab me aaye hue filters URL se padho
+    const p = this.route.snapshot.queryParamMap;
+
+    this.searchQuery = p.get('search') || '';
+    this.advStatus = p.get('status') || '';
+    this.advAssignee = p.get('assignee') || '';
+    this.advFromDate = p.get('from') || '';
+    this.advToDate = p.get('to') || '';
+    this.showAdvanceSearch = p.get('adv') === '1';
+
     this.loadTasks();
     this.loadTaskCounts();
   }
@@ -133,15 +145,56 @@ export class AllTasks implements OnInit {
     });
   }
 
+  // Enter key dabane par isi tab me search
   onSearch(): void {
     this.loadTasks();
   }
 
+  // Advance panel ko isi tab me kholna / band karna
   onAdvanceSearch(): void {
     this.showAdvanceSearch = !this.showAdvanceSearch;
   }
 
-  // Apply Advance Search
+  // ---------- NEW TAB LINKS ----------
+  // Buttons asli <a target="_blank"> links hain, isliye hamesha clickable
+  // aur browser popup block nahi karta.
+  private buildUrl(params: { [key: string]: string }): string {
+    const queryParams: { [key: string]: string } = {};
+
+    Object.keys(params).forEach(key => {
+      if (params[key]) {
+        queryParams[key] = params[key];
+      }
+    });
+
+    const tree = this.router.parseUrl(this.router.url.split('?')[0]);
+    tree.queryParams = queryParams;
+
+    return this.location.prepareExternalUrl(
+      this.router.serializeUrl(tree)
+    );
+  }
+
+  // Search button ka link
+  get searchUrl(): string {
+    return this.buildUrl({
+      search: this.searchQuery.trim()
+    });
+  }
+
+  // Advance Search button ka link
+  get advanceUrl(): string {
+    return this.buildUrl({
+      search: this.searchQuery.trim(),
+      status: this.advStatus,
+      assignee: this.advAssignee.trim(),
+      from: this.advFromDate,
+      to: this.advToDate,
+      adv: '1'
+    });
+  }
+
+  // Apply Advance Search (isi tab me)
   applyAdvanceSearch(): void {
     if (
       this.advFromDate &&
