@@ -329,3 +329,28 @@
     }
 
 }
+/* ===== REQUEST-ACTIONS-FIX ===== */
+button:has(.fa-check), button:has(.fa-times), button:has(.fa-xmark), button:has(.fa-eye),
+button:has(.bi-check-lg), button:has(.bi-x-lg), button:has(.bi-eye) {
+  cursor: pointer !important;
+  pointer-events: auto !important;
+  opacity: 1 !important;
+  position: relative;
+  z-index: 2;
+  transition: transform 0.15s ease, filter 0.15s ease, box-shadow 0.15s ease;
+}
+button:has(.fa-check):hover, button:has(.fa-times):hover, button:has(.fa-xmark):hover, button:has(.fa-eye):hover,
+button:has(.bi-check-lg):hover, button:has(.bi-x-lg):hover, button:has(.bi-eye):hover {
+  transform: translateY(-1px);
+  filter: brightness(1.1);
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.25);
+}
+button:has(.fa-check):active, button:has(.fa-times):active, button:has(.fa-xmark):active, button:has(.fa-eye):active,
+button:has(.bi-check-lg):active, button:has(.bi-x-lg):active, button:has(.bi-eye):active {
+  transform: scale(0.95);
+}
+button:has(.fa-check):disabled, button:has(.fa-times):disabled, button:has(.fa-eye):disabled {
+  cursor: not-allowed !important;
+  opacity: 0.5 !important;
+}
+/* ===== END REQUEST-ACTIONS-FIX ===== */

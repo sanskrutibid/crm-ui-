@@ -1,0 +1,304 @@
+﻿===== all-opp =====
+-- HTML (all-opp.html)
+303: <input type="text" placeholder="Search your opportunities..." [(ngModel)]="searchQuery"
+304: (keyup.enter)="onSearch()" />
+308: <button class="btn-search-blue" (click)="onSearch()">SEARCH</button>
+309: <button class="btn-search-blue">ADVANCE SEARCH</button>
+-- TS (all-opp.ts)
+3: import { RouterModule, ActivatedRoute } from '@angular/router';
+49: searchQuery: string = '';
+73: private route = inject(ActivatedRoute);
+75: ngOnInit() {
+77: this.route.queryParams.subscribe(params => {
+78: this.searchQuery = params['search'] || '';
+84: this.propertiesService.getProperties({ limit: 500 }).subscribe({
+93: this.projectsService.getProjects({ limit: 500 }).subscribe({
+144: onSearch() {
+158: this.opportunitiesService.getOpportunities(query).subscribe({
+186: this.opportunitiesService.getOpportunityById(this.selectedLeadId!).subscribe({
+488: const starred = JSON.parse(localStorage.getItem('starred_opportunities') || '[]');
+495: let starred = JSON.parse(localStorage.getItem('starred_opportunities') || '[]');
+
+===== group-transfer-opp =====
+-- HTML (group-transfer-opp.html)
+-- TS (group-transfer-opp.ts)
+36: ngOnInit() {
+42: this.branchesService.getBranchNames().subscribe({
+51: this.authService.getAgents().subscribe({
+
+===== matching-properties =====
+NO HTML FILE (inline template?)
+
+-- TS (matching-properties.ts)
+91: .getMatchingProperties(this.opportunityId, { minScore: this.minScore })
+
+===== my-opportunities =====
+-- HTML (my-opportunities.html)
+301: <input type="text" placeholder="Search your opportunities..." [(ngModel)]="searchQuery"
+302: (keyup.enter)="onSearch()" />
+306: <button class="btn-search-blue" (click)="onSearch()">SEARCH</button>
+307: <button class="btn-search-blue">ADVANCE SEARCH</button>
+-- TS (my-opportunities.ts)
+57: searchQuery: string = '';
+71: ngOnInit() {
+113: onSearch() {
+124: this.opportunitiesService.getMyOpportunities(query).subscribe({
+151: this.opportunitiesService.getOpportunityById(id).subscribe({
+647: const starred = JSON.parse(localStorage.getItem('starred_opportunities') || '[]');
+654: let starred = JSON.parse(localStorage.getItem('starred_opportunities') || '[]');
+667: this.propertiesService.getProperties({ limit: 500 }).subscribe({
+676: this.projectsService.getProjects({ limit: 500 }).subscribe({
+
+===== open-opp =====
+-- HTML (open-opp.html)
+302: <input type="text" placeholder="Search your opportunities..." [(ngModel)]="searchQuery"
+303: (keyup.enter)="onSearch()" />
+307: <button class="btn-search-blue" (click)="onSearch()">SEARCH</button>
+308: <button class="btn-search-blue">ADVANCE SEARCH</button>
+-- TS (open-opp.ts)
+47: searchQuery: string = '';
+71: ngOnInit() {
+77: this.propertiesService.getProperties({ limit: 500 }).subscribe({
+86: this.projectsService.getProjects({ limit: 500 }).subscribe({
+136: onSearch() {
+147: this.opportunitiesService.getOpenOpportunities(query).subscribe({
+491: const starred = JSON.parse(localStorage.getItem('starred_opportunities') || '[]');
+498: let starred = JSON.parse(localStorage.getItem('starred_opportunities') || '[]');
+
+===== opp-backlog =====
+-- HTML (opp-backlog.html)
+302: <input type="text" placeholder="Search your opportunities..." [(ngModel)]="searchQuery"
+303: (keyup.enter)="onSearch()" />
+307: <button class="btn-search-blue" (click)="onSearch()">SEARCH</button>
+308: <button class="btn-search-blue">ADVANCE SEARCH</button>
+-- TS (opp-backlog.ts)
+47: searchQuery: string = '';
+71: ngOnInit() {
+77: this.propertiesService.getProperties({ limit: 500 }).subscribe({
+86: this.projectsService.getProjects({ limit: 500 }).subscribe({
+136: onSearch() {
+142: const year = d.getFullYear();
+143: const month = String(d.getMonth() + 1).padStart(2, '0');
+144: const day = String(d.getDate()).padStart(2, '0');
+155: this.opportunitiesService.getTodayFollowup(query).subscribe({
+159: const todayStr = this.getTodayDateString();
+495: const starred = JSON.parse(localStorage.getItem('starred_opportunities') || '[]');
+502: let starred = JSON.parse(localStorage.getItem('starred_opportunities') || '[]');
+
+===== opp-calendar =====
+-- HTML (opp-calendar.html)
+-- TS (opp-calendar.ts)
+40: ngOnInit(): void {
+47: this.opportunitiesService.getOpportunities({ viewType: 'calendar', limit: 500 }).subscribe({
+111: if (!isNaN(parsed.getTime())) {
+121: const calendarApi = this.calendarComponent.getApi();
+129: const calendarApi = this.calendarComponent.getApi();
+137: const calendarApi = this.calendarComponent.getApi();
+146: const calendarApi = this.calendarComponent.getApi();
+154: const calendarApi = this.calendarComponent.getApi();
+
+===== today-followups-opp =====
+-- HTML (today-followups.html)
+305: <input type="text" placeholder="Search your opportunities..." [(ngModel)]="searchQuery"
+306: (keyup.enter)="onSearch()" />
+310: <button class="btn-search-blue" (click)="onSearch()">SEARCH</button>
+311: <button class="btn-search-blue">ADVANCE SEARCH</button>
+-- TS (today-followups.ts)
+47: searchQuery: string = '';
+71: ngOnInit() {
+77: this.propertiesService.getProperties({ limit: 500 }).subscribe({
+86: this.projectsService.getProjects({ limit: 500 }).subscribe({
+136: onSearch() {
+142: const year = d.getFullYear();
+143: const month = String(d.getMonth() + 1).padStart(2, '0');
+144: const day = String(d.getDate()).padStart(2, '0');
+155: this.opportunitiesService.getTodayFollowup(query).subscribe({
+159: const todayStr = this.getTodayDateString();
+484: const starred = JSON.parse(localStorage.getItem('starred_opportunities') || '[]');
+491: let starred = JSON.parse(localStorage.getItem('starred_opportunities') || '[]');
+
+===== all-property =====
+-- HTML (all-property.html)
+282: <input type="text" placeholder="Search your properties..." [(ngModel)]="searchQuery"
+283: (keyup.enter)="onSearch()" />
+287: <button class="btn-search-blue" (click)="onSearch()">SEARCH</button>
+288: <button class="btn-search-blue">ADVANCE SEARCH</button>
+-- TS (all-property.ts)
+3: import { ActivatedRoute, Router, RouterModule } from '@angular/router';
+48: searchQuery: string = '';
+73: private route = inject(ActivatedRoute);
+76: ngOnInit() {
+78: this.route.queryParams.subscribe(params => {
+79: this.searchQuery = params['search'] || '';
+88: this.opportunitiesService.getOpportunities({ limit: 500 }).subscribe({
+126: this.propertiesService.getProperties(query).subscribe({
+172: onSearch() {
+183: this.propertiesService.getPropertyById(id).subscribe({
+376: const url = this.getMediaUrl(item);
+378: const key = this.getDedupeKey(url);
+568: urlStr = this.getMediaUrl(urlStr || item);
+587: const localPhotos = localStorage.getItem(`property_photos_${propId}`);
+596: const localVideos = localStorage.getItem(`property_videos_${propId}`);
+619: urlStr = this.getMediaUrl(urlStr || item);
+915: const url = this.getMediaUrl(img);
+917: const key = this.getDedupeKey(url);
+932: const localPhotos = localStorage.getItem(`property_photos_${propId}`);
+957: const url = this.getMediaUrl(vid);
+959: const key = this.getDedupeKey(url);
+977: const localVideos = localStorage.getItem(`property_videos_${propId}`);
+988: const formatted = this.getMediaUrl(p.videoUrl);
+1004: const savedDocsRaw = propId ? localStorage.getItem(`property_legal_docs_${propId}`) : null;
+1143: const key = this.getDedupeKey(itemUrl);
+1319: const savedDocsRaw = localStorage.getItem(`property_legal_docs_${propId}`);
+
+===== available-property =====
+-- HTML (available-property.html)
+279: <input type="text" placeholder="Search your properties..." [(ngModel)]="searchQuery"
+280: (keyup.enter)="onSearch()" />
+284: <button class="btn-search-blue" (click)="onSearch()">SEARCH</button>
+285: <button class="btn-search-blue">ADVANCE SEARCH</button>
+-- TS (available-property.ts)
+3: import { ActivatedRoute, RouterModule } from '@angular/router';
+48: searchQuery: string = '';
+73: private route = inject(ActivatedRoute);
+75: ngOnInit() {
+77: this.route.queryParams.subscribe(params => {
+79: this.searchQuery = params['search'];
+89: this.opportunitiesService.getOpportunities({ limit: 500 }).subscribe({
+126: this.propertiesService.getAvailableProperties(query).subscribe({
+165: onSearch() {
+176: this.propertiesService.getPropertyById(id).subscribe({
+332: const url = this.getMediaUrl(item);
+334: const key = this.getDedupeKey(url);
+524: urlStr = this.getMediaUrl(urlStr || item);
+543: const localPhotos = localStorage.getItem(`property_photos_${propId}`);
+552: const localVideos = localStorage.getItem(`property_videos_${propId}`);
+575: urlStr = this.getMediaUrl(urlStr || item);
+871: const url = this.getMediaUrl(img);
+873: const key = this.getDedupeKey(url);
+888: const localPhotos = localStorage.getItem(`property_photos_${propId}`);
+913: const url = this.getMediaUrl(vid);
+915: const key = this.getDedupeKey(url);
+933: const localVideos = localStorage.getItem(`property_videos_${propId}`);
+944: const formatted = this.getMediaUrl(p.videoUrl);
+960: const savedDocsRaw = propId ? localStorage.getItem(`property_legal_docs_${propId}`) : null;
+1099: const key = this.getDedupeKey(itemUrl);
+1275: const savedDocsRaw = localStorage.getItem(`property_legal_docs_${propId}`);
+
+===== backlog-property =====
+-- HTML (backlog-property.html)
+285: <input type="text" placeholder="Search your properties..." [(ngModel)]="searchQuery"
+286: (keyup.enter)="onSearch()" />
+290: <button class="btn-search-blue" (click)="onSearch()">SEARCH</button>
+291: <button class="btn-search-blue">ADVANCE SEARCH</button>
+-- TS (backlog-property.ts)
+3: import { ActivatedRoute, RouterModule } from '@angular/router';
+49: searchQuery: string = '';
+74: ngOnInit() {
+80: this.opportunitiesService.getOpportunities({ limit: 500 }).subscribe({
+115: this.propertiesService.getProperties(query).subscribe({
+157: onSearch() {
+168: this.propertiesService.getPropertyById(id).subscribe({
+420: urlStr = this.getMediaUrl(urlStr || item);
+439: const localPhotos = localStorage.getItem(`property_photos_${propId}`);
+448: const localVideos = localStorage.getItem(`property_videos_${propId}`);
+471: urlStr = this.getMediaUrl(urlStr || item);
+800: const localPhotos = localStorage.getItem(`property_photos_${propId}`);
+870: const localVideos = localStorage.getItem(`property_videos_${propId}`);
+897: const savedDocsRaw = propId ? localStorage.getItem(`property_legal_docs_${propId}`) : null;
+1311: const savedDocsRaw = localStorage.getItem(`property_legal_docs_${propId}`);
+1329: const savedDocsRaw = localStorage.getItem(`property_legal_docs_${propId}`);
+
+===== follow-ups-property =====
+-- HTML (follow-ups-property.html)
+286: <input type="text" placeholder="Search your properties..." [(ngModel)]="searchQuery"
+287: (keyup.enter)="onSearch()" />
+291: <button class="btn-search-blue" (click)="onSearch()">SEARCH</button>
+292: <button class="btn-search-blue">ADVANCE SEARCH</button>
+-- TS (follow-ups-property.ts)
+3: import { ActivatedRoute, RouterModule } from '@angular/router';
+49: searchQuery: string = '';
+74: ngOnInit() {
+80: this.opportunitiesService.getOpportunities({ limit: 500 }).subscribe({
+115: this.propertiesService.getProperties(query).subscribe({
+157: onSearch() {
+168: this.propertiesService.getPropertyById(id).subscribe({
+420: urlStr = this.getMediaUrl(urlStr || item);
+439: const localPhotos = localStorage.getItem(`property_photos_${propId}`);
+448: const localVideos = localStorage.getItem(`property_videos_${propId}`);
+471: urlStr = this.getMediaUrl(urlStr || item);
+799: const localPhotos = localStorage.getItem(`property_photos_${propId}`);
+869: const localVideos = localStorage.getItem(`property_videos_${propId}`);
+896: const savedDocsRaw = propId ? localStorage.getItem(`property_legal_docs_${propId}`) : null;
+1310: const savedDocsRaw = localStorage.getItem(`property_legal_docs_${propId}`);
+1328: const savedDocsRaw = localStorage.getItem(`property_legal_docs_${propId}`);
+
+===== my-property =====
+-- HTML (my-property.html)
+279: <input type="text" placeholder="Search your properties..." [(ngModel)]="searchQuery"
+280: (keyup.enter)="onSearch()" />
+284: <button class="btn-search-blue" (click)="onSearch()">SEARCH</button>
+285: <button class="btn-search-blue">ADVANCE SEARCH</button>
+-- TS (my-property.ts)
+48: searchQuery: string = '';
+75: ngOnInit() {
+84: this.opportunitiesService.getOpportunities({ limit: 500 }).subscribe({
+121: this.propertiesService.getMyProperties(query).subscribe({
+160: onSearch() {
+171: this.propertiesService.getPropertyById(id).subscribe({
+339: const url = this.getMediaUrl(item);
+341: const key = this.getDedupeKey(url);
+531: urlStr = this.getMediaUrl(urlStr || item);
+550: const localPhotos = localStorage.getItem(`property_photos_${propId}`);
+559: const localVideos = localStorage.getItem(`property_videos_${propId}`);
+582: urlStr = this.getMediaUrl(urlStr || item);
+878: const url = this.getMediaUrl(img);
+880: const key = this.getDedupeKey(url);
+895: const localPhotos = localStorage.getItem(`property_photos_${propId}`);
+920: const url = this.getMediaUrl(vid);
+922: const key = this.getDedupeKey(url);
+940: const localVideos = localStorage.getItem(`property_videos_${propId}`);
+951: const formatted = this.getMediaUrl(p.videoUrl);
+967: const savedDocsRaw = propId ? localStorage.getItem(`property_legal_docs_${propId}`) : null;
+1106: const key = this.getDedupeKey(itemUrl);
+1282: const savedDocsRaw = localStorage.getItem(`property_legal_docs_${propId}`);
+
+===== property-details =====
+-- HTML (property-details.html)
+-- TS (property-details.ts)
+3: import { ActivatedRoute, Router, RouterModule } from '@angular/router';
+21: private route = inject(ActivatedRoute);
+40: ngOnInit(): void {
+41: this.authService.getAgents().subscribe({
+47: this.propertiesService.getPropertyById(id).subscribe({
+
+===== property-todayfollowups =====
+-- HTML (property-followups.html)
+284: <input type="text" placeholder="Search your properties..." [(ngModel)]="searchQuery"
+285: (keyup.enter)="onSearch()" />
+289: <button class="btn-search-blue" (click)="onSearch()">SEARCH</button>
+290: <button class="btn-search-blue">ADVANCE SEARCH</button>
+-- TS (property-followups.ts)
+49: searchQuery: string = '';
+74: ngOnInit() {
+80: this.opportunitiesService.getOpportunities({ limit: 500 }).subscribe({
+115: this.propertiesService.getProperties(query).subscribe({
+158: onSearch() {
+169: this.propertiesService.getPropertyById(id).subscribe({
+419: urlStr = this.getMediaUrl(urlStr || item);
+438: const localPhotos = localStorage.getItem(`property_photos_${propId}`);
+447: const localVideos = localStorage.getItem(`property_videos_${propId}`);
+470: urlStr = this.getMediaUrl(urlStr || item);
+803: const localPhotos = localStorage.getItem(`property_photos_${propId}`);
+873: const localVideos = localStorage.getItem(`property_videos_${propId}`);
+900: const savedDocsRaw = propId ? localStorage.getItem(`property_legal_docs_${propId}`) : null;
+1314: const savedDocsRaw = localStorage.getItem(`property_legal_docs_${propId}`);
+1332: const savedDocsRaw = localStorage.getItem(`property_legal_docs_${propId}`);
+
+===== property-transfer =====
+-- HTML (property-transfer.html)
+-- TS (property-transfer.ts)
+35: ngOnInit() {
+41: this.branchesService.getBranchNames().subscribe({
+50: this.authService.getAgents().subscribe({
+

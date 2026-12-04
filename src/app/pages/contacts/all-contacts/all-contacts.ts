@@ -239,9 +239,7 @@ export class AllContacts implements OnInit {
   showAdvancedSearch = false;
 
   openAdvancedSearch() {
-    this.router.navigate(['/advanced-search'], {
-      queryParams: { type: 'contacts' }
-    });
+    window.open(this.router.serializeUrl(this.router.createUrlTree(['/advanced-search'], { queryParams: { type: 'contacts' } })), '_blank');
   }
 
   hideAdvancedSearch() {

@@ -1,6 +1,6 @@
 import { Component, OnInit, ViewEncapsulation, inject, ChangeDetectorRef, HostListener } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { ActivatedRoute, RouterModule } from '@angular/router';
+import { Router, ActivatedRoute, RouterModule } from '@angular/router';
 import { FormsModule } from '@angular/forms';
 import { PropertiesService } from '../properties.service';
 import { environment } from '../../../../environments/environment';
@@ -46,7 +46,9 @@ import { formatAreaWithHectare } from '../../../services/area-converter.util';
   encapsulation: ViewEncapsulation.None
 })
 export class BacklogProperty implements OnInit {
-  searchQuery: string = '';
+  
+  private router = inject(Router);
+searchQuery: string = '';
   selectedProperty: any | null = null;
   propertiesListRaw: any[] = [];
   totalRecords: number = 0;
@@ -72,6 +74,8 @@ export class BacklogProperty implements OnInit {
   private sanitizer = inject(DomSanitizer);
 
   ngOnInit() {
+    
+    this.searchQuery = new URLSearchParams(window.location.search).get('search') || '';
     this.loadOpportunities();
     this.loadProperties();
   }
@@ -153,6 +157,17 @@ export class BacklogProperty implements OnInit {
     this.showOrderDropdown = false;
     this.loadProperties();
   }
+  onSearchNewTab() {
+    const q = String(this.searchQuery || '').trim();
+    const url = window.location.pathname + (q ? '?search=' + encodeURIComponent(q) : '');
+    window.open(url, '_blank');
+  }
+  openAdvancedSearch() {
+    console.log('openAdvancedSearch clicked');
+    window.open(this.router.serializeUrl(this.router.createUrlTree(['/advanced-search'], { queryParams: { type: 'properties' } })), '_blank');
+  }
+
+
 
   onSearch() {
     // Reactive client search via getter

@@ -115,3 +115,35 @@
 }
 
 }
+
+/* ===== REQ-MODAL-STYLE ===== */
+.req-modal-backdrop {
+  position: fixed; inset: 0;
+  background: rgba(55, 65, 81, 0.6);
+  z-index: 1050;
+}
+.req-modal {
+  position: fixed; top: 50%; left: 50%;
+  transform: translate(-50%, -50%);
+  width: 420px; max-width: 92vw;
+  background: #fff; border-radius: 10px;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+  z-index: 1060;
+}
+.req-modal-header {
+  display: flex; justify-content: space-between; align-items: center;
+  padding: 14px 18px; border-bottom: 1px solid #e5e7eb;
+}
+.req-modal-header h5 { margin: 0; font-weight: 600; }
+.req-modal-close {
+  background: none; border: none; font-size: 24px; line-height: 1; cursor: pointer; color: #6b7280;
+}
+.req-modal-body { padding: 16px 18px; }
+.req-modal-body p { margin: 0 0 8px; }
+.req-modal-footer { padding: 12px 18px; border-top: 1px solid #e5e7eb; text-align: right; }
+
+/* Action buttons clickable */
+td .btn { cursor: pointer; }
+td .btn:hover { filter: brightness(1.1); transform: translateY(-1px); }
+td .btn:active { transform: scale(0.95); }
+/* ===== END REQ-MODAL-STYLE ===== */

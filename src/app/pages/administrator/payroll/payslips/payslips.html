@@ -6,10 +6,17 @@
       <p>Generate, Download & Print Employee Payslips</p>
     </div>
     <div>
-      <button type="button" class="btn btn-success">
-        <i class="fas fa-file-export me-2"></i>
-        Export
-      </button>
+      <div class="ps-export-wrapper">
+        <button type="button" class="btn btn-success" (click)="openExportTab()">
+          <i class="fas fa-file-export me-2"></i>
+          Export
+        </button>
+        <div class="ps-export-menu" [class.show]="showExportMenu">
+          <button type="button" (click)="exportData('excel')">Export as Excel</button>
+          <button type="button" (click)="exportData('csv')">Export as CSV</button>
+          <button type="button" (click)="exportData('pdf')">Export as PDF</button>
+        </div>
+      </div>
     </div>
   </div>
 

@@ -68,6 +68,7 @@ export class LeadBacklog implements OnInit {
   }
   ngOnInit() {
     this.route.queryParams.subscribe(params => {
+      this.searchQuery = params['search'] || '';
       const returnTo = params['returnTo'];
       const action = params['action'];
       this.loadLeads(() => {
@@ -86,7 +87,8 @@ export class LeadBacklog implements OnInit {
     this.leadsService.getTodayFollowup({
       sortBy: this.sortBy,
       orderBy: this.orderBy,
-      limit: 100
+      limit: 100,
+      ...({ search: this.searchQuery || undefined } as any)
     }).subscribe({
       next: (res: any) => {
         const payload = res.data || res;

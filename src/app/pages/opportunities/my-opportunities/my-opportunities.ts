@@ -4,7 +4,7 @@ import { RequirementMatcherService } from '../../../services/requirement-matcher
 import { MatchingInventoryModalComponent } from '../../shared/matching-inventory-modal/matching-inventory-modal';
 import { Component, OnInit, ViewEncapsulation, inject, ChangeDetectorRef, HostListener } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { RouterModule } from '@angular/router';
+import { RouterModule, ActivatedRoute } from '@angular/router';
 import { FormsModule } from '@angular/forms';
 import { OpportunitiesService } from '../opportunities.service';
 import { CreateAudienceAction } from '../actions/create-audience-action/create-audience-action';
@@ -66,9 +66,11 @@ export class MyOpportunities implements OnInit {
   currentOrder: 'Asc' | 'Desc' = 'Desc';
 
   private opportunitiesService = inject(OpportunitiesService);
+  private route = inject(ActivatedRoute);
   private cdr = inject(ChangeDetectorRef);
 
   ngOnInit() {
+    this.route.queryParams.subscribe(p => { this.searchQuery = p['search'] || ''; });
     this.loadInventory();
     this.loadMyOpportunities();
   }
@@ -109,6 +111,18 @@ toggleActionMenu() {
     this.showOrderDropdown = false;
     this.loadMyOpportunities();
   }
+  onSearchNewTab() {
+    const q = (this.searchQuery || '').trim();
+    const url = window.location.pathname + (q ? '?search=' + encodeURIComponent(q) : '');
+    window.open(url, '_blank');
+  }
+  openAdvancedSearch() {
+    const q = String((this as any).searchQuery || '').trim();
+    const url = '/advanced-search?type=opportunities' + (q ? '&search=' + encodeURIComponent(q) : '');
+    window.open(url, '_blank');
+  }
+
+
 
   onSearch() {
     // client-side search is reactive via leadsList getter

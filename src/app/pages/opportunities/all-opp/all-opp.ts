@@ -140,6 +140,12 @@ export class AllOpp implements OnInit {
     this.showOrderDropdown = false;
     this.applyFilterAndSort();
   }
+  openAdvancedSearch() {
+    const q = String((this as any).searchQuery || '').trim();
+    const url = '/advanced-search?type=opportunities' + (q ? '&search=' + encodeURIComponent(q) : '');
+    window.open(url, '_blank');
+  }
+
 
   onSearch() {
     this.applyFilterAndSort();
@@ -163,7 +169,7 @@ export class AllOpp implements OnInit {
           const firstLead = this.leadsListRaw[0];
           const firstId = firstLead.id || firstLead._id;
           if (!this.selectedLeadId || !this.leadsListRaw.some(o => (o.id || o._id) === this.selectedLeadId)) {
-            this.selectLead(firstLead);
+            /* auto-select disabled */
           }
         } else {
           this.selectedLead = null;

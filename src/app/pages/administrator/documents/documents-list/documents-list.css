@@ -366,3 +366,44 @@ min-width:1100px;
 }
 
 }
+/* ---------- Empty state: dark background + proper upload button ---------- */
+.empty-docs-cell {
+  background: #1f2937 !important;
+  color: #e5e7eb !important;
+}
+
+.empty-docs-cell h5 {
+  color: #ffffff;
+  margin-bottom: 6px;
+}
+
+.empty-docs-cell p {
+  color: #cbd5e1;
+}
+
+.empty-docs-cell .fa-folder-open {
+  color: #94a3b8 !important;
+}
+
+.empty-docs-cell .empty-upload-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  white-space: nowrap;
+  min-width: 200px;
+  height: auto;
+  padding: 12px 28px;
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 1.2;
+  color: #fff;
+  background: #0d6efd;
+  border: none;
+  border-radius: 10px;
+  cursor: pointer;
+}
+
+.empty-docs-cell .empty-upload-btn:hover {
+  background: #0b5ed7;
+}

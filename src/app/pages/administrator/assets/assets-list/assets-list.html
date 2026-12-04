@@ -10,7 +10,7 @@
 
         </div>
 
-        <button class="btn btn-primary">
+        <button type="button" class="btn btn-primary" (click)="openAddAsset()">
 
             <i class="fas fa-plus me-2"></i>
 
@@ -163,13 +163,13 @@
 
                     <td>
 
-                        <button class="btn btn-primary btn-sm me-2">
+                        <button type="button" class="btn btn-primary btn-sm me-2" (click)="editAsset(asset)">
 
                             <i class="fas fa-edit"></i>
 
                         </button>
 
-                        <button class="btn btn-danger btn-sm">
+                        <button type="button" class="btn btn-danger btn-sm" (click)="deleteAsset(asset)">
 
                             <i class="fas fa-trash"></i>
 

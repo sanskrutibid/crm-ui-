@@ -1,6 +1,6 @@
 import { Component, OnInit, ViewEncapsulation, inject, ChangeDetectorRef, HostListener } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { RouterModule } from '@angular/router';
+import { RouterModule, ActivatedRoute } from '@angular/router';
 import { FormsModule } from '@angular/forms';
 import { OpportunitiesService } from '../opportunities.service';
 import { PropertiesService } from '../../properties/properties.service';
@@ -63,12 +63,14 @@ export class TodayFollowups implements OnInit {
   showInventoryModal: boolean = false;
 
   private opportunitiesService = inject(OpportunitiesService);
+  private route = inject(ActivatedRoute);
   private propertiesService = inject(PropertiesService);
   private projectsService = inject(ProjectsService);
   private matcherService = inject(RequirementMatcherService);
   private cdr = inject(ChangeDetectorRef);
 
   ngOnInit() {
+    this.route.queryParams.subscribe(p => { this.searchQuery = p['search'] || ''; });
     this.loadInventory();
     this.loadTodayOpportunities();
   }
@@ -132,6 +134,18 @@ export class TodayFollowups implements OnInit {
     this.showOrderDropdown = false;
     this.loadTodayOpportunities();
   }
+  onSearchNewTab() {
+    const q = (this.searchQuery || '').trim();
+    const url = window.location.pathname + (q ? '?search=' + encodeURIComponent(q) : '');
+    window.open(url, '_blank');
+  }
+  openAdvancedSearch() {
+    const q = String((this as any).searchQuery || '').trim();
+    const url = '/advanced-search?type=opportunities' + (q ? '&search=' + encodeURIComponent(q) : '');
+    window.open(url, '_blank');
+  }
+
+
 
   onSearch() {
     // client-side search is dynamic, but we can also trigger list refresh if needed
@@ -165,7 +179,7 @@ export class TodayFollowups implements OnInit {
         if (this.leadsListRaw.length > 0) {
           const firstLead = this.leadsListRaw[0];
           if (!this.selectedLead || !this.leadsListRaw.some(o => (o.id || o._id) === (this.selectedLead.id || this.selectedLead._id))) {
-            this.selectLead(firstLead);
+            /* auto-select disabled */
           }
         } else {
           this.selectedLead = null;

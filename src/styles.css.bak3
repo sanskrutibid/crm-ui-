@@ -1021,57 +1021,96 @@ html body .search-btns-row button * {
 [class*="row"] [class*="delete"],
 [class*="row"] [class*="delete"] * { color: #e53935 !important; }
 
-/* ===== GREEN-THEME-START ===== */
 
-/* Tab bar: end to end (sab pages) */
-.top-actions, .role-content {
-  display: flex !important;
-  flex-wrap: wrap;
-  gap: 12px;
-  width: 100% !important;
-  max-width: none !important;
-  box-sizing: border-box;
+
+
+/* STRONG-START */
+html body .top-actions.top-actions.top-actions,
+html body .role-content.role-content.role-content {
+  display: flex !important; flex-wrap: wrap !important; gap: 12px !important;
+  width: 100% !important; max-width: none !important; box-sizing: border-box !important;
+}
+html body .top-actions.top-actions.top-actions > button, html body .top-actions.top-actions.top-actions > a,
+html body .role-content.role-content.role-content > button, html body .role-content.role-content.role-content > a {
+  background: #0f2a1d !important; background-image: none !important; color: #fff !important;
+  border: 1px solid #0f2a1d !important; border-radius: 12px !important;
+  padding: 14px 22px !important; transition: none !important;
+}
+html body .top-actions.top-actions.top-actions > button *, html body .top-actions.top-actions.top-actions > a *,
+html body .role-content.role-content.role-content > button *, html body .role-content.role-content.role-content > a * { color: #fff !important; fill: #fff !important; }
+html body .top-actions.top-actions.top-actions > button:hover, html body .top-actions.top-actions.top-actions > button:focus, html body .top-actions.top-actions.top-actions > button:active, html body .top-actions.top-actions.top-actions > a:hover,
+html body .role-content.role-content.role-content > button:hover, html body .role-content.role-content.role-content > button:focus, html body .role-content.role-content.role-content > button:active, html body .role-content.role-content.role-content > a:hover { background: #1a4230 !important; border-color: #1a4230 !important; color: #fff !important; }
+
+html body button.btn-search-blue.btn-search-blue.btn-search-blue,
+html body button.central-search-btn.central-search-btn.central-search-btn,
+html body button.btn.btn-search.btn-search {
+  background: #0f2a1d !important; background-image: none !important;
+  color: #fff !important; border: 1px solid #0f2a1d !important;
+}
+html body button.btn-search-blue.btn-search-blue.btn-search-blue:hover,
+html body button.central-search-btn.central-search-btn.central-search-btn:hover,
+html body button.btn.btn-search.btn-search:hover { background: #1a4230 !important; }
+/* STRONG-END */
+
+/* ===== BONUS-MODAL-FIX ===== */
+
+/* 1. Dark grey backdrop, peeche ka content na dikhe */
+.modal-backdrop,
+.modal-overlay,
+.bonus-modal-overlay {
+  background-color: #374151 !important;
+  opacity: 0.85 !important;
+  backdrop-filter: none !important;
+  z-index: 1050 !important;
 }
 
-/* Tab buttons: dark green + white text (hover se pehle aur baad dono) */
-.top-actions > button,
-.top-actions > a,
-.role-content > button,
-.role-content > a {
-  background: #0f2a1d !important;
-  background-image: none !important;
-  color: #ffffff !important;
-  border: 1px solid #0f2a1d !important;
-  border-radius: 12px !important;
-  padding: 14px 22px !important;
-  font-weight: 700 !important;
-  cursor: pointer;
-  transition: none !important;
-}
-.top-actions > button i, .top-actions > a i,
-.role-content > button i, .role-content > a i { color: #ffffff !important; }
-.top-actions > button:hover,
-.top-actions > button:focus,
-.top-actions > a:hover,
-.role-content > button:hover, .role-content > a:hover {
-  background: #1a4230 !important;
-  border-color: #1a4230 !important;
-  color: #ffffff !important;
+/* 2. Modal sabse upar */
+.modal,
+.modal-dialog,
+.bonus-modal {
+  z-index: 1060 !important;
 }
 
-/* SEARCH buttons: blue -> dark green */
-.btn-search-blue,
-.central-search-btn,
-.btn.btn-search {
-  background: #0f2a1d !important;
-  background-image: none !important;
-  color: #ffffff !important;
-  border: 1px solid #0f2a1d !important;
+/* 3. Labels visible */
+.modal label,
+.modal .form-label,
+.bonus-modal label {
+  color: #1f2937 !important;
+  opacity: 1 !important;
+  position: relative;
+  z-index: 1;
 }
-.btn-search-blue:hover,
-.central-search-btn:hover,
-.btn.btn-search:hover {
-  background: #1a4230 !important;
+
+/* 4. Calculation Mode buttons (Percentage / Rs) ka text visible */
+.modal .btn-group .btn,
+.bonus-modal .btn-group .btn {
+  color: #1f2937 !important;
+  background: #ffffff !important;
+  border: 1px solid #d1d5db !important;
+}
+.modal .btn-group .btn.active,
+.bonus-modal .btn-group .btn.active {
+  color: #ffffff !important;
+  background: #0d6efd !important;
+}
+
+/* 5. Green hover hatao */
+.modal .btn-group .btn:hover,
+.modal select:hover,
+.modal input:hover,
+.bonus-modal select:hover,
+.bonus-modal input:hover {
+  background-color: inherit !important;
+  border-color: #d1d5db !important;
+  box-shadow: none !important;
+}
+.modal .btn-group .btn.active:hover {
+  background: #0d6efd !important;
   color: #ffffff !important;
 }
-/* ===== GREEN-THEME-END ===== */
+.modal option:hover,
+.modal option:checked {
+  background: #e5e7eb !important;
+  color: #111827 !important;
+}
+/* ===== END BONUS-MODAL-FIX ===== */

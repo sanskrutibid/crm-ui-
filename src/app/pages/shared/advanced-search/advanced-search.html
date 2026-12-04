@@ -380,3 +380,124 @@
     <button type="button" class="btn btn-search" (click)="onTaskSearch()">Search</button>
   </div>
 </div>
+
+
+<div *ngIf="searchType === 'opportunities'" class="search-container">
+  <div class="search-header">
+    <h3 class="left-heading">Opportunity Advanced Search</h3>
+    <button type="button" class="btn-back-right" (click)="hideAdvancedSearch()">
+      <i class="fas fa-arrow-left"></i> Back
+    </button>
+  </div>
+
+  <div class="search-grid">
+    <div class="filter-group">
+      <label>Search</label>
+      <input type="text" [(ngModel)]="oppSearch.search" name="oppSearchText" (keyup.enter)="onOppSearch()" placeholder="Name, mobile, property, project...">
+    </div>
+
+    <div class="filter-group">
+      <label>Status</label>
+      <select [(ngModel)]="oppSearch.status" name="oppStatus">
+        <option value="">Select</option>
+        <option *ngFor="let stat of statusList" [value]="stat">{{stat}}</option>
+      </select>
+    </div>
+
+    <div class="filter-group">
+      <label>Assign to</label>
+      <select [(ngModel)]="oppSearch.assignTo" name="oppAssignTo">
+        <option value="">Select</option>
+        <option *ngFor="let agent of agentsList" [value]="agent.id">{{ agent.firstName }} {{ agent.lastName || '' }}</option>
+      </select>
+    </div>
+
+    <div class="filter-group">
+      <label>City</label>
+      <input type="text" [(ngModel)]="oppSearch.city" name="oppCity" placeholder="e.g. Nagpur">
+    </div>
+
+    <div class="filter-group">
+      <label>Location</label>
+      <input type="text" [(ngModel)]="oppSearch.location" name="oppLocation" placeholder="e.g. Wardha Road">
+    </div>
+
+    <div class="filter-group">
+      <label>Purpose</label>
+      <select [(ngModel)]="oppSearch.purpose" name="oppPurpose">
+        <option value="">Select</option>
+        <option *ngFor="let purp of purposeList" [value]="purp">{{purp}}</option>
+      </select>
+    </div>
+
+    <div class="filter-group">
+      <label>Create Date From</label>
+      <input type="date" [(ngModel)]="oppSearch.createDateFrom" name="oppFrom">
+    </div>
+
+    <div class="filter-group">
+      <label>Create Date To</label>
+      <input type="date" [(ngModel)]="oppSearch.createDateTo" name="oppTo">
+    </div>
+  </div>
+
+  <p *ngIf="oppError" style="color:#dc2626;margin:8px 0">{{ oppError }}</p>
+
+  <div class="search-actions">
+    <button type="button" class="btn btn-clear" (click)="clearOppSearch()">Clear</button>
+    <button type="button" class="btn btn-search" (click)="onOppSearch()">Search</button>
+  </div>
+</div>
+
+<div *ngIf="searchType === 'properties'" class="search-container">
+  <div class="search-header">
+    <h3 class="left-heading">Property Advanced Search</h3>
+    <button type="button" class="btn-back-right" (click)="hideAdvancedSearch()">
+      <i class="fas fa-arrow-left"></i> Back
+    </button>
+  </div>
+
+  <div class="search-grid">
+    <div class="filter-group">
+      <label>Search</label>
+      <input type="text" [(ngModel)]="propSearch.search" name="propSearchText" (keyup.enter)="onPropSearch()" placeholder="Title, owner, location...">
+    </div>
+
+    <div class="filter-group">
+      <label>Status</label>
+      <input type="text" [(ngModel)]="propSearch.status" name="propStatus" placeholder="e.g. Available">
+    </div>
+
+    <div class="filter-group">
+      <label>Property Type</label>
+      <input type="text" [(ngModel)]="propSearch.propertyType" name="propType" placeholder="e.g. Flat, Plot">
+    </div>
+
+    <div class="filter-group">
+      <label>City</label>
+      <input type="text" [(ngModel)]="propSearch.city" name="propCity" placeholder="e.g. Nagpur">
+    </div>
+
+    <div class="filter-group">
+      <label>Location</label>
+      <input type="text" [(ngModel)]="propSearch.location" name="propLocation" placeholder="e.g. Wardha Road">
+    </div>
+
+    <div class="filter-group">
+      <label>Create Date From</label>
+      <input type="date" [(ngModel)]="propSearch.createDateFrom" name="propFrom">
+    </div>
+
+    <div class="filter-group">
+      <label>Create Date To</label>
+      <input type="date" [(ngModel)]="propSearch.createDateTo" name="propTo">
+    </div>
+  </div>
+
+  <p *ngIf="propError" style="color:#dc2626;margin:8px 0">{{ propError }}</p>
+
+  <div class="search-actions">
+    <button type="button" class="btn btn-clear" (click)="clearPropSearch()">Clear</button>
+    <button type="button" class="btn btn-search" (click)="onPropSearch()">Search</button>
+  </div>
+</div>

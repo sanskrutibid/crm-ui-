@@ -37,6 +37,7 @@ import { PermissionService } from '../../control-panel/services/permission.servi
   encapsulation: ViewEncapsulation.None
 })
 export class Todayfollow implements OnInit {
+  searchQuery: string = '';
   selectedLead: any | null = null;
   leadsListRaw: any[] = [];
   totalRecords: number = 0;
@@ -60,6 +61,7 @@ export class Todayfollow implements OnInit {
   }
   ngOnInit(): void {
     this.route.queryParams.subscribe(params => {
+      this.searchQuery = params['search'] || '';
       const returnTo = params['returnTo'];
       const action = params['action'];
       this.loadTodayLeads(() => {
@@ -77,7 +79,7 @@ export class Todayfollow implements OnInit {
   }
 
   loadTodayLeads(callback?: () => void): void {
-    this.leadsService.getTodayFollowup({ limit: 100 }).subscribe({
+    this.leadsService.getTodayFollowup({ limit: 100, ...({ search: this.searchQuery || undefined } as any) }).subscribe({
       next: (res: any) => {
         const payload = res.data || res;
         this.leadsListRaw = payload.todayLeads || [];

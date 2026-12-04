@@ -48,6 +48,14 @@ export class TodaysLeads implements OnInit {
   private router = inject(Router);
   private route = inject(ActivatedRoute);
 
+  // Search button: naye tab me search ke saath same page kholo
+  onSearchNewTab() {
+    const tree = this.router.createUrlTree([], {
+      relativeTo: this.route,
+      queryParams: { search: String((this as any).searchQuery || '').trim() || null }
+    });
+    window.open(this.router.serializeUrl(tree), '_blank');
+  }
   ngOnInit(): void {
     this.loadMyLeads();
     this.loadTodayLeadsCount();
@@ -239,9 +247,7 @@ export class TodaysLeads implements OnInit {
   showAdvancedSearch = false;
 
   openAdvancedSearch() {
-    this.router.navigate(['/advanced-search'], {
-      queryParams: { type: 'leads' }
-    });
+    window.open(this.router.serializeUrl(this.router.createUrlTree(['/advanced-search'], { queryParams: { type: 'leads' } })), '_blank');
   }
 
   hideAdvancedSearch() {

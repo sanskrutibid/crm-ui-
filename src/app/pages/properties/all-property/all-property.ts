@@ -132,9 +132,7 @@ export class AllProperty implements OnInit {
         if (this.propertiesListRaw.length > 0) {
           const currentId = this.selectedProperty?.id || this.selectedProperty?._id;
           const stillExists = this.propertiesListRaw.some(p => (p.id || p._id) === currentId);
-          if (!this.selectedProperty || !stillExists) {
-            this.selectProperty(this.propertiesListRaw[0]);
-          }
+          if (this.selectedProperty && !stillExists) { this.selectedProperty = null; }
         } else {
           this.selectedProperty = null;
         }
@@ -168,6 +166,17 @@ export class AllProperty implements OnInit {
     this.showOrderDropdown = false;
     this.loadProperties();
   }
+  onSearchNewTab() {
+    const q = String(this.searchQuery || '').trim();
+    const url = window.location.pathname + (q ? '?search=' + encodeURIComponent(q) : '');
+    window.open(url, '_blank');
+  }
+  openAdvancedSearch() {
+    console.log('openAdvancedSearch clicked');
+    window.open(this.router.serializeUrl(this.router.createUrlTree(['/advanced-search'], { queryParams: { type: 'properties' } })), '_blank');
+  }
+
+
 
   onSearch() {
     // Reactive client-side search via getter propertiesList

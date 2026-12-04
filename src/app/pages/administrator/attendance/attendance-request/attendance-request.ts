@@ -54,4 +54,27 @@ export class AttendanceRequest {
 
   ];
 
+  selectedRequest: any = null;
+
+  approveRequest(request: any) {
+    if (request.status !== 'Pending') { return; }
+    if (confirm('Approve this request?')) {
+      request.status = 'Approved';
+    }
+  }
+
+  rejectRequest(request: any) {
+    if (request.status !== 'Pending') { return; }
+    if (confirm('Reject this request?')) {
+      request.status = 'Rejected';
+    }
+  }
+
+  viewRequest(request: any) {
+    this.selectedRequest = request;
+  }
+
+  closeView() {
+    this.selectedRequest = null;
+  }
 }

@@ -197,6 +197,14 @@ export class AllLeads implements OnInit {
     }
   }
 
+  // Search button: naye tab me search ke saath same page kholo
+  onSearchNewTab() {
+    const tree = this.router.createUrlTree([], {
+      relativeTo: this.route,
+      queryParams: { search: this.searchQuery.trim() || null }
+    });
+    window.open(this.router.serializeUrl(tree), '_blank');
+  }
   ngOnInit() {
     this.setupContactSearch();
     this.route.queryParams.subscribe(params => {
@@ -496,9 +504,7 @@ export class AllLeads implements OnInit {
   
 
   openAdvancedSearch() {
-    this.router.navigate(['/advanced-search'], {
-      queryParams: { type: 'leads' }
-    });
+    window.open(this.router.serializeUrl(this.router.createUrlTree(['/advanced-search'], { queryParams: { type: 'leads' } })), '_blank');
   }
 
   hideAdvancedSearch() {

@@ -238,3 +238,8 @@ min-width:1150px;
 }
 
 }
+.ps-export-wrapper { position: relative; display: inline-block; }
+.ps-export-menu { display: none; position: absolute; top: 110%; right: 0; min-width: 170px; background: #fff; border-radius: 8px; box-shadow: 0 6px 20px rgba(0,0,0,.15); z-index: 1000; overflow: hidden; }
+.ps-export-menu.show { display: block; }
+.ps-export-menu button { display: block; width: 100%; padding: 10px 14px; background: none; border: none; text-align: left; cursor: pointer; }
+.ps-export-menu button:hover { background: #f1f5f9; }

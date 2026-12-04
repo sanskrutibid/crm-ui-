@@ -1,0 +1,137 @@
+﻿===== all-property.ts 70-140 =====
+70:   private matcherService = inject(RequirementMatcherService);
+71:   private cdr = inject(ChangeDetectorRef);
+72:   private sanitizer = inject(DomSanitizer);
+73:   private route = inject(ActivatedRoute);
+74:   private router = inject(Router);
+75: 
+76:   ngOnInit() {
+77:     this.loadOpportunities();
+78:     this.route.queryParams.subscribe(params => {
+79:       this.searchQuery = params['search'] || '';
+80:       this.loadProperties();
+81:     });
+82:   }
+83: 
+84:   // =====================================================================
+85:   // OPPORTUNITY MATCHING
+86:   // =====================================================================
+87:   loadOpportunities() {
+88:     this.opportunitiesService.getOpportunities({ limit: 500 }).subscribe({
+89:       next: (res: any) => {
+90:         const payload = res.data || res;
+91:         this.opportunitiesList = payload.opportunities || [];
+92:         if (this.selectedProperty) {
+93:           this.calculateMatchingOpportunities();
+94:         }
+95:       },
+96:       error: (err) => console.error('Failed to load opportunities for matching:', err)
+97:     });
+98:   }
+99: 
+100:   calculateMatchingOpportunities() {
+101:     if (!this.selectedProperty) {
+102:       this.matchingOpportunities = [];
+103:       this.matchingOpportunitiesCount = 0;
+104:       return;
+105:     }
+106:     this.matchingOpportunities = this.matcherService.matchPropertyWithOpportunities(this.selectedProperty, this.opportunitiesList);
+107:     this.matchingOpportunitiesCount = this.matchingOpportunities.length;
+108:     this.cdr.detectChanges();
+109:   }
+110: 
+111:   openMatchingOpportunitiesModal() {
+112:     this.showMatchingModal = true;
+113:   }
+114: 
+115:   // =====================================================================
+116:   // LOAD / SORT / SELECT
+117:   // =====================================================================
+118:   loadProperties() {
+119:     const query: any = {
+120:       search: this.searchQuery || undefined,
+121:       sortBy: this.currentSortKey,
+122:       orderBy: this.currentOrder,
+123:       limit: 100
+124:     };
+125: 
+126:     this.propertiesService.getProperties(query).subscribe({
+127:       next: (res: any) => {
+128:         const payload = res.data || res;
+129:         this.propertiesListRaw = payload.properties || [];
+130:         this.totalRecords = payload.total || this.propertiesListRaw.length;
+131: 
+132:         if (this.propertiesListRaw.length > 0) {
+133:           const currentId = this.selectedProperty?.id || this.selectedProperty?._id;
+134:           const stillExists = this.propertiesListRaw.some(p => (p.id || p._id) === currentId);
+135:           if (!this.selectedProperty || !stillExists) {
+136:             this.selectProperty(this.propertiesListRaw[0]);
+137:           }
+138:         } else {
+139:           this.selectedProperty = null;
+140:         }
+===== auto-select / selected wali lines =====
+49: selectedProperty: any | null = null;
+92: if (this.selectedProperty) {
+101: if (!this.selectedProperty) {
+106: this.matchingOpportunities = this.matcherService.matchPropertyWithOpportunities(this.selectedProperty, this.opportunitiesList);
+133: const currentId = this.selectedProperty?.id || this.selectedProperty?._id;
+135: if (!this.selectedProperty || !stillExists) {
+136: this.selectProperty(this.propertiesListRaw[0]);
+139: this.selectedProperty = null;
+188: this.selectedProperty = this.mapPropertyProperties(property);
+189: this.updateMapSource(this.selectedProperty);
+197: this.selectedProperty = this.mapPropertyProperties(payload);
+198: this.updateMapSource(this.selectedProperty);
+209: this.selectedProperty = null;
+216: if (!this.selectedProperty) return;
+217: const propertyId = this.selectedProperty.id || this.selectedProperty._id;
+219: console.error('Property ID not found:', this.selectedProperty);
+222: this.router.navigate(['/property-details', propertyId]);
+442: const cover = property.photos.find((p: any) => p.isCover) || property.photos[0];
+447: const cover = property.images[0];
+455: const firstVid = property.videos[0];
+952: photosList[0].isCover = true;
+1144: selectedDetailMediaModal: { url: string; type: 'image' | 'video'; name?: string } | null = null;
+1165: if (this.selectedProperty) {
+1166: const p = this.selectedProperty;
+1184: this.selectedDetailMediaModal = this.detailMediaList[this.detailMediaIndex] || (url ? { url, type, name: name || 'Media View' } : null);
+1191: this.selectedDetailMediaModal = this.detailMediaList[this.detailMediaIndex];
+1198: this.selectedDetailMediaModal = this.detailMediaList[this.detailMediaIndex];
+1205: this.selectedDetailMediaModal = this.detailMediaList[idx];
+1210: this.selectedDetailMediaModal = null;
+1217: if (!this.selectedDetailMediaModal) return;
+1280: // PROFILE ACTIONS (selected property)
+1335: localDocs.legalDocuments = this.selectedProperty.legalDocuments;
+1342: if (!this.selectedProperty) return;
+1343: if (!Array.isArray(this.selectedProperty.legalDocuments)) {
+1344: this.selectedProperty.legalDocuments = [];
+1346: this.selectedProperty.legalDocuments.push(newDoc);
+1347: const propId = this.selectedProperty.id;
+1354: this.propertiesService.updateProperty(propId, { legalDocuments: this.selectedProperty.legalDocuments }).subscribe({
+1357: if (this.selectedProperty && Array.isArray(payload?.legalDocuments)) {
+1359: this.selectedProperty.legalDocuments = payload.legalDocuments;
+1369: if (this.selectedProperty && Array.isArray(this.selectedProperty.legalDocuments)) {
+1370: this.selectedProperty.legalDocuments.splice(docIndex, 1);
+1371: const propId = this.selectedProperty.id;
+1374: this.propertiesService.updateProperty(propId, { legalDocuments: this.selectedProperty.legalDocuments }).subscribe({
+===== all-leads.ts: landing page kaise ruka rehta hai =====
+47: selectedLead: any = null;
+232: this.selectedLead = this.mapLeadProperties(payload);
+293: this.selectedLead = null;
+376: this.selectedLead = null;
+381: if (!this.selectedLead) return;
+382: const contact = this.selectedLead.contactId || {};
+383: const mobile = contact.mobile || this.selectedLead.phone || '';
+392: if (!this.selectedLead) return;
+393: const contact = this.selectedLead.contactId || {};
+394: const mobile = contact.mobile || this.selectedLead.phone || '';
+407: const name = this.selectedLead.name || '';
+413: if (!this.selectedLead) return;
+414: const req = this.selectedLead.requirements || '';
+439: if (this.selectedLead) {
+440: this.selectLead(this.selectedLead.id);
+446: if (this.selectedLead) {
+447: this.selectLead(this.selectedLead.id);
+464: if (this.selectedLead && typeof window !== 'undefined') {
+465: const leadId = this.selectedLead.id;

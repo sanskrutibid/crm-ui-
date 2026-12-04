@@ -17,6 +17,10 @@ export class AdvancedSearch implements OnInit {
   searchType = '';
   taskSearch = { search: '', status: '', assignee: '', from: '', to: '' };
   taskError = '';
+  propSearch: any = { search: '', status: '', propertyType: '', city: '', location: '', createDateFrom: '', createDateTo: '' };
+  propError = '';
+  oppSearch: any = { search: '', status: '', assignTo: '', city: '', location: '', purpose: '', createDateFrom: '', createDateTo: '' };
+  oppError = '';
   private authService = inject(AuthService);
   private route = inject(ActivatedRoute);
   private router = inject(Router);
@@ -95,6 +99,12 @@ export class AdvancedSearch implements OnInit {
   ngOnInit() {
     this.route.queryParams.subscribe(params => {
       this.searchType = params['type'];
+      if (this.searchType === 'properties') {
+        for (const k of Object.keys(this.propSearch)) { this.propSearch[k] = params[k] || ''; }
+      }
+      if (this.searchType === 'opportunities') {
+        for (const k of Object.keys(this.oppSearch)) { this.oppSearch[k] = params[k] || ''; }
+      }
       if (this.searchType === 'tasks') {
         this.taskSearch.search = params['search'] || '';
         this.taskSearch.status = params['status'] || '';
@@ -123,6 +133,14 @@ export class AdvancedSearch implements OnInit {
     this.closeSearch.emit();
     if (this.searchType === 'tasks') {
       this.router.navigate(['/all-tasks']);
+      return;
+    }
+    if (this.searchType === 'properties') {
+      this.router.navigate(['/all-properties']);
+      return;
+    }
+    if (this.searchType === 'opportunities') {
+      this.router.navigate(['/all-opp']);
       return;
     }
 
@@ -193,5 +211,45 @@ export class AdvancedSearch implements OnInit {
     } else if (type === 'leads') {
       this.router.navigate(['/all-leads'], { queryParams });
     }
+  }
+  clearOppSearch() {
+    for (const k of Object.keys(this.oppSearch)) { this.oppSearch[k] = ''; }
+    this.oppError = '';
+  }
+
+  onOppSearch() {
+    this.oppError = '';
+    const o = this.oppSearch;
+    if (o.createDateFrom && o.createDateTo && o.createDateFrom > o.createDateTo) {
+      this.oppError = 'From Date cannot be later than To Date.';
+      return;
+    }
+    const queryParams: any = {};
+    for (const k of Object.keys(o)) {
+      const v = typeof o[k] === 'string' ? o[k].trim() : o[k];
+      if (v) { queryParams[k] = v; }
+    }
+    queryParams.adv = '1';
+    this.router.navigate(['/all-opp'], { queryParams });
+  }
+  clearPropSearch() {
+    for (const k of Object.keys(this.propSearch)) { this.propSearch[k] = ''; }
+    this.propError = '';
+  }
+
+  onPropSearch() {
+    this.propError = '';
+    const p = this.propSearch;
+    if (p.createDateFrom && p.createDateTo && p.createDateFrom > p.createDateTo) {
+      this.propError = 'From Date cannot be later than To Date.';
+      return;
+    }
+    const queryParams: any = {};
+    for (const k of Object.keys(p)) {
+      const v = typeof p[k] === 'string' ? p[k].trim() : p[k];
+      if (v) { queryParams[k] = v; }
+    }
+    queryParams.adv = '1';
+    this.router.navigate(['/all-properties'], { queryParams });
   }
 }

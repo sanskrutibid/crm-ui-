@@ -1,4 +1,4 @@
-﻿/* You can add global styles to this file, and also import other style files */
+/* You can add global styles to this file, and also import other style files */
 /* src/styles.css - Sabse top par import karein */
 
 
@@ -1051,3 +1051,55 @@ html body button.btn-search-blue.btn-search-blue.btn-search-blue:hover,
 html body button.central-search-btn.central-search-btn.central-search-btn:hover,
 html body button.btn.btn-search.btn-search:hover { background: #1a4230 !important; }
 /* STRONG-END */
+
+/* ===== CUSTOM-MODAL-FIX ===== */
+/* Backdrop: dark grey */
+.custom-modal-backdrop {
+  background-color: rgba(55, 65, 81, 0.85) !important;
+  backdrop-filter: none !important;
+}
+
+/* Poora form hover/focus par green na ho, hamesha white */
+.custom-modal .modal-content,
+.custom-modal .modal-content:hover,
+.custom-modal .modal-content:focus-within,
+.custom-modal .modal-body,
+.custom-modal .modal-body:hover,
+.custom-modal .modal-body:focus-within,
+.custom-modal form,
+.custom-modal form:hover,
+.custom-modal .row:hover,
+.custom-modal [class*="col-"]:hover {
+  background-color: #ffffff !important;
+}
+
+/* Inputs / selects: green hover aur focus glow hatao */
+.custom-modal .form-control:hover,
+.custom-modal .form-select:hover,
+.custom-modal .form-control:focus,
+.custom-modal .form-select:focus {
+  border-color: #86b7fe !important;
+  box-shadow: none !important;
+}
+
+/* Calculation Mode buttons */
+.custom-modal .btn-group .btn-outline-secondary {
+  background-color: #ffffff !important;
+  color: #374151 !important;
+  border: 1px solid #d1d5db !important;
+}
+.custom-modal .btn-group .btn-outline-secondary:hover,
+.custom-modal .btn-group .btn-outline-secondary:focus {
+  background-color: #f3f4f6 !important;
+  color: #111827 !important;
+  box-shadow: none !important;
+}
+.custom-modal .btn-group .btn-primary,
+.custom-modal .btn-group .btn-primary:hover,
+.custom-modal .btn-group .btn-primary:focus {
+  background-color: #0d6efd !important;
+  color: #ffffff !important;
+  border-color: #0d6efd !important;
+  box-shadow: none !important;
+}
+/* ===== END CUSTOM-MODAL-FIX ===== */

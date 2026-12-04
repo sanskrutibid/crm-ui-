@@ -1,0 +1,94 @@
+﻿===== advanced-search.ts 95-160 =====
+95: 
+96:   
+97:   constructor() {}
+98: 
+99:   ngOnInit() {
+100:     this.route.queryParams.subscribe(params => {
+101:       this.searchType = params['type'];
+102:       if (this.searchType === 'properties') {
+103:         for (const k of Object.keys(this.propSearch)) { this.propSearch[k] = params[k] || ''; }
+104:       }
+105:       if (this.searchType === 'opportunities') {
+106:         for (const k of Object.keys(this.oppSearch)) { this.oppSearch[k] = params[k] || ''; }
+107:       }
+108:       if (this.searchType === 'tasks') {
+109:         this.taskSearch.search = params['search'] || '';
+110:         this.taskSearch.status = params['status'] || '';
+111:         this.taskSearch.assignee = params['assignee'] || '';
+112:         this.taskSearch.from = params['from'] || '';
+113:         this.taskSearch.to = params['to'] || '';
+114:       }
+115:     });
+116:     this.loadAgents();
+117:   }
+118: 
+119:   loadAgents() {
+120:     this.authService.getAgents().subscribe({
+121:       next: (res: any) => {
+122:         this.agentsList = res.data || res || [];
+123:         this.usersList = this.agentsList.map(a => `${a.firstName} ${a.lastName || ''}`.trim());
+124:       },
+125:       error: (err) => {
+126:         console.error('Failed to load agents in advanced search:', err);
+127:       }
+128:     });
+129:   }
+130: 
+131:   hideAdvancedSearch() {
+132:    
+133:     this.closeSearch.emit();
+134:     if (this.searchType === 'tasks') {
+135:       this.router.navigate(['/all-tasks']);
+136:       return;
+137:     }
+138:     if (this.searchType === 'properties') {
+139:       this.router.navigate(['/all-properties']);
+140:       return;
+141:     }
+142:     if (this.searchType === 'opportunities') {
+143:       this.router.navigate(['/all-opp']);
+144:       return;
+145:     }
+146: 
+147:     if (this.searchType === 'contacts') {
+148:       console.log('Redirecting to All Contacts...');
+149:       this.router.navigate(['/all-contacts']); 
+150:     } else if (this.searchType === 'leads') {
+151:       console.log('Redirecting to All Leads...');
+152:       this.router.navigate(['/all-leads']);
+153:     } else {
+154:       
+155:       this.router.navigate(['/']); 
+156:     }
+157:   }
+158: 
+159:   clearSearch() {
+160:     this.advSearch = {
+===== advanced-search.ts 236-260 =====
+236:     for (const k of Object.keys(this.propSearch)) { this.propSearch[k] = ''; }
+237:     this.propError = '';
+238:   }
+239: 
+240:   onPropSearch() {
+241:     this.propError = '';
+242:     const p = this.propSearch;
+243:     if (p.createDateFrom && p.createDateTo && p.createDateFrom > p.createDateTo) {
+244:       this.propError = 'From Date cannot be later than To Date.';
+245:       return;
+246:     }
+247:     const queryParams: any = {};
+248:     for (const k of Object.keys(p)) {
+249:       const v = typeof p[k] === 'string' ? p[k].trim() : p[k];
+250:       if (v) { queryParams[k] = v; }
+251:     }
+252:     queryParams.adv = '1';
+253:     this.router.navigate(['/all-properties'], { queryParams });
+254:   }
+255: }
+===== all-property.ts ngOnInit / queryParams =====
+76: ngOnInit() {
+78: this.route.queryParams.subscribe(params => {
+176: openAdvancedSearch() {
+177: console.log('openAdvancedSearch clicked');
+178: window.open(this.router.serializeUrl(this.router.createUrlTree(['/advanced-search'], { queryParams: { type: 'properties' } })), '_blank');

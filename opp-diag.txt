@@ -1,0 +1,184 @@
+﻿===== my-opportunities =====
+-- imports / inject
+7: import { RouterModule } from '@angular/router';
+33: imports: [CommonModule, RouterModule, FormsModule,
+53: private propertiesService = inject(PropertiesService);
+54: private projectsService = inject(ProjectsService);
+55: private matcherService = inject(RequirementMatcherService);
+68: private opportunitiesService = inject(OpportunitiesService);
+69: private cdr = inject(ChangeDetectorRef);
+-- ngOnInit
+  ngOnInit() {
+    this.loadInventory();
+    this.loadMyOpportunities();
+  }
+
+  @HostListener('document:click', ['$event'])
+onDocumentClick(event: MouseEvent) {
+
+  const target = event.target as HTMLElement;
+
+  if (!target.closest('.action-dropdown')) {
+    this.showActions = false;
+  }
+-- onSearch
+  onSearch() {
+    // client-side search is reactive via leadsList getter
+  }
+
+  loadMyOpportunities() {
+    const query = {
+      sortBy: this.currentSortKey,
+      orderBy: this.currentOrder,
+      limit: 100
+    };
+
+    this.opportunitiesService.getMyOpportunities(query).subscribe({
+      next: (res: any) => {
+        const payload = res.data || res;
+        this.leadsListRaw = payload.opportunities || [];
+        this.totalRecords = payload.totalRecords || this.leadsListRaw.length;
+        // if (this.leadsListRaw.length > 0) {
+        //   if (!this.selectedLead || !this.leadsListRaw.some(o => (o.id || o._id) === (this.selectedLead?.id || this.selectedLead?._id))) {
+        //     this.selectLead(this.leadsListRaw[0]);
+        //   }
+        // } else {
+
+===== open-opp =====
+-- imports / inject
+3: import { RouterModule } from '@angular/router';
+34: imports: [CommonModule, RouterModule, FormsModule,
+65: private opportunitiesService = inject(OpportunitiesService);
+66: private propertiesService = inject(PropertiesService);
+67: private projectsService = inject(ProjectsService);
+68: private matcherService = inject(RequirementMatcherService);
+69: private cdr = inject(ChangeDetectorRef);
+-- ngOnInit
+  ngOnInit() {
+    this.loadInventory();
+    this.loadOpenOpportunities();
+  }
+
+  loadInventory() {
+    this.propertiesService.getProperties({ limit: 500 }).subscribe({
+      next: (res: any) => {
+        const payload = res.data || res;
+        this.allPropertiesList = payload.properties || [];
+        this.calculateInventoryMatches();
+      },
+      error: (err) => console.error('Failed to load properties for matching:', err)
+-- onSearch
+  onSearch() {
+    // Client-side search is dynamic, but we trigger list refresh if needed
+  }
+
+  loadOpenOpportunities() {
+    const query = {
+      sortBy: this.currentSortKey,
+      orderBy: this.currentOrder,
+      limit: 100
+    };
+
+    this.opportunitiesService.getOpenOpportunities(query).subscribe({
+      next: (res: any) => {
+        const payload = res.data || res;
+        const rawOpps = payload.opportunities || [];
+        
+        // Filter: exclude hold, won, lost, close, closed, park
+        this.leadsListRaw = rawOpps.filter((opp: any) => {
+          const status = (opp.status || '').toLowerCase();
+          const stage = (opp.stage || opp.schedulePurpose || '').toLowerCase();
+          const isClosedOrHold = 
+
+===== opp-backlog =====
+-- imports / inject
+3: import { RouterModule } from '@angular/router';
+34: imports: [CommonModule, RouterModule, FormsModule,
+65: private opportunitiesService = inject(OpportunitiesService);
+66: private propertiesService = inject(PropertiesService);
+67: private projectsService = inject(ProjectsService);
+68: private matcherService = inject(RequirementMatcherService);
+69: private cdr = inject(ChangeDetectorRef);
+-- ngOnInit
+  ngOnInit() {
+    this.loadInventory();
+    this.loadBacklogOpportunities();
+  }
+
+  loadInventory() {
+    this.propertiesService.getProperties({ limit: 500 }).subscribe({
+      next: (res: any) => {
+        const payload = res.data || res;
+        this.allPropertiesList = payload.properties || [];
+        this.calculateInventoryMatches();
+      },
+      error: (err) => console.error('Failed to load properties for matching:', err)
+-- onSearch
+  onSearch() {
+    // Client-side search is dynamic, but we trigger list refresh if needed
+  }
+
+  getTodayDateString(): string {
+    const d = new Date();
+    const year = d.getFullYear();
+    const month = String(d.getMonth() + 1).padStart(2, '0');
+    const day = String(d.getDate()).padStart(2, '0');
+    return `${year}-${month}-${day}`;
+  }
+
+  loadBacklogOpportunities() {
+    const query = {
+      sortBy: this.currentSortKey,
+      orderBy: this.currentOrder,
+      limit: 100
+    };
+
+    this.opportunitiesService.getTodayFollowup(query).subscribe({
+      next: (res: any) => {
+
+===== today-followups =====
+-- imports / inject
+3: import { RouterModule } from '@angular/router';
+34: imports: [CommonModule, RouterModule, FormsModule,
+65: private opportunitiesService = inject(OpportunitiesService);
+66: private propertiesService = inject(PropertiesService);
+67: private projectsService = inject(ProjectsService);
+68: private matcherService = inject(RequirementMatcherService);
+69: private cdr = inject(ChangeDetectorRef);
+-- ngOnInit
+  ngOnInit() {
+    this.loadInventory();
+    this.loadTodayOpportunities();
+  }
+
+  loadInventory() {
+    this.propertiesService.getProperties({ limit: 500 }).subscribe({
+      next: (res: any) => {
+        const payload = res.data || res;
+        this.allPropertiesList = payload.properties || [];
+        this.calculateInventoryMatches();
+      },
+      error: (err) => console.error('Failed to load properties for matching:', err)
+-- onSearch
+  onSearch() {
+    // client-side search is dynamic, but we can also trigger list refresh if needed
+  }
+
+  getTodayDateString(): string {
+    const d = new Date();
+    const year = d.getFullYear();
+    const month = String(d.getMonth() + 1).padStart(2, '0');
+    const day = String(d.getDate()).padStart(2, '0');
+    return `${year}-${month}-${day}`;
+  }
+
+  loadTodayOpportunities() {
+    const query = {
+      sortBy: this.currentSortKey,
+      orderBy: this.currentOrder,
+      limit: 100
+    };
+
+    this.opportunitiesService.getTodayFollowup(query).subscribe({
+      next: (res: any) => {
+
