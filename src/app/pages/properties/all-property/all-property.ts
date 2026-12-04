@@ -412,8 +412,13 @@ export class AllProperty implements OnInit {
 
   // =====================================================================
   // SHARE / WHATSAPP  (original logic kept; BHK rule + height + documents added)
+  //
+  // includeMediaLinks = true  -> photo links are also added to the text.
+  // Used only for the WhatsApp text fallback (desktop / when real files
+  // could not be attached), so the message is not duplicated when the
+  // photos are already attached as files.
   // =====================================================================
-  generatePropertyShareDetails(property: any): string {
+  generatePropertyShareDetails(property: any, includeMediaLinks: boolean = false): string {
     if (!property) return '';
 
     const title = property.title || property.name || property.buildingProject || 'Property Details';
@@ -531,6 +536,19 @@ export class AllProperty implements OnInit {
       const vUrl = mediaVideoText.trim();
       if (vUrl.startsWith('http://') || vUrl.startsWith('https://')) {
         lines.push(`🎥 *Video Walkthrough:* ${vUrl}`);
+      }
+    }
+
+    // NEW: photo links (only for the text fallback, max 5, public links only)
+    if (includeMediaLinks && Array.isArray(property.photos)) {
+      const photoLinks: string[] = property.photos
+        .map((p: any) => (p && p.url) ? String(p.url) : '')
+        .filter((u: string) => /^https?:\/\//i.test(u) && !/localhost|127\.0\.0\.1/i.test(u))
+        .slice(0, 5);
+      if (photoLinks.length > 0) {
+        lines.push(``);
+        lines.push(`📸 *Photos:*`);
+        photoLinks.forEach((u: string, i: number) => lines.push(`• Photo ${i + 1}: ${u}`));
       }
     }
 
@@ -701,6 +719,7 @@ export class AllProperty implements OnInit {
       console.warn('Error fetching media files for share:', e);
     }
 
+    files = files.filter(f => !navigator.canShare || navigator.canShare({ files: [f] }));
     if (navigator.share) {
       try {
         const shareTitle = property.buildingTowerProject || property.title || 'Property Details';
@@ -799,11 +818,14 @@ export class AllProperty implements OnInit {
       }
     }
 
-    let targetUrl = `https://api.whatsapp.com/send?text=${encodeURIComponent(text)}`;
+    // Text fallback (desktop / files could not be attached): include photo links in the message
+    const fallbackText = this.generatePropertyShareDetails(property, true);
+
+    let targetUrl = `https://api.whatsapp.com/send?text=${encodeURIComponent(fallbackText)}`;
     if (directToOwner && property.ownerMobile) {
       const cleanMobile = String(property.ownerMobile).replace(/[^0-9]/g, '');
       if (cleanMobile) {
-        targetUrl = `https://api.whatsapp.com/send?phone=${cleanMobile}&text=${encodeURIComponent(text)}`;
+        targetUrl = `https://api.whatsapp.com/send?phone=${cleanMobile}&text=${encodeURIComponent(fallbackText)}`;
       }
     }
     window.open(targetUrl, '_blank');
@@ -868,7 +890,9 @@ export class AllProperty implements OnInit {
     if (rawUrl.startsWith('data:') || rawUrl.startsWith('http://') || rawUrl.startsWith('https://') || rawUrl.startsWith('blob:')) {
       return rawUrl;
     }
-    const backendHost = (environment.apiUrl || 'http://localhost:3000').replace(/\/api\/v1\/?$/, '').replace(/\/+$/, '');
+    // apiUrl can be relative ('/api/v1' on the live server) -> then use the site origin so links are full https URLs
+    const stripped = (environment.apiUrl || 'http://localhost:3000').replace(/\/api\/v1\/?$/, '').replace(/\/+$/, '');
+    const backendHost = /^https?:\/\//i.test(stripped) ? stripped : (stripped || window.location.origin);
     const cleanPath = rawUrl.startsWith('/') ? rawUrl : `/${rawUrl}`;
     return `${backendHost}${cleanPath}`;
   }

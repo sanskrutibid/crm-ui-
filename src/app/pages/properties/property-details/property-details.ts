@@ -36,6 +36,7 @@ export class PropertyDetails implements OnInit {
   lightbox = false;
   mapUrl: SafeResourceUrl | null = null;
   agents: any[] = [];
+  sharing = false;
 
   ngOnInit(): void {
     this.authService.getAgents().subscribe({
@@ -292,17 +293,41 @@ export class PropertyDetails implements OnInit {
   private buildDocs(): void {
     const p = this.p;
     const list: { name: string; type: string; url: string }[] = [];
+    const seen = new Set<string>();
+    const add = (name: string, type: string, url: string) => {
+      if (!url || seen.has(url)) return;
+      seen.add(url);
+      list.push({ name, type, url });
+    };
+
     const single: Array<[string, string]> = [
       ['completionCertificateDoc', 'Completion Certificate'], ['occupationCertificateDoc', 'Occupation Certificate'],
       ['nocCertificateDoc', 'NOC Certificate'], ['fireCertificateDoc', 'Fire Safety Certificate'],
     ];
     single.forEach(([key, label]) => {
-      if (p[key]) list.push({ name: label, type: 'Certificate', url: this.mediaUrl(p[key]) });
+      if (p[key]) add(label, 'Certificate', this.mediaUrl(p[key]));
     });
+
     [...(p.legalDocuments || []), ...(p.documents || [])].forEach((d: any) => {
-      const u = this.mediaUrl(d);
-      if (u) list.push({ name: d.name || 'Document', type: d.type || 'Legal Document', url: u });
+      if (!d) return;
+      add(d.name || 'Document', d.type || 'Legal Document', this.mediaUrl(d));
     });
+
+    // Documents that were only kept in this browser (e.g. an earlier failed save) are shown too
+    const id = p.id || p._id;
+    if (id) {
+      try {
+        const raw = localStorage.getItem(`property_legal_docs_${id}`);
+        if (raw) {
+          const local = JSON.parse(raw);
+          (Array.isArray(local?.legalDocuments) ? local.legalDocuments : []).forEach((d: any) => {
+            if (!d) return;
+            add(d.name || 'Document', d.type || 'Legal Document', this.mediaUrl(d));
+          });
+        }
+      } catch { /* ignore */ }
+    }
+
     this.docs = list;
   }
 
@@ -311,7 +336,9 @@ export class PropertyDetails implements OnInit {
     const raw = typeof item === 'string' ? item : (item.url || item.data || item.src || item.path || item.link || '');
     if (!raw) return '';
     if (/^(data:|https?:|blob:)/.test(raw)) return raw;
-    const host = (environment.apiUrl || '').replace(/\/api\/v1\/?$/, '').replace(/\/+$/, '');
+    // apiUrl can be relative ('/api/v1' on the live server) -> then use the site origin so links are full https URLs
+    const stripped = (environment.apiUrl || '').replace(/\/api\/v1\/?$/, '').replace(/\/+$/, '');
+    const host = /^https?:\/\//i.test(stripped) ? stripped : (stripped || window.location.origin);
     return `${host}${raw.startsWith('/') ? raw : '/' + raw}`;
   }
 
@@ -329,4 +356,180 @@ export class PropertyDetails implements OnInit {
   prev(e?: Event): void { e?.stopPropagation(); this.activePhoto = (this.activePhoto - 1 + this.photos.length) % this.photos.length; }
 
   edit(): void { this.router.navigate(['/edit-property', this.p?.id || this.p?._id]); }
+
+  // =====================================================================
+  // SHARE (WhatsApp): details + photos + videos + documents
+  // Mobile: real files are attached. Desktop / fallback: links go in the text.
+  // =====================================================================
+  private readonly NON_BHK_TYPES = [
+    'commercial', 'office', 'shop', 'showroom', 'retail', 'warehouse', 'godown',
+    'industrial', 'factory', 'shed', 'land', 'plot', 'agricultural', 'coworking', 'co-working'
+  ];
+
+  private supportsBhk(): boolean {
+    const p = this.p || {};
+    const type = [p.propertyType, p.category, p.subType].filter(Boolean).join(' ').toLowerCase();
+    if (!type) return true;
+    return !this.NON_BHK_TYPES.some(k => type.includes(k));
+  }
+
+  private isPublicLink(u: string): boolean {
+    return /^https?:\/\//i.test(u) && !/localhost|127\.0\.0\.1/i.test(u);
+  }
+
+  private shareDocs(): { name: string; type: string; url: string }[] {
+    return this.docs.filter(d => d.type !== 'KML File' && !/^data:/.test(d.url));
+  }
+
+  private buildShareText(includeLinks: boolean): string {
+    const p = this.p || {};
+    const L: string[] = [];
+    L.push(`🏠 *${this.title.toUpperCase()}*`);
+    L.push('');
+
+    const type = [p.propertyType, p.forType, p.transaction].filter(Boolean).join(' • ');
+    if (type) L.push(`📋 *Type:* ${type}`);
+    if (this.headlinePrice) L.push(`💰 *Price:* ${this.headlinePrice}`);
+
+    const bed = this.supportsBhk() ? (p.bedroom || '') : '';
+    const bedFurn = [bed, p.furnishing].filter(Boolean).join(' | ');
+    if (bedFurn) L.push(`🛏 *Configuration:* ${bedFurn}`);
+
+    const area = this.withUnit(p.area ?? p.sqft, p.areaUnit);
+    if (area) L.push(`📐 *Area:* ${area}`);
+
+    const loc = [p.locality, p.city, p.landmark].filter(Boolean).join(', ');
+    if (loc) L.push(`📍 *Location:* ${loc}`);
+    if (p.address && p.address !== loc) L.push(`🗺 *Address:* ${p.address}`);
+
+    const floor = (p.propertyOnFloor || p.totalFloor)
+      ? `${p.propertyOnFloor || ''}${p.totalFloor ? ' of ' + p.totalFloor : ''}` : '';
+    const flFc = [p.facing ? `Facing: ${p.facing}` : '', floor ? `Floor: ${floor}` : ''].filter(Boolean).join(' | ');
+    if (flFc) L.push(`🧭 *Details:* ${flFc}`);
+
+    if (p.floorToCeilingHeight) L.push(`📏 *Floor to Ceiling Height:* ${p.floorToCeilingHeight}`);
+    if (p.floorToBeamBottomHeight) L.push(`📏 *Floor to Beam Bottom Height:* ${p.floorToBeamBottomHeight}`);
+
+    if (p.khasraNumber || p.village) {
+      const agri = [
+        p.khasraNumber ? `Khasra: ${p.khasraNumber}` : '',
+        p.village ? `Village: ${p.village}` : '',
+        p.taluka ? `Taluka: ${p.taluka}` : ''
+      ].filter(Boolean).join(' | ');
+      L.push(`🌾 *Land Details:* ${agri}`);
+    }
+    if (p.irrigation) {
+      L.push(`💧 *Irrigation:* ${p.irrigationType && p.irrigation === 'Irrigation' ? `${p.irrigation} (${p.irrigationType})` : p.irrigation}`);
+    }
+
+    const amen = Array.isArray(p.amenities) ? p.amenities.join(', ') : (p.amenities || '');
+    if (amen) L.push(`✨ *Amenities:* ${amen}`);
+
+    // video links (always as links; large video files are not attached)
+    const vids: string[] = [];
+    this.videos.forEach(v => vids.push(v.url));
+    [p.videoUrl, p.virtualVideoUrl].forEach((u: any) => { if (u) vids.push(this.mediaUrl(u)); });
+    Array.from(new Set(vids)).filter(u => this.isPublicLink(u)).forEach((u, i) => {
+      L.push(`🎥 *Video ${i + 1}:* ${u}`);
+    });
+
+    if (includeLinks) {
+      const photoLinks = this.photos.filter(u => this.isPublicLink(u)).slice(0, 5);
+      if (photoLinks.length) {
+        L.push('');
+        L.push('📸 *Photos:*');
+        photoLinks.forEach((u, i) => L.push(`• Photo ${i + 1}: ${u}`));
+      }
+    }
+
+    const docs = this.shareDocs();
+    if (docs.length) {
+      L.push('');
+      L.push('📎 *Documents:*');
+      docs.forEach(d => L.push(this.isPublicLink(d.url) ? `• ${d.name}: ${d.url}` : `• ${d.name}`));
+    }
+
+    const desc = p.description || p.remark || '';
+    if (desc) {
+      L.push('');
+      L.push('📝 *Description:*');
+      L.push(desc.length > 300 ? desc.substring(0, 300) + '...' : desc);
+    }
+    return L.join('\n');
+  }
+
+  private async urlToFile(url: string, name: string, fallbackExt: string): Promise<File | null> {
+    try {
+      if (!url || /youtube|youtu\.be|vimeo/i.test(url)) return null;
+      const res = await fetch(url);
+      if (!res.ok) return null;
+      const blob = await res.blob();
+      if (!blob || blob.size === 0 || blob.size > 40 * 1024 * 1024) return null;
+
+      let mime = blob.type;
+      if (!mime || mime === 'application/octet-stream') {
+        mime = fallbackExt === 'pdf' ? 'application/pdf'
+          : fallbackExt === 'mp4' ? 'video/mp4' : 'image/jpeg';
+      }
+      let ext = fallbackExt;
+      if (mime.includes('pdf')) ext = 'pdf';
+      else if (mime.includes('png')) ext = 'png';
+      else if (mime.includes('webp')) ext = 'webp';
+      else if (mime.includes('gif')) ext = 'gif';
+      else if (mime.includes('jpeg') || mime.includes('jpg')) ext = 'jpg';
+      else if (mime.includes('mp4')) ext = 'mp4';
+      else if (mime.includes('webm')) ext = 'webm';
+      else if (mime.includes('wordprocessingml')) ext = 'docx';
+      else if (mime.includes('msword')) ext = 'doc';
+
+      const clean = (name || 'file').replace(/\.[a-zA-Z0-9]+$/, '').replace(/[\\/:*?"<>|]/g, '_');
+      return new File([blob], `${clean}.${ext}`, { type: mime });
+    } catch {
+      return null;
+    }
+  }
+
+  async shareProperty(): Promise<void> {
+    if (!this.p || this.sharing) return;
+    this.sharing = true;
+    try {
+      const title = this.title;
+      const text = this.buildShareText(false);
+
+      const photoP = this.photos.slice(0, 10).map((u, i) => this.urlToFile(u, `photo_${i + 1}`, 'jpg'));
+      const videoP = this.videos.slice(0, 2).map((v, i) => this.urlToFile(v.url, v.name || `video_${i + 1}`, 'mp4'));
+      const docP = this.shareDocs().slice(0, 5).map(d => this.urlToFile(d.url, d.name, 'pdf'));
+      const all = (await Promise.all([...photoP, ...videoP, ...docP])).filter((f): f is File => !!f && (!navigator.canShare || navigator.canShare({ files: [f] })));
+
+      if (navigator.share) {
+        try {
+          const canShare = (files: File[]) => !!navigator.canShare && navigator.canShare({ files, text });
+          const media = all.filter(f => f.type.startsWith('image/') || f.type.startsWith('video/'));
+          const images = all.filter(f => f.type.startsWith('image/'));
+
+          // 1) everything (photos + videos + documents), 2) without documents, 3) photos only
+          const attempts: File[][] = [all, media, images].filter(a => a.length > 0);
+          for (const files of attempts) {
+            if (canShare(files)) {
+              await navigator.share({ title, text, files });
+              return;
+            }
+          }
+          if (all.length === 0) {
+            await navigator.share({ title, text });
+            return;
+          }
+        } catch (e: any) {
+          if (e && e.name === 'AbortError') return;
+          console.warn('Native share failed:', e);
+        }
+      }
+
+      // Desktop / fallback: everything as links in the WhatsApp message
+      const fallback = this.buildShareText(true);
+      window.open(`https://api.whatsapp.com/send?text=${encodeURIComponent(fallback)}`, '_blank');
+    } finally {
+      this.sharing = false;
+    }
+  }
 }

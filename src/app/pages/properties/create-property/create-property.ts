@@ -4744,6 +4744,8 @@ export class CreateProperty implements OnInit, OnDestroy {
       return;
     }
 
+    if (this.newDocFiles.length > 0) this.addCustomLegalDocs();
+    if (this.newDocFileUrl) this.addCustomLegalDoc();
     this.isSubmitting = true;
     this.syncWebKeywordsString();
     this.syncFinalKeywordsString();

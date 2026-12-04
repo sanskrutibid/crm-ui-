@@ -50,6 +50,8 @@ export class PropertyAttachDocument {
   }
 
   uploadDocument() {
+    if (this.isUploading) return; // double click guard
+
     if (!this.propertyId) {
       alert('Error: No property selected.');
       return;
@@ -82,17 +84,19 @@ export class PropertyAttachDocument {
         branch: this.document.branch || '',
         assignee: this.document.assignee || '',
         isPublic: !!this.document.isPublic,
-        url: fileUrl,
+        url: fileUrl, // base64 -> backend (processLegalDocuments) saves it as /uploads/... file
         size: sizeStr,
         date: new Date().toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' })
       };
 
+      // Existing documents of this property (already saved ones keep their /uploads/... url)
       const existingLegalDocs = Array.isArray(this.property?.legalDocuments) ? [...this.property.legalDocuments] : [];
 
+      // Older documents that were only kept locally (e.g. earlier failed saves) are re-sent too
       const savedDocsRaw = localStorage.getItem(`property_legal_docs_${this.propertyId}`);
       let localDocs: any = {};
       if (savedDocsRaw) {
-        try { localDocs = JSON.parse(savedDocsRaw); } catch(e) {}
+        try { localDocs = JSON.parse(savedDocsRaw); } catch (e) {}
       }
       const localLegalDocs = Array.isArray(localDocs.legalDocuments) ? localDocs.legalDocuments : [];
 
@@ -104,28 +108,36 @@ export class PropertyAttachDocument {
       });
       combinedDocs.push(newDocItem);
 
-      // Store in localStorage for instant fallback & persistence
-      localDocs.legalDocuments = combinedDocs;
-      try {
-        localStorage.setItem(`property_legal_docs_${this.propertyId}`, JSON.stringify(localDocs));
-      } catch(e) {
-        console.warn('LocalStorage quota warning:', e);
-      }
-
-      // Update backend
+      // Save to backend. Success message ONLY when the server really saved it.
       this.propertiesService.updateProperty(this.propertyId, { legalDocuments: combinedDocs }).subscribe({
-        next: () => {
+        next: (res: any) => {
           this.isUploading = false;
+
+          // Backend returns the saved file path (/uploads/...) instead of base64.
+          // The new document is the last item of the saved list.
+          const payload = res?.data || res;
+          const savedList: any[] = Array.isArray(payload?.legalDocuments) ? payload.legalDocuments : [];
+          const savedDoc = savedList.length > 0 ? savedList[savedList.length - 1] : null;
+
+          // Keep id/branch/assignee/isPublic from the form, but use the saved file url
+          const docToEmit = savedDoc ? { ...newDocItem, ...savedDoc } : newDocItem;
+
           alert('Document uploaded and saved successfully.');
-          this.documentSaved.emit(newDocItem);
+          this.documentSaved.emit(docToEmit);
           this.close.emit();
         },
         error: (err) => {
-          console.warn('Backend update note (saved in local data):', err);
+          console.error('Document save failed:', err);
           this.isUploading = false;
-          alert('Document uploaded and saved successfully.');
-          this.documentSaved.emit(newDocItem);
-          this.close.emit();
+
+          let reason = err?.error?.message || err?.message || 'Server error';
+          if (Array.isArray(reason)) reason = reason.join(', ');
+          if (err?.status === 413) reason = 'File bahut badi hai (413). Server ki body limit check karo.';
+          if (err?.status === 401 || err?.status === 403) reason = 'Login expire ho gaya. Dobara login karo.';
+          if (err?.status === 0) reason = 'Server se connection nahi hua.';
+
+          // Do NOT emit documentSaved and do NOT close: the document is not saved.
+          alert('Document save nahi hua: ' + reason);
         }
       });
     };

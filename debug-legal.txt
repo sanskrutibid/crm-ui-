@@ -1,0 +1,330 @@
+﻿===== legalDocuments / localDocs (frontend) =====
+\src\app\pages\documents\legal-document\legal-document.html:7: <span class="total-records-badge">(Total Records: {{ legalDocs.length }})</span>
+\src\app\pages\documents\legal-document\legal-document.html:12: *ngFor="let doc of legalDocs"
+\src\app\pages\documents\legal-document\legal-document.ts:6: interface LegalDocStructure {
+\src\app\pages\documents\legal-document\legal-document.ts:24: selectedLegalDoc: LegalDocStructure | null = null;
+\src\app\pages\documents\legal-document\legal-document.ts:25: legalDocs: LegalDocStructure[] = [];
+\src\app\pages\documents\legal-document\legal-document.ts:30: this.loadLegalDocuments();
+\src\app\pages\documents\legal-document\legal-document.ts:33: loadLegalDocuments(): void {
+\src\app\pages\documents\legal-document\legal-document.ts:34: this.documentsService.getLegalDocuments({
+\src\app\pages\documents\legal-document\legal-document.ts:41: this.legalDocs = list.map((doc: any) => {
+\src\app\pages\documents\legal-document\legal-document.ts:54: if (this.legalDocs.length > 0) {
+\src\app\pages\documents\legal-document\legal-document.ts:55: this.selectedLegalDoc = this.legalDocs[0];
+\src\app\pages\documents\legal-document\legal-document.ts:66: selectLegalDocument(doc: LegalDocStructure): void {
+\src\app\pages\documents\legal-document\legal-document.ts:75: this.loadLegalDocuments();
+\src\app\pages\documents\documents.service.ts:60: getLegalDocuments(query: {
+\src\app\pages\project\create-project\create-project.ts:345: const localDocs = localStorage.getItem(`project_documents_${id}`);
+\src\app\pages\project\create-project\create-project.ts:346: if (localDocs) {
+\src\app\pages\project\create-project\create-project.ts:347: try { this.projectData.documents = JSON.parse(localDocs); } catch (e) {}
+\src\app\pages\properties\actions\cards\property-attach-document\property-attach-document.ts:90: const existingLegalDocs = Array.isArray(this.property?.legalDocuments) ? [...this.property.legalDocuments] : [];
+\src\app\pages\properties\actions\cards\property-attach-document\property-attach-document.ts:93: let localDocs: any = {};
+\src\app\pages\properties\actions\cards\property-attach-document\property-attach-document.ts:95: try { localDocs = JSON.parse(savedDocsRaw); } catch(e) {}
+\src\app\pages\properties\actions\cards\property-attach-document\property-attach-document.ts:97: const localLegalDocs = Array.isArray(localDocs.legalDocuments) ? localDocs.legalDocuments : [];
+\src\app\pages\properties\actions\cards\property-attach-document\property-attach-document.ts:99: const combinedDocs = [...existingLegalDocs];
+\src\app\pages\properties\actions\cards\property-attach-document\property-attach-document.ts:100: localLegalDocs.forEach((ld: any) => {
+\src\app\pages\properties\actions\cards\property-attach-document\property-attach-document.ts:108: localDocs.legalDocuments = combinedDocs;
+\src\app\pages\properties\actions\cards\property-attach-document\property-attach-document.ts:110: localStorage.setItem(`property_legal_docs_${this.propertyId}`, JSON.stringify(localDocs));
+\src\app\pages\properties\actions\cards\property-attach-document\property-attach-document.ts:116: this.propertiesService.updateProperty(this.propertyId, { legalDocuments: combinedDocs }).subscribe({
+\src\app\pages\properties\all-property\all-property.html:790: <div class="property-detail-certs-box" *ngIf="selectedProperty?.completionCertificate || selectedProperty?.occupationCertificate || selectedProperty?.nocCertificate || selectedProperty?.fireCertificate || selectedProperty?.completionCertificateDoc || selectedProperty?.occupationCertificateDoc || selectedProperty?.nocCertificateDoc || selectedProperty?.fireCertificateDoc || (selectedProperty?.legalDocuments && selectedProperty?.legalDocuments?.length > 0)" style="margin-top: 20px; background: #ffffff; padding: 18px; border-radius: 12px; border: 1px solid #e2e8f0; box-shadow: 0 1px 3px rgba(0,0,0,0.05);">
+\src\app\pages\properties\all-property\all-property.html:868: <div *ngIf="selectedProperty?.legalDocuments && selectedProperty.legalDocuments.length > 0" style="margin-top: 16px; border-top: 1px solid #f1f5f9; padding-top: 14px;">
+\src\app\pages\properties\all-property\all-property.html:870: <i class="fas fa-folder-open" style="color: #4f46e5;"></i> Attached Property Documents ({{ selectedProperty.legalDocuments.length }})
+\src\app\pages\properties\all-property\all-property.html:873: <div *ngFor="let doc of selectedProperty.legalDocuments; let idx = index" style="background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 8px; padding: 10px 12px; display: flex; align-items: center; justify-content: space-between;">
+\src\app\pages\properties\all-property\all-property.ts:403: if (Array.isArray(property.legalDocuments)) {
+\src\app\pages\properties\all-property\all-property.ts:404: property.legalDocuments.forEach((d: any) => {
+\src\app\pages\properties\all-property\all-property.ts:1014: let localDocs: any = {};
+\src\app\pages\properties\all-property\all-property.ts:1016: try { localDocs = JSON.parse(savedDocsRaw); } catch (e) {}
+\src\app\pages\properties\all-property\all-property.ts:1019: const compDoc = p.completionCertificateDoc || localDocs.completionCertificateDoc || '';
+\src\app\pages\properties\all-property\all-property.ts:1020: const occDoc = p.occupationCertificateDoc || localDocs.occupationCertificateDoc || '';
+\src\app\pages\properties\all-property\all-property.ts:1021: const nocDoc = p.nocCertificateDoc || localDocs.nocCertificateDoc || '';
+\src\app\pages\properties\all-property\all-property.ts:1022: const fireDoc = p.fireCertificateDoc || localDocs.fireCertificateDoc || '';
+\src\app\pages\properties\all-property\all-property.ts:1023: const customDocs = (Array.isArray(p.legalDocuments) && p.legalDocuments.length > 0)
+\src\app\pages\properties\all-property\all-property.ts:1024: ? p.legalDocuments
+\src\app\pages\properties\all-property\all-property.ts:1025: : (Array.isArray(localDocs.legalDocuments) ? localDocs.legalDocuments : []);
+\src\app\pages\properties\all-property\all-property.ts:1120: completionCertificate: !!p.completionCertificate || !!localDocs.completionCertificate || !!compDoc,
+\src\app\pages\properties\all-property\all-property.ts:1122: occupationCertificate: !!p.occupationCertificate || !!localDocs.occupationCertificate || !!occDoc,
+\src\app\pages\properties\all-property\all-property.ts:1124: nocCertificate: !!p.nocCertificate || !!localDocs.nocCertificate || !!nocDoc,
+\src\app\pages\properties\all-property\all-property.ts:1126: fireCertificate: !!p.fireCertificate || !!localDocs.fireCertificate || !!fireDoc,
+\src\app\pages\properties\all-property\all-property.ts:1128: legalDocuments: customDocs
+\src\app\pages\properties\all-property\all-property.ts:1327: private saveLegalDocsLocally(propId: string) {
+\src\app\pages\properties\all-property\all-property.ts:1329: let localDocs: any = {};
+\src\app\pages\properties\all-property\all-property.ts:1331: try { localDocs = JSON.parse(savedDocsRaw); } catch (e) {}
+\src\app\pages\properties\all-property\all-property.ts:1333: localDocs.legalDocuments = this.selectedProperty.legalDocuments;
+\src\app\pages\properties\all-property\all-property.ts:1335: localStorage.setItem(`property_legal_docs_${propId}`, JSON.stringify(localDocs));
+\src\app\pages\properties\all-property\all-property.ts:1341: if (!Array.isArray(this.selectedProperty.legalDocuments)) {
+\src\app\pages\properties\all-property\all-property.ts:1342: this.selectedProperty.legalDocuments = [];
+\src\app\pages\properties\all-property\all-property.ts:1344: this.selectedProperty.legalDocuments.push(newDoc);
+\src\app\pages\properties\all-property\all-property.ts:1349: this.saveLegalDocsLocally(propId);
+\src\app\pages\properties\all-property\all-property.ts:1352: this.propertiesService.updateProperty(propId, { legalDocuments: this.selectedProperty.legalDocuments }).subscribe({
+\src\app\pages\properties\all-property\all-property.ts:1355: if (this.selectedProperty && Array.isArray(payload?.legalDocuments)) {
+\src\app\pages\properties\all-property\all-property.ts:1357: this.selectedProperty.legalDocuments = payload.legalDocuments;
+\src\app\pages\properties\all-property\all-property.ts:1358: this.saveLegalDocsLocally(propId);
+\src\app\pages\properties\all-property\all-property.ts:1367: if (this.selectedProperty && Array.isArray(this.selectedProperty.legalDocuments)) {
+\src\app\pages\properties\all-property\all-property.ts:1368: this.selectedProperty.legalDocuments.splice(docIndex, 1);
+\src\app\pages\properties\all-property\all-property.ts:1371: this.saveLegalDocsLocally(propId);
+\src\app\pages\properties\all-property\all-property.ts:1372: this.propertiesService.updateProperty(propId, { legalDocuments: this.selectedProperty.legalDocuments }).subscribe({
+\src\app\pages\properties\available-property\available-property.html:787: <div class="property-detail-certs-box" *ngIf="selectedProperty?.completionCertificate || selectedProperty?.occupationCertificate || selectedProperty?.nocCertificate || selectedProperty?.fireCertificate || selectedProperty?.completionCertificateDoc || selectedProperty?.occupationCertificateDoc || selectedProperty?.nocCertificateDoc || selectedProperty?.fireCertificateDoc || (selectedProperty?.legalDocuments && selectedProperty?.legalDocuments?.length > 0)" style="margin-top: 20px; background: #ffffff; padding: 18px; border-radius: 12px; border: 1px solid #e2e8f0; box-shadow: 0 1px 3px rgba(0,0,0,0.05);">
+\src\app\pages\properties\available-property\available-property.html:865: <div *ngIf="selectedProperty?.legalDocuments && selectedProperty.legalDocuments.length > 0" style="margin-top: 16px; border-top: 1px solid #f1f5f9; padding-top: 14px;">
+\src\app\pages\properties\available-property\available-property.html:867: <i class="fas fa-folder-open" style="color: #4f46e5;"></i> Attached Property Documents ({{ selectedProperty.legalDocuments.length }})
+\src\app\pages\properties\available-property\available-property.html:870: <div *ngFor="let doc of selectedProperty.legalDocuments; let idx = index" style="background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 8px; padding: 10px 12px; display: flex; align-items: center; justify-content: space-between;">
+\src\app\pages\properties\available-property\available-property.ts:363: if (Array.isArray(property.legalDocuments)) {
+\src\app\pages\properties\available-property\available-property.ts:364: property.legalDocuments.forEach((d: any) => {
+\src\app\pages\properties\available-property\available-property.ts:974: let localDocs: any = {};
+\src\app\pages\properties\available-property\available-property.ts:976: try { localDocs = JSON.parse(savedDocsRaw); } catch (e) {}
+\src\app\pages\properties\available-property\available-property.ts:979: const compDoc = p.completionCertificateDoc || localDocs.completionCertificateDoc || '';
+\src\app\pages\properties\available-property\available-property.ts:980: const occDoc = p.occupationCertificateDoc || localDocs.occupationCertificateDoc || '';
+\src\app\pages\properties\available-property\available-property.ts:981: const nocDoc = p.nocCertificateDoc || localDocs.nocCertificateDoc || '';
+\src\app\pages\properties\available-property\available-property.ts:982: const fireDoc = p.fireCertificateDoc || localDocs.fireCertificateDoc || '';
+\src\app\pages\properties\available-property\available-property.ts:983: const customDocs = (Array.isArray(p.legalDocuments) && p.legalDocuments.length > 0)
+\src\app\pages\properties\available-property\available-property.ts:984: ? p.legalDocuments
+\src\app\pages\properties\available-property\available-property.ts:985: : (Array.isArray(localDocs.legalDocuments) ? localDocs.legalDocuments : []);
+\src\app\pages\properties\available-property\available-property.ts:1080: completionCertificate: !!p.completionCertificate || !!localDocs.completionCertificate || !!compDoc,
+\src\app\pages\properties\available-property\available-property.ts:1082: occupationCertificate: !!p.occupationCertificate || !!localDocs.occupationCertificate || !!occDoc,
+\src\app\pages\properties\available-property\available-property.ts:1084: nocCertificate: !!p.nocCertificate || !!localDocs.nocCertificate || !!nocDoc,
+\src\app\pages\properties\available-property\available-property.ts:1086: fireCertificate: !!p.fireCertificate || !!localDocs.fireCertificate || !!fireDoc,
+\src\app\pages\properties\available-property\available-property.ts:1088: legalDocuments: customDocs
+\src\app\pages\properties\available-property\available-property.ts:1287: private saveLegalDocsLocally(propId: string) {
+\src\app\pages\properties\available-property\available-property.ts:1289: let localDocs: any = {};
+\src\app\pages\properties\available-property\available-property.ts:1291: try { localDocs = JSON.parse(savedDocsRaw); } catch (e) {}
+\src\app\pages\properties\available-property\available-property.ts:1293: localDocs.legalDocuments = this.selectedProperty.legalDocuments;
+\src\app\pages\properties\available-property\available-property.ts:1295: localStorage.setItem(`property_legal_docs_${propId}`, JSON.stringify(localDocs));
+\src\app\pages\properties\available-property\available-property.ts:1301: if (!Array.isArray(this.selectedProperty.legalDocuments)) {
+\src\app\pages\properties\available-property\available-property.ts:1302: this.selectedProperty.legalDocuments = [];
+\src\app\pages\properties\available-property\available-property.ts:1304: this.selectedProperty.legalDocuments.push(newDoc);
+\src\app\pages\properties\available-property\available-property.ts:1309: this.saveLegalDocsLocally(propId);
+\src\app\pages\properties\available-property\available-property.ts:1312: this.propertiesService.updateProperty(propId, { legalDocuments: this.selectedProperty.legalDocuments }).subscribe({
+\src\app\pages\properties\available-property\available-property.ts:1315: if (this.selectedProperty && Array.isArray(payload?.legalDocuments)) {
+\src\app\pages\properties\available-property\available-property.ts:1317: this.selectedProperty.legalDocuments = payload.legalDocuments;
+\src\app\pages\properties\available-property\available-property.ts:1318: this.saveLegalDocsLocally(propId);
+\src\app\pages\properties\available-property\available-property.ts:1327: if (this.selectedProperty && Array.isArray(this.selectedProperty.legalDocuments)) {
+\src\app\pages\properties\available-property\available-property.ts:1328: this.selectedProperty.legalDocuments.splice(docIndex, 1);
+\src\app\pages\properties\available-property\available-property.ts:1331: this.saveLegalDocsLocally(propId);
+\src\app\pages\properties\available-property\available-property.ts:1332: this.propertiesService.updateProperty(propId, { legalDocuments: this.selectedProperty.legalDocuments }).subscribe({
+\src\app\pages\properties\backlog-property\backlog-property.html:758: <div class="property-detail-certs-box" *ngIf="selectedProperty?.completionCertificate || selectedProperty?.occupationCertificate || selectedProperty?.nocCertificate || selectedProperty?.fireCertificate || selectedProperty?.completionCertificateDoc || selectedProperty?.occupationCertificateDoc || selectedProperty?.nocCertificateDoc || selectedProperty?.fireCertificateDoc || (selectedProperty?.legalDocuments && selectedProperty?.legalDocuments?.length > 0)" style="margin-top: 20px; background: #ffffff; padding: 18px; border-radius: 12px; border: 1px solid #e2e8f0; box-shadow: 0 1px 3px rgba(0,0,0,0.05);">
+\src\app\pages\properties\backlog-property\backlog-property.html:836: <div *ngIf="selectedProperty?.legalDocuments && selectedProperty.legalDocuments.length > 0" style="margin-top: 16px; border-top: 1px solid #f1f5f9; padding-top: 14px;">
+\src\app\pages\properties\backlog-property\backlog-property.html:838: <i class="fas fa-folder-open" style="color: #4f46e5;"></i> Attached Property Documents ({{ selectedProperty.legalDocuments.length }})
+\src\app\pages\properties\backlog-property\backlog-property.html:841: <div *ngFor="let doc of selectedProperty.legalDocuments; let idx = index" style="background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 8px; padding: 10px 12px; display: flex; align-items: center; justify-content: space-between;">
+\src\app\pages\properties\backlog-property\backlog-property.ts:913: let localDocs: any = {};
+\src\app\pages\properties\backlog-property\backlog-property.ts:915: try { localDocs = JSON.parse(savedDocsRaw); } catch(e) {}
+\src\app\pages\properties\backlog-property\backlog-property.ts:918: const compDoc = p.completionCertificateDoc || localDocs.completionCertificateDoc || '';
+\src\app\pages\properties\backlog-property\backlog-property.ts:919: const occDoc = p.occupationCertificateDoc || localDocs.occupationCertificateDoc || '';
+\src\app\pages\properties\backlog-property\backlog-property.ts:920: const nocDoc = p.nocCertificateDoc || localDocs.nocCertificateDoc || '';
+\src\app\pages\properties\backlog-property\backlog-property.ts:921: const fireDoc = p.fireCertificateDoc || localDocs.fireCertificateDoc || '';
+\src\app\pages\properties\backlog-property\backlog-property.ts:922: const customDocs = (Array.isArray(p.legalDocuments) && p.legalDocuments.length > 0)
+\src\app\pages\properties\backlog-property\backlog-property.ts:923: ? p.legalDocuments
+\src\app\pages\properties\backlog-property\backlog-property.ts:924: : (Array.isArray(localDocs.legalDocuments) ? localDocs.legalDocuments : []);
+\src\app\pages\properties\backlog-property\backlog-property.ts:1019: completionCertificate: !!p.completionCertificate || !!localDocs.completionCertificate || !!compDoc,
+\src\app\pages\properties\backlog-property\backlog-property.ts:1021: occupationCertificate: !!p.occupationCertificate || !!localDocs.occupationCertificate || !!occDoc,
+\src\app\pages\properties\backlog-property\backlog-property.ts:1023: nocCertificate: !!p.nocCertificate || !!localDocs.nocCertificate || !!nocDoc,
+\src\app\pages\properties\backlog-property\backlog-property.ts:1025: fireCertificate: !!p.fireCertificate || !!localDocs.fireCertificate || !!fireDoc,
+\src\app\pages\properties\backlog-property\backlog-property.ts:1027: legalDocuments: customDocs
+\src\app\pages\properties\backlog-property\backlog-property.ts:1320: if (!Array.isArray(this.selectedProperty.legalDocuments)) {
+\src\app\pages\properties\backlog-property\backlog-property.ts:1321: this.selectedProperty.legalDocuments = [];
+\src\app\pages\properties\backlog-property\backlog-property.ts:1323: this.selectedProperty.legalDocuments.push(newDoc);
+\src\app\pages\properties\backlog-property\backlog-property.ts:1327: let localDocs: any = {};
+\src\app\pages\properties\backlog-property\backlog-property.ts:1329: try { localDocs = JSON.parse(savedDocsRaw); } catch(e) {}
+\src\app\pages\properties\backlog-property\backlog-property.ts:1331: localDocs.legalDocuments = this.selectedProperty.legalDocuments;
+\src\app\pages\properties\backlog-property\backlog-property.ts:1333: localStorage.setItem(`property_legal_docs_${propId}`, JSON.stringify(localDocs));
+\src\app\pages\properties\backlog-property\backlog-property.ts:1340: if (this.selectedProperty && Array.isArray(this.selectedProperty.legalDocuments)) {
+\src\app\pages\properties\backlog-property\backlog-property.ts:1341: this.selectedProperty.legalDocuments.splice(docIndex, 1);
+\src\app\pages\properties\backlog-property\backlog-property.ts:1345: let localDocs: any = {};
+\src\app\pages\properties\backlog-property\backlog-property.ts:1347: try { localDocs = JSON.parse(savedDocsRaw); } catch(e) {}
+\src\app\pages\properties\backlog-property\backlog-property.ts:1349: localDocs.legalDocuments = this.selectedProperty.legalDocuments;
+\src\app\pages\properties\backlog-property\backlog-property.ts:1351: localStorage.setItem(`property_legal_docs_${propId}`, JSON.stringify(localDocs));
+\src\app\pages\properties\backlog-property\backlog-property.ts:1353: this.propertiesService.updateProperty(propId, { legalDocuments: this.selectedProperty.legalDocuments }).subscribe({
+\src\app\pages\properties\create-property\create-property.html:2532: <input type="file" #customDocInput multiple (change)="onCustomLegalDocsSelected($event)"
+\src\app\pages\properties\create-property\create-property.html:2543: <button type="button" (click)="addCustomLegalDocs()" [disabled]="newDocFiles.length === 0"
+\src\app\pages\properties\create-property\create-property.ts:275: legalDocuments: [],
+\src\app\pages\properties\create-property\create-property.ts:632: legalDocuments: [],
+\src\app\pages\properties\create-property\create-property.ts:2527: legalDocuments: Array.isArray(p.legalDocuments) ? p.legalDocuments : [],
+\src\app\pages\properties\create-property\create-property.ts:2555: let localDocs: any = {};
+\src\app\pages\properties\create-property\create-property.ts:2557: try { localDocs = JSON.parse(savedDocsRaw); } catch(e) {}
+\src\app\pages\properties\create-property\create-property.ts:2560: const compDoc = p.completionCertificateDoc || localDocs.completionCertificateDoc || '';
+\src\app\pages\properties\create-property\create-property.ts:2561: const occDoc = p.occupationCertificateDoc || localDocs.occupationCertificateDoc || '';
+\src\app\pages\properties\create-property\create-property.ts:2562: const nocDoc = p.nocCertificateDoc || localDocs.nocCertificateDoc || '';
+\src\app\pages\properties\create-property\create-property.ts:2563: const fireDoc = p.fireCertificateDoc || localDocs.fireCertificateDoc || '';
+\src\app\pages\properties\create-property\create-property.ts:2564: const customDocs = ((Array.isArray(p.legalDocuments) && p.legalDocuments.length > 0)
+\src\app\pages\properties\create-property\create-property.ts:2565: ? p.legalDocuments
+\src\app\pages\properties\create-property\create-property.ts:2566: : (Array.isArray(localDocs.legalDocuments) ? localDocs.legalDocuments : []))
+\src\app\pages\properties\create-property\create-property.ts:2581: this.propertyData.legalDocuments = customDocs;
+\src\app\pages\properties\create-property\create-property.ts:4930: legalDocuments: this.propertyData.legalDocuments || [],
+\src\app\pages\properties\create-property\create-property.ts:5081: const legalDocsData = {
+\src\app\pages\properties\create-property\create-property.ts:5090: legalDocuments: this.propertyData.legalDocuments || []
+\src\app\pages\properties\create-property\create-property.ts:5093: localStorage.setItem(`property_legal_docs_${propId}`, JSON.stringify(legalDocsData));
+\src\app\pages\properties\create-property\create-property.ts:5181: onCustomLegalDocSelected(event: Event): void {
+\src\app\pages\properties\create-property\create-property.ts:5222: if (!Array.isArray(this.propertyData.legalDocuments)) {
+\src\app\pages\properties\create-property\create-property.ts:5223: this.propertyData.legalDocuments = [];
+\src\app\pages\properties\create-property\create-property.ts:5225: this.propertyData.legalDocuments.push(item);
+\src\app\pages\properties\create-property\create-property.ts:5232: if (Array.isArray(this.propertyData.legalDocuments)) {
+\src\app\pages\properties\create-property\create-property.ts:5233: this.propertyData.legalDocuments.splice(index, 1);
+\src\app\pages\properties\create-property\create-property.ts:5294: private ensureLegalDocsArray(): void {
+\src\app\pages\properties\create-property\create-property.ts:5295: if (!Array.isArray(this.propertyData.legalDocuments)) {
+\src\app\pages\properties\create-property\create-property.ts:5296: this.propertyData.legalDocuments = [];
+\src\app\pages\properties\create-property\create-property.ts:5302: return (this.propertyData.legalDocuments || []).find((d: any) => d.type === box.type) || null;
+\src\app\pages\properties\create-property\create-property.ts:5307: return (this.propertyData.legalDocuments || []).filter((d: any) => d.type === box.type);
+\src\app\pages\properties\create-property\create-property.ts:5324: return (this.propertyData.legalDocuments || []).some((d: any) => !this.isBoxDoc(d));
+\src\app\pages\properties\create-property\create-property.ts:5344: this.ensureLegalDocsArray();
+\src\app\pages\properties\create-property\create-property.ts:5353: this.propertyData.legalDocuments.push({
+\src\app\pages\properties\create-property\create-property.ts:5366: this.ensureLegalDocsArray();
+\src\app\pages\properties\create-property\create-property.ts:5367: this.propertyData.legalDocuments = this.propertyData.legalDocuments.filter((d: any) => d.type !== box.type);
+\src\app\pages\properties\create-property\create-property.ts:5372: this.ensureLegalDocsArray();
+\src\app\pages\properties\create-property\create-property.ts:5373: this.propertyData.legalDocuments = this.propertyData.legalDocuments.filter((d: any) => d !== doc);
+\src\app\pages\properties\create-property\create-property.ts:5382: async onCustomLegalDocsSelected(event: Event): Promise<void> {
+\src\app\pages\properties\create-property\create-property.ts:5404: addCustomLegalDocs(): void {
+\src\app\pages\properties\create-property\create-property.ts:5409: this.ensureLegalDocsArray();
+\src\app\pages\properties\create-property\create-property.ts:5417: this.propertyData.legalDocuments.push({
+\src\app\pages\properties\create-property\create-property.ts:5433: return (this.propertyData.legalDocuments || []).find((d: any) => d.type === 'KML File') || null;
+\src\app\pages\properties\create-property\create-property.ts:5438: return (this.propertyData.legalDocuments || []).filter((d: any) => d.type === 'KML File');
+\src\app\pages\properties\create-property\create-property.ts:5450: this.ensureLegalDocsArray();
+\src\app\pages\properties\create-property\create-property.ts:5463: this.propertyData.legalDocuments.push({
+\src\app\pages\properties\create-property\create-property.ts:5475: this.ensureLegalDocsArray();
+\src\app\pages\properties\create-property\create-property.ts:5476: this.propertyData.legalDocuments = this.propertyData.legalDocuments.filter((d: any) => d.type !== 'KML File');
+\src\app\pages\properties\create-property\create-property.ts:5481: this.ensureLegalDocsArray();
+\src\app\pages\properties\create-property\create-property.ts:5482: this.propertyData.legalDocuments = this.propertyData.legalDocuments.filter((d: any) => d !== doc);
+\src\app\pages\properties\follow-ups-property\follow-ups-property.html:759: <div class="property-detail-certs-box" *ngIf="selectedProperty?.completionCertificate || selectedProperty?.occupationCertificate || selectedProperty?.nocCertificate || selectedProperty?.fireCertificate || selectedProperty?.completionCertificateDoc || selectedProperty?.occupationCertificateDoc || selectedProperty?.nocCertificateDoc || selectedProperty?.fireCertificateDoc || (selectedProperty?.legalDocuments && selectedProperty?.legalDocuments?.length > 0)" style="margin-top: 20px; background: #ffffff; padding: 18px; border-radius: 12px; border: 1px solid #e2e8f0; box-shadow: 0 1px 3px rgba(0,0,0,0.05);">
+\src\app\pages\properties\follow-ups-property\follow-ups-property.html:837: <div *ngIf="selectedProperty?.legalDocuments && selectedProperty.legalDocuments.length > 0" style="margin-top: 16px; border-top: 1px solid #f1f5f9; padding-top: 14px;">
+\src\app\pages\properties\follow-ups-property\follow-ups-property.html:839: <i class="fas fa-folder-open" style="color: #4f46e5;"></i> Attached Property Documents ({{ selectedProperty.legalDocuments.length }})
+\src\app\pages\properties\follow-ups-property\follow-ups-property.html:842: <div *ngFor="let doc of selectedProperty.legalDocuments; let idx = index" style="background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 8px; padding: 10px 12px; display: flex; align-items: center; justify-content: space-between;">
+\src\app\pages\properties\follow-ups-property\follow-ups-property.ts:912: let localDocs: any = {};
+\src\app\pages\properties\follow-ups-property\follow-ups-property.ts:914: try { localDocs = JSON.parse(savedDocsRaw); } catch(e) {}
+\src\app\pages\properties\follow-ups-property\follow-ups-property.ts:917: const compDoc = p.completionCertificateDoc || localDocs.completionCertificateDoc || '';
+\src\app\pages\properties\follow-ups-property\follow-ups-property.ts:918: const occDoc = p.occupationCertificateDoc || localDocs.occupationCertificateDoc || '';
+\src\app\pages\properties\follow-ups-property\follow-ups-property.ts:919: const nocDoc = p.nocCertificateDoc || localDocs.nocCertificateDoc || '';
+\src\app\pages\properties\follow-ups-property\follow-ups-property.ts:920: const fireDoc = p.fireCertificateDoc || localDocs.fireCertificateDoc || '';
+\src\app\pages\properties\follow-ups-property\follow-ups-property.ts:921: const customDocs = (Array.isArray(p.legalDocuments) && p.legalDocuments.length > 0)
+\src\app\pages\properties\follow-ups-property\follow-ups-property.ts:922: ? p.legalDocuments
+\src\app\pages\properties\follow-ups-property\follow-ups-property.ts:923: : (Array.isArray(localDocs.legalDocuments) ? localDocs.legalDocuments : []);
+\src\app\pages\properties\follow-ups-property\follow-ups-property.ts:1018: completionCertificate: !!p.completionCertificate || !!localDocs.completionCertificate || !!compDoc,
+\src\app\pages\properties\follow-ups-property\follow-ups-property.ts:1020: occupationCertificate: !!p.occupationCertificate || !!localDocs.occupationCertificate || !!occDoc,
+\src\app\pages\properties\follow-ups-property\follow-ups-property.ts:1022: nocCertificate: !!p.nocCertificate || !!localDocs.nocCertificate || !!nocDoc,
+\src\app\pages\properties\follow-ups-property\follow-ups-property.ts:1024: fireCertificate: !!p.fireCertificate || !!localDocs.fireCertificate || !!fireDoc,
+\src\app\pages\properties\follow-ups-property\follow-ups-property.ts:1026: legalDocuments: customDocs
+\src\app\pages\properties\follow-ups-property\follow-ups-property.ts:1319: if (!Array.isArray(this.selectedProperty.legalDocuments)) {
+\src\app\pages\properties\follow-ups-property\follow-ups-property.ts:1320: this.selectedProperty.legalDocuments = [];
+\src\app\pages\properties\follow-ups-property\follow-ups-property.ts:1322: this.selectedProperty.legalDocuments.push(newDoc);
+\src\app\pages\properties\follow-ups-property\follow-ups-property.ts:1326: let localDocs: any = {};
+\src\app\pages\properties\follow-ups-property\follow-ups-property.ts:1328: try { localDocs = JSON.parse(savedDocsRaw); } catch(e) {}
+\src\app\pages\properties\follow-ups-property\follow-ups-property.ts:1330: localDocs.legalDocuments = this.selectedProperty.legalDocuments;
+\src\app\pages\properties\follow-ups-property\follow-ups-property.ts:1332: localStorage.setItem(`property_legal_docs_${propId}`, JSON.stringify(localDocs));
+\src\app\pages\properties\follow-ups-property\follow-ups-property.ts:1339: if (this.selectedProperty && Array.isArray(this.selectedProperty.legalDocuments)) {
+\src\app\pages\properties\follow-ups-property\follow-ups-property.ts:1340: this.selectedProperty.legalDocuments.splice(docIndex, 1);
+\src\app\pages\properties\follow-ups-property\follow-ups-property.ts:1344: let localDocs: any = {};
+\src\app\pages\properties\follow-ups-property\follow-ups-property.ts:1346: try { localDocs = JSON.parse(savedDocsRaw); } catch(e) {}
+\src\app\pages\properties\follow-ups-property\follow-ups-property.ts:1348: localDocs.legalDocuments = this.selectedProperty.legalDocuments;
+\src\app\pages\properties\follow-ups-property\follow-ups-property.ts:1350: localStorage.setItem(`property_legal_docs_${propId}`, JSON.stringify(localDocs));
+\src\app\pages\properties\follow-ups-property\follow-ups-property.ts:1352: this.propertiesService.updateProperty(propId, { legalDocuments: this.selectedProperty.legalDocuments }).subscribe({
+\src\app\pages\properties\my-property\my-property.html:787: <div class="property-detail-certs-box" *ngIf="selectedProperty?.completionCertificate || selectedProperty?.occupationCertificate || selectedProperty?.nocCertificate || selectedProperty?.fireCertificate || selectedProperty?.completionCertificateDoc || selectedProperty?.occupationCertificateDoc || selectedProperty?.nocCertificateDoc || selectedProperty?.fireCertificateDoc || (selectedProperty?.legalDocuments && selectedProperty?.legalDocuments?.length > 0)" style="margin-top: 20px; background: #ffffff; padding: 18px; border-radius: 12px; border: 1px solid #e2e8f0; box-shadow: 0 1px 3px rgba(0,0,0,0.05);">
+\src\app\pages\properties\my-property\my-property.html:865: <div *ngIf="selectedProperty?.legalDocuments && selectedProperty.legalDocuments.length > 0" style="margin-top: 16px; border-top: 1px solid #f1f5f9; padding-top: 14px;">
+\src\app\pages\properties\my-property\my-property.html:867: <i class="fas fa-folder-open" style="color: #4f46e5;"></i> Attached Property Documents ({{ selectedProperty.legalDocuments.length }})
+\src\app\pages\properties\my-property\my-property.html:870: <div *ngFor="let doc of selectedProperty.legalDocuments; let idx = index" style="background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 8px; padding: 10px 12px; display: flex; align-items: center; justify-content: space-between;">
+\src\app\pages\properties\my-property\my-property.ts:372: if (Array.isArray(property.legalDocuments)) {
+\src\app\pages\properties\my-property\my-property.ts:373: property.legalDocuments.forEach((d: any) => {
+\src\app\pages\properties\my-property\my-property.ts:983: let localDocs: any = {};
+\src\app\pages\properties\my-property\my-property.ts:985: try { localDocs = JSON.parse(savedDocsRaw); } catch (e) {}
+\src\app\pages\properties\my-property\my-property.ts:988: const compDoc = p.completionCertificateDoc || localDocs.completionCertificateDoc || '';
+\src\app\pages\properties\my-property\my-property.ts:989: const occDoc = p.occupationCertificateDoc || localDocs.occupationCertificateDoc || '';
+\src\app\pages\properties\my-property\my-property.ts:990: const nocDoc = p.nocCertificateDoc || localDocs.nocCertificateDoc || '';
+\src\app\pages\properties\my-property\my-property.ts:991: const fireDoc = p.fireCertificateDoc || localDocs.fireCertificateDoc || '';
+\src\app\pages\properties\my-property\my-property.ts:992: const customDocs = (Array.isArray(p.legalDocuments) && p.legalDocuments.length > 0)
+\src\app\pages\properties\my-property\my-property.ts:993: ? p.legalDocuments
+\src\app\pages\properties\my-property\my-property.ts:994: : (Array.isArray(localDocs.legalDocuments) ? localDocs.legalDocuments : []);
+\src\app\pages\properties\my-property\my-property.ts:1089: completionCertificate: !!p.completionCertificate || !!localDocs.completionCertificate || !!compDoc,
+\src\app\pages\properties\my-property\my-property.ts:1091: occupationCertificate: !!p.occupationCertificate || !!localDocs.occupationCertificate || !!occDoc,
+\src\app\pages\properties\my-property\my-property.ts:1093: nocCertificate: !!p.nocCertificate || !!localDocs.nocCertificate || !!nocDoc,
+\src\app\pages\properties\my-property\my-property.ts:1095: fireCertificate: !!p.fireCertificate || !!localDocs.fireCertificate || !!fireDoc,
+\src\app\pages\properties\my-property\my-property.ts:1097: legalDocuments: customDocs
+\src\app\pages\properties\my-property\my-property.ts:1296: private saveLegalDocsLocally(propId: string) {
+\src\app\pages\properties\my-property\my-property.ts:1298: let localDocs: any = {};
+\src\app\pages\properties\my-property\my-property.ts:1300: try { localDocs = JSON.parse(savedDocsRaw); } catch (e) {}
+\src\app\pages\properties\my-property\my-property.ts:1302: localDocs.legalDocuments = this.selectedProperty.legalDocuments;
+\src\app\pages\properties\my-property\my-property.ts:1304: localStorage.setItem(`property_legal_docs_${propId}`, JSON.stringify(localDocs));
+\src\app\pages\properties\my-property\my-property.ts:1310: if (!Array.isArray(this.selectedProperty.legalDocuments)) {
+\src\app\pages\properties\my-property\my-property.ts:1311: this.selectedProperty.legalDocuments = [];
+\src\app\pages\properties\my-property\my-property.ts:1313: this.selectedProperty.legalDocuments.push(newDoc);
+\src\app\pages\properties\my-property\my-property.ts:1318: this.saveLegalDocsLocally(propId);
+\src\app\pages\properties\my-property\my-property.ts:1321: this.propertiesService.updateProperty(propId, { legalDocuments: this.selectedProperty.legalDocuments }).subscribe({
+\src\app\pages\properties\my-property\my-property.ts:1324: if (this.selectedProperty && Array.isArray(payload?.legalDocuments)) {
+\src\app\pages\properties\my-property\my-property.ts:1326: this.selectedProperty.legalDocuments = payload.legalDocuments;
+\src\app\pages\properties\my-property\my-property.ts:1327: this.saveLegalDocsLocally(propId);
+\src\app\pages\properties\my-property\my-property.ts:1336: if (this.selectedProperty && Array.isArray(this.selectedProperty.legalDocuments)) {
+\src\app\pages\properties\my-property\my-property.ts:1337: this.selectedProperty.legalDocuments.splice(docIndex, 1);
+\src\app\pages\properties\my-property\my-property.ts:1340: this.saveLegalDocsLocally(propId);
+\src\app\pages\properties\my-property\my-property.ts:1341: this.propertiesService.updateProperty(propId, { legalDocuments: this.selectedProperty.legalDocuments }).subscribe({
+\src\app\pages\properties\property-details\property-details.ts:302: [...(p.legalDocuments || []), ...(p.documents || [])].forEach((d: any) => {
+\src\app\pages\properties\property-todayfollowups\property-followups.html:757: <div class="property-detail-certs-box" *ngIf="selectedProperty?.completionCertificate || selectedProperty?.occupationCertificate || selectedProperty?.nocCertificate || selectedProperty?.fireCertificate || selectedProperty?.completionCertificateDoc || selectedProperty?.occupationCertificateDoc || selectedProperty?.nocCertificateDoc || selectedProperty?.fireCertificateDoc || (selectedProperty?.legalDocuments && selectedProperty?.legalDocuments?.length > 0)" style="margin-top: 20px; background: #ffffff; padding: 18px; border-radius: 12px; border: 1px solid #e2e8f0; box-shadow: 0 1px 3px rgba(0,0,0,0.05);">
+\src\app\pages\properties\property-todayfollowups\property-followups.html:835: <div *ngIf="selectedProperty?.legalDocuments && selectedProperty.legalDocuments.length > 0" style="margin-top: 16px; border-top: 1px solid #f1f5f9; padding-top: 14px;">
+\src\app\pages\properties\property-todayfollowups\property-followups.html:837: <i class="fas fa-folder-open" style="color: #4f46e5;"></i> Attached Property Documents ({{ selectedProperty.legalDocuments.length }})
+\src\app\pages\properties\property-todayfollowups\property-followups.html:840: <div *ngFor="let doc of selectedProperty.legalDocuments; let idx = index" style="background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 8px; padding: 10px 12px; display: flex; align-items: center; justify-content: space-between;">
+\src\app\pages\properties\property-todayfollowups\property-followups.ts:916: let localDocs: any = {};
+\src\app\pages\properties\property-todayfollowups\property-followups.ts:918: try { localDocs = JSON.parse(savedDocsRaw); } catch(e) {}
+\src\app\pages\properties\property-todayfollowups\property-followups.ts:921: const compDoc = p.completionCertificateDoc || localDocs.completionCertificateDoc || '';
+\src\app\pages\properties\property-todayfollowups\property-followups.ts:922: const occDoc = p.occupationCertificateDoc || localDocs.occupationCertificateDoc || '';
+\src\app\pages\properties\property-todayfollowups\property-followups.ts:923: const nocDoc = p.nocCertificateDoc || localDocs.nocCertificateDoc || '';
+\src\app\pages\properties\property-todayfollowups\property-followups.ts:924: const fireDoc = p.fireCertificateDoc || localDocs.fireCertificateDoc || '';
+\src\app\pages\properties\property-todayfollowups\property-followups.ts:925: const customDocs = (Array.isArray(p.legalDocuments) && p.legalDocuments.length > 0)
+\src\app\pages\properties\property-todayfollowups\property-followups.ts:926: ? p.legalDocuments
+\src\app\pages\properties\property-todayfollowups\property-followups.ts:927: : (Array.isArray(localDocs.legalDocuments) ? localDocs.legalDocuments : []);
+\src\app\pages\properties\property-todayfollowups\property-followups.ts:1020: completionCertificate: !!p.completionCertificate || !!localDocs.completionCertificate || !!compDoc,
+\src\app\pages\properties\property-todayfollowups\property-followups.ts:1022: occupationCertificate: !!p.occupationCertificate || !!localDocs.occupationCertificate || !!occDoc,
+\src\app\pages\properties\property-todayfollowups\property-followups.ts:1024: nocCertificate: !!p.nocCertificate || !!localDocs.nocCertificate || !!nocDoc,
+\src\app\pages\properties\property-todayfollowups\property-followups.ts:1026: fireCertificate: !!p.fireCertificate || !!localDocs.fireCertificate || !!fireDoc,
+\src\app\pages\properties\property-todayfollowups\property-followups.ts:1028: legalDocuments: customDocs
+\src\app\pages\properties\property-todayfollowups\property-followups.ts:1323: if (!Array.isArray(this.selectedProperty.legalDocuments)) {
+\src\app\pages\properties\property-todayfollowups\property-followups.ts:1324: this.selectedProperty.legalDocuments = [];
+\src\app\pages\properties\property-todayfollowups\property-followups.ts:1326: this.selectedProperty.legalDocuments.push(newDoc);
+\src\app\pages\properties\property-todayfollowups\property-followups.ts:1330: let localDocs: any = {};
+\src\app\pages\properties\property-todayfollowups\property-followups.ts:1332: try { localDocs = JSON.parse(savedDocsRaw); } catch(e) {}
+\src\app\pages\properties\property-todayfollowups\property-followups.ts:1334: localDocs.legalDocuments = this.selectedProperty.legalDocuments;
+\src\app\pages\properties\property-todayfollowups\property-followups.ts:1336: localStorage.setItem(`property_legal_docs_${propId}`, JSON.stringify(localDocs));
+\src\app\pages\properties\property-todayfollowups\property-followups.ts:1343: if (this.selectedProperty && Array.isArray(this.selectedProperty.legalDocuments)) {
+\src\app\pages\properties\property-todayfollowups\property-followups.ts:1344: this.selectedProperty.legalDocuments.splice(docIndex, 1);
+\src\app\pages\properties\property-todayfollowups\property-followups.ts:1348: let localDocs: any = {};
+\src\app\pages\properties\property-todayfollowups\property-followups.ts:1350: try { localDocs = JSON.parse(savedDocsRaw); } catch(e) {}
+\src\app\pages\properties\property-todayfollowups\property-followups.ts:1352: localDocs.legalDocuments = this.selectedProperty.legalDocuments;
+\src\app\pages\properties\property-todayfollowups\property-followups.ts:1354: localStorage.setItem(`property_legal_docs_${propId}`, JSON.stringify(localDocs));
+\src\app\pages\properties\property-todayfollowups\property-followups.ts:1356: this.propertiesService.updateProperty(propId, { legalDocuments: this.selectedProperty.legalDocuments }).subscribe({
+===== WhatsApp share =====
+\src\app\pages\properties\actions\create-audience\create-audience.ts:185: // Otherwise, call createAudience (scheduled SMS/Email, or WhatsApp/IVR campaigns)
+\src\app\pages\properties\all-property\all-property.ts:265: openOwnerWhatsApp(property: any) {
+\src\app\pages\properties\all-property\all-property.ts:280: window.open(`https://api.whatsapp.com/send?phone=${cleanMobile}`, '_blank');
+\src\app\pages\properties\all-property\all-property.ts:414: // SHARE / WHATSAPP  (original logic kept; BHK rule + height + documents added)
+\src\app\pages\properties\all-property\all-property.ts:802: let targetUrl = `https://api.whatsapp.com/send?text=${encodeURIComponent(text)}`;
+\src\app\pages\properties\all-property\all-property.ts:806: targetUrl = `https://api.whatsapp.com/send?phone=${cleanMobile}&text=${encodeURIComponent(text)}`;
+\src\app\pages\properties\all-property\all-property.ts:812: shareOnWhatsApp(property: any, directToOwner: boolean = false) {
+\src\app\pages\properties\all-property\all-property.ts:814: return this.openOwnerWhatsApp(property);
+\src\app\pages\properties\available-property\available-property.ts:225: openOwnerWhatsApp(property: any) {
+\src\app\pages\properties\available-property\available-property.ts:240: window.open(`https://api.whatsapp.com/send?phone=${cleanMobile}`, '_blank');
+\src\app\pages\properties\available-property\available-property.ts:374: // SHARE / WHATSAPP  (original logic kept; BHK rule + height + documents added)
+\src\app\pages\properties\available-property\available-property.ts:762: let targetUrl = `https://api.whatsapp.com/send?text=${encodeURIComponent(text)}`;
+\src\app\pages\properties\available-property\available-property.ts:766: targetUrl = `https://api.whatsapp.com/send?phone=${cleanMobile}&text=${encodeURIComponent(text)}`;
+\src\app\pages\properties\available-property\available-property.ts:772: shareOnWhatsApp(property: any, directToOwner: boolean = false) {
+\src\app\pages\properties\available-property\available-property.ts:774: return this.openOwnerWhatsApp(property);
+\src\app\pages\properties\backlog-property\backlog-property.ts:223: openOwnerWhatsApp(property: any) {
+\src\app\pages\properties\backlog-property\backlog-property.ts:238: window.open(`https://api.whatsapp.com/send?phone=${cleanMobile}`, '_blank');
+\src\app\pages\properties\backlog-property\backlog-property.ts:637: let targetUrl = `https://api.whatsapp.com/send?text=${encodeURIComponent(text)}`;
+\src\app\pages\properties\backlog-property\backlog-property.ts:641: targetUrl = `https://api.whatsapp.com/send?phone=${cleanMobile}&text=${encodeURIComponent(text)}`;
+\src\app\pages\properties\backlog-property\backlog-property.ts:647: shareOnWhatsApp(property: any, directToOwner: boolean = false) {
+\src\app\pages\properties\backlog-property\backlog-property.ts:649: return this.openOwnerWhatsApp(property);
+\src\app\pages\properties\create-property\create-property.ts:1079: 'The Times of India Classified', 'WhatsApp Business Broadcast', 'Window Poster / Office Standee',
+\src\app\pages\properties\create-property\create-property.ts:2543: sendWsAssignee: !!p.sendWhatsAppToAssignee || !!p.sendWsAssignee,
+\src\app\pages\properties\create-property\create-property.ts:2545: sendWsCustomer: !!p.sendWhatsAppToCustomer || !!p.sendWsCustomer,
+\src\app\pages\properties\create-property\create-property.ts:4913: sendWhatsAppToAssignee: !!this.propertyData.sendWsAssignee,
+\src\app\pages\properties\create-property\create-property.ts:4915: sendWhatsAppToCustomer: !!this.propertyData.sendWsCustomer,
+\src\app\pages\properties\follow-ups-property\follow-ups-property.ts:223: openOwnerWhatsApp(property: any) {
+\src\app\pages\properties\follow-ups-property\follow-ups-property.ts:238: window.open(`https://api.whatsapp.com/send?phone=${cleanMobile}`, '_blank');
+\src\app\pages\properties\follow-ups-property\follow-ups-property.ts:637: let targetUrl = `https://api.whatsapp.com/send?text=${encodeURIComponent(text)}`;
+\src\app\pages\properties\follow-ups-property\follow-ups-property.ts:641: targetUrl = `https://api.whatsapp.com/send?phone=${cleanMobile}&text=${encodeURIComponent(text)}`;
+\src\app\pages\properties\follow-ups-property\follow-ups-property.ts:647: shareOnWhatsApp(property: any, directToOwner: boolean = false) {
+\src\app\pages\properties\follow-ups-property\follow-ups-property.ts:649: return this.openOwnerWhatsApp(property);
+\src\app\pages\properties\my-property\my-property.ts:234: openOwnerWhatsApp(property: any) {
+\src\app\pages\properties\my-property\my-property.ts:249: window.open(`https://api.whatsapp.com/send?phone=${cleanMobile}`, '_blank');
+\src\app\pages\properties\my-property\my-property.ts:383: // SHARE / WHATSAPP  (original logic kept; BHK rule + height + documents added)
+\src\app\pages\properties\my-property\my-property.ts:771: let targetUrl = `https://api.whatsapp.com/send?text=${encodeURIComponent(text)}`;
+\src\app\pages\properties\my-property\my-property.ts:775: targetUrl = `https://api.whatsapp.com/send?phone=${cleanMobile}&text=${encodeURIComponent(text)}`;
+\src\app\pages\properties\my-property\my-property.ts:781: shareOnWhatsApp(property: any, directToOwner: boolean = false) {
+\src\app\pages\properties\my-property\my-property.ts:783: return this.openOwnerWhatsApp(property);
+\src\app\pages\properties\property-todayfollowups\property-followups.ts:222: openOwnerWhatsApp(property: any) {
+\src\app\pages\properties\property-todayfollowups\property-followups.ts:237: window.open(`https://api.whatsapp.com/send?phone=${cleanMobile}`, '_blank');
+\src\app\pages\properties\property-todayfollowups\property-followups.ts:636: let targetUrl = `https://api.whatsapp.com/send?text=${encodeURIComponent(text)}`;
+\src\app\pages\properties\property-todayfollowups\property-followups.ts:640: targetUrl = `https://api.whatsapp.com/send?phone=${cleanMobile}&text=${encodeURIComponent(text)}`;
+\src\app\pages\properties\property-todayfollowups\property-followups.ts:646: shareOnWhatsApp(property: any, directToOwner: boolean = false) {
+\src\app\pages\properties\property-todayfollowups\property-followups.ts:648: return this.openOwnerWhatsApp(property);

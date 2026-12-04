@@ -1,7 +1,12 @@
 <div class="pd-wrap">
   <div class="pd-topbar">
     <button type="button" class="pd-btn ghost" (click)="goBack()"><i class="fa-solid fa-arrow-left"></i> Back</button>
-    <button type="button" class="pd-btn solid" *ngIf="p" (click)="edit()"><i class="fa-solid fa-pen"></i> Edit property</button>
+    <div style="display:flex; gap:8px; align-items:center;" *ngIf="p">
+      <button type="button" class="pd-btn ghost" (click)="shareProperty()" [disabled]="sharing" title="Share details, photos, videos & documents on WhatsApp">
+        <i class="fa-brands fa-whatsapp"></i> {{ sharing ? 'Preparing...' : 'Share' }}
+      </button>
+      <button type="button" class="pd-btn solid" (click)="edit()"><i class="fa-solid fa-pen"></i> Edit property</button>
+    </div>
   </div>
 
   <div class="pd-state" *ngIf="loading">Loading property details...</div>
@@ -68,15 +73,18 @@
           </div>
         </section>
 
-        <!-- Documents -->
-        <section class="pd-card" *ngIf="docs.length">
-          <h2><i class="fa-solid fa-folder-open"></i> Certificates & legal documents</h2>
-          <ul class="docs">
+        <!-- Documents (always visible) -->
+        <section class="pd-card">
+          <h2><i class="fa-solid fa-folder-open"></i> Certificates & legal documents <span *ngIf="docs.length">({{ docs.length }})</span></h2>
+          <ul class="docs" *ngIf="docs.length">
             <li *ngFor="let d of docs">
               <div><strong>{{ d.name }}</strong><small>{{ d.type }}</small></div>
-              <a [href]="d.url" target="_blank" download class="pd-btn ghost sm">Open</a>
+              <a [href]="d.url" target="_blank" rel="noopener" class="pd-btn ghost sm">Open</a>
             </li>
           </ul>
+          <p *ngIf="!docs.length" style="margin:0; color:#64748b; font-size:13px;">
+            Abhi is property ke saath koi document attach nahi hai. List page par Actions &gt; Attach Document se upload karo.
+          </p>
         </section>
       </div>
 
