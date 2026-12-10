@@ -1,6 +1,5 @@
 import { Routes } from '@angular/router';
 import { LoginComponent } from './pages/auth/login/login';
-import { SignupComponent } from './pages/auth/signup/signup';
 import { authGuard, publicGuard } from './pages/auth/auth.guard';
 
 import { Dashboard } from './layout/dashboard/dashboard';
@@ -109,11 +108,6 @@ export const routes: Routes = [
   {
     path: 'login',
     component: LoginComponent,
-    canActivate: [publicGuard]
-  },
-  {
-    path: 'signup',
-    component: SignupComponent,
     canActivate: [publicGuard]
   },
   {

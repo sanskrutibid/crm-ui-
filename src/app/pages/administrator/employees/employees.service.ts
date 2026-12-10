@@ -1,7 +1,7 @@
 import { Injectable } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
-import { Observable, BehaviorSubject, of } from 'rxjs';
-import { catchError, tap, map } from 'rxjs/operators';
+import { Observable, BehaviorSubject, of, throwError } from 'rxjs';
+import { catchError, tap, map, switchMap } from 'rxjs/operators';
 import { environment } from '../../../../environments/environment';
 
 @Injectable({
@@ -174,6 +174,28 @@ export class EmployeesService {
       catchError(() => {
         updateLocal();
         return of({ success: true, message: 'Employee updated successfully' });
+      })
+    );
+  }
+
+  updateEmployeeStatus(id: string, status: string): Observable<any> {
+    const url = `${this.apiUrl}/${id}`;
+
+    return this.http.get<any>(url).pipe(
+      switchMap((res: any) => {
+        const emp = res?.data || res?.employee || res;
+        if (!emp || !(emp.id || emp._id || emp.employeeId)) {
+          return throwError(() => new Error('Employee not found'));
+        }
+        return this.http.put<any>(url, { ...emp, status });
+      }),
+      tap(() => {
+        const updated = this.getStoredEmployees().map(e =>
+          [e.id, e._id, e.employeeId].some(v => String(v) === String(id))
+            ? { ...e, status }
+            : e
+        );
+        this.saveStoredEmployees(updated);
       })
     );
   }
