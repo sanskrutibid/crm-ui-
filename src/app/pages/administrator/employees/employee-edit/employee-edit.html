@@ -1,4 +1,4 @@
-<div class="employee-edit-page">
+﻿<div class="employee-edit-page">
 
     <form [formGroup]="employeeForm" (ngSubmit)="saveEmployee()">
 
@@ -216,7 +216,7 @@
 
                 <div class="col-md-4 mb-3">
 
-                    <label>Personal Email</label>
+                    <label>Personal Email <span>*</span></label>
 
                     <input
                         type="email"
@@ -224,7 +224,7 @@
                         formControlName="personalEmail">
 
                     <div *ngIf="employeeForm.get('personalEmail')?.touched && employeeForm.get('personalEmail')?.errors" class="text-danger small mt-1">
-                        <div *ngIf="employeeForm.get('personalEmail')?.errors?.['email']">Please enter a valid email address.</div>
+                        <div *ngIf="employeeForm.get('personalEmail')?.errors?.['required']">Personal Email is required.</div><div *ngIf="employeeForm.get('personalEmail')?.errors?.['email']">Please enter a valid email address.</div>
                     </div>
 
                 </div>

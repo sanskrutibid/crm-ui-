@@ -1,4 +1,4 @@
-import { CommonModule } from '@angular/common';
+﻿import { CommonModule } from '@angular/common';
 import { Component, EventEmitter, OnInit, Output } from '@angular/core';
 import {
   AbstractControl,
@@ -168,7 +168,7 @@ export class EmployeeAdd implements OnInit {
       // Contact
       mobile: ['', [Validators.required]],
       alternateMobile: [''],
-      personalEmail: [''],
+      personalEmail: ['', [Validators.required, Validators.email]],
       officialEmail: ['', [Validators.required, Validators.email]],
       password: ['', [Validators.required, Validators.minLength(4)]],
       confirmPassword: ['', Validators.required],
