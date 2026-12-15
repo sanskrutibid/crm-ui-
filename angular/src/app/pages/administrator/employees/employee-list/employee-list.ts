@@ -1,6 +1,7 @@
 import { CommonModule } from '@angular/common';
 import { Component, EventEmitter, OnInit, Output } from '@angular/core';
 import { EmployeesService } from '../employees.service';
+import { AuthService } from '../../../auth/auth.service';
 
 @Component({
   selector: 'app-employee-list',
@@ -17,7 +18,19 @@ export class EmployeeList implements OnInit {
   employees: any[] = [];
   rawEmployees: any[] = [];
 
-  constructor(private readonly employeesService: EmployeesService) {}
+  // Only this user can see the Delete button
+  private readonly ownerEmail = 'yash@vaultstone.in';
+
+  constructor(
+    private readonly employeesService: EmployeesService,
+    private readonly authService: AuthService
+  ) {}
+
+  get isOwner(): boolean {
+    const user = this.authService.currentUserValue;
+    const email = (user?.email || user?.officialEmail || '').toLowerCase();
+    return email === this.ownerEmail.toLowerCase();
+  }
 
   ngOnInit(): void {
     this.loadEmployees();
@@ -91,6 +104,11 @@ export class EmployeeList implements OnInit {
   }
 
   deleteProfile(emp: any): void {
+    if (!this.isOwner) {
+      alert('Only the owner can delete employees.');
+      return;
+    }
+
     if (confirm(`Are you sure you want to delete employee ${emp.name}?`)) {
       this.employeesService.deleteEmployee(emp.id).subscribe({
         next: () => {

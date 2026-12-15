@@ -140,6 +140,15 @@
                             <i class="fas fa-edit"></i>
                         </button>
 
+                        @if (isOwner) {
+                        <button
+                            class="btn btn-outline-danger btn-sm"
+                            (click)="deleteProfile(emp)"
+                            title="Delete Employee">
+                            <i class="fas fa-trash"></i>
+                        </button>
+                        }
+
                     </div>
 
                 </td>
