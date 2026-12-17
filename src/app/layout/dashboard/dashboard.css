@@ -2604,3 +2604,28 @@ body {
         grid-template-columns: 1fr;
     }
 }
+
+/* PERMISSION BUTTON (owner only, banner corner) */
+.permission-btn{
+  display:inline-flex;
+  align-items:center;
+  gap:8px;
+  padding:12px 20px;
+  border-radius:50px;
+  border:1px solid #c9aa6c;
+  background:transparent;
+  color:#fff;
+  font-size:14px;
+  font-weight:600;
+  cursor:pointer;
+  white-space:nowrap;
+  transition:background .15s;
+}
+
+.permission-btn i{
+  color:#c9aa6c;
+}
+
+.permission-btn:hover{
+  background:rgba(201,170,108,.18);
+}

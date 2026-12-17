@@ -34,6 +34,15 @@
 
   <!-- Right -->
   <div class="banner-right">
+
+    <!-- Sirf owner ko: employees ko tab access dene ke liye -->
+    @if ((currentUser$ | async)?.isOwner) {
+      <button type="button" class="permission-btn" routerLink="/permissions" title="Employee permissions">
+        <i class="fas fa-user-shield"></i>
+        <span>Permission</span>
+      </button>
+    }
+
     <div class="breadcrumb-pill">
       <i class="fas fa-home"></i>
       <span>Vaultstone</span>

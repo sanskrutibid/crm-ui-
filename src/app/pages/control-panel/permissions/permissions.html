@@ -1,0 +1,332 @@
+<!-- ================= TOOLS BAR ================= -->
+<div class="topbar">
+  <div class="wrap tools-row">
+    <div class="search-group">
+      <label class="search">
+        <i class="fas fa-magnifying-glass"></i>
+        <input
+          #searchBox
+          type="search"
+          [value]="query"
+          (input)="query = $any($event.target).value"
+          placeholder="Search modules or permissions…"
+          autocomplete="off"
+          aria-label="Search modules and permissions" />
+        <kbd>Ctrl K</kbd>
+      </label>
+
+      <div class="pop-anchor">
+        <button
+          type="button"
+          class="icon-btn emp-btn"
+          [attr.aria-expanded]="popup === 'emp'"
+          (click)="openPopup('emp')"
+          title="Select employee">
+          <i class="fas fa-users"></i>
+          <span class="lbl">{{ emp ? emp.name : 'Select employee' }}</span>
+        </button>
+
+        @if (popup === 'emp') {
+          <div class="pop" role="dialog" aria-label="Select employee">
+            <div class="pop-search">
+              <i class="fas fa-magnifying-glass"></i>
+              <input
+                #empSearchBox
+                type="search"
+                [value]="empQuery"
+                (input)="empQuery = $any($event.target).value"
+                placeholder="Search by name or employee ID"
+                autocomplete="off" />
+            </div>
+            <ul class="emp-list">
+              @for (e of filteredEmployees; track e.employeeId) {
+                <li>
+                  <button
+                    type="button"
+                    class="emp-item"
+                    [attr.aria-current]="e.employeeId === empId"
+                    (click)="requestSwitch(e.employeeId)">
+                    <span class="avatar">{{ initials(e.name) }}</span>
+                    <span>
+                      <div class="nm">{{ e.name }}</div>
+                      <div class="sub-t">{{ e.employeeId }} · {{ e.role }}</div>
+                    </span>
+                    <span class="cnt">{{ employeeCount(e) }} / {{ allIds.length }}</span>
+                  </button>
+                </li>
+              } @empty {
+                <li class="pop-empty">No employees match "{{ empQuery }}"</li>
+              }
+            </ul>
+          </div>
+        }
+      </div>
+    </div>
+
+    <div class="tools">
+      <div class="pop-anchor">
+        <button
+          type="button"
+          class="icon-btn"
+          [attr.aria-expanded]="popup === 'bell'"
+          (click)="openPopup('bell')"
+          aria-label="Recent permission changes">
+          <i class="fas fa-bell"></i>
+          @if (unread > 0) {
+            <span class="badge">{{ unread > 9 ? 9 : unread }}</span>
+          }
+        </button>
+
+        @if (popup === 'bell') {
+          <div class="pop" role="dialog" aria-label="Recent permission changes">
+            <div class="pop-head">Recent permission changes</div>
+            <ul class="log">
+              @for (it of log.slice(0, 8); track it.at) {
+                <li>
+                  <div>{{ it.text }}</div>
+                  <div class="t">{{ it.at | date: 'd MMM, h:mm a' }}</div>
+                </li>
+              } @empty {
+                <li class="pop-empty">No changes saved yet.</li>
+              }
+            </ul>
+          </div>
+        }
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ================= HERO ================= -->
+<section class="hero">
+  <div class="wrap hero-grid">
+    <div class="me">
+      <div class="avatar">{{ ownerInitials }}</div>
+      <div>
+        <b>{{ ownerName }}</b>
+        <span>Super Admin</span>
+      </div>
+    </div>
+    <div>
+      <h1>Admin Access Management</h1>
+      <p class="hint">Choose which modules each employee can open</p>
+    </div>
+    <div class="crumb">
+      <i class="fas fa-house"></i><span>Vaultstone</span><span class="sep">/</span>
+      <span>Administrator</span><span class="sep">/</span><span>Access Management</span>
+    </div>
+  </div>
+</section>
+
+<!-- ================= MAIN ================= -->
+<main class="wrap main">
+  <div class="layout">
+    <div>
+      @if (!isOwner) {
+        <div class="card empty">
+          <div class="big"><i class="fas fa-lock"></i></div>
+          <h2>Super Admin access required</h2>
+          <p>Only a Super Admin can manage employee permissions.</p>
+        </div>
+      } @else if (loading) {
+        <div class="card empty"><p>Loading employees…</p></div>
+      } @else if (loadError) {
+        <div class="card empty">
+          <div class="big"><i class="fas fa-triangle-exclamation"></i></div>
+          <h2>Something went wrong</h2>
+          <p>{{ loadError }}</p>
+        </div>
+      } @else if (!emp) {
+        <div class="card empty">
+          <div class="big"><i class="fas fa-users"></i></div>
+          <h2>No employee selected</h2>
+          <p>Pick an employee to view and edit which modules they can access.</p>
+          <button type="button" class="btn primary" id="chooseBtn" (click)="openPopup('emp')">Choose employee</button>
+        </div>
+      } @else {
+        <!-- Selected employee -->
+        <section class="card emp-card" aria-label="Selected employee">
+          <div class="avatar big-avatar">{{ initials(emp.name) }}</div>
+          <dl class="facts">
+            <div class="fact"><dt>Employee name</dt><dd>{{ emp.name }}</dd></div>
+            <div class="fact"><dt>Employee ID</dt><dd>{{ emp.employeeId }}</dd></div>
+            <div class="fact"><dt>Role</dt><dd>{{ emp.role }}</dd></div>
+            <div class="fact"><dt>Access status</dt><dd><span class="pill">{{ emp.status }}</span></dd></div>
+          </dl>
+          <div class="emp-actions">
+            <button type="button" class="btn" (click)="selectAll()"><i class="fas fa-check-double"></i>Select All</button>
+            <button type="button" class="btn" (click)="clearAll()"><i class="fas fa-xmark"></i>Clear All</button>
+          </div>
+        </section>
+
+        <div class="toolbar">
+          <h2>Module permissions</h2>
+          <button type="button" class="link-btn" (click)="toggleAllOpen()">
+            {{ open.size === modules.length ? 'Collapse all' : 'Expand all' }}
+          </button>
+        </div>
+
+        <!-- Module tree -->
+        <div class="mods">
+          @for (m of modules; track m.id) {
+            @if (moduleVisible(m)) {
+              <section
+                class="mod"
+                [id]="'mod-' + m.id"
+                [attr.data-state]="moduleState(m)"
+                [attr.data-open]="isOpen(m) ? '1' : '0'">
+                <div class="mod-head">
+                  <label class="mod-label">
+                    <span class="cb">
+                      <input
+                        type="checkbox"
+                        [checked]="moduleState(m) === 'full'"
+                        [indeterminate]="moduleState(m) === 'partial'"
+                        (change)="toggleModule(m, $any($event.target).checked)"
+                        [attr.aria-label]="'Give access to all of ' + m.name" />
+                      <span class="box">
+                        <i class="fas fa-check i-check"></i>
+                        <i class="fas fa-minus i-dash"></i>
+                      </span>
+                    </span>
+                    <span class="mod-icon"><i class="fas" [ngClass]="m.icon"></i></span>
+                    <span class="mod-name">{{ m.name }}</span>
+                  </label>
+
+                  <div class="mod-meta">
+                    <span class="count">{{ moduleCount(m) }} of {{ m.subs.length }}</span>
+                    <div class="bar"><i [style.width.%]="(moduleCount(m) / m.subs.length) * 100"></i></div>
+                    <span class="chip">{{ chipText[moduleState(m)] }}</span>
+                  </div>
+
+                  <button
+                    type="button"
+                    class="chev"
+                    [attr.aria-expanded]="isOpen(m)"
+                    [attr.aria-label]="(isOpen(m) ? 'Collapse ' : 'Expand ') + m.name"
+                    (click)="toggleOpen(m)">
+                    <i class="fas fa-chevron-down"></i>
+                  </button>
+                </div>
+
+                <div class="subs">
+                  @for (s of m.subs; track s.id) {
+                    @if (subVisible(m, s.name)) {
+                      <label class="sub" [class.on]="draft.has(s.id)">
+                        <span class="cb">
+                          <input
+                            type="checkbox"
+                            [checked]="draft.has(s.id)"
+                            (change)="toggleSub(s.id, $any($event.target).checked)"
+                            [attr.aria-label]="m.name + ': ' + s.name" />
+                          <span class="box"><i class="fas fa-check i-check"></i></span>
+                        </span>
+                        <span class="nm">{{ s.name }}</span>
+                      </label>
+                    }
+                  }
+                </div>
+              </section>
+            }
+          }
+          @if (visibleModuleCount === 0) {
+            <div class="card no-match">No modules or permissions match your search.</div>
+          }
+        </div>
+      }
+    </div>
+
+    <!-- ================= SUMMARY ================= -->
+    <aside class="aside" aria-label="Permission summary">
+      <section class="card sum">
+        <h2>Permission summary</h2>
+        <div class="sum-emp">
+          <div class="avatar">{{ emp ? initials(emp.name) : '–' }}</div>
+          <div>
+            <b>{{ emp ? emp.name : 'No employee' }}</b>
+            <div class="sum-sub">{{ emp ? emp.employeeId + ' · ' + emp.role : 'Select an employee' }}</div>
+          </div>
+        </div>
+
+        <dl class="rows">
+          <div><dt>Total modules</dt><dd>{{ summary.totalModules }}</dd></div>
+          <div><dt>Modules enabled</dt><dd>{{ emp ? summary.modulesEnabled : 0 }} of {{ summary.totalModules }}</dd></div>
+          <div><dt>Sub-modules enabled</dt><dd>{{ emp ? summary.subsEnabled : 0 }} of {{ summary.totalSubs }}</dd></div>
+          <div><dt>Total permissions granted</dt><dd>{{ emp ? summary.granted : 0 }}</dd></div>
+          <div class="last"><dt>Total permissions restricted</dt><dd>{{ emp ? summary.restricted : 0 }}</dd></div>
+        </dl>
+
+        <div class="overall">
+          <div class="head"><span>Overall access</span><b>{{ emp ? summary.pct : 0 }}%</b></div>
+          <div class="bar" role="progressbar" aria-label="Overall access" aria-valuemin="0" aria-valuemax="100"
+               [attr.aria-valuenow]="emp ? summary.pct : 0">
+            <i [style.width.%]="emp ? summary.pct : 0"></i>
+          </div>
+        </div>
+
+        <div class="by-mod">
+          <h3>By module</h3>
+          @for (m of modules; track m.id) {
+            <div class="bm" [attr.data-state]="emp ? moduleState(m) : 'none'">
+              <span class="n">{{ m.name }}</span>
+              <span class="v">{{ emp ? moduleCount(m) + ' / ' + m.subs.length : '–' }}</span>
+              <div class="bar"><i [style.width.%]="emp ? (moduleCount(m) / m.subs.length) * 100 : 0"></i></div>
+            </div>
+          }
+        </div>
+
+        <p class="note">
+          A permission is one module (granted only when all its sub-modules are on) or one sub-module.
+          "Modules enabled" counts modules with at least one sub-module on.
+        </p>
+      </section>
+
+      <section class="card sec">
+        <b>Access rules.</b> Only a Super Admin can open this page. Nobody can edit their own permissions here.
+        Administrator is configured separately from every other module.
+      </section>
+    </aside>
+  </div>
+</main>
+
+<!-- ================= ACTION BAR ================= -->
+@if (isOwner && emp) {
+  <div class="actionbar">
+    <div class="wrap actionbar-row">
+      <div class="state" [attr.data-dirty]="dirty ? '1' : '0'">
+        <span class="dot"></span>
+        <span>{{ dirty ? 'Unsaved changes · ' + changedCount + ' modified' : 'All changes saved' }}</span>
+      </div>
+      <button type="button" class="btn" (click)="cancel()">Cancel</button>
+      <button type="button" class="btn" [disabled]="!dirty" (click)="reset()"><i class="fas fa-rotate-left"></i>Reset Changes</button>
+      <button type="button" class="btn primary" [disabled]="!dirty || saving" (click)="save()">
+        <i class="fas fa-floppy-disk"></i>{{ saving ? 'Saving…' : 'Save Changes' }}
+      </button>
+    </div>
+  </div>
+}
+
+<!-- ================= UNSAVED DIALOG ================= -->
+@if (dlgOpen) {
+  <div class="scrim">
+    <div class="dialog" role="dialog" aria-modal="true" aria-labelledby="dlgT">
+      <h3 id="dlgT">Unsaved changes</h3>
+      <p>
+        You have unsaved changes for {{ emp?.name }}. Save them before switching to {{ pendingName }}?
+      </p>
+      <div class="dlg-actions">
+        <button type="button" class="btn" (click)="dlgStay()">Stay here</button>
+        <button type="button" class="btn" (click)="dlgDiscard()">Discard changes</button>
+        <button type="button" class="btn primary" [disabled]="saving" (click)="dlgSave()">Save and switch</button>
+      </div>
+    </div>
+  </div>
+}
+
+<!-- ================= TOAST ================= -->
+@if (toastVisible) {
+  <div class="toast" role="status" aria-live="polite" [attr.data-kind]="toastKind">
+    <i class="fas" [ngClass]="toastKind === 'error' ? 'fa-xmark' : 'fa-check'"></i>
+    <span>{{ toastMsg }}</span>
+  </div>
+}

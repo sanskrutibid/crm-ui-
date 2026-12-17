@@ -24,6 +24,8 @@ export interface User {
   role: string;
   name?: string;
   officialEmail?: string;
+  isOwner?: boolean;
+  tabAccess?: string[];
 }
 
 export interface AuthResponse {
@@ -97,6 +99,42 @@ export class AuthService {
         }
       }
     }
+  }
+
+  /**
+   * Backend se fresh owner flag aur allowed sub-modules lata hai,
+   * taaki owner ne access badla ho to employee ko naya login na karna pade.
+   */
+  refreshAccess(): Observable<any> {
+    return this.http
+      .get<any>(`${environment.apiUrl}/users/me/access`)
+      .pipe(
+        tap((res) => {
+          const data = res?.data || res;
+          const current = this.currentUserSubject.value;
+
+          if (!current || !data) {
+            return;
+          }
+
+          const user: User = {
+            ...current,
+            isOwner: !!data.isOwner,
+            tabAccess: Array.isArray(data.tabAccess)
+              ? data.tabAccess
+              : []
+          };
+
+          if (typeof window !== 'undefined') {
+            localStorage.setItem(
+              'vaultstone_user',
+              JSON.stringify(user)
+            );
+          }
+
+          this.currentUserSubject.next(user);
+        })
+      );
   }
 
   public get currentUserValue(): User | null {
@@ -643,7 +681,15 @@ export class AuthService {
 
         role:
           rawUser.role ||
-          'Admin'
+          'Admin',
+
+        isOwner:
+          !!rawUser.isOwner,
+
+        tabAccess:
+          Array.isArray(rawUser.tabAccess)
+            ? rawUser.tabAccess
+            : []
       };
 
       if (

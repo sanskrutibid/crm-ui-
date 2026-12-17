@@ -237,7 +237,7 @@
 
       </div>
 
-      <div class="submenu-wrapper">
+      <div class="submenu-wrapper" *ngIf="permissionService.has('dashboard.geo')">
 
         <a class="submenu-parent"
        (click)="toggleSubMenu('geo'); $event.stopPropagation()">
@@ -247,17 +247,17 @@
 
 
         <div class="submenu-level-2"
-         [class.show]="openSubMenu === 'geo'" *ngIf="permissionService.hasModulePermission('Task Management')">
+         [class.show]="openSubMenu === 'geo'" *ngIf="permissionService.has('dashboard.geo')">
 
-          <a routerLink="/time-line" *ngIf="permissionService.hasPermission('Task Management', 'View')">
+          <a routerLink="/time-line" *ngIf="permissionService.has('dashboard.geo')">
             Time Lines
           </a>
 
-          <a routerLink="/live-location" *ngIf="permissionService.hasPermission('Task Management', 'View')">
+          <a routerLink="/live-location" *ngIf="permissionService.has('dashboard.geo')">
             Live Location
           </a>
 
-          <a routerLink="/route-for-today" *ngIf="permissionService.hasPermission('Task Management', 'View')">
+          <a routerLink="/route-for-today" *ngIf="permissionService.has('dashboard.geo')">
             Route for Today
           </a>
 
@@ -459,7 +459,7 @@
        [class.show]="openMenu === 'marketing'">
 
       <!-- Templates -->
-      <div class="submenu-wrapper">
+      <div class="submenu-wrapper" *ngIf="permissionService.has('marketing.templates')">
 
         <a class="submenu-parent"
        (click)="toggleSubMenu('template'); $event.stopPropagation()">
@@ -483,7 +483,7 @@
       </div>
 
       <!-- Campaigns -->
-      <div class="submenu-wrapper">
+      <div class="submenu-wrapper" *ngIf="permissionService.has('marketing.campaigns')">
 
         <a class="submenu-parent"
        (click)="toggleSubMenu('campaigns'); $event.stopPropagation()">
@@ -602,7 +602,7 @@
  <div class="dropdown-menu-custom mega-menu"
        [class.show]="openMenu === 'communication'">
       <!-- Mailbox -->
-      <div class="submenu-wrapper">
+      <div class="submenu-wrapper" *ngIf="permissionService.has('comm.mailbox')">
 
          <a class="submenu-parent"
        (click)="toggleSubMenu('mailbox'); $event.stopPropagation()">
@@ -630,7 +630,7 @@
       </div>
 
       <!-- Messages -->
-      <div class="submenu-wrapper">
+      <div class="submenu-wrapper" *ngIf="permissionService.has('comm.messages')">
 
          <a class="submenu-parent"
        (click)="toggleSubMenu('messages'); $event.stopPropagation()">
@@ -721,10 +721,10 @@
       <div class="submenu-level-2"
            [class.show]="openSubMenu==='security'">
 
-        <a routerLink="/roles">Role Based Access</a>
-        <a routerLink="/databackup">Data Backup</a>
-        <a routerLink="/active-sessions">Active Sessions</a>
-        <a routerLink="/login-history">Login History</a>
+        <a routerLink="/roles" *ngIf="permissionService.has('control.security')">Role Based Access</a>
+        <a routerLink="/databackup" *ngIf="permissionService.has('control.security')">Data Backup</a>
+        <a routerLink="/active-sessions" *ngIf="permissionService.has('control.security')">Active Sessions</a>
+        <a routerLink="/login-history" *ngIf="permissionService.has('control.audit')">Login History</a>
 
       </div>
 
@@ -755,7 +755,7 @@
 </div>
 
   <!-- Administrator PANEL -->
-  <div class="nav-item" *ngIf="permissionService.hasPermission('Other Permissions', 'Control Panel')">
+  <div class="nav-item" *ngIf="permissionService.hasModuleAny('admin')">
 
     <a class="nav-link"
      (click)="toggleDropdown('administrator'); $event.stopPropagation()">
@@ -770,31 +770,31 @@
       <!-- API Configurations -->
       <div class="submenu-wrapper">
 
-        <a class="submenu-parent" routerLink="/admin-dashboard">
+        <a class="submenu-parent" routerLink="/admin-dashboard" *ngIf="permissionService.has('admin.dashboard')">
           Dashboard
         </a>
-        <a class="submenu-parent" routerLink="/administrator/employees">
+        <a class="submenu-parent" routerLink="/administrator/employees" *ngIf="permissionService.has('admin.employee')">
           Employees
         </a>
-        <a class="submenu-parent" routerLink="/administrator/empattendance">
+        <a class="submenu-parent" routerLink="/administrator/empattendance" *ngIf="permissionService.has('admin.attendance')">
           Attendance
         </a>
-        <a class="submenu-parent" routerLink="/administrator/leave">
+        <a class="submenu-parent" routerLink="/administrator/leave" *ngIf="permissionService.has('admin.leave')">
           Leave
         </a>
 
-        <a class="submenu-parent" routerLink="/administrator/payroll">
+        <a class="submenu-parent" routerLink="/administrator/payroll" *ngIf="permissionService.has('admin.payroll')">
           Payroll
 
         </a>
 
-        <a class="submenu-parent" routerLink="/administrator/documents">
+        <a class="submenu-parent" routerLink="/administrator/documents" *ngIf="permissionService.has('admin.document')">
           Documents
         </a>
-        <a class="submenu-parent" routerLink="/administrator/assets">
+        <a class="submenu-parent" routerLink="/administrator/assets" *ngIf="permissionService.has('admin.assist')">
           Assets
         </a>
-        <a class="submenu-parent" routerLink="/administrator/holidays">
+        <a class="submenu-parent" routerLink="/administrator/holidays" *ngIf="permissionService.has('admin.holidays')">
           Holidays
         </a>
 

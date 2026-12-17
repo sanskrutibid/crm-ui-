@@ -1,6 +1,6 @@
 ﻿import { Routes } from '@angular/router';
 import { LoginComponent } from './pages/auth/login/login';
-import { authGuard, publicGuard } from './pages/auth/auth.guard';
+import { authGuard, publicGuard, permissionGuard } from './pages/auth/auth.guard';
 
 import { Dashboard } from './layout/dashboard/dashboard';
 import { CreateContacts } from './pages/contacts/create-contacts/create-contacts';
@@ -86,6 +86,7 @@ import { PropertyCreateFolder } from './pages/properties/property-create-folder/
 import { PropertyDownlaodAction } from './pages/properties/actions/property-downlaod-action/property-downlaod-action';
 import { Roles } from './pages/control-panel/roles/roles';
 import { CreateRole } from './pages/control-panel/create-role/create-role';
+import { Permissions } from './pages/control-panel/permissions/permissions';
 import { AdministratorDashboard } from './pages/administrator/administrator-dashboard/administrator-dashboard';
 import { Empattendance } from './pages/administrator/attendance/empattendance/empattendance';
 import { Leave } from './pages/administrator/leave/leave/leave';
@@ -120,6 +121,7 @@ export const routes: Routes = [
   {
     path: '',
     canActivate: [authGuard],
+    canActivateChild: [permissionGuard],
     children: [
       {
         path: '',
@@ -578,6 +580,12 @@ export const routes: Routes = [
       {
         path: 'create-role',
         component: CreateRole
+      },
+
+      // Owner permission screen (sirf owner ko, guard me check hota hai)
+      {
+        path: 'permissions',
+        component: Permissions
       },
 
       // Settings

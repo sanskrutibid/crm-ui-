@@ -125,6 +125,11 @@ onDocumentClick() {
   }
 
   ngOnInit() {
+    // Owner ne access badla ho to naya login kiye bina fresh permissions mil jayein
+    if (this.authService.isAuthenticated()) {
+      this.authService.refreshAccess().subscribe({ error: () => {} });
+    }
+
     if (typeof window !== 'undefined') {
       const storedUser = localStorage.getItem('vaultstone_user');
       if (storedUser) {
