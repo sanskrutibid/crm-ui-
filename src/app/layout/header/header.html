@@ -213,8 +213,7 @@
         Dashboard Home
       </a>
 
-      <div class="submenu-wrapper"
- *ngIf="tabs.canAny(['/open-tasks', '/all-tasks'])">
+      <div class="submenu-wrapper">
 
          <a class="submenu-parent"
        (click)="toggleSubMenu('todo'); $event.stopPropagation()">
@@ -226,13 +225,11 @@
         <div class="submenu-level-2" lass="submenu-level-2"
          [class.show]="openSubMenu === 'todo'" *ngIf="permissionService.hasModulePermission('Task Management')">
 
-          <a routerLink="/open-tasks"
- *ngIf="tabs.can('/open-tasks')">
+          <a routerLink="/open-tasks" *ngIf="permissionService.hasPermission('Task Management', 'View')">
             Open Tasks
           </a>
 
-          <a routerLink="/all-tasks"
- *ngIf="tabs.can('/all-tasks')">
+          <a routerLink="/all-tasks" *ngIf="permissionService.hasPermission('Task Management', 'View')">
             All Tasks
           </a>
 
@@ -240,8 +237,7 @@
 
       </div>
 
-      <div class="submenu-wrapper"
- *ngIf="tabs.canAny(['/time-line', '/live-location', '/route-for-today'])">
+      <div class="submenu-wrapper">
 
         <a class="submenu-parent"
        (click)="toggleSubMenu('geo'); $event.stopPropagation()">
@@ -253,18 +249,15 @@
         <div class="submenu-level-2"
          [class.show]="openSubMenu === 'geo'" *ngIf="permissionService.hasModulePermission('Task Management')">
 
-          <a routerLink="/time-line"
- *ngIf="tabs.can('/time-line')">
+          <a routerLink="/time-line" *ngIf="permissionService.hasPermission('Task Management', 'View')">
             Time Lines
           </a>
 
-          <a routerLink="/live-location"
- *ngIf="tabs.can('/live-location')">
+          <a routerLink="/live-location" *ngIf="permissionService.hasPermission('Task Management', 'View')">
             Live Location
           </a>
 
-          <a routerLink="/route-for-today"
- *ngIf="tabs.can('/route-for-today')">
+          <a routerLink="/route-for-today" *ngIf="permissionService.hasPermission('Task Management', 'View')">
             Route for Today
           </a>
 
@@ -278,7 +271,7 @@
 
   <!-- Data Management -->
   <div class="nav-item"
- *ngIf="tabs.canAny(['/create-contact', '/all-contacts', '/create-leads', '/my-leads', '/todays-leads', '/leadtodays-followups', '/open-leads', '/all-leads', '/lead-backlog', '/lead-calendar', '/create-opportunities', '/my-opportunities', '/today-followups-opp', '/open-opp', '/all-opp', '/opp-backlog', '/opp-calendar', '/create-property', '/my-properties', '/property-todayfollowups', '/available-properties', '/all-properties', '/followups-properties', '/property-backlog', '/create-project', '/available-projects', '/all-projects', '/rera-projects', '/create-visit', '/all-visits'])">
+    *ngIf="permissionService.hasModulePermission('Contact Management') || permissionService.hasModulePermission('Lead Management') || permissionService.hasModulePermission('Opportunity Management') || permissionService.hasModulePermission('Property Management') || permissionService.hasModulePermission('Project Management') || permissionService.hasModulePermission('Site Visits')">
 
 
 
@@ -294,8 +287,7 @@
        [class.show]="openMenu === 'data'">
 
       <!-- Contacts -->
-      <div class="submenu-wrapper"
- *ngIf="tabs.canAny(['/create-contact', '/all-contacts'])">
+      <div class="submenu-wrapper" *ngIf="permissionService.hasModulePermission('Contact Management')">
          <a class="submenu-parent"
        (click)="toggleSubMenu('contacts'); $event.stopPropagation()">
           Contacts
@@ -304,11 +296,9 @@
 
         <div class="submenu-level-2"
          [class.show]="openSubMenu === 'contacts'">
-          <a routerLink="/create-contact"
- *ngIf="tabs.can('/create-contact')">Create
+          <a routerLink="/create-contact" *ngIf="permissionService.hasPermission('Contact Management', 'Add')">Create
             Contact</a>
-          <a routerLink="/all-contacts"
- *ngIf="tabs.can('/all-contacts')">All
+          <a routerLink="/all-contacts" *ngIf="permissionService.hasPermission('Contact Management', 'View')">All
             Contacts</a>
         </div>
       </div>
@@ -331,8 +321,7 @@
       </div> -->
 
       <!-- Leads -->
-      <div class="submenu-wrapper"
- *ngIf="tabs.canAny(['/create-leads', '/my-leads', '/todays-leads', '/leadtodays-followups', '/open-leads', '/all-leads', '/lead-backlog', '/lead-calendar'])">
+      <div class="submenu-wrapper" *ngIf="permissionService.hasModulePermission('Lead Management')">
         <a class="submenu-parent"
        (click)="toggleSubMenu('leads'); $event.stopPropagation()">
           Leads
@@ -342,27 +331,26 @@
        <div class="submenu-level-2"
          [class.show]="openSubMenu === 'leads'">
           <a routerLink="/create-leads" routerLinkActive="active-sub" class="submenu-link"
- *ngIf="tabs.can('/create-leads')">Create Lead</a>
+            *ngIf="permissionService.hasPermission('Lead Management', 'Add')">Create Lead</a>
           <a routerLink="/my-leads" routerLinkActive="active-sub" class="submenu-link"
- *ngIf="tabs.can('/my-leads')">My Leads</a>
+            *ngIf="permissionService.hasPermission('Lead Management', 'View')">My Leads</a>
           <a routerLink="/todays-leads" routerLinkActive="active-sub" class="submenu-link"
- *ngIf="tabs.can('/todays-leads')">Today's Leads</a>
+            *ngIf="permissionService.hasPermission('Lead Management', 'View')">Today's Leads</a>
           <a routerLink="/leadtodays-followups" routerLinkActive="active-sub" class="submenu-link"
- *ngIf="tabs.can('/leadtodays-followups')">Today's Follow-ups</a>
+            *ngIf="permissionService.hasPermission('Lead Management', 'View')">Today's Follow-ups</a>
           <a routerLink="/open-leads" routerLinkActive="active-sub" class="submenu-link"
- *ngIf="tabs.can('/open-leads')">Open Leads</a>
+            *ngIf="permissionService.hasPermission('Lead Management', 'View')">Open Leads</a>
           <a routerLink="/all-leads" routerLinkActive="active-sub" class="submenu-link"
- *ngIf="tabs.can('/all-leads')">All Leads</a>
+            *ngIf="permissionService.hasPermission('Lead Management', 'View')">All Leads</a>
           <a routerLink="/lead-backlog" routerLinkActive="active-sub" class="submenu-link"
- *ngIf="tabs.can('/lead-backlog')">Backlog(Pending)</a>
+            *ngIf="permissionService.hasPermission('Lead Management', 'View')">Backlog(Pending)</a>
           <a routerLink="/lead-calendar" routerLinkActive="active-sub" class="submenu-link"
- *ngIf="tabs.can('/lead-calendar')">Lead Calendar</a>
+            *ngIf="permissionService.hasPermission('Lead Management', 'View')">Lead Calendar</a>
         </div>
       </div>
 
       <!-- Opportunities -->
-      <div class="submenu-wrapper"
- *ngIf="tabs.canAny(['/create-opportunities', '/my-opportunities', '/today-followups-opp', '/open-opp', '/all-opp', '/opp-backlog', '/opp-calendar'])">
+      <div class="submenu-wrapper" *ngIf="permissionService.hasModulePermission('Opportunity Management')">
         <a class="submenu-parent"
        (click)="toggleSubMenu('opportunities'); $event.stopPropagation()">
           Opportunities
@@ -372,25 +360,24 @@
         <div class="submenu-level-2"
          [class.show]="openSubMenu === 'opportunities'">
           <a routerLink="/create-opportunities" routerLinkActive="active-sub" class="submenu-link"
- *ngIf="tabs.can('/create-opportunities')">Create Opportunity</a>
+            *ngIf="permissionService.hasPermission('Opportunity Management', 'Add')">Create Opportunity</a>
           <a routerLink="/my-opportunities" routerLinkActive="active-sub" class="submenu-link"
- *ngIf="tabs.can('/my-opportunities')">My Opportunities</a>
+            *ngIf="permissionService.hasPermission('Opportunity Management', 'View')">My Opportunities</a>
           <a routerLink="/today-followups-opp" routerLinkActive="active-sub" class="submenu-link"
- *ngIf="tabs.can('/today-followups-opp')">Today's Follow-ups</a>
+            *ngIf="permissionService.hasPermission('Opportunity Management', 'View')">Today's Follow-ups</a>
           <a routerLink="/open-opp" routerLinkActive="active-sub" class="submenu-link"
- *ngIf="tabs.can('/open-opp')">Open Opportunities</a>
+            *ngIf="permissionService.hasPermission('Opportunity Management', 'View')">Open Opportunities</a>
           <a routerLink="/all-opp" routerLinkActive="active-sub" class="submenu-link"
- *ngIf="tabs.can('/all-opp')">All Opportunities</a>
+            *ngIf="permissionService.hasPermission('Opportunity Management', 'View')">All Opportunities</a>
           <a routerLink="/opp-backlog" routerLinkActive="active-sub" class="submenu-link"
- *ngIf="tabs.can('/opp-backlog')">Backlog(Pending)</a>
+            *ngIf="permissionService.hasPermission('Opportunity Management', 'View')">Backlog(Pending)</a>
           <a routerLink="/opp-calendar" routerLinkActive="active-sub" class="submenu-link"
- *ngIf="tabs.can('/opp-calendar')">Calendar</a>
+            *ngIf="permissionService.hasPermission('Opportunity Management', 'View')">Calendar</a>
         </div>
       </div>
 
       <!-- Properties -->
-      <div class="submenu-wrapper"
- *ngIf="tabs.canAny(['/create-property', '/my-properties', '/property-todayfollowups', '/available-properties', '/all-properties', '/followups-properties', '/property-backlog'])">
+      <div class="submenu-wrapper" *ngIf="permissionService.hasModulePermission('Property Management')">
         <a class="submenu-parent"
        (click)="toggleSubMenu('properties'); $event.stopPropagation()">
           Properties
@@ -399,29 +386,25 @@
 
         <div class="submenu-level-2"
          [class.show]="openSubMenu === 'properties'">
-          <a routerLink="/create-property"
- *ngIf="tabs.can('/create-property')">Create
+          <a routerLink="/create-property" *ngIf="permissionService.hasPermission('Property Management', 'Add')">Create
             Property</a>
-          <a routerLink="/my-properties"
- *ngIf="tabs.can('/my-properties')">My
+          <a routerLink="/my-properties" *ngIf="permissionService.hasPermission('Property Management', 'View')">My
             Properties</a>
           <a routerLink="/property-todayfollowups"
- *ngIf="tabs.can('/property-todayfollowups')">Today's Follow-ups</a>
+            *ngIf="permissionService.hasPermission('Property Management', 'View')">Today's Follow-ups</a>
           <a routerLink="/available-properties"
- *ngIf="tabs.can('/available-properties')">Available Properties</a>
-          <a routerLink="/all-properties"
- *ngIf="tabs.can('/all-properties')">All
+            *ngIf="permissionService.hasPermission('Property Management', 'View')">Available Properties</a>
+          <a routerLink="/all-properties" *ngIf="permissionService.hasPermission('Property Management', 'View')">All
             Properties</a>
           <a routerLink="/followups-properties"
- *ngIf="tabs.can('/followups-properties')">Follow-ups Properties</a>
+            *ngIf="permissionService.hasPermission('Property Management', 'View')">Follow-ups Properties</a>
           <a routerLink="/property-backlog"
- *ngIf="tabs.can('/property-backlog')">Backlog(Pending)</a>
+            *ngIf="permissionService.hasPermission('Property Management', 'View')">Backlog(Pending)</a>
         </div>
       </div>
 
       <!-- Projects -->
-      <div class="submenu-wrapper"
- *ngIf="tabs.canAny(['/create-project', '/available-projects', '/all-projects', '/rera-projects'])">
+      <div class="submenu-wrapper" *ngIf="permissionService.hasModulePermission('Project Management')">
         <a class="submenu-parent"
        (click)="toggleSubMenu('projects'); $event.stopPropagation()">
           Projects
@@ -430,23 +413,19 @@
 
           <div class="submenu-level-2"
          [class.show]="openSubMenu === 'projects'">
-          <a routerLink="/create-project"
- *ngIf="tabs.can('/create-project')">Create
+          <a routerLink="/create-project" *ngIf="permissionService.hasPermission('Project Management', 'Add')">Create
             Project</a>
           <a routerLink="/available-projects"
- *ngIf="tabs.can('/available-projects')">Available Projects</a>
-          <a routerLink="/all-projects"
- *ngIf="tabs.can('/all-projects')">All
+            *ngIf="permissionService.hasPermission('Project Management', 'View')">Available Projects</a>
+          <a routerLink="/all-projects" *ngIf="permissionService.hasPermission('Project Management', 'View')">All
             Projects</a>
-          <a routerLink="/rera-projects"
- *ngIf="tabs.can('/rera-projects')">RERA/HIRA
+          <a routerLink="/rera-projects" *ngIf="permissionService.hasPermission('Project Management', 'View')">RERA/HIRA
             Projects</a>
         </div>
       </div>
 
       <!-- Site Visits -->
-      <div class="submenu-wrapper"
- *ngIf="tabs.canAny(['/create-visit', '/all-visits'])">
+      <div class="submenu-wrapper" *ngIf="permissionService.hasModulePermission('Site Visits')">
          <a class="submenu-parent"
        (click)="toggleSubMenu('site'); $event.stopPropagation()">
           Site Visits
@@ -455,10 +434,8 @@
 
            <div class="submenu-level-2"
          [class.show]="openSubMenu === 'site'">
-          <a routerLink="/create-visit"
- *ngIf="tabs.can('/create-visit')">Create Visit</a>
-          <a routerLink="/all-visits"
- *ngIf="tabs.can('/all-visits')">All Visits</a>
+          <a routerLink="/create-visit" *ngIf="permissionService.hasPermission('Site Visits', 'Add')">Create Visit</a>
+          <a routerLink="/all-visits" *ngIf="permissionService.hasPermission('Site Visits', 'View')">All Visits</a>
         </div>
       </div>
 
@@ -468,8 +445,7 @@
 
   <!-- Marketing -->
   <!-- MARKETING & CAMPAIGN -->
-  <div class="nav-item"
- *ngIf="tabs.canAny(['/create-template', '/all-templates', '/all-audience', '/all-campaigns'])">
+  <div class="nav-item" *ngIf="permissionService.hasModulePermission('Marketing & Campaign Management')">
 
      <a class="nav-link"
      (click)="toggleDropdown('marketing'); $event.stopPropagation()">
@@ -483,8 +459,7 @@
        [class.show]="openMenu === 'marketing'">
 
       <!-- Templates -->
-      <div class="submenu-wrapper"
- *ngIf="tabs.canAny(['/create-template', '/all-templates'])">
+      <div class="submenu-wrapper">
 
         <a class="submenu-parent"
        (click)="toggleSubMenu('template'); $event.stopPropagation()">
@@ -495,13 +470,11 @@
        <div class="submenu-level-2"
          [class.show]="openSubMenu === 'template'">
 
-          <a routerLink="/create-template"
- *ngIf="tabs.can('/create-template')">
+          <a routerLink="/create-template">
             Create Template
           </a>
 
-          <a routerLink="/all-templates"
- *ngIf="tabs.can('/all-templates')">
+          <a routerLink="/all-templates">
             All Templates
           </a>
 
@@ -510,8 +483,7 @@
       </div>
 
       <!-- Campaigns -->
-      <div class="submenu-wrapper"
- *ngIf="tabs.canAny(['/all-audience', '/all-campaigns'])">
+      <div class="submenu-wrapper">
 
         <a class="submenu-parent"
        (click)="toggleSubMenu('campaigns'); $event.stopPropagation()">
@@ -522,13 +494,11 @@
         <div class="submenu-level-2"
          [class.show]="openSubMenu === 'campaigns'">
 
-          <a routerLink="/all-audience"
- *ngIf="tabs.can('/all-audience')">
+          <a routerLink="/all-audience">
             All Audience
           </a>
 
-          <a routerLink="/all-campaigns"
- *ngIf="tabs.can('/all-campaigns')">
+          <a routerLink="/all-campaign">
             All Campaign
           </a>
 
@@ -543,7 +513,7 @@
 
   <!-- OFFICE OPERATIONS -->
   <div class="nav-item"
- *ngIf="tabs.canAny(['/sold-agreement', '/rent-agreement', '/createdocument', '/all-documents', '/legal-documents', '/reports'])">
+    *ngIf="permissionService.hasModulePermission('Agreement Management') || permissionService.hasModulePermission('Document Management') || permissionService.hasModulePermission('Report Management')">
 
       <a class="nav-link"
      (click)="toggleDropdown('office'); $event.stopPropagation()">
@@ -555,8 +525,7 @@
        [class.show]="openMenu === 'office'">
 
       <!-- Agreements -->
-      <div class="submenu-wrapper"
- *ngIf="tabs.canAny(['/sold-agreement', '/rent-agreement'])">
+      <div class="submenu-wrapper" *ngIf="permissionService.hasModulePermission('Agreement Management')">
 
         <a class="submenu-parent"
        (click)="toggleSubMenu('agreements'); $event.stopPropagation()">
@@ -567,13 +536,11 @@
         <div class="submenu-level-2"
          [class.show]="openSubMenu === 'agreements'">
 
-          <a routerLink="/sold-agreement"
- *ngIf="tabs.can('/sold-agreement')">
+          <a routerLink="/sold-agreement">
             Sold Agreement
           </a>
 
-          <a routerLink="/rent-agreement"
- *ngIf="tabs.can('/rent-agreement')">
+          <a routerLink="/rent-agreement">
             Rent Agreement
           </a>
 
@@ -582,8 +549,7 @@
       </div>
 
       <!-- Documents -->
-      <div class="submenu-wrapper"
- *ngIf="tabs.canAny(['/createdocument', '/all-documents', '/legal-documents'])">
+      <div class="submenu-wrapper" *ngIf="permissionService.hasModulePermission('Document Management')">
 
         <a class="submenu-parent"
        (click)="toggleSubMenu('documents'); $event.stopPropagation()">
@@ -594,19 +560,16 @@
         <div class="submenu-level-2"
          [class.show]="openSubMenu === 'documents'">
 
-          <a routerLink="/createdocument"
- *ngIf="tabs.can('/createdocument')">
+          <a routerLink="/createdocument" *ngIf="permissionService.hasPermission('Document Management', 'Add')">
             Create Document
           </a>
 
 
-          <a routerLink="/all-documents"
- *ngIf="tabs.can('/all-documents')">
+          <a routerLink="//all-documents" *ngIf="permissionService.hasPermission('Document Management', 'View')">
             All Document
           </a>
 
-          <a routerLink="/legal-documents"
- *ngIf="tabs.can('/legal-documents')">
+          <a routerLink="/legal-documents" *ngIf="permissionService.hasPermission('Document Management', 'View')">
             Legal Document
           </a>
 
@@ -615,11 +578,9 @@
       </div>
 
       <!-- Reports -->
-      <div class="submenu-wrapper"
- *ngIf="tabs.canAny(['/reports'])">
+      <div class="submenu-wrapper" *ngIf="permissionService.hasModulePermission('Report Management')">
 
-        <a class="submenu-parent" routerLink="/reports"
- *ngIf="tabs.can('/reports')">
+        <a class="submenu-parent" routerLink="/reports">
           Reports
         </a>
 
@@ -628,8 +589,7 @@
     </div>
   </div>
   <!-- COMMUNICATION -->
-  <div class="nav-item"
- *ngIf="tabs.canAny(['/compose-mail', '/scheduled-mails', '/mail-delivery-reports', '/send-sms', '/scheduled-sms', '/delivery-reports'])">
+  <div class="nav-item" *ngIf="permissionService.hasPermission('Other Permissions', 'Communication')">
 
     <a class="nav-link"
      (click)="toggleDropdown('communication'); $event.stopPropagation()">
@@ -642,8 +602,7 @@
  <div class="dropdown-menu-custom mega-menu"
        [class.show]="openMenu === 'communication'">
       <!-- Mailbox -->
-      <div class="submenu-wrapper"
- *ngIf="tabs.canAny(['/compose-mail', '/scheduled-mails', '/mail-delivery-reports'])">
+      <div class="submenu-wrapper">
 
          <a class="submenu-parent"
        (click)="toggleSubMenu('mailbox'); $event.stopPropagation()">
@@ -654,18 +613,15 @@
         <div class="submenu-level-2"
          [class.show]="openSubMenu === 'mailbox'">
 
-          <a routerLink="/compose-mail"
- *ngIf="tabs.can('/compose-mail')">
+          <a routerLink="/compose-mail">
             Compose
           </a>
 
-          <a routerLink="/scheduled-mails"
- *ngIf="tabs.can('/scheduled-mails')">
+          <a routerLink="/scheduled-mails">
             Scheduled Mails
           </a>
 
-          <a routerLink="/mail-delivery-reports"
- *ngIf="tabs.can('/mail-delivery-reports')">
+          <a routerLink="/mail-delivery-reports">
             Delivery Reports
           </a>
 
@@ -674,8 +630,7 @@
       </div>
 
       <!-- Messages -->
-      <div class="submenu-wrapper"
- *ngIf="tabs.canAny(['/send-sms', '/scheduled-sms', '/delivery-reports'])">
+      <div class="submenu-wrapper">
 
          <a class="submenu-parent"
        (click)="toggleSubMenu('messages'); $event.stopPropagation()">
@@ -686,18 +641,15 @@
         <div class="submenu-level-2"
          [class.show]="openSubMenu === 'messages'">
 
-          <a routerLink="/send-sms"
- *ngIf="tabs.can('/send-sms')">
+          <a routerLink="/send-sms">
             Send SMS
           </a>
 
-          <a routerLink="/scheduled-sms"
- *ngIf="tabs.can('/scheduled-sms')">
+          <a routerLink="/scheduled-sms">
             Scheduled SMS
           </a>
 
-          <a routerLink="/delivery-reports"
- *ngIf="tabs.can('/delivery-reports')">
+          <a routerLink="/sms-delivery-reports">
             Delivery Reports
           </a>
 
@@ -712,7 +664,10 @@
 
   <!-- CONTROL PANEL -->
   <div class="nav-item"
- *ngIf="tabs.canAny(['/roles', '/databackup', '/active-sessions', '/login-history', '/branches', '/sources'])">
+  *ngIf="permissionService.hasPermission('Other Permissions', 'API Configurations')
+      || permissionService.hasPermission('Other Permissions', 'Control Panel')
+      || permissionService.hasPermission('Other Permissions', 'Setup')
+      || permissionService.hasPermission('Other Permissions', 'Data Security and Audit')">
 
   <!-- Main Menu -->
   <a class="nav-link"
@@ -755,7 +710,7 @@
 
     <!-- Data Security -->
     <div class="submenu-wrapper"
- *ngIf="tabs.canAny(['/roles', '/databackup', '/active-sessions', '/login-history'])">
+         *ngIf="permissionService.hasPermission('Other Permissions','Data Security and Audit')">
 
       <a class="submenu-parent"
          (click)="toggleSubMenu('security'); $event.stopPropagation()">
@@ -766,14 +721,10 @@
       <div class="submenu-level-2"
            [class.show]="openSubMenu==='security'">
 
-        <a routerLink="/roles"
- *ngIf="tabs.can('/roles')">Role Based Access</a>
-        <a routerLink="/databackup"
- *ngIf="tabs.can('/databackup')">Data Backup</a>
-        <a routerLink="/active-sessions"
- *ngIf="tabs.can('/active-sessions')">Active Sessions</a>
-        <a routerLink="/login-history"
- *ngIf="tabs.can('/login-history')">Login History</a>
+        <a routerLink="/roles">Role Based Access</a>
+        <a routerLink="/databackup">Data Backup</a>
+        <a routerLink="/active-sessions">Active Sessions</a>
+        <a routerLink="/login-history">Login History</a>
 
       </div>
 
@@ -781,7 +732,7 @@
 
     <!-- Setup -->
     <div class="submenu-wrapper"
- *ngIf="tabs.canAny(['/branches', '/sources'])">
+         *ngIf="permissionService.hasPermission('Other Permissions','Setup')">
 
       <a class="submenu-parent"
          (click)="toggleSubMenu('setup'); $event.stopPropagation()">
@@ -792,10 +743,8 @@
       <div class="submenu-level-2"
            [class.show]="openSubMenu==='setup'">
 
-        <a routerLink="/branches"
- *ngIf="tabs.can('/branches')">Branches</a>
-        <a routerLink="/sources"
- *ngIf="tabs.can('/sources')">Sources</a>
+        <a routerLink="/branches">Branches</a>
+        <a routerLink="/sources">Sources</a>
 
       </div>
 
@@ -806,8 +755,7 @@
 </div>
 
   <!-- Administrator PANEL -->
-  <div class="nav-item"
- *ngIf="tabs.canAny(['/admin-dashboard', '/administrator/employees', '/administrator/empattendance', '/administrator/leave', '/administrator/payroll', '/administrator/documents', '/administrator/assets', '/administrator/holidays'])">
+  <div class="nav-item" *ngIf="permissionService.hasPermission('Other Permissions', 'Control Panel')">
 
     <a class="nav-link"
      (click)="toggleDropdown('administrator'); $event.stopPropagation()">
@@ -820,42 +768,33 @@
 <div class="dropdown-menu-custom mega-menu"
        [class.show]="openMenu === 'administrator'">
       <!-- API Configurations -->
-      <div class="submenu-wrapper"
- *ngIf="tabs.canAny(['/admin-dashboard', '/administrator/employees', '/administrator/empattendance', '/administrator/leave', '/administrator/payroll', '/administrator/documents', '/administrator/assets', '/administrator/holidays'])">
+      <div class="submenu-wrapper">
 
-        <a class="submenu-parent" routerLink="/admin-dashboard"
- *ngIf="tabs.can('/admin-dashboard')">
+        <a class="submenu-parent" routerLink="/admin-dashboard">
           Dashboard
         </a>
-        <a class="submenu-parent" routerLink="/administrator/employees"
- *ngIf="tabs.can('/administrator/employees')">
+        <a class="submenu-parent" routerLink="/administrator/employees">
           Employees
         </a>
-        <a class="submenu-parent" routerLink="/administrator/empattendance"
- *ngIf="tabs.can('/administrator/empattendance')">
+        <a class="submenu-parent" routerLink="/administrator/empattendance">
           Attendance
         </a>
-        <a class="submenu-parent" routerLink="/administrator/leave"
- *ngIf="tabs.can('/administrator/leave')">
+        <a class="submenu-parent" routerLink="/administrator/leave">
           Leave
         </a>
 
-        <a class="submenu-parent" routerLink="/administrator/payroll"
- *ngIf="tabs.can('/administrator/payroll')">
+        <a class="submenu-parent" routerLink="/administrator/payroll">
           Payroll
 
         </a>
 
-        <a class="submenu-parent" routerLink="/administrator/documents"
- *ngIf="tabs.can('/administrator/documents')">
+        <a class="submenu-parent" routerLink="/administrator/documents">
           Documents
         </a>
-        <a class="submenu-parent" routerLink="/administrator/assets"
- *ngIf="tabs.can('/administrator/assets')">
+        <a class="submenu-parent" routerLink="/administrator/assets">
           Assets
         </a>
-        <a class="submenu-parent" routerLink="/administrator/holidays"
- *ngIf="tabs.can('/administrator/holidays')">
+        <a class="submenu-parent" routerLink="/administrator/holidays">
           Holidays
         </a>
 

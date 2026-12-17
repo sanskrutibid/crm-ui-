@@ -15,12 +15,11 @@ import dayGridPlugin from '@fullcalendar/daygrid';
 import interactionPlugin from '@fullcalendar/interaction';
 import { FormsModule } from '@angular/forms';
 import { RouterModule } from '@angular/router';
-import { TabPermission } from '../../pages/control-panel/tab-access/tab-permission';
 
 @Component({
   selector: 'app-dashboard',
   standalone: true,
-  imports: [NgApexchartsModule,RouterModule, CommonModule, FormsModule, FullCalendarModule, TabPermission],
+  imports: [NgApexchartsModule,RouterModule, CommonModule, FormsModule, FullCalendarModule],
   templateUrl: './dashboard.html',
   styleUrls: ['./dashboard.css']
 })

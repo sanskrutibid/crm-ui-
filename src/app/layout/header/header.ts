@@ -3,7 +3,6 @@ import { CommonModule } from '@angular/common';
 import { RouterModule } from '@angular/router';
 import { FormsModule } from '@angular/forms';
 import { AuthService } from '../../pages/auth/auth.service';
-import { TabAccessService } from '../../pages/control-panel/tab-access/tab-access.service';
 import { PermissionService } from '../../pages/control-panel/services/permission.service';
 import { NotificationService } from '../../services/notification.service';
 import { GpsTrackingService } from '../../services/gps-tracking.service';
@@ -20,7 +19,6 @@ import { GlobalSearchService, SearchResultItem } from '../../services/global-sea
 export class Header implements OnInit {
   private authService = inject(AuthService);
   public permissionService = inject(PermissionService);
-  public tabs = inject(TabAccessService);
   public notificationService = inject(NotificationService);
   public gpsTrackingService = inject(GpsTrackingService);
   public globalSearchService = inject(GlobalSearchService);
@@ -127,8 +125,6 @@ onDocumentClick() {
   }
 
   ngOnInit() {
-    this.tabs.load().subscribe();
-
     if (typeof window !== 'undefined') {
       const storedUser = localStorage.getItem('vaultstone_user');
       if (storedUser) {

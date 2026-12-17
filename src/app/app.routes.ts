@@ -1,7 +1,6 @@
 ﻿import { Routes } from '@angular/router';
 import { LoginComponent } from './pages/auth/login/login';
 import { authGuard, publicGuard } from './pages/auth/auth.guard';
-import { tabAccessGuard } from './pages/control-panel/tab-access/tab-access.guard';
 
 import { Dashboard } from './layout/dashboard/dashboard';
 import { CreateContacts } from './pages/contacts/create-contacts/create-contacts';
@@ -121,7 +120,6 @@ export const routes: Routes = [
   {
     path: '',
     canActivate: [authGuard],
-    canActivateChild: [tabAccessGuard],
     children: [
       {
         path: '',
