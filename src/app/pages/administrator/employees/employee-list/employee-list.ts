@@ -1,5 +1,6 @@
 import { CommonModule } from '@angular/common';
 import { Component, EventEmitter, OnInit, Output } from '@angular/core';
+import { AuthService } from '../../../auth/auth.service';
 import { EmployeesService } from '../employees.service';
 
 @Component({
@@ -16,7 +17,15 @@ export class EmployeeList implements OnInit {
 
   employees: any[] = [];
 
-  constructor(private readonly employeesService: EmployeesService) {}
+  constructor(
+    private readonly employeesService: EmployeesService,
+    private readonly authService: AuthService
+  ) {}
+
+  /** Delete button sirf owner ko dikhta hai. */
+  get isOwner(): boolean {
+    return !!this.authService.currentUserValue?.isOwner;
+  }
 
   ngOnInit(): void {
     this.loadEmployees();
@@ -75,6 +84,8 @@ export class EmployeeList implements OnInit {
   }
 
   deleteProfile(emp: any): void {
+    if (!this.isOwner) return;
+
     if (confirm(`Are you sure you want to delete employee ${emp.name}?`)) {
       this.employeesService.deleteEmployee(emp.id).subscribe({
         next: () => {

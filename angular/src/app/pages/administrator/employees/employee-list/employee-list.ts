@@ -1,7 +1,7 @@
 import { CommonModule } from '@angular/common';
 import { Component, EventEmitter, OnInit, Output } from '@angular/core';
-import { EmployeesService } from '../employees.service';
 import { AuthService } from '../../../auth/auth.service';
+import { EmployeesService } from '../employees.service';
 
 @Component({
   selector: 'app-employee-list',
@@ -16,20 +16,15 @@ export class EmployeeList implements OnInit {
   @Output() addEmployee = new EventEmitter<void>();
 
   employees: any[] = [];
-  rawEmployees: any[] = [];
-
-  // Only this user can see the Delete button
-  private readonly ownerEmail = 'yash@vaultstone.in';
 
   constructor(
     private readonly employeesService: EmployeesService,
     private readonly authService: AuthService
   ) {}
 
+  /** Delete button sirf owner ko dikhta hai. */
   get isOwner(): boolean {
-    const user = this.authService.currentUserValue;
-    const email = (user?.email || user?.officialEmail || '').toLowerCase();
-    return email === this.ownerEmail.toLowerCase();
+    return !!this.authService.currentUserValue?.isOwner;
   }
 
   ngOnInit(): void {
@@ -39,55 +34,40 @@ export class EmployeeList implements OnInit {
   loadEmployees(): void {
     this.employeesService.getEmployees().subscribe({
       next: (res: any) => {
-        const payload = Array.isArray(res) ? res : (res?.data || res?.employees || []);
-        this.rawEmployees = Array.isArray(payload) ? payload : [];
-        // Transform the database response to map standard fields needed by the view
-        this.employees = this.rawEmployees.map((emp: any) => {
-          const fullName = (emp.firstName || emp.lastName)
-            ? `${emp.firstName || ''} ${emp.lastName || ''}`.trim()
-            : (emp.name || emp.officialEmail || emp.email || 'Unnamed Employee');
+        const payload = Array.isArray(res) ? res : (res?.data || []);
 
-          const officialOrPersonalEmail = emp.officialEmail || emp.email || emp.personalEmail || '—';
+        this.employees = payload.map((emp: any) => {
+          const fullName =
+            `${emp.firstName || ''} ${emp.lastName || ''}`.trim() ||
+            emp.officialEmail ||
+            'Unnamed Employee';
 
           return {
             id: emp.id || emp._id,
             employeeId: emp.employeeId || emp.id || emp._id,
             name: fullName,
             department: emp.department || 'General',
-            designation: emp.designation || emp.role || 'Employee',
-            mobile: emp.mobile || emp.phone || '—',
-            email: officialOrPersonalEmail,
-            password: emp.password || '••••••••',
+            designation: emp.designation || 'Employee',
+            mobile: emp.mobile || '—',
+            email: emp.officialEmail || emp.personalEmail || '—',
             status: emp.status || 'Active'
           };
         });
       },
-      error: (err) => {
+      error: (err: any) => {
         console.error('Failed to load employees:', err);
+        alert('Failed to load employees: ' + (err.error?.message || err.message));
       }
     });
   }
 
   toggleStatus(emp: any): void {
-    const newStatus = emp.status === 'Active' ? 'Inactive' : 'Active';
-    const rawEmp = this.rawEmployees.find(r => (r.id || r._id) === emp.id);
-
-    // Prepare updated data. Merge status into the original record if found.
-    const updatedPayload = rawEmp ? { ...rawEmp, status: newStatus } : { ...emp, status: newStatus };
-
-    // Optimistic UI update
     const originalStatus = emp.status;
+    const newStatus = originalStatus === 'Active' ? 'Inactive' : 'Active';
     emp.status = newStatus;
 
-    this.employeesService.updateEmployee(emp.id, updatedPayload).subscribe({
-      next: () => {
-        console.log(`Status of employee ${emp.name} updated to ${newStatus}`);
-        if (rawEmp) {
-          rawEmp.status = newStatus;
-        }
-      },
-      error: (err) => {
-        // Revert status on failure
+    this.employeesService.updateEmployeeStatus(emp.id, newStatus).subscribe({
+      error: (err: any) => {
         emp.status = originalStatus;
         console.error('Failed to update employee status:', err);
         alert('Failed to update employee status: ' + (err.error?.message || err.message));
@@ -104,10 +84,7 @@ export class EmployeeList implements OnInit {
   }
 
   deleteProfile(emp: any): void {
-    if (!this.isOwner) {
-      alert('Only the owner can delete employees.');
-      return;
-    }
+    if (!this.isOwner) return;
 
     if (confirm(`Are you sure you want to delete employee ${emp.name}?`)) {
       this.employeesService.deleteEmployee(emp.id).subscribe({
@@ -115,7 +92,7 @@ export class EmployeeList implements OnInit {
           alert('Employee deleted successfully');
           this.loadEmployees();
         },
-        error: (err) => {
+        error: (err: any) => {
           console.error('Failed to delete employee:', err);
           alert('Failed to delete employee: ' + (err.error?.message || err.message));
         }
