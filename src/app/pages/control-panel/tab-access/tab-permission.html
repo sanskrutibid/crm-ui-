@@ -1,0 +1,56 @@
+@if (service.access().isOwner) {
+  <button type="button" class="perm-btn" (click)="show()">
+    <i class="fas fa-user-shield"></i> Permission
+  </button>
+}
+
+@if (open()) {
+  <div class="backdrop" (click)="open.set(false)">
+    <section class="panel" role="dialog" aria-label="Tab permission" (click)="$event.stopPropagation()">
+      <header>
+        <h3>Tab permission</h3>
+        <button type="button" class="close" aria-label="Close" (click)="open.set(false)">&times;</button>
+      </header>
+
+      <div class="body">
+        <label for="perm-emp">Employee (name and ID)</label>
+        <select id="perm-emp" (change)="select($any($event.target).value)">
+          <option value="" [selected]="!selectedId()">Select employee</option>
+          @for (e of employees(); track e.id) {
+            <option [value]="e.id" [selected]="e.id === selectedId()">
+              {{ e.name }} ({{ e.employeeId }}){{ e.status === 'Active' ? '' : ' - ' + e.status }}
+            </option>
+          }
+        </select>
+
+        @if (selected()) {
+          @for (g of groups; track g.name) {
+            <fieldset>
+              <legend>
+                <label>
+                  <input type="checkbox" [checked]="all(g)"
+                    (change)="toggle(keys(g), $any($event.target).checked)" />
+                  {{ g.name }}
+                </label>
+              </legend>
+              @for (t of g.tabs; track t.key) {
+                <label class="tab">
+                  <input type="checkbox" [checked]="checked().has(t.key)"
+                    (change)="toggle([t.key], $any($event.target).checked)" />
+                  {{ t.label }}
+                </label>
+              }
+            </fieldset>
+          }
+        }
+      </div>
+
+      <footer>
+        <span role="status">{{ message() }}</span>
+        <button type="button" class="save" [disabled]="!selected() || busy()" (click)="save()">
+          Save permission
+        </button>
+      </footer>
+    </section>
+  </div>
+}
