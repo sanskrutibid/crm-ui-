@@ -1,0 +1,40 @@
+﻿===== properties.service.ts: upload / FormData =====
+111: updateProperty(id: string, propertyData: any): Observable<any> {
+===== create-property.ts: file upload =====
+===== all-property.ts 360-395 (add function) =====
+360:     'industrial', 'factory', 'shed', 'land', 'plot', 'agricultural',
+361:     'coworking', 'co-working'
+362:   ];
+363: 
+364:   private supportsBhk(p: any): boolean {
+365:     const type = [p?.propertyType, p?.category, p?.subType].filter(Boolean).join(' ').toLowerCase();
+366:     if (!type) return true;
+367:     return !this.NON_BHK_TYPES.some(k => type.includes(k));
+368:   }
+369: 
+370:   formatArea(area: any, unit?: string): string {
+371:     return formatAreaWithHectare(area, unit);
+372:   }
+373: 
+374:   // =====================================================================
+375:   // SHARE DOCUMENTS (PDF / certificates / legal documents)
+376:   // Returns every document of the property so it can go with the share.
+377:   // KML files are not shared.
+378:   // =====================================================================
+379:   private collectShareDocs(property: any): Array<{ name: string; url: string }> {
+380:     const out: Array<{ name: string; url: string }> = [];
+381:     if (!property) return out;
+382:     const seen = new Set<string>();
+383: 
+384:     const add = (item: any, name: string) => {
+385:       const url = this.getMediaUrl(item);
+386:       if (!url) return;
+387:       const key = this.getDedupeKey(url);
+388:       if (seen.has(key)) return;
+389:       seen.add(key);
+390:       out.push({ name: name || 'Document', url });
+391:     };
+392: 
+393:     const certificates: Array<[string, string]> = [
+394:       ['completionCertificateDoc', 'Completion Certificate'],
+395:       ['occupationCertificateDoc', 'Occupation Certificate'],

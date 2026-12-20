@@ -1,0 +1,552 @@
+/* ==========================================================================
+   DASHBOARD  (aligned + grey page + highlighted cards)
+   ========================================================================== */
+
+:host,
+.dashboard-content {
+  --page-bg: #cfd4db;
+  /* Highlighted cards on grey */
+  --card-border: #b9c0ca;
+  --card-shadow: 0 3px 12px rgba(15, 23, 42, 0.14);
+  --card-shadow-hover: 0 10px 24px rgba(15, 23, 42, 0.22);
+}
+
+:host {
+  display: block;
+  background: var(--page-bg);
+  min-height: 100vh;
+}
+
+/* FULL PAGE GREY BACKGROUND (works even when :host does not apply) */
+html:has(.dashboard-content),
+body:has(.dashboard-content),
+.main-content:has(.dashboard-content),
+.body-layout:has(.dashboard-content) {
+  background: #cfd4db !important;
+}
+
+/* ================= BANNER ================= */
+
+.page-banner {
+  width: 100%;
+  background: #162D25;
+  /* top small = 3 items go UP, bottom big = cards sit lower, never touch the items */
+  padding: 6px 25px 130px !important;
+  display: flex;
+  align-items: center !important;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.banner-left,
+.banner-center,
+.banner-right {
+  flex: 1;
+}
+
+.banner-center {
+  text-align: center;
+}
+
+/* CHANGED: pill thoda middle ki taraf (padding-right se adjust karo: 60px -> kam/zyada) */
+.banner-right {
+  display: flex !important;
+  justify-content: flex-end !important;
+  padding-right: 60px !important;
+}
+
+.user-info {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.user-avatar {
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 2px solid rgba(255, 255, 255, 0.35);
+}
+
+.user-info h5 {
+  margin: 0;
+  color: #fff;
+  font-size: var(--font-lg, 16px);
+  font-weight: 600;
+}
+
+.user-info p {
+  margin: 0;
+  color: #d5ddd9;
+  font-size: var(--font-sm, 13px);
+}
+
+.welcome-title {
+  margin: 0;
+  color: #fff;
+  font-size: 34px;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  line-height: 1.2;
+}
+
+.breadcrumb-pill {
+  background: rgba(255, 255, 255, 0.15);
+  padding: 8px 18px;
+  border-radius: 50px;
+  color: #fff;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: var(--font-base, 14px);
+  white-space: nowrap;
+}
+
+/* ================= CONTENT WRAPPER ================= */
+
+.dashboard-content {
+  margin-top: -50px;
+  padding: 0 25px 25px;
+  position: relative;
+  z-index: 10;
+  background: transparent;
+}
+
+/* ================= STAT CARDS ================= */
+
+.dashboard-cards {
+  position: relative;
+  z-index: 11;
+}
+
+.stats-card {
+  background: #fff;
+  border: 1px solid var(--card-border, #b9c0ca);
+  border-radius: 12px;
+  padding: 16px 16px 58px;      /* bottom space reserved for graph */
+  min-height: 170px;
+  height: 100%;
+  position: relative;
+  overflow: hidden;
+  box-shadow: var(--card-shadow, 0 3px 12px rgba(15, 23, 42, 0.14));
+  cursor: pointer;
+  user-select: none;
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.stats-card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--card-shadow-hover, 0 10px 24px rgba(15, 23, 42, 0.22));
+}
+
+/* Title left, number right, badges full width below (ORIGINAL layout)
+   CHANGED: sirf number ka alignment - ab 3/4 digit number bhi card ke andar rahega */
+.card-top {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;   /* title shrink ho sakta hai, number kabhi bahar nahi jayega */
+  align-items: start;
+  column-gap: 8px;
+  row-gap: 12px;
+  position: relative;
+  z-index: 2;
+}
+
+.card-top > div {
+  display: contents;           /* h5 + badge-group join the grid */
+}
+
+.card-top h5 {
+  grid-column: 1;
+  grid-row: 1;
+  min-width: 0;                /* title ko shrink hone do */
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: var(--font-lg, 16px);
+  font-weight: 600;
+  color: var(--text-main, #0f172a);
+  margin: 0;
+  line-height: 1.2;
+  padding-top: 4px;
+}
+
+.card-top h2 {
+  grid-column: 2;
+  grid-row: 1;
+  align-self: center;          /* number title ke saath vertically middle */
+  justify-self: end;
+  min-width: 0;
+  max-width: 100%;
+  font-size: 28px;
+  font-weight: 700;
+  color: var(--text-main, #0f172a);
+  margin: 0;
+  line-height: 1;
+  text-align: right;
+  white-space: nowrap;
+}
+
+.badge-group {
+  grid-column: 1 / -1;
+  grid-row: 2;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.status-badge {
+  display: inline-block;
+  white-space: nowrap;
+  padding: 3px 9px;
+  border-radius: 30px;
+  font-size: 10px;
+  font-weight: 700;
+  line-height: 1.4;
+  border: 1px solid;
+  cursor: pointer;
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.status-badge:hover {
+  transform: scale(1.05);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.12);
+}
+
+.status-badge.success {
+  color: #15803d;
+  border-color: #15803d;
+  background: #f0fdf4;
+}
+
+.status-badge.danger {
+  color: #dc2626;
+  border-color: #dc2626;
+  background: #fef2f2;
+}
+
+/* Decorative graph - stays at the very bottom, never touches badges */
+.graph {
+  position: absolute;
+  left: 16px;
+  right: 16px;
+  bottom: 10px;
+  height: 36px;
+  opacity: 0.30;
+  z-index: 1;
+  pointer-events: none;
+}
+
+.graph.purple {
+  background: #b794e0;
+  clip-path: polygon(0% 80%, 15% 45%, 30% 70%, 45% 30%, 60% 55%, 75% 20%, 90% 60%, 100% 30%, 100% 100%, 0% 100%);
+}
+
+.graph.blue {
+  background: #7dbcff;
+  clip-path: polygon(0% 90%, 15% 30%, 35% 70%, 50% 45%, 65% 75%, 80% 55%, 100% 20%, 100% 100%, 0% 100%);
+}
+
+.graph.orange {
+  background: #f5c17b;
+  clip-path: polygon(0% 80%, 15% 50%, 30% 70%, 45% 40%, 60% 75%, 80% 35%, 100% 65%, 100% 100%, 0% 100%);
+}
+
+.graph.green {
+  background: #6fd1a5;
+  clip-path: polygon(0% 75%, 20% 40%, 35% 60%, 50% 25%, 70% 50%, 85% 15%, 100% 55%, 100% 100%, 0% 100%);
+}
+
+/* ================= QUICK ACTIONS ================= */
+
+.quick-actions-card {
+  background: #fff;
+  border: 1px solid var(--card-border, #b9c0ca);
+  padding: 20px 22px 22px;
+  border-radius: 12px;
+  box-shadow: var(--card-shadow, 0 3px 12px rgba(15, 23, 42, 0.14));
+  margin-bottom: 24px;
+}
+
+.section-header {
+  margin-bottom: 16px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid #e2e8f0;
+}
+
+.section-header h4 {
+  font-size: var(--font-lg, 16px);
+  font-weight: 700;
+  color: #162D25;
+  margin: 0;
+}
+
+/* Light highlighted buttons: dark text, green border, soft green fill */
+.quick-btn {
+  width: 100%;
+  background: #e8f5ee;
+  color: #162D25;
+  border: 1.5px solid #0d5a38;
+  border-radius: 10px;
+  padding: 14px 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  box-shadow: 0 2px 6px rgba(13, 90, 56, 0.15);
+  transition: background 0.2s ease, color 0.2s ease, transform 0.15s ease, box-shadow 0.2s ease;
+}
+
+.quick-btn span {
+  font-size: var(--font-sm, 13px);
+  font-weight: 700;
+  letter-spacing: 0.3px;
+  color: inherit;
+  white-space: nowrap;
+}
+
+.quick-btn:hover {
+  background: #0d5a38;
+  color: #fff;
+  transform: translateY(-3px);
+  box-shadow: 0 8px 18px rgba(13, 90, 56, 0.35);
+}
+
+/* ================= CHART / TABLE / WIDGET CARDS (same box) ================= */
+
+.chart-card,
+.dashboard-card,
+.table-card {
+  background: #fff;
+  border: 1px solid var(--card-border, #b9c0ca);
+  border-radius: 12px;
+  box-shadow: var(--card-shadow, 0 3px 12px rgba(15, 23, 42, 0.14));
+  height: 400px;
+}
+
+.chart-card,
+.dashboard-card {
+  padding: 18px;
+  overflow: hidden;
+}
+
+.table-card {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.card-header-custom,
+.table-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-shrink: 0;
+  padding-bottom: 12px;
+  margin-bottom: 14px;
+  border-bottom: 1px solid #e2e8f0;
+}
+
+.table-header {
+  padding: 14px 18px;
+  margin: 0;
+  background: #f1f5f9;
+}
+
+.card-header-custom h5,
+.table-header h5 {
+  margin: 0;
+  font-size: var(--font-lg, 16px);
+  font-weight: 700;
+  color: #162D25;
+}
+
+.filter-select {
+  width: 110px;
+  height: 36px;
+  font-size: var(--font-sm, 13px);
+  border-radius: 8px;
+}
+
+/* Tables - fit inside card, scroll only when really needed */
+
+.table-wrapper {
+  flex: 1;
+  overflow: auto;
+}
+
+.table-wrapper .table {
+  margin: 0;
+  width: 100%;
+  font-size: var(--font-sm, 13px);
+}
+
+.table-wrapper thead {
+  position: sticky;
+  top: 0;
+  z-index: 5;
+}
+
+.table-wrapper thead th {
+  white-space: nowrap;
+  min-width: 80px;
+  background: #162D25;
+  color: #fff;
+  font-weight: 600;
+  padding: 10px 12px;
+}
+
+.table-wrapper td {
+  white-space: nowrap;
+  vertical-align: middle;
+  padding: 9px 12px;
+}
+
+.table-wrapper::-webkit-scrollbar { width: 8px; height: 8px; }
+.table-wrapper::-webkit-scrollbar-thumb { background: #c1c1c1; border-radius: 10px; }
+.table-wrapper::-webkit-scrollbar-thumb:hover { background: #888; }
+.table-wrapper::-webkit-scrollbar-track { background: #f3f3f3; }
+
+/* ================= GOAL PROGRESS ================= */
+
+.goal-box {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  height: 310px;
+  text-align: center;
+}
+
+.circle {
+  width: 160px;
+  height: 160px;
+  border-radius: 50%;
+  background: conic-gradient(var(--crm-green, #0d5a38) 0% 82%, #e9ecef 82% 100%);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin-bottom: 18px;
+}
+
+.circle span {
+  width: 126px;
+  height: 126px;
+  background: #fff;
+  border-radius: 50%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-size: 30px;
+  font-weight: 700;
+  color: var(--crm-green, #0d5a38);
+}
+
+.goal-box h4 {
+  margin: 6px 0 0;
+  font-size: var(--font-lg, 16px);
+  font-weight: 600;
+}
+
+.goal-box p {
+  color: var(--text-muted, #64748b);
+  margin: 4px 0 0;
+  font-size: var(--font-sm, 13px);
+}
+
+.goal-box .progress {
+  width: 80%;
+  height: 8px;
+}
+
+/* ================= CALENDAR ================= */
+
+:host ::ng-deep .fc {
+  font-size: var(--font-sm, 13px);
+}
+
+:host ::ng-deep .fc .fc-toolbar-title {
+  font-size: var(--font-lg, 16px);
+  font-weight: 600;
+  color: #162D25;
+}
+
+:host ::ng-deep .fc .fc-button {
+  background: #162D25;
+  border-color: #162D25;
+  color: #fff;
+  text-transform: capitalize;
+}
+
+:host ::ng-deep .fc .fc-button:hover,
+:host ::ng-deep .fc .fc-button-primary:not(:disabled).fc-button-active {
+  background: var(--crm-green, #0d5a38);
+  border-color: var(--crm-green, #0d5a38);
+}
+
+:host ::ng-deep .fc .fc-col-header-cell {
+  background: #162D25;
+}
+
+:host ::ng-deep .fc .fc-col-header-cell-cushion {
+  color: #fff;
+  font-weight: 600;
+  padding: 6px 4px;
+  text-decoration: none;
+}
+
+:host ::ng-deep .fc .fc-daygrid-day-number {
+  color: #1e293b;
+  font-weight: 600;
+  font-size: var(--font-base, 14px);
+  text-decoration: none;
+}
+
+:host ::ng-deep .fc .fc-day-today {
+  background: var(--crm-green-light, #e8f5ee) !important;
+}
+
+:host ::ng-deep .fc .fc-event {
+  background: var(--crm-green, #0d5a38);
+  border-color: var(--crm-green, #0d5a38);
+}
+
+/* ================= RESPONSIVE ================= */
+
+@media (max-width: 992px) {
+  .page-banner {
+    flex-direction: column;
+    align-items: flex-start !important;
+    gap: 12px;
+    padding: 10px 15px 110px !important;
+  }
+
+  .banner-center {
+    text-align: left;
+  }
+
+  .banner-right {
+    justify-content: flex-start !important;
+    padding-right: 0 !important;   /* CHANGED: mobile par offset hata diya */
+  }
+
+  .welcome-title {
+    font-size: 28px;
+  }
+}
+
+@media (max-width: 768px) {
+  .dashboard-content {
+    margin-top: -40px;
+    padding: 0 15px 15px;
+  }
+
+  .card-top h2 {
+    font-size: 26px;
+  }
+
+  .breadcrumb-pill {
+    width: 100%;
+    justify-content: center;
+  }
+}

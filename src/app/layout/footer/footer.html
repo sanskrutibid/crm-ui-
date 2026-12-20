@@ -1,0 +1,12 @@
+<!-- [NEW] layout/footer/footer.html -->
+<footer class="app-footer">
+  <span>© {{ year }} Vaultstone CRM</span>
+
+  @if (currentUser$ | async; as user) {
+    <span class="who">
+      <i class="fas fa-user-shield"></i>
+      {{ user.firstName }} {{ user.lastName }}
+      <b class="role-pill">{{ user.isOwner ? 'Owner' : (user.role || 'Employee') }}</b>
+    </span>
+  }
+</footer>

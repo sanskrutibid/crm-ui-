@@ -1,0 +1,273 @@
+<!-- [REPLACE] pages/control-panel/permissions/permissions.html : ADMIN ACCESS MANAGEMENT (sirf owner, role-wise) -->
+<div class="page">
+
+  <div class="title-row">
+    <h1><i class="fas fa-user-shield"></i> Admin Access Management</h1>
+    <span class="crumbs">Control Panel / Role-Based Access</span>
+  </div>
+
+  @if (!isOwner) {
+    <div class="empty">
+      <h3>Owner access required</h3>
+      <p>Only the owner can create roles, give tabs to a role and assign roles to employees.</p>
+    </div>
+  } @else if (loading && !roles.length) {
+    <div class="empty"><p>Loading roles…</p></div>
+  } @else if (loadError) {
+    <div class="empty"><h3>Something went wrong</h3><p>{{ loadError }}</p></div>
+  } @else {
+
+  <div class="shell">
+
+    <!-- ============ ROLES RAIL ============ -->
+    <aside class="rail">
+      <div class="rail-head"><span>Roles</span><small>{{ roles.length }}</small></div>
+      <button class="btn primary full" (click)="openAddRole()"><i class="fas fa-plus"></i> ADD ROLE</button>
+
+      <div class="roles">
+        @for (r of roles; track r.name) {
+          <button class="role" [attr.aria-current]="r.name === roleName" (click)="requestSwitch(r.name)">
+            <b>{{ r.name }}</b>
+            <span>{{ employeesOf(r.name).length }} employee(s)</span>
+          </button>
+        }
+      </div>
+    </aside>
+
+    <!-- ============ MAIN ============ -->
+    <section class="main">
+      @if (!role) {
+        <div class="empty"><h3>No role selected</h3><p>Pick a role on the left, or add a new one.</p></div>
+      } @else {
+
+        <div class="head">
+          <h2>{{ role.name }} @if (role.isSystem) { <span class="tag">System</span> }</h2>
+          <button class="btn" (click)="openEditRole()"><i class="fas fa-pen"></i> Edit</button>
+          <button class="btn danger" [disabled]="!canDelete" (click)="delDlgOpen = true"
+                  [title]="canDelete ? '' : (role.isSystem ? 'System role delete nahi hota' : 'Pehle is role ke employees ko dusre role mein move karo')">
+            <i class="fas fa-trash"></i> Delete
+          </button>
+
+          <div class="stats">
+            <div class="stat">Employees<b>{{ employeesOf(role.name).length }}</b></div>
+            <div class="stat">Headings<b>{{ summary.headings }}</b></div>
+            <div class="stat">Features<b>{{ summary.leaves }}</b></div>
+            <div class="stat">Actions<b>{{ summary.actions }}</b></div>
+            <div class="stat meter">Granted <b>{{ summary.pct }}%</b>
+              <div class="bar"><i [style.width.%]="summary.pct"></i></div>
+            </div>
+          </div>
+          @if (role.description) { <p class="desc">{{ role.description }}</p> }
+        </div>
+
+        <div class="tabs" role="tablist">
+          <button class="tab" [attr.aria-selected]="tab === 'perms'" (click)="tab = 'perms'">Permissions</button>
+          <button class="tab" [attr.aria-selected]="tab === 'preview'" (click)="tab = 'preview'">Navigation preview</button>
+          <button class="tab" [attr.aria-selected]="tab === 'emps'" (click)="tab = 'emps'">Employees</button>
+        </div>
+
+        <!-- ---------- PERMISSIONS TREE ---------- -->
+        @if (tab === 'perms') {
+          <div class="tools">
+            <button class="btn" (click)="selectAll()">Select All</button>
+            <button class="btn" (click)="clearAll()">Deselect All</button>
+            <button class="btn" (click)="expandAll()">Expand All</button>
+            <button class="btn" (click)="collapseAll()">Collapse All</button>
+            <span class="sp"></span>
+            <input class="field search" type="search" placeholder="Search headings or features…" [(ngModel)]="query" />
+          </div>
+          <p class="hint">Jo tab/feature tick karoge wahi is role ke employee ke liye ENABLE honge. Baaki tabs dikhenge par disabled rahenge.</p>
+
+          <div class="tree">
+            @for (h of tree; track h.id) {
+              @if (headingVisible(h)) {
+                <div class="hd nd" [attr.data-open]="isOpen(h) ? 1 : 0">
+                  <div class="row">
+                    <label class="lab">
+                      <span class="cb">
+                        <input type="checkbox" [checked]="state(h) === 'full'" [indeterminate]="state(h) === 'partial'"
+                               (change)="toggleNode(h, $any($event.target).checked)" />
+                        <span class="box"></span>
+                      </span>
+                      <span class="ico"><i class="fas" [ngClass]="h.icon"></i></span>
+                      <span class="nm">{{ h.name }}</span>
+                    </label>
+                    <span class="cnt">{{ count(h) }}</span>
+                    <button class="chev" type="button" (click)="toggleOpen(h)" aria-label="Expand / collapse">
+                      <i class="fas fa-chevron-down"></i>
+                    </button>
+                  </div>
+
+                  <div class="kids">
+                    @for (g of h.groups; track g.id) {
+                      @if (groupVisible(h, g)) {
+                        <div class="gp">
+                          @if (h.groups.length > 1 || g.name !== h.name) {
+                            <div class="row">
+                              <label class="lab">
+                                <span class="cb">
+                                  <input type="checkbox" [checked]="state(g) === 'full'" [indeterminate]="state(g) === 'partial'"
+                                         (change)="toggleNode(g, $any($event.target).checked)" />
+                                  <span class="box"></span>
+                                </span>
+                                <span class="nm">{{ g.name }}</span>
+                              </label>
+                              <span class="cnt">{{ count(g) }}</span>
+                            </div>
+                          }
+                          <div class="leaves">
+                            @for (l of g.leaves; track l.id) {
+                              @if (leafVisible(h, g, l)) {
+                                <div class="leaf">
+                                  <label class="lab">
+                                    <span class="cb">
+                                      <input type="checkbox" [checked]="has(l.id)" (change)="toggleLeaf(l, $any($event.target).checked)" />
+                                      <span class="box"></span>
+                                    </span>
+                                    <span class="nm">{{ l.name }}</span>
+                                  </label>
+                                  @if (l.acts.length) {
+                                    <div class="acts">
+                                      @for (a of l.acts; track a) {
+                                        <label class="act" [class.off]="!has(l.id)">
+                                          <input type="checkbox" [disabled]="!has(l.id)" [checked]="has(l.id + '#' + a)"
+                                                 (change)="toggleAction(l, a, $any($event.target).checked)" />
+                                          {{ a }}
+                                        </label>
+                                      }
+                                    </div>
+                                  }
+                                </div>
+                              }
+                            }
+                          </div>
+                        </div>
+                      }
+                    }
+                  </div>
+                </div>
+              }
+            }
+          </div>
+          @if (!anyVisible) { <div class="none-match">Nothing matches your search.</div> }
+        }
+
+        <!-- ---------- NAVIGATION PREVIEW ---------- -->
+        @if (tab === 'preview') {
+          <div class="tools"><span class="hint">Is role wale employee ko ye dikhega (unsaved selection ke saath). Har item visible hai; sirf allowed wale click honge.</span></div>
+          <div class="pv-nav">
+            @for (h of tree; track h.id) {
+              <details open>
+                <summary [class.dim]="state(h) === 'none'">
+                  <i class="fas" [ngClass]="h.icon"></i> {{ h.name }} <span class="cnt">{{ count(h) }}</span>
+                </summary>
+                @for (g of h.groups; track g.id) {
+                  @if (h.groups.length > 1) { <div class="pv-sub">{{ g.name }}</div> }
+                  @for (l of g.leaves; track l.id) {
+                    <button class="nv" [disabled]="!previewOn(l)">
+                      {{ l.name }}
+                      @if (previewOn(l) && previewActs(l).length) { <small class="cnt">{{ previewActs(l).join(', ') }}</small> }
+                    </button>
+                  }
+                }
+              </details>
+            }
+          </div>
+        }
+
+        <!-- ---------- EMPLOYEES ---------- -->
+        @if (tab === 'emps') {
+          <div class="tools">
+            <input class="field search" type="search" placeholder="Search employee name or ID…" [(ngModel)]="empQuery" />
+            <label class="chk"><input type="checkbox" [(ngModel)]="onlyThisRole" /> Only "{{ role.name }}"</label>
+            <span class="sp"></span>
+            <span class="hint">Employee ko role do - tabs role se aate hain. Role change turant apply hota hai.</span>
+          </div>
+          <div class="emps">
+            @for (e of filteredEmployees; track e.employeeId) {
+              <div class="emp">
+                <span class="avatar">{{ (e.name || '–').slice(0, 2).toUpperCase() }}</span>
+                <div class="who">
+                  <b>{{ e.name }}</b>
+                  <span>{{ e.employeeId }} · {{ e.designation || 'Employee' }}</span>
+                </div>
+                <select [ngModel]="e.role" (ngModelChange)="assign(e, $event)">
+                  <option value="" disabled>— no role —</option>
+                  @for (r of roles; track r.name) { <option [value]="r.name">{{ r.name }}</option> }
+                </select>
+              </div>
+            } @empty {
+              <div class="none-match">No employees found.</div>
+            }
+          </div>
+        }
+
+      }
+    </section>
+  </div>
+
+  <!-- ============ SAVE BAR ============ -->
+  @if (role && tab === 'perms') {
+    <div class="bar-act">
+      <div class="state" [attr.data-dirty]="dirty ? 1 : 0">
+        <span class="dot"></span>
+        <span>{{ dirty ? changedCount + ' unsaved change(s)' : 'All changes saved' }}</span>
+      </div>
+      <button class="btn" [disabled]="!dirty" (click)="cancel()">Cancel</button>
+      <button class="btn" [disabled]="!dirty" (click)="reset()"><i class="fas fa-rotate-left"></i> Reset</button>
+      <button class="btn primary" [disabled]="!dirty || saving" (click)="save()">
+        <i class="fas fa-floppy-disk"></i> {{ saving ? 'Saving…' : 'Save Permissions' }}
+      </button>
+    </div>
+  }
+
+  }
+</div>
+
+<!-- ============ DIALOGS ============ -->
+@if (unsavedOpen) {
+  <div class="scrim"><div class="dialog">
+    <h3>Unsaved changes</h3>
+    <p>"{{ roleName }}" mein {{ changedCount }} change save nahi hue. Aage badhne se pehle kya karein?</p>
+    <div class="dlg-actions">
+      <button class="btn" (click)="stay()">Stay here</button>
+      <button class="btn" (click)="discard()">Discard changes</button>
+      <button class="btn primary" (click)="saveAndSwitch()">Save and continue</button>
+    </div>
+  </div></div>
+}
+
+@if (roleDlg.open) {
+  <div class="scrim"><form class="dialog" (ngSubmit)="submitRole()">
+    <h3>{{ roleDlg.mode === 'add' ? 'Add role' : 'Edit role' }}</h3>
+    <div class="fg">
+      <label class="fl" for="rName">Role name</label>
+      <input class="field" id="rName" name="rName" maxlength="40" autocomplete="off" placeholder="e.g. Sales Manager"
+             [(ngModel)]="roleDlg.name" [disabled]="roleDlg.mode === 'edit' && !!role?.isSystem" />
+      <div class="err">{{ roleDlg.err }}</div>
+    </div>
+    <div class="fg">
+      <label class="fl" for="rDesc">Description (optional)</label>
+      <textarea class="field" id="rDesc" name="rDesc" maxlength="200" placeholder="What does this role do?" [(ngModel)]="roleDlg.desc"></textarea>
+    </div>
+    <div class="dlg-actions">
+      <button class="btn" type="button" (click)="roleDlg.open = false">Cancel</button>
+      <button class="btn primary" type="submit">Save role</button>
+    </div>
+  </form></div>
+}
+
+@if (delDlgOpen) {
+  <div class="scrim"><div class="dialog">
+    <h3>Delete role</h3>
+    <p>Role "{{ roleName }}" hamesha ke liye delete ho jayega. Is role mein koi employee nahi hai.</p>
+    <div class="dlg-actions">
+      <button class="btn" (click)="delDlgOpen = false">Cancel</button>
+      <button class="btn danger" (click)="deleteRole()">Delete role</button>
+    </div>
+  </div></div>
+}
+
+@if (toastVisible) {
+  <div class="toast" [attr.data-kind]="toastKind"><i class="fas" [ngClass]="toastKind === 'ok' ? 'fa-circle-check' : 'fa-circle-exclamation'"></i> {{ toastMsg }}</div>
+}

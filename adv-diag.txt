@@ -1,0 +1,501 @@
+﻿===== advanced-search.ts (poori) =====
+  1: import { Component, Output, EventEmitter, OnInit, inject } from '@angular/core';
+  2: import { AuthService } from '../../auth/auth.service';
+  3: import { FormsModule } from '@angular/forms'; 
+  4: import { ActivatedRoute, Router } from '@angular/router';
+  5: import { CommonModule } from '@angular/common';
+  6: 
+  7: 
+  8: @Component({
+  9:   selector: 'app-advanced-search',
+ 10:   standalone: true,                  
+ 11:   imports: [FormsModule, CommonModule],            
+ 12:   templateUrl: './advanced-search.html',
+ 13:   styleUrl: './advanced-search.css'
+ 14: })
+ 15: export class AdvancedSearch implements OnInit {
+ 16: 
+ 17:   searchType = '';
+ 18:   taskSearch = { search: '', status: '', assignee: '', from: '', to: '' };
+ 19:   taskError = '';
+ 20:   private authService = inject(AuthService);
+ 21:   private route = inject(ActivatedRoute);
+ 22:   private router = inject(Router);
+ 23: 
+ 24:   agentsList: any[] = [];
+ 25:   usersList: string[] = [];
+ 26: 
+ 27:   purposeList: string[] = [
+ 28:     'Follow-Up Scheduled', 'Meeting Scheduled', 'Site Visit Scheduled', 
+ 29:     'Site Visit Rescheduled', 'Follow-Up After Site Visit', 'Finalization', 
+ 30:     'Closure Done', 'Call for Property', 'Call for Retention', 
+ 31:     'Recalling Clients', 'Call for Feedback', 'Relationship', 
+ 32:     'Complain', 'Service Request', 'Payment Cancellation', 'Call for Verification'
+ 33:   ];
+ 34: 
+ 35:   currentStatusList: string[] = [
+ 36:     'Conversation done', 'Conversation done(via WhatsApp)', 'Phone not reachable', 
+ 37:     'Phone is ringing', 'Disconnecting call', 'Call me later', 'Reschedule Follow-up'
+ 38:   ];
+ 39: 
+ 40:   statusList: string[] = [
+ 41:     'New', 'In Progress', 'On Call', 'Disqualified/Cancelled', 
+ 42:     'Qualified/Completed', 'Rejected/Out of Business', 'On Hold/Park'
+ 43:   ];
+ 44: 
+ 45:   reasonsList: string[] = [
+ 46:     'Inaccurate data', 'Not Interested', 'No Budget', 'No Response', 
+ 47:     'No Authority', 'Already Committed', 'Disconnecting Call', 'Duplicate Lead', 
+ 48:     'Business Competitor', 'Never Raised Request', 'Different domain Lead', 
+ 49:     'Language Problem', 'Junk/Fake Lead', 'Different Requirement', 
+ 50:     'Plan Postponed', 'Project Issue', 'Different Location', 'Other (reason not listed)'
+ 51:   ];
+ 52: 
+ 53:   sourceList: string[] = [
+ 54:     '99acres.com', '99acres.com(free)', 'Abodesindia.com', 'ABP', 'Agent Referral', 
+ 55:     'Area Group', 'Asklaila.com', 'BANM Exhibition', 'BillBoard Raj Laxmi', 'Blog', 
+ 56:     'BNI', 'BPT', 'Business Card', 'Canopy', 'Chatru Ambule', 'Classified Portals (Others)', 
+ 57:     'Click.in', 'Clickindia.com', 'Club Data', 'Cold Calling', 'Commonfloor', 'CommonFloor(Free)', 
+ 58:     'Credai Bengal Fair', 'CRM', 'Dainik Bhaskar', 'Dev Lade Br', 'Developer/Builder Referral', 
+ 59:     'Direct Client', 'DNA Infoline', 'Email Marketing', 'Employee', 'Exhibition', 'FaceBook', 
+ 60:     'Friends & Relatives', 'FTF', 'Google Adwords', 'Google Alert', 'Google Forms', 'Google Search', 
+ 61:     'Google+', 'Gujarat Samachar', 'Hard Copy Data', 'HDFC Red', 'Homefront', 'Homeonline.com', 
+ 62:     'Housing.com', 'hraindia', 'Incoming call', 'Indialist.com', 'Indiamart.com', 'Indianmoney.com', 
+ 63:     'Indiaproperty.com', 'Influencer Marketing', 'Infoline.com', 'Instagram', 'Iproperty.com', 
+ 64:     'IVR System', 'JIPL Real Estate', 'Justdial.com', 'Knowlarity', 'landkhoj.com', 'Linkedin', 
+ 65:     'LinkedIn Lead Form', 'Live Chat', 'Loksatta', 'Magazine ads', 'Magicbricks(Free)', 'Magicbricks.com', 
+ 66:     'Maharashtra Times', 'MailChimp', 'MailerLite', 'Makaan.com', 'MCHI Exhibition', 'Medical Association', 
+ 67:     'Midday', 'Missed Call Alter', 'Mobile App', 'Mumbai Mirror', 'Mumbai Samachar', 'MyOperator', 
+ 68:     'NAR India', 'Nav Bharat Times', 'NAVIN', 'NAVIN (Offline)', 'NAVIN (Online)', 'Networking', 
+ 69:     'Newspaper ads', 'Old Client Referral', 'Olx.in', 'Online Media', 'Others', 'Own Website', 
+ 70:     'Phian Infotech', 'Poster/Banner/Billboards', 'PRAGATI', 'PRAGATI (Offline)', 'PRAGATI (Online)', 
+ 71:     'Promotional Activities', 'Property Fair', 'Property Feast', 'Propertywala.com', 'Proxio', 
+ 72:     'Purchased Data', 'Quickr.com(Free)', 'Quickr.com(Paid)', 'Quora', 'Real Club', 'Real Estate Club', 
+ 73:     'Real Estate Portals (Others)', 'Realestateindia.com', 'Realty Expo', 'Reca', 'Referral', 
+ 74:     'Road Show', 'Roofandfloor', 'Sabkaghar.com', 'Sameer gedam (Raisoni)', 'Sanmarg', 'Saree Directory', 
+ 75:     'Sarv Ivr', 'Self', 'SMS ads', 'SMS Callback', 'Staff Referral', 'Sulekha.com', 'Tawk.to', 
+ 76:     'Telecalling', 'The Economic Times', 'The Hindu', 'The Telegraph', 'Time Of India', 'Times Classified', 
+ 77:     'Toll Free No', 'TOUFIQUE', 'TV ads', 'Twitter', 'Unknown', 'V- Serve', 'VCC Panel', 'Vijay Sakharkar Br', 
+ 78:     'Viva Street', 'Walk-in', 'Walk-in(QRCode)', 'Webindia123.com', 'Whats app', 'Yahoo.com', 'YASH', 'Youtube.com'
+ 79:   ];
+ 80: 
+ 81:   advSearch: any = {
+ 82:     customerType: '', contactType: '', city: '', location: '', branch: '', 
+ 83:     assignTo: '', submittedBy: '', source: '', purpose: '', ratingFrom: null, ratingTo: null,
+ 84:     currentStatus: '', status: '', reasons: '', permission: '', batchNumber: '', searchMode: 'Regular',
+ 85:     followupDateFrom: '', followupDateTo: '', createDateFrom: '', createDateTo: '', 
+ 86:     assignedDateFrom: '', assignedDateTo: '', updateDateFrom: '', updateDateTo: ''
+ 87:   };
+ 88: 
+ 89:  @Output() searchPerformed = new EventEmitter<any>();
+ 90:   @Output() closeSearch = new EventEmitter<void>();
+ 91: 
+ 92:   
+ 93:   constructor() {}
+ 94: 
+ 95:   ngOnInit() {
+ 96:     this.route.queryParams.subscribe(params => {
+ 97:       this.searchType = params['type'];
+ 98:       if (this.searchType === 'tasks') {
+ 99:         this.taskSearch.search = params['search'] || '';
+100:         this.taskSearch.status = params['status'] || '';
+101:         this.taskSearch.assignee = params['assignee'] || '';
+102:         this.taskSearch.from = params['from'] || '';
+103:         this.taskSearch.to = params['to'] || '';
+104:       }
+105:     });
+106:     this.loadAgents();
+107:   }
+108: 
+109:   loadAgents() {
+110:     this.authService.getAgents().subscribe({
+111:       next: (res: any) => {
+112:         this.agentsList = res.data || res || [];
+113:         this.usersList = this.agentsList.map(a => `${a.firstName} ${a.lastName || ''}`.trim());
+114:       },
+115:       error: (err) => {
+116:         console.error('Failed to load agents in advanced search:', err);
+117:       }
+118:     });
+119:   }
+120: 
+121:   hideAdvancedSearch() {
+122:    
+123:     this.closeSearch.emit();
+124:     if (this.searchType === 'tasks') {
+125:       this.router.navigate(['/all-tasks']);
+126:       return;
+127:     }
+128: 
+129:     if (this.searchType === 'contacts') {
+130:       console.log('Redirecting to All Contacts...');
+131:       this.router.navigate(['/all-contacts']); 
+132:     } else if (this.searchType === 'leads') {
+133:       console.log('Redirecting to All Leads...');
+134:       this.router.navigate(['/all-leads']);
+135:     } else {
+136:       
+137:       this.router.navigate(['/']); 
+138:     }
+139:   }
+140: 
+141:   clearSearch() {
+142:     this.advSearch = {
+143:       customerType: '', contactType: '', city: '', location: '', branch: '', 
+144:       assignTo: '', submittedBy: '', source: '', purpose: '', ratingFrom: null, ratingTo: null,
+145:       currentStatus: '', status: '', reasons: '', permission: '', batchNumber: '', searchMode: 'Regular',
+146:       followupDateFrom: '', followupDateTo: '', createDateFrom: '', createDateTo: '', 
+147:       assignedDateFrom: '', assignedDateTo: '', updateDateFrom: '', updateDateTo: ''
+148:     };
+149:     console.log('ðŸ”„ Leads form cleared');
+150:   }
+151: 
+152:   clearTaskSearch() {
+153:     this.taskSearch = { search: '', status: '', assignee: '', from: '', to: '' };
+154:     this.taskError = '';
+155:   }
+156: 
+157:   onTaskSearch() {
+158:     this.taskError = '';
+159:     const t = this.taskSearch;
+160:     if (t.from && t.to && t.from > t.to) {
+161:       this.taskError = 'From Date cannot be later than To Date.';
+162:       return;
+163:     }
+164:     this.router.navigate(['/all-tasks'], {
+165:       queryParams: {
+166:         search: t.search.trim() || null,
+167:         status: t.status || null,
+168:         assignee: t.assignee.trim() || null,
+169:         from: t.from || null,
+170:         to: t.to || null,
+171:         adv: '1'
+172:       }
+173:     });
+174:   }
+175: 
+176:   onAdvancedSearch(type: string) {
+177:     console.log(`âœ… ${type} Search Triggered`, this.advSearch);
+178:     this.searchPerformed.emit({
+179:       type: type,
+180:       filters: { ...this.advSearch }
+181:     });
+182: 
+183:     const queryParams: any = {};
+184:     for (const key of Object.keys(this.advSearch)) {
+185:       const val = this.advSearch[key];
+186:       if (val !== null && val !== undefined && val !== '') {
+187:         queryParams[key] = val;
+188:       }
+189:     }
+190: 
+191:     if (type === 'contacts') {
+192:       this.router.navigate(['/all-contacts'], { queryParams });
+193:     } else if (type === 'leads') {
+194:       this.router.navigate(['/all-leads'], { queryParams });
+195:     }
+196:   }
+197: }
+===== advanced-search.html: leads form (157-337) =====
+157: <div *ngIf="searchType === 'leads'" class="search-container">
+158:   <div class="search-header">
+159:   <h3 class="left-heading">Lead Advanced Search</h3>
+160:   <button type="button" class="btn-back-right" (click)="hideAdvancedSearch()">
+161:     <i class="fas fa-arrow-left"></i> Back
+162:   </button>
+163: </div>
+164: 
+165:   <div class="search-grid">
+166:     <div class="filter-group">
+167:       <label>Customer Type</label>
+168:       <select [(ngModel)]="advSearch.customerType" name="customerType">
+169:         <option value="">Select</option>
+170:         <option value="Customer">Customer</option>
+171:         <option value="Network Consultant">Network Consultant</option>
+172:         <option value="Service Provider">Service Provider</option>
+173:         <option value="General Contacts">General Contacts</option>
+174:       </select>
+175:     </div>
+176: 
+177:     <div class="filter-group">
+178:       <label>Contact Type</label>
+179:       <select [(ngModel)]="advSearch.contactType" name="contactType">
+180:         <option value="">Select</option>
+181:       </select>
+182:     </div>
+183: 
+184:     <div class="filter-group">
+185:       <label>Branch</label>
+186:       <select [(ngModel)]="advSearch.branch" name="branch">
+187:         <option value="">Select</option>
+188:         <option value="Global Team">Global Team</option>
+189:       </select>
+190:     </div>
+191: 
+192:     <div class="filter-group">
+193:       <label>Assign to</label>
+194:       <select [(ngModel)]="advSearch.assignTo" name="assignTo">
+195:         <option value="">Select</option>
+196:         <option *ngFor="let agent of agentsList" [value]="agent.id">{{ agent.firstName }} {{ agent.lastName || '' }}</option>
+197:       </select>
+198:     </div>
+199: 
+200:     <div class="filter-group">
+201:       <label>Submitted By</label>
+202:       <select [(ngModel)]="advSearch.submittedBy" name="submittedBy">
+203:         <option value="">Select</option>
+204:         <option *ngFor="let agent of agentsList" [value]="agent.id">{{ agent.firstName }} {{ agent.lastName || '' }}</option>
+205:       </select>
+206:     </div>
+207: 
+208:     <div class="filter-group">
+209:       <label>City</label>
+210:       <input type="text" [(ngModel)]="advSearch.city" name="city" placeholder="e.g. Nagpur">
+211:     </div>
+212: 
+213:     <div class="filter-group">
+214:       <label>Location</label>
+215:       <input type="text" [(ngModel)]="advSearch.location" name="location" placeholder="e.g. Wardha Road">
+216:     </div>
+217: 
+218:     <div class="filter-group">
+219:       <label>Purpose</label>
+220:       <select [(ngModel)]="advSearch.purpose" name="purpose">
+221:         <option value="">Select</option>
+222:         <option *ngFor="let purp of purposeList" [value]="purp">{{purp}}</option>
+223:       </select>
+224:     </div>
+225: 
+226:     <div class="filter-group">
+227:       <label>Current Status</label>
+228:       <select [(ngModel)]="advSearch.currentStatus" name="currentStatus">
+229:         <option value="">Select</option>
+230:         <option *ngFor="let curr of currentStatusList" [value]="curr">{{curr}}</option>
+231:       </select>
+232:     </div>
+233: 
+234:     <div class="filter-group">
+235:       <label>Status</label>
+236:       <select [(ngModel)]="advSearch.status" name="status">
+237:         <option value="">Select</option>
+238:         <option *ngFor="let stat of statusList" [value]="stat">{{stat}}</option>
+239:       </select>
+240:     </div>
+241: 
+242:     <div class="filter-group">
+243:       <label>Reasons</label>
+244:       <select [(ngModel)]="advSearch.reasons" name="reasons">
+245:         <option value="">Select</option>
+246:         <option *ngFor="let reason of reasonsList" [value]="reason">{{reason}}</option>
+247:       </select>
+248:     </div>
+249: 
+250:     <div class="filter-group">
+251:       <label>Permission</label>
+252:       <select [(ngModel)]="advSearch.permission" name="permission">
+253:         <option value="">Select</option>
+254:         <option value="Private">Private</option>
+255:         <option value="Branch">Branch</option>
+256:       </select>
+257:     </div>
+258: 
+259:     <div class="filter-group">
+260:       <label>Batch Number</label>
+261:       <input type="text" [(ngModel)]="advSearch.batchNumber" name="batchNumber" placeholder="Enter Batch No.">
+262:     </div>
+263: 
+264:     <div class="filter-group">
+265:       <label>Rating (Cold: 0-40, Warm: 40-70, Hot: 70-100)</label>
+266:       <div class="range-inputs">
+267:         <input type="number" [(ngModel)]="advSearch.ratingFrom" name="ratingFrom" placeholder="Min" min="0" max="100">
+268:         <span>to</span>
+269:         <input type="number" [(ngModel)]="advSearch.ratingTo" name="ratingTo" placeholder="Max" min="0" max="100">
+270:       </div>
+271:     </div>
+272: 
+273:     <div class="filter-group radio-group">
+274:       <label>Search Mode</label>
+275:       <div class="radio-options">
+276:         <label><input type="radio" [(ngModel)]="advSearch.searchMode" name="searchMode" value="Regular"> Regular Search</label>
+277:         <label><input type="radio" [(ngModel)]="advSearch.searchMode" name="searchMode" value="Flexible"> Flexible Search</label>
+278:       </div>
+279:     </div>
+280: 
+281:     <div class="filter-group full-width">
+282:       <label>Source</label>
+283:       <select [(ngModel)]="advSearch.source" name="source">
+284:         <option value="">Select Source</option>
+285:         <option *ngFor="let src of sourceList" [value]="src">{{src}}</option>
+286:       </select>
+287:     </div>
+288: 
+289:     <div class="date-section full-width">
+290:       <h4>Date Filters</h4>
+291:       <div class="date-grid">
+292:         <div class="date-group">
+293:           <label>Followup Date</label>
+294:           <div class="range-inputs">
+295:             <input type="date" [(ngModel)]="advSearch.followupDateFrom" name="followupDateFrom">
+296:             <span>to</span>
+297:             <input type="date" [(ngModel)]="advSearch.followupDateTo" name="followupDateTo">
+298:           </div>
+299:         </div>
+300: 
+301:         <div class="date-group">
+302:           <label>Create Date</label>
+303:           <div class="range-inputs">
+304:             <input type="date" [(ngModel)]="advSearch.createDateFrom" name="createDateFrom">
+305:             <span>to</span>
+306:             <input type="date" [(ngModel)]="advSearch.createDateTo" name="createDateTo">
+307:           </div>
+308:         </div>
+309: 
+310:         <div class="date-group">
+311:           <label>Assigned Date</label>
+312:           <div class="range-inputs">
+313:             <input type="date" [(ngModel)]="advSearch.assignedDateFrom" name="assignedDateFrom">
+314:             <span>to</span>
+315:             <input type="date" [(ngModel)]="advSearch.assignedDateTo" name="assignedDateTo">
+316:           </div>
+317:         </div>
+318: 
+319:         <div class="date-group">
+320:           <label>Update Date</label>
+321:           <div class="range-inputs">
+322:             <input type="date" [(ngModel)]="advSearch.updateDateFrom" name="updateDateFrom">
+323:             <span>to</span>
+324:             <input type="date" [(ngModel)]="advSearch.updateDateTo" name="updateDateTo">
+325:           </div>
+326:         </div>
+327:       </div>
+328:     </div>
+329: 
+330:   </div>
+331: 
+332:   <div class="action-buttons">
+333:   <button type="button" class="btn btn-clear" (click)="clearSearch()">Clear</button>
+334:   <!-- <button type="button" class="btn btn-close" (click)="hideAdvancedSearch()">Close</button> -->
+335:   <button type="button" class="btn btn-search" (click)="onAdvancedSearch(searchType)">Search</button>
+336: </div>
+337: </div>
+===== all-leads.ts: params padhna (200-260) =====
+200:   // Search button: naye tab me search ke saath same page kholo
+201:   onSearchNewTab() {
+202:     const tree = this.router.createUrlTree([], {
+203:       relativeTo: this.route,
+204:       queryParams: { search: this.searchQuery.trim() || null }
+205:     });
+206:     window.open(this.router.serializeUrl(tree), '_blank');
+207:   }
+208:   ngOnInit() {
+209:     this.setupContactSearch();
+210:     this.route.queryParams.subscribe(params => {
+211:       const returnTo = params['returnTo'];
+212:       const action = params['action'];
+213:       this.searchQuery = params['search'] || '';
+214:       this.loadLeads(params, () => {
+215:         if (returnTo) {
+216:           this.selectLead(returnTo, () => {
+217:             if (action) {
+218:               this.triggerAction(action);
+219:             }
+220:           });
+221:         }
+222:       });
+223:     });
+224:   }
+225: 
+226:   selectLead(id: string, callback?: () => void) {
+227:     this.showChangeStatus = false;
+228: 
+229:     this.leadsService.getLeadById(id).subscribe({
+230:       next: (res: any) => {
+231:         const payload = res.data || res;
+232:         this.selectedLead = this.mapLeadProperties(payload);
+233:         if (callback) {
+234:           callback();
+235:         }
+236:         this.cdr.detectChanges();
+237:       },
+238:       error: (err) => {
+239:         console.error('Failed to load lead details:', err);
+240:       }
+241:     });
+242:   }
+243: 
+244:   loadLeads(params?: any, callback?: () => void) {
+245:     const query = {
+246:       search: this.searchQuery || undefined,
+247:       sortBy: this.sortBy,
+248:       orderBy: this.orderBy,
+249:       limit: 100,
+250:       ...params
+251:     };
+252: 
+253:     delete query.type;
+254:     delete query.returnTo;
+255:     delete query.action;
+256: 
+257:     this.leadsService.getLeads(query).subscribe({
+258:       next: (res: any) => {
+259:         const payload = res.data || res;
+260:         this.leadsListRaw = payload.leads || payload || [];
+===== all-opp: leadsList getter =====
+  get leadsList() {
+    return this.leadsListRaw.map(o => this.mapOpportunityProperties(o));
+  }
+
+  private mapOpportunityProperties(opp: any): any {
+    if (!opp) return null;
+    const contact = opp.contactId || {};
+    
+    return {
+      ...opp,
+      id: opp.id || opp._id,
+      name: `${contact.salutation ? contact.salutation + ' ' : ''}${contact.firstName} ${contact.lastName || ''}`.trim() || opp.name || 'Unknown Customer',
+      phone: contact.mobile || '—',
+      createdDate: opp.createdAt ? new Date(opp.createdAt).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' }) : '—',
+      location: `${opp.locality || contact.locality || ''}, ${opp.city || contact.city || ''}`.trim().replace(/^,|,$/g, '') || '—',
+      budget: `${opp.minBudget || 0} - ${opp.maxBudget || 0} ${opp.budgetUnit || ''}`.trim(),
+      area: `${opp.minArea || 0} - ${opp.maxArea || 0} ${opp.areaUnit || ''}`.trim(),
+      followUpDate: `${opp.scheduleDate || ''} ${opp.scheduleTime || ''}`.trim() || '—',
+      assignedTo: opp.assignedTo?.firstName || 'Administrator',
+      stage: opp.schedulePurpose || opp.status || 'In Progress',
+      requirements: opp.description || opp.purposePref || opp.purposePrefDetail || '—',
+      interestedIn: `${opp.lookingFor || 'Property'} for ${opp.purpose || 'Buy'}`
+    };
+  }
+
+  showCreateAudience = false;
+showSendSms = false;
+showSendEmail = false;
+groupDeleteAction = false;
+showCreateFolder = false;
+downloadAction = false;
+showImportOpportunity = false;
+
+showFollowup = false;
+showTransfer = false;
+showChangeStatus = false;
+showSendSmsopp = false;
+showSendEmailopp = false;
+showQuickNote = false;
+showHistory = false;
+showShortlistedProperties = false;
+===== all-opp.ts: ngOnInit =====
+  ngOnInit() {
+    this.loadInventory();
+    this.route.queryParams.subscribe(params => {
+      this.searchQuery = params['search'] || '';
+      this.applyFilterAndSort();
+    });
+  }
+
+  loadInventory() {
+    this.propertiesService.getProperties({ limit: 500 }).subscribe({
+      next: (res: any) => {
+        const payload = res.data || res;
+        this.allPropertiesList = payload.properties || [];
+        this.calculateInventoryMatches();
+      },
+      error: (err) => console.error('Failed to load properties for matching:', err)

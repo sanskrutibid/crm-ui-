@@ -1,0 +1,312 @@
+<div class="lead-layout">
+
+  <!-- Left Sidebar -->
+  <div class="lead-sidebar">
+
+    <div class="sidebar-step" [class.active]="currentStep === 1" (click)="goToStep(1)">
+      <div class="step-circle">1</div>
+      <div>
+        <h4>Lead Information</h4>
+        <p>Basic lead details</p>
+      </div>
+    </div>
+
+    <div class="sidebar-step" [class.active]="currentStep === 2" (click)="goToStep(2)">
+      <div class="step-circle">2</div>
+      <div>
+        <h4>Save & Publish</h4>
+        <p>Assign and publish lead</p>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- Right Form -->
+  <div class="form-card">
+    <div class="top-actions">
+      <button type="button" class="back-btn" routerLink="/my-leads">
+        <i class="fas fa-arrow-left"></i>
+        Back to All Leads
+      </button>
+    </div>
+
+    <form [formGroup]="leadForm" (ngSubmit)="onSubmit()">
+
+      <!-- Step 1 -->
+      <div *ngIf="currentStep === 1" class="step-content">
+        <h3 class="form-subtitle">Let's Started with some basic requirement</h3>
+
+        <div class="form-group">
+          <label>Contact<span class="required">*</span></label>
+
+          <div class="contact-wrapper-flex">
+
+            <!-- LEFT SIDE: Search + Select Contact -->
+            <div class="left-box">
+
+              <!-- OLD SEARCH LINE (commented out - search now works inside the dropdown below)
+              <input
+                type="text"
+                class="form-control"
+                style="margin-bottom: 8px;"
+                placeholder="Search contact by name / mobile / email..."
+                (input)="contactSearch$.next($any($event.target).value)"
+              />
+              <small *ngIf="contactsLoading" style="display:block; margin-bottom:6px;">Searching...</small>
+              -->
+
+              <!-- OLD SELECT (commented out - replaced by searchable dropdown below)
+              <select formControlName="contact" class="form-control">
+                <option value="">Select Contact</option>
+                <option *ngFor="let contact of contacts" [value]="contact.id">
+                  {{ contact.name }}
+                </option>
+              </select>
+              -->
+
+              <!-- NEW: Searchable dropdown (type customer name / number, or pick from list) -->
+              <div class="contact-combobox" style="position: relative; width: 100%;">
+
+                <input
+                  type="text"
+                  class="form-control"
+                  autocomplete="off"
+                  placeholder="Select Contact (type name / mobile / email to search)"
+                  style="padding-right: 36px; cursor: text;"
+                  [value]="isContactTyping ? contactSearchText : selectedContactName"
+                  (focus)="openContactDropdown()"
+                  (click)="openContactDropdown()"
+                  (input)="onContactTyping($event)"
+                  (keydown.escape)="closeContactDropdown()"
+                />
+
+                <span
+                  (click)="toggleContactDropdown()"
+                  style="position: absolute; right: 14px; top: 50%; transform: translateY(-50%); cursor: pointer; font-size: 11px; color: #64748b;">
+                  &#9660;
+                </span>
+
+                <div
+                  *ngIf="contactDropdownOpen"
+                  style="position: absolute; left: 0; right: 0; top: calc(100% + 4px); max-height: 240px; overflow-y: auto; background: #fff; border: 1px solid #d8dee9; border-radius: 12px; box-shadow: 0 6px 18px rgba(0,0,0,0.12); z-index: 1000;">
+
+                  <div *ngIf="contactsLoading" style="padding: 10px 14px; font-size: 13px; color: #64748b;">
+                    Searching...
+                  </div>
+
+                  <div
+                    *ngFor="let contact of contacts"
+                    (mousedown)="selectContact(contact); $event.preventDefault()"
+                    [style.background]="leadForm.get('contact')?.value === contact.id ? '#eef2f7' : '#fff'"
+                    style="padding: 10px 14px; cursor: pointer; font-size: 14px; border-bottom: 1px solid #f1f4f8;">
+                    {{ contact.name }}
+                    <span *ngIf="contact.phone" style="color: #64748b; font-size: 12px; margin-left: 8px;">
+                      {{ contact.phone }}
+                    </span>
+                  </div>
+
+                  <div
+                    *ngIf="!contactsLoading && contacts.length === 0"
+                    style="padding: 10px 14px; font-size: 13px; color: #64748b;">
+                    No contacts found
+                  </div>
+
+                </div>
+              </div>
+
+              <small
+                *ngIf="leadForm.get('contact')?.touched && leadForm.get('contact')?.invalid"
+                style="color:#d93025;">
+                Please select a contact
+              </small>
+
+            </div>
+
+            <!-- RIGHT SIDE: inline "Add" (hidden while editing) -->
+            <div class="right-box" *ngIf="!isEditMode">
+
+              <label class="checkbox-inline">
+                <input type="checkbox" formControlName="isAddChecked">
+                Add
+              </label>
+
+            </div>
+
+          </div>
+
+          <div *ngIf="leadForm.get('isAddChecked')?.value" class="new-contact-box">
+
+            <div class="row-flex">
+              <input type="text" formControlName="name" (keypress)="blockInvalidChars($event)"
+                (input)="onlyLetters($event, 'name')" placeholder="Full Name">
+
+              <input type="text" formControlName="mobile"
+                (input)="onlyNumbers($event, 'mobile')" placeholder="Mobile Number">
+            </div>
+
+            <div class="row-flex">
+              <input type="email" formControlName="email" placeholder="Email">
+              <input type="text" formControlName="company" placeholder="Company">
+            </div>
+
+          </div>
+
+        </div>
+
+        <div class="form-group">
+          <label>Requirement<span class="required">*</span></label>
+          <textarea formControlName="requirement" placeholder="Please enter customer basic requirement..."
+            class="form-control" rows="3"></textarea>
+          <small
+            *ngIf="leadForm.get('requirement')?.touched && leadForm.get('requirement')?.invalid"
+            style="color:#d93025;">Requirement is required</small>
+        </div>
+
+        <div class="form-group">
+          <label>Followup Note<span class="required">*</span></label>
+          <textarea formControlName="followupNote" placeholder="Please enter followup note..." class="form-control"
+            rows="3"></textarea>
+          <small
+            *ngIf="leadForm.get('followupNote')?.touched && leadForm.get('followupNote')?.invalid"
+            style="color:#d93025;">Followup note is required</small>
+        </div>
+
+        <div class="form-group">
+          <label>Schedule Date<span class="required">*</span></label>
+          <input type="date" formControlName="scheduleDate" class="form-control">
+        </div>
+
+        <div class="form-group">
+          <label>Schedule Time<span class="required">*</span></label>
+          <input type="time" formControlName="scheduleTime" class="form-control">
+        </div>
+
+        <div class="form-group">
+          <label>Score(%) [ {{ (+(leadForm.get('score')?.value ?? 0)).toFixed(2) }} ]</label>
+          <div class="slider-container">
+            <input type="range" min="0" max="100" step="1" formControlName="score" class="form-slider"
+              [style.--value]="(leadForm.get('score')?.value ?? 0) + '%'">
+          </div>
+        </div>
+
+        <div class="button-group">
+          <button type="button" class="btn btn-primary" (click)="goToStep(2)">
+            CONTINUE <i class="arrow-right">➔</i>
+          </button>
+          <button type="button" class="btn btn-secondary" (click)="onCancel()">CANCEL</button>
+          <button type="button" class="btn btn-success" *ngIf="!isEditMode" (click)="goToCreateContact()">
+            <span class="plus-icon">👤+</span> ADD NEW CONTACT
+          </button>
+        </div>
+      </div>
+
+      <!-- Step 2 -->
+      <div *ngIf="currentStep === 2" class="step-content">
+        <h3 class="form-subtitle">
+          {{ isEditMode ? 'Great ! Lets Update the Lead' : 'Great ! Lets Save and Publish the Lead' }}
+        </h3>
+
+        <!-- MULTIPLE KEYWORDS -->
+        <div class="form-group">
+          <label>Keywords</label>
+
+          <div style="display: flex; gap: 10px; align-items: center; width: 100%;">
+            <input
+              type="text"
+              class="form-control"
+              placeholder="Enter keyword..."
+              style="flex: 1;"
+              [value]="keywordInput"
+              (input)="onKeywordInput($event)"
+              (keydown.enter)="addKeyword(); $event.preventDefault()"
+            />
+
+            <button
+              type="button"
+              class="btn btn-primary"
+              (click)="addKeyword()"
+              style="white-space: nowrap;"
+            >
+              + Add
+            </button>
+          </div>
+
+          <div
+            *ngIf="keywordList.length > 0"
+            style="display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px;"
+          >
+            <span
+              *ngFor="let keyword of keywordList; let i = index"
+              style="display: inline-flex; align-items: center; gap: 8px; padding: 7px 10px 7px 12px; border: 1px solid #d8dee9; border-radius: 20px; background: #f5f7fa; color: #243b53; font-size: 14px;"
+            >
+              {{ keyword }}
+              <button
+                type="button"
+                (click)="removeKeyword(i)"
+                aria-label="Remove keyword"
+                style="border: none; background: transparent; cursor: pointer; font-size: 18px; line-height: 1; padding: 0; color: #777;"
+              >
+                &times;
+              </button>
+            </span>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label>Source<span class="required">*</span></label>
+          <select formControlName="source" class="form-control custom-select">
+            <option value="">Select Source</option>
+            <option *ngFor="let s of sources" [value]="s">
+              {{ s }}
+            </option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label>Branch<span class="required">*</span></label>
+          <select formControlName="branch" class="form-control custom-select">
+            <option value="">Select Branch</option>
+            <option *ngFor="let b of branches" [value]="b">
+              {{ b }}
+            </option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label>Assignee</label>
+          <select formControlName="assignee" class="form-control custom-select">
+            <option value="">Select Assignee</option>
+            <option *ngFor="let a of assignees" [value]="a.id">
+              {{ a.firstName }} {{ a.lastName }}
+            </option>
+          </select>
+        </div>
+
+        <div class="options-wrapper">
+          <div class="checkbox-grid">
+
+            <div class="radio-group-inline">
+              <label class="custom-radio">
+                <input type="radio" value="Private" formControlName="privacyScope"> Private
+              </label>
+              <label class="custom-radio">
+                <input type="radio" value="Branch" formControlName="privacyScope"> Branch
+              </label>
+            </div>
+
+          </div>
+        </div>
+
+        <div class="button-group">
+          <button type="submit" class="btn btn-submit" [disabled]="leadForm.invalid">
+            {{ isEditMode ? 'UPDATE' : 'SUBMIT' }}
+          </button>
+          <button type="button" class="btn btn-secondary" (click)="goToStep(1)">CANCEL</button>
+        </div>
+      </div>
+
+    </form>
+
+  </div>
+
+</div>

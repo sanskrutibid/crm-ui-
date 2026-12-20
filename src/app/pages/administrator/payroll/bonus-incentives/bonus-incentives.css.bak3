@@ -1,0 +1,236 @@
+﻿.bonus-page {
+    padding: 20px;
+}
+
+.page-header h2 {
+    margin: 0;
+    font-size: 28px;
+    font-weight: 700;
+}
+
+.page-header p {
+    color: #6b7280;
+}
+
+.filter-card {
+    background: #fff;
+    padding: 22px;
+    border-radius: 16px;
+    box-shadow: 0 4px 18px rgba(0, 0, 0, 0.05);
+}
+
+.form-control,
+.form-select {
+    height: 44px;
+    border-radius: 10px;
+}
+
+.form-control:focus,
+.form-select:focus {
+    box-shadow: 0 0 0 3px rgba(13, 110, 253, 0.15);
+}
+
+.table-card {
+    background: #fff;
+    border-radius: 16px;
+    overflow: hidden;
+    box-shadow: 0 4px 18px rgba(0, 0, 0, 0.05);
+}
+
+.table th {
+    background: #f8fafc;
+    padding: 16px;
+    font-weight: 700;
+    font-size: 13px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    color: #475569;
+    border-bottom: 2px solid #e2e8f0;
+}
+
+.table td {
+    padding: 16px;
+    vertical-align: middle;
+}
+
+.employee-info img {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    object-fit: cover;
+}
+
+.employee-info h6 {
+    margin: 0;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.badge {
+    padding: 6px 14px;
+    border-radius: 20px;
+    font-weight: 600;
+    font-size: 12px;
+}
+
+.table tbody tr:hover {
+    background: #f1f5f9;
+}
+
+/* Custom Modal Styles */
+.custom-modal-backdrop {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    background: rgba(15, 23, 42, 0.6);
+    backdrop-filter: blur(4px);
+    z-index: 1050;
+    animation: fadeIn 0.2s ease-out;
+}
+
+.custom-modal {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 1055;
+    overflow-y: auto;
+    padding: 20px;
+    animation: slideDown 0.3s ease-out;
+}
+
+.custom-modal .modal-dialog {
+    width: 100%;
+    max-width: 750px;
+    margin: auto;
+}
+
+.custom-modal .modal-content {
+    border-radius: 16px;
+    overflow: hidden;
+    box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+}
+
+.bg-gradient-primary {
+    background: linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%);
+}
+
+.btn-xs {
+    padding: 3px 10px;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.calculation-summary-card {
+    background: linear-gradient(135deg, #f0fdf4 0%, #dcfce7 100%);
+    border-color: #86efac !important;
+}
+
+.tracking-wider {
+    letter-spacing: 0.05em;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+@keyframes slideDown {
+    from {
+        opacity: 0;
+        transform: translateY(-20px) scale(0.97);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+@media (max-width: 768px) {
+    .table-card {
+        overflow: auto;
+    }
+
+    .table {
+        min-width: 900px;
+    }
+}
+
+
+/* BONUS-FORM2-START */
+/* form body scroll ho, neeche ka hissa na kate */
+.modal-body {
+  max-height: calc(100vh - 320px);
+  overflow-y: auto;
+  padding-bottom: 24px !important;
+}
+
+.modal-body .row.g-3 {
+  --bs-gutter-x: 20px;
+  --bs-gutter-y: 20px;
+}
+
+/* labels */
+.modal-body .form-label {
+  display: block;
+  margin-bottom: 8px !important;
+  font-size: 14px !important;
+  font-weight: 600 !important;
+  line-height: 20px;
+  color: #334155 !important;
+}
+
+/* inputs + selects: barabar height, text beech mein */
+.modal-body input.form-control,
+.modal-body select.form-select {
+  height: 46px !important;
+  padding: 0 14px !important;
+  line-height: 46px;
+  box-sizing: border-box;
+}
+.modal-body select.form-select { padding-right: 40px !important; }
+
+/* textarea (Remarks): height auto, text upar se padding ke saath */
+.modal-body textarea.form-control {
+  height: auto !important;
+  min-height: 96px !important;
+  padding: 12px 14px !important;
+  line-height: 1.5 !important;
+  resize: vertical;
+  display: block;
+}
+
+/* rupee / % box */
+.modal-body .input-group { flex-wrap: nowrap; align-items: stretch; }
+.modal-body .input-group.mb-2 { margin-bottom: 0 !important; }
+.modal-body .input-group-text {
+  height: 46px !important;
+  padding: 0 14px !important;
+  display: flex;
+  align-items: center;
+  box-sizing: border-box;
+}
+
+/* Calculation Mode buttons */
+.modal-body .btn-group { display: flex; }
+.modal-body .btn-group .btn {
+  flex: 1 1 0;
+  height: 46px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+
+.modal-body small.text-muted {
+  display: block;
+  margin-top: 6px;
+  line-height: 18px;
+}
+/* BONUS-FORM2-END */

@@ -1,0 +1,870 @@
+<div class="create-project-container">
+  <h2 class="page-title">{{ isEditMode ? 'Edit Project' : 'Create project' }}</h2>
+
+  <div class="step-wizard-bar">
+    <div class="wizard-step clickable-step" (click)="goToStep(1)" [class.active-step]="currentStep >= 1" [class.completed-step]="currentStep > 1">
+      <div class="step-node"><i class="fas fa-user"></i></div>
+      <span class="step-label">Contact Information</span>
+    </div>
+    <div class="step-line" [class.filled-line]="currentStep > 1"></div>
+    
+    <div class="wizard-step clickable-step" (click)="goToStep(2)" [class.active-step]="currentStep >= 2" [class.completed-step]="currentStep > 2">
+      <div class="step-node"><i class="fas fa-universal-access"></i></div>
+      <span class="step-label">Basic Information</span>
+    </div>
+    <div class="step-line" [class.filled-line]="currentStep > 2"></div>
+
+    <div class="wizard-step clickable-step" (click)="goToStep(3)" [class.active-step]="currentStep >= 3" [class.completed-step]="currentStep > 3">
+      <div class="step-node"><i class="fas fa-cog"></i></div>
+      <span class="step-label">Specification</span>
+    </div>
+    <div class="step-line" [class.filled-line]="currentStep > 3"></div>
+
+    <div class="wizard-step clickable-step" (click)="goToStep(4)" [class.active-step]="currentStep >= 4" [class.completed-step]="currentStep > 4">
+      <div class="step-node"><i class="fas fa-map-marker-alt"></i></div>
+      <span class="step-label">Location</span>
+    </div>
+    <div class="step-line" [class.filled-line]="currentStep > 4"></div>
+
+    <div class="wizard-step clickable-step" (click)="goToStep(5)" [class.active-step]="currentStep === 5">
+      <div class="step-node"><i class="fas fa-globe"></i></div>
+      <span class="step-label">Save and Publish</span>
+    </div>
+  </div>
+
+  <div class="wizard-form-card">
+    
+    <div class="step-content-view" *ngIf="currentStep === 1">
+      <p class="form-instruction-text">Give us some information about project owner</p>
+      
+      <div class="form-row-group">
+        <label class="form-label-lbl">Project Owner<span class="required-star">*</span></label>
+        <div class="input-action-wrapper">
+          <select class="form-dropdown-ctrl" [(ngModel)]="projectData.projectOwner">
+            <option value="">Select</option>
+            <option *ngFor="let owner of ownerList" [value]="owner.id">{{ owner.firstName }} {{ owner.lastName || '' }}</option>
+          </select>
+          <button class="btn-green-action" routerLink="/create-contact"><i class="fas fa-user-plus"></i> ADD NEW CONTACT</button>
+        </div>
+      </div>
+
+      <div class="wizard-footer-actions">
+        <button class="btn-primary-blue" (click)="nextStep()">CONTINUE <i class="fas fa-caret-right"></i></button>
+        <button class="btn-secondary-grey" (click)="cancelWizard()">CANCEL</button>
+      </div>
+    </div>
+
+    <div class="step-content-view" *ngIf="currentStep === 2">
+      <p class="form-instruction-text">Give us some basic information</p>
+
+      <div class="form-grid-two-col">
+        <div class="form-row-group">
+          <label class="form-label-lbl">Launch date<span class="required-star">*</span></label>
+          <input type="date" class="form-input-ctrl" [(ngModel)]="projectData.launchDate" />
+        </div>
+        <div class="form-row-group">
+          <label class="form-label-lbl">Completion date<span class="required-star">*</span></label>
+          <input type="date" class="form-input-ctrl" [(ngModel)]="projectData.completionDate" />
+        </div>
+      </div>
+
+      <div class="form-row-group">
+        <label class="form-label-lbl">Project Name<span class="required-star">*</span></label>
+        <input type="text" class="form-input-ctrl" placeholder="Enter project name" [(ngModel)]="projectData.projectName" />
+      </div>
+
+      <!-- NEW SECTION: PROPERTY TYPE (below Project Name) -->
+      <div class="form-row-group property-type-section">
+        <label class="form-label-lbl"><i class="fas fa-building" style="color: #062b1b; margin-right: 6px;"></i>Property Type</label>
+        <select class="form-dropdown-ctrl" style="width: 100%; max-width: 360px;" [ngModel]="projectData.propertyType" (ngModelChange)="onPropertyTypeChange($event)">
+          <option value="">Select Property Type</option>
+          <option *ngFor="let pt of propertyTypeOptions" [value]="pt">{{ pt }}</option>
+        </select>
+      </div>
+
+      <div class="form-grid-two-col">
+        <div class="form-row-group">
+          <label class="form-label-lbl">RERA/HIRA Number</label>
+          <input type="text" class="form-input-ctrl" placeholder="Enter number" [(ngModel)]="projectData.reraNumber" />
+        </div>
+        <div class="form-row-group">
+          <label class="form-label-lbl">Public/Code Name</label>
+          <input type="text" class="form-input-ctrl" placeholder="Enter public name" [(ngModel)]="projectData.publicName" />
+        </div>
+      </div>
+
+      <div class="form-grid-two-col">
+        <div class="form-row-group">
+          <label class="form-label-lbl">Locking Duration(Days)</label>
+          <div class="input-icon-prefix">
+            <i class="fas fa-list-ol icon-inside"></i>
+            <input type="number" class="form-input-ctrl padding-left-icon" [(ngModel)]="projectData.lockingDuration" />
+          </div>
+        </div>
+        <div class="form-row-group">
+          <label class="form-label-lbl">Project Area</label>
+          <div class="split-input-dropdown">
+            <div class="input-icon-prefix flex-grow-1">
+              <i class="fas fa-image icon-inside"></i>
+              <input type="number" class="form-input-ctrl padding-left-icon" [(ngModel)]="projectData.projectAreaValue" />
+            </div>
+            <select class="form-dropdown-ctrl width-fit" [(ngModel)]="projectData.projectAreaUnit">
+              <option *ngFor="let unit of areaUnits" [value]="unit">{{ unit }}</option>
+            </select>
+          </div>
+        </div>
+      </div>
+
+      <div class="form-grid-two-col">
+        <div class="form-row-group">
+          <label class="form-label-lbl">Possession</label>
+          <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+            <select class="form-dropdown-ctrl" [(ngModel)]="projectData.possession" (change)="onPossessionChange()" style="flex: 1; min-width: 140px;">
+              <option value="">Select Possession</option>
+              <option *ngFor="let opt of possessionOptions" [value]="opt">{{ opt }}</option>
+            </select>
+            <input 
+              *ngIf="projectData.possession === 'Specify Time'" 
+              type="date" 
+              class="form-input-ctrl" 
+              [(ngModel)]="projectData.possessionDate" 
+              style="flex: 1; min-width: 150px;"
+              title="Select possession date"
+            />
+          </div>
+        </div>
+        <div class="form-row-group">
+          <label class="form-label-lbl">Transaction Type</label>
+          <select class="form-dropdown-ctrl" [(ngModel)]="projectData.transactionType" (change)="onTransactionOrTypeChange()">
+            <option value="">Select</option>
+            <option *ngFor="let type of transactionTypes" [value]="type">{{ type }}</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="form-row-group">
+        <label class="form-label-lbl">Developer Name</label>
+        <input type="text" class="form-input-ctrl" placeholder="Enter developer name" [(ngModel)]="projectData.developerName" />
+      </div>
+
+      <div class="form-grid-two-col">
+        <div class="form-row-group">
+          <label class="form-label-lbl">Site Manager </label>
+          <input type="text" class="form-input-ctrl" placeholder="Enter Site Manager name" [(ngModel)]="projectData.siteManager" />
+        </div>
+        <div class="form-row-group">
+          <label class="form-label-lbl">Site Manager Contact Number</label>
+          <input type="text" class="form-input-ctrl" placeholder="Enter Site Manager contact number" [(ngModel)]="projectData.siteManagerContact" />
+        </div>
+      </div>
+
+      <div class="form-grid-two-col">
+        <div class="form-row-group">
+          <label class="form-label-lbl">Sourcing Manager</label>
+          <input type="text" class="form-input-ctrl" placeholder="Enter Sourcing Manager name" [(ngModel)]="projectData.sourcingManager" />
+        </div>
+        <div class="form-row-group">
+          <label class="form-label-lbl">Sourcing Manager Contact Number</label>
+          <input type="text" class="form-input-ctrl" placeholder="Enter Sourcing Manager contact number" [(ngModel)]="projectData.sourcingManagerContact" />
+        </div>
+      </div>
+
+      <div class="form-grid-two-col">
+        <div class="form-row-group">
+          <label class="form-label-lbl">Closing Manager</label>
+          <input type="text" class="form-input-ctrl" placeholder="Enter Closing Manager name" [(ngModel)]="projectData.closingManager" />
+        </div>
+        <div class="form-row-group">
+          <label class="form-label-lbl">Closing Manager Contact Number</label>
+          <input type="text" class="form-input-ctrl" placeholder="Enter Closing Manager contact number" [(ngModel)]="projectData.closingManagerContact" />
+        </div>
+      </div>
+
+      <!-- Project Type -->
+      <div class="form-row-group">
+        <label class="form-label-lbl">Project Type</label>
+        <select class="form-dropdown-ctrl" [(ngModel)]="projectData.type" (change)="onTransactionOrTypeChange()">
+          <option value="">Select Project Type</option>
+          <option *ngFor="let opt of lookingForOptions" [value]="opt">{{ opt }}</option>
+        </select>
+      </div>
+
+      <!-- ============================================================
+           BHK CONFIGURATION + BASE PRICE
+           Same row layout as "Project Type" (label on the left, field on the right),
+           so everything lines up with the rest of the form.
+             Row 1: BHK Configuration  -> select / type box (list opens under it)
+             Row 2: Base Price         -> price box + ADD button on the same line
+             Row 3: green cards of the added BHK + price entries
+           ============================================================ -->
+      <ng-container *ngIf="shouldShowBhkConfig()">
+
+        <!-- Row 1: BHK Configuration -->
+        <div class="form-row-group">
+          <label class="form-label-lbl">BHK Configuration</label>
+          <div class="bhk-combo" style="position: relative; min-width: 0; width: 100%;">
+            <input
+              type="text"
+              class="form-input-ctrl"
+              placeholder="Select or type (e.g. 2 BHK)"
+              autocomplete="off"
+              style="padding-right: 38px;"
+              [(ngModel)]="projectData.totalRoom"
+              (focus)="bhkDropdownOpen = true"
+              (click)="bhkDropdownOpen = true"
+              (keydown.escape)="bhkDropdownOpen = false"
+              (keydown.enter)="$event.preventDefault(); addBhkConfig()"
+            />
+            <i class="fas fa-chevron-down" (click)="toggleBhkDropdown()" style="position: absolute; right: 16px; top: 50%; transform: translateY(-50%); color: #475569; font-size: 12px; cursor: pointer;"></i>
+
+            <!-- Dropdown list opens under the BHK box -->
+            <div *ngIf="bhkDropdownOpen" style="position: absolute; top: 100%; left: 0; right: 0; margin-top: 4px; max-height: 260px; overflow-y: auto; background: #fff; border: 1px solid #cbd5e1; border-radius: 10px; box-shadow: 0 8px 20px rgba(15,23,42,0.15); z-index: 50;">
+              <div
+                *ngFor="let bhk of bedrooms; let i = index"
+                (mousedown)="$event.preventDefault()"
+                (click)="selectBhkOption(bhk)"
+                (mouseenter)="bhkHoverIndex = i"
+                (mouseleave)="bhkHoverIndex = -1"
+                [style.background]="bhkHoverIndex === i ? '#1d4ed8' : (projectData.totalRoom === bhk ? '#cfe3fb' : '#ffffff')"
+                [style.color]="bhkHoverIndex === i ? '#ffffff' : (projectData.totalRoom === bhk ? '#1e4f9c' : '#0f172a')"
+                style="padding: 11px 16px; font-size: 14px; cursor: pointer;">
+                {{ bhk }}
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Row 2: Base Price + ADD button -->
+        <div class="form-row-group" style="align-items: flex-start;">
+          <label class="form-label-lbl" style="padding-top: 13px;">Base Price</label>
+          <div style="min-width: 0; width: 100%;">
+            <div style="display: flex; gap: 12px; align-items: center;">
+              <input
+                type="text"
+                class="form-input-ctrl"
+                style="flex: 1; min-width: 0;"
+                placeholder="e.g. 3 lakh, 2.5 lakh, 1 crore"
+                autocomplete="off"
+                [ngModel]="basePriceText"
+                (ngModelChange)="onBasePriceTextChange($event)"
+                (blur)="basePriceTouched = true"
+                (keydown.enter)="$event.preventDefault(); addBhkConfig()"
+              />
+              <button type="button" class="btn-green-action" (click)="addBhkConfig()" style="height: 44px; margin: 0; padding: 0 28px; flex-shrink: 0; white-space: nowrap; font-weight: 600; justify-content: center;">
+                <i class="fas fa-plus"></i> ADD
+              </button>
+            </div>
+
+            <!-- Price preview / error -->
+            <div *ngIf="projectData.price" style="font-size: 13px; color: #166534; margin-top: 6px;">
+              = {{ formatPrice(projectData.price) }} ({{ projectData.price | number:'1.0-0' }})
+            </div>
+            <div *ngIf="basePriceTouched && basePriceText && !projectData.price" style="font-size: 12px; color: #e11d48; margin-top: 6px;">
+              Not understood. Use a number or words like "2 lakh", "2.5 lakh", "1 crore".
+            </div>
+          </div>
+        </div>
+
+        <!-- Row 3: Added BHK + price entries (green cards) -->
+        <div class="form-row-group" *ngIf="projectData.bhkConfigs.length > 0" style="align-items: flex-start;">
+          <span></span>
+          <div style="display: flex; flex-direction: column; gap: 10px; min-width: 0; width: 100%;">
+            <div *ngFor="let cfg of projectData.bhkConfigs; let i = index"
+                 style="display: flex; align-items: center; justify-content: space-between; background: #c9ebc8; border: 1px solid #7ccc7a; border-radius: 12px; padding: 12px 20px;">
+              <div style="font-size: 15px; color: #0f172a;">
+                <strong>{{ cfg.bhk }}</strong>
+                <span style="margin: 0 6px; color: #0f172a;">-</span>
+                <span style="color: #166534;">Base Price: {{ formatPrice(cfg.price) }}</span>
+              </div>
+              <button type="button" (click)="removeBhkConfig(i)" title="Remove" style="background: transparent; color: #e11d48; border: none; font-size: 15px; cursor: pointer; padding: 4px 8px;">
+                <i class="fas fa-trash-alt"></i>
+              </button>
+            </div>
+          </div>
+        </div>
+
+      </ng-container>
+
+      <!-- BASE PRICE ONLY (for Commercial / Plot types where BHK is hidden) -->
+      <div class="form-row-group" *ngIf="!shouldShowBhkConfig()">
+        <label class="form-label-lbl">Base Price</label>
+        <div style="width: 100%;">
+          <input
+            type="text"
+            class="form-input-ctrl"
+            placeholder="Type amount, e.g. 2 lakh, 2.5 Lakh, 1 crore or 200000"
+            autocomplete="off"
+            [ngModel]="basePriceText"
+            (ngModelChange)="onBasePriceTextChange($event)"
+            (blur)="basePriceTouched = true"
+            (keydown.enter)="$event.preventDefault()"
+          />
+          <div *ngIf="projectData.price" style="font-size: 12px; color: #166534; margin-top: 4px;">
+            = {{ formatPrice(projectData.price) }} ({{ projectData.price | number:'1.0-0' }})
+          </div>
+          <div *ngIf="basePriceTouched && basePriceText && !projectData.price" style="font-size: 12px; color: #e11d48; margin-top: 4px;">
+            Not understood. Use a number or words like "2 lakh", "2.5 lakh", "1 crore".
+          </div>
+        </div>
+      </div>
+
+      <div class="form-row-group">
+        <label class="form-label-lbl">Description <span class="char-count-badge">(Max 2000 chars)</span></label>
+        <textarea class="form-textarea-ctrl" rows="3" maxlength="2000" [(ngModel)]="projectData.description"></textarea>
+      </div>
+
+      <div class="form-row-group">
+        <label class="form-label-lbl">Remark <span class="char-count-badge">(Max 2000 chars)</span></label>
+        <textarea class="form-textarea-ctrl" rows="2" maxlength="2000" [(ngModel)]="projectData.remark"></textarea>
+      </div>
+
+      <div class="form-row-group">
+        <label class="form-label-lbl">Approved by</label>
+        <div class="checkbox-options-grid">
+          <label class="custom-checkbox-lbl">
+            <input type="checkbox" [(ngModel)]="projectData.approvedCc" /> Commencement Certificate
+          </label>
+          <label class="custom-checkbox-lbl">
+            <input type="checkbox" [(ngModel)]="projectData.approvedOc" /> Occupancy Certificate
+          </label>
+        </div>
+      </div>
+
+      <div class="wizard-footer-actions">
+        <button class="btn-primary-blue" (click)="nextStep()">CONTINUE <i class="fas fa-caret-right"></i></button>
+        <button class="btn-secondary-grey" (click)="prevStep()"><i class="fas fa-caret-left"></i> BACK</button>
+      </div>
+    </div>
+
+    <div class="step-content-view" *ngIf="currentStep === 3">
+      <p class="form-instruction-text">Important Specifications</p>
+
+      <div class="form-row-group">
+        <label class="form-label-lbl">Specification</label>
+        <div class="rich-editor-mock-frame">
+          <div class="editor-toolbar">
+            <button type="button"><i class="fas fa-text-height"></i></button>
+            <button type="button" class="bold-text">B</button>
+            <button type="button" class="italic-text">I</button>
+            <button type="button" class="strikethrough-text">S</button>
+            <button type="button" class="underline-text">U</button>
+            <button type="button"><i class="fas fa-list-ul"></i></button>
+            <button type="button"><i class="fas fa-list-ol"></i></button>
+            <button type="button"><i class="fas fa-align-left"></i></button>
+            <button type="button"><i class="fas fa-align-center"></i></button>
+            <button type="button"><i class="fas fa-align-right"></i></button>
+            <button type="button"><i class="fas fa-image"></i></button>
+          </div>
+          <textarea class="editor-textarea" rows="6" placeholder="Enter detailed specifications..." [(ngModel)]="projectData.specificationText"></textarea>
+        </div>
+      </div>
+
+      <div class="form-grid-two-col">
+        <div class="form-row-group">
+          <label class="form-label-lbl">Open Space(%)</label>
+          <input type="number" step="0.01" class="form-input-ctrl" [(ngModel)]="projectData.openSpacePercent" />
+        </div>
+        <div class="form-row-group">
+          <label class="form-label-lbl">Amenities</label>
+          <select class="form-dropdown-ctrl" [(ngModel)]="projectData.selectedAmenity" (change)="addAmenityTag()">
+            <option value="">Select Amenities</option>
+            <option *ngFor="let am of amenitiesList" [value]="am">{{ am }}</option>
+          </select>
+          <div class="chips-flex-wrapper" *ngIf="projectData.chosenAmenities.length > 0">
+            <span class="amenity-chip-pill" *ngFor="let selectedAm of projectData.chosenAmenities">
+              {{ selectedAm }} <i class="fas fa-times-circle close-chip" (click)="removeAmenityTag(selectedAm)"></i>
+            </span>
+          </div>
+        </div>
+      </div>
+
+      <div class="form-grid-two-col">
+        <div class="form-row-group">
+          <label class="form-label-lbl">Upload Video (Youtube or Vimeo)</label>
+          <input type="text" class="form-input-ctrl" placeholder="Paste embed video URL" [(ngModel)]="projectData.videoUrl" />
+        </div>
+        <div class="form-row-group">
+          <label class="form-label-lbl">Virtual Video</label>
+          <input type="text" class="form-input-ctrl" placeholder="Paste virtual tour link" [(ngModel)]="projectData.virtualVideoUrl" />
+        </div>
+      </div>
+
+      <div class="form-row-group">
+        <label class="form-label-lbl">Website Keywords</label>
+        <div class="input-action-wrapper" style="display: flex; gap: 8px;">
+          <input 
+            type="text" 
+            class="form-input-ctrl" 
+            placeholder="Type keyword and press Enter or comma (e.g. Luxury Apartment, Nagpur)" 
+            [(ngModel)]="keywordInputText" 
+            (keydown.enter)="$event.preventDefault(); addKeywordTag()"
+            (keyup)="addKeywordTagFromComma()"
+          />
+          <button type="button" class="btn-green-action" style="white-space: nowrap; padding: 0 16px; font-weight: 600;" (click)="addKeywordTag()">
+            <i class="fas fa-plus"></i> ADD KEYWORD
+          </button>
+        </div>
+        <div class="chips-flex-wrapper" *ngIf="projectData.chosenWebKeywords.length > 0" style="margin-top: 10px; display: flex; flex-wrap: wrap; gap: 8px;">
+          <span class="amenity-chip-pill" *ngFor="let kw of projectData.chosenWebKeywords">
+            {{ kw }} <i class="fas fa-times-circle close-chip" (click)="removeKeywordTag(kw)" style="cursor: pointer; margin-left: 6px; color: #e11d48;"></i>
+          </span>
+        </div>
+      </div>
+
+      <!-- PROJECT IMAGES UPLOAD SECTION -->
+      <div class="form-row-group upload-section-box" style="display: block; background: #f8fafc; border: 1px dashed #cbd5e1; padding: 18px; border-radius: 12px; margin-bottom: 20px;">
+        <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 12px; flex-wrap: wrap; gap: 10px;">
+          <h4 style="margin: 0; font-size: 14px; font-weight: 700; color: #0f172a; display: flex; align-items: center; gap: 8px;">
+            <i class="fas fa-images" style="color: #062b1b;"></i> Project Gallery Images
+            <span style="font-size: 11px; font-weight: 600; color: #0369a1; background: #e0f2fe; padding: 2px 8px; border-radius: 12px;">
+              Max 8 images ({{ projectData.images.length }}/8)
+            </span>
+          </h4>
+          <label class="btn-green-action" [style.opacity]="projectData.images.length >= 8 ? '0.5' : '1'" [style.cursor]="projectData.images.length >= 8 ? 'not-allowed' : 'pointer'" style="margin: 0; padding: 6px 14px; font-size: 12px; display: inline-flex; align-items: center; gap: 6px;">
+            <i class="fas fa-cloud-upload-alt"></i> {{ projectData.images.length >= 8 ? 'Limit Reached (8/8)' : 'Choose Images' }}
+            <input type="file" accept="image/*" multiple (change)="onImageFileSelected($event)" [disabled]="projectData.images.length >= 8" style="display: none;" />
+          </label>
+        </div>
+
+        <div *ngIf="projectData.images.length === 0" style="text-align: center; color: #94a3b8; font-size: 12px; padding: 15px 0;">
+          No images uploaded yet. Upload up to 8 project photos, renders, or layouts.
+        </div>
+
+        <div *ngIf="projectData.images.length > 0" class="image-previews-grid" style="display: flex; flex-wrap: wrap; gap: 12px; margin-top: 10px;">
+          <div *ngFor="let img of projectData.images; let idx = index" class="image-card-thumb" style="position: relative; width: 105px; height: 105px; border-radius: 8px; overflow: hidden; border: 1px solid #cbd5e1; background: #fff; box-shadow: 0 2px 5px rgba(0,0,0,0.08); transition: transform 0.15s ease-in-out;" (click)="openImagePreview(img)">
+            <img [src]="img.data" [alt]="img.name" style="width: 100%; height: 100%; object-fit: cover; cursor: pointer;" title="Click to view enlarged image" />
+            <button type="button" (click)="removeImage(idx); $event.stopPropagation();" title="Remove Image" style="position: absolute; top: 4px; right: 4px; background: rgba(225, 29, 72, 0.9); color: #fff; border: none; border-radius: 50%; width: 22px; height: 22px; cursor: pointer; display: flex; align-items: center; justify-content: center; font-size: 10px; z-index: 2;">
+              <i class="fas fa-times"></i>
+            </button>
+            <div style="position: absolute; bottom: 0; left: 0; right: 0; background: rgba(15,23,42,0.8); color: #fff; font-size: 9px; padding: 3px 5px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">
+              {{ img.name }}
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- PROJECT DOCUMENTS UPLOAD SECTION -->
+      <div class="form-row-group upload-section-box" style="display: block; background: #f8fafc; border: 1px dashed #cbd5e1; padding: 18px; border-radius: 12px; margin-bottom: 20px;">
+        <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 12px; flex-wrap: wrap; gap: 10px;">
+          <h4 style="margin: 0; font-size: 14px; font-weight: 700; color: #0f172a; display: flex; align-items: center; gap: 8px;">
+            <i class="fas fa-file-pdf" style="color: #062b1b;"></i> Project Documents & Attachments
+            <span style="font-size: 11px; font-weight: 600; color: #0369a1; background: #e0f2fe; padding: 2px 8px; border-radius: 12px;">
+              Max 8 documents ({{ projectData.documents.length }}/8)
+            </span>
+          </h4>
+          <div style="display: flex; align-items: center; gap: 8px;">
+            <select class="form-dropdown-ctrl" [(ngModel)]="selectedDocCategory" style="height: 34px; width: 170px; font-size: 12px; padding: 0 8px;">
+              <option *ngFor="let cat of documentCategoryList" [value]="cat">{{ cat }}</option>
+            </select>
+            <label class="btn-green-action" [style.opacity]="projectData.documents.length >= 8 ? '0.5' : '1'" [style.cursor]="projectData.documents.length >= 8 ? 'not-allowed' : 'pointer'" style="margin: 0; padding: 6px 14px; font-size: 12px; display: inline-flex; align-items: center; gap: 6px; height: 34px;">
+              <i class="fas fa-paperclip"></i> {{ projectData.documents.length >= 8 ? 'Limit Reached (8/8)' : 'Attach Document' }}
+              <input type="file" accept=".pdf,.doc,.docx,.xls,.xlsx,.png,.jpg,.jpeg" multiple (change)="onDocumentFileSelected($event)" [disabled]="projectData.documents.length >= 8" style="display: none;" />
+            </label>
+          </div>
+        </div>
+
+        <div *ngIf="projectData.documents.length === 0" style="text-align: center; color: #94a3b8; font-size: 12px; padding: 15px 0;">
+          No documents uploaded. Attach up to 8 brochures, floor plans, RERA documents, or approval files.
+        </div>
+
+        <div *ngIf="projectData.documents.length > 0" class="documents-list-grid" style="display: flex; flex-direction: column; gap: 8px; margin-top: 10px;">
+          <div *ngFor="let doc of projectData.documents; let idx = index" style="display: flex; align-items: center; justify-content: space-between; background: #fff; padding: 10px 14px; border: 1px solid #e2e8f0; border-radius: 8px;">
+            <div style="display: flex; align-items: center; gap: 10px;">
+              <i class="fas fa-file-alt" style="color: #2563eb; font-size: 18px;"></i>
+              <div>
+                <div style="font-size: 13px; font-weight: 600; color: #1e293b;">{{ doc.name }}</div>
+                <div style="font-size: 11px; color: #64748b; display: flex; gap: 10px; margin-top: 2px;">
+                  <span style="background: #e0f2fe; color: #0369a1; padding: 1px 6px; border-radius: 4px; font-weight: 600;">{{ doc.category }}</span>
+                  <span>{{ doc.size }}</span>
+                  <span>{{ doc.uploadedAt }}</span>
+                </div>
+              </div>
+            </div>
+            <div style="display: flex; align-items: center; gap: 8px;">
+              <button type="button" (click)="openDocPreview(doc)" title="Preview Document" style="background: #eff6ff; color: #2563eb; border: 1px solid #bfdbfe; font-size: 12px; font-weight: 600; cursor: pointer; padding: 4px 10px; border-radius: 6px; display: inline-flex; align-items: center; gap: 4px;">
+                <i class="fas fa-eye"></i> Preview
+              </button>
+              <button type="button" (click)="removeDocument(idx)" title="Remove Document" style="background: transparent; color: #ef4444; border: none; font-size: 14px; cursor: pointer; padding: 4px 8px;">
+                <i class="fas fa-trash-alt"></i>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="wizard-footer-actions">
+        <button class="btn-primary-blue" (click)="nextStep()">CONTINUE <i class="fas fa-caret-right"></i></button>
+        <button class="btn-secondary-grey" (click)="prevStep()"><i class="fas fa-caret-left"></i> BACK</button>
+      </div>
+    </div>
+
+    <!-- ===================== STEP 4: LOCATION ===================== -->
+    <div class="step-content-view" *ngIf="currentStep === 4">
+      <p class="form-instruction-text">Where is the project located? Paste address or click anywhere on map to pick pin.</p>
+
+      <!-- Interactive Map Picker Container -->
+      <div id="interactiveMapContainer" class="map-picker-box" style="position: relative; min-height: 340px; overflow: hidden; border-radius: 8px;">
+        <!-- Google Map Embed: 100% Free, Official Google Maps, renders immediately without API key -->
+        <iframe *ngIf="mapSecureUrl"
+          [src]="mapSecureUrl"
+          width="100%"
+          height="100%"
+          style="border:0; position: absolute; inset: 0; width: 100%; height: 100%; z-index: 1; border-radius: 8px;"
+          loading="lazy"
+          allowfullscreen
+          referrerpolicy="no-referrer-when-downgrade">
+        </iframe>
+
+        <!-- IMPORTANT: this id must be "googleMap" because create-project.ts looks for it -->
+        <div id="googleMap" class="map-canvas" [style.display]="hasSdkMap ? 'block' : 'none'" [style.zIndex]="hasSdkMap ? '2' : '0'" style="position: absolute; inset: 0;"></div>
+
+        <!-- Quick Map Layer Switcher (Roadmap / Satellite) -->
+        <div style="position: absolute; top: 10px; left: 10px; z-index: 500; display: flex; gap: 4px; background: rgba(255, 255, 255, 0.95); padding: 3px; border-radius: 8px; box-shadow: 0 2px 6px rgba(0,0,0,0.15); border: 1px solid #e2e8f0;">
+          <button type="button" (click)="toggleMapLayer('roadmap')"
+            [style.background]="mapLayerType === 'roadmap' ? '#0284c7' : 'transparent'"
+            [style.color]="mapLayerType === 'roadmap' ? '#ffffff' : '#334155'"
+            style="border: none; padding: 5px 12px; font-size: 11px; font-weight: 600; border-radius: 6px; cursor: pointer; display: flex; align-items: center; gap: 4px; transition: all 0.2s;">
+            <i class="fas fa-map"></i> Map
+          </button>
+          <button type="button" (click)="toggleMapLayer('satellite')"
+            [style.background]="mapLayerType === 'satellite' || mapLayerType === 'hybrid' ? '#0284c7' : 'transparent'"
+            [style.color]="mapLayerType === 'satellite' || mapLayerType === 'hybrid' ? '#ffffff' : '#334155'"
+            style="border: none; padding: 5px 12px; font-size: 11px; font-weight: 600; border-radius: 6px; cursor: pointer; display: flex; align-items: center; gap: 4px; transition: all 0.2s;">
+            <i class="fas fa-satellite"></i> Satellite
+          </button>
+        </div>
+
+        <!-- GPS Locate Me Button -->
+        <button type="button" (click)="locateCurrentPosition()" title="Detect current GPS location"
+          style="position: absolute; top: 10px; right: 10px; z-index: 500; background: #ffffff; color: #0284c7; border: 1px solid #cbd5e1; border-radius: 8px; padding: 6px 12px; font-size: 12px; font-weight: 600; cursor: pointer; box-shadow: 0 2px 6px rgba(0,0,0,0.15); display: flex; align-items: center; gap: 6px;">
+          <i class="fas fa-location-arrow"></i>
+          <span>My Location</span>
+        </button>
+
+        <div *ngIf="geocodingStatus" class="map-status-toast" style="z-index: 10;">
+          <span><i class="fas fa-info-circle" style="color: #38bdf8; margin-right: 6px;"></i> {{ geocodingStatus }}</span>
+          <i class="fas fa-times" (click)="geocodingStatus = ''" style="cursor: pointer;"></i>
+        </div>
+      </div>
+
+      <div class="form-row-group">
+        <label class="form-label-lbl">Address</label>
+        <div class="input-action-wrapper" style="display: flex; gap: 8px;">
+          <div style="position: relative; flex: 1; min-width: 0;">
+            <input 
+              type="text" 
+              id="projectAddressInput"
+              class="form-input-ctrl" 
+              style="width: 100%;"
+              autocomplete="off"
+              placeholder="Type business name / GMB listing / project / address (e.g. Chhatrapati Square, Nagpur)" 
+              [(ngModel)]="projectData.address" 
+              (paste)="onAddressPaste($event)"
+              (input)="onAddressInput()"
+              (keydown)="onAddressKeydown($event)"
+              (blur)="onAddressBlur()"
+            />
+            <!-- Google Places (New) suggestions: pick one to get the EXACT pin point -->
+            <ul *ngIf="showAddressSuggestions && addressSuggestions.length > 0"
+              style="position: absolute; top: 100%; left: 0; right: 0; z-index: 2000; margin: 2px 0 0; padding: 4px 0; list-style: none; background: #fff; border: 1px solid #cbd5e1; border-radius: 8px; box-shadow: 0 8px 24px rgba(15,23,42,0.18); max-height: 320px; overflow-y: auto;">
+              <li *ngFor="let sg of addressSuggestions; let i = index"
+                (mousedown)="$event.preventDefault(); selectAddressSuggestion(sg)"
+                (mouseenter)="activeSuggestionIndex = i"
+                [style.background]="i === activeSuggestionIndex ? '#e0f2fe' : '#fff'"
+                style="display: flex; gap: 10px; align-items: flex-start; padding: 8px 12px; cursor: pointer; line-height: 1.35;">
+                <i class="fas fa-map-marker-alt" style="color: #0284c7; margin-top: 3px;"></i>
+                <span style="min-width: 0;">
+                  <span style="display: block; font-weight: 600; font-size: 13px; color: #0f172a;">{{ sg.mainText }}</span>
+                  <span style="display: block; font-size: 12px; color: #64748b;">{{ sg.secondaryText }}</span>
+                </span>
+              </li>
+              <li style="padding: 4px 12px; font-size: 10px; color: #94a3b8; text-align: right;">Powered by Google</li>
+            </ul>
+          </div>
+          <button type="button" class="btn-green-action" style="white-space: nowrap; padding: 0 14px; font-size: 12px; font-weight: 600;" (click)="refetchAddress()">
+            <i class="fas fa-search-location"></i> AUTO-FETCH DATA
+          </button>
+        </div>
+      </div>
+
+      <div class="form-grid-two-col">
+        <div class="form-row-group">
+          <label class="form-label-lbl">Lat and Long</label>
+          <div class="split-input-dropdown">
+            <div class="input-icon-prefix flex-grow-1">
+              <i class="fas fa-map-pin icon-inside"></i>
+              <input type="text" class="form-input-ctrl padding-left-icon" placeholder="Latitude" [(ngModel)]="projectData.latitude" (change)="onLatLongChange()" />
+            </div>
+            <div class="input-icon-prefix flex-grow-1">
+              <i class="fas fa-map-pin icon-inside"></i>
+              <input type="text" class="form-input-ctrl padding-left-icon" placeholder="Longitude" [(ngModel)]="projectData.longitude" (change)="onLatLongChange()" />
+            </div>
+          </div>
+        </div>
+        <div class="form-row-group">
+          <label class="form-label-lbl">Building/Premises</label>
+          <input type="text" class="form-input-ctrl" placeholder="Premises name" [(ngModel)]="projectData.buildingPremises" />
+        </div>
+      </div>
+
+      <div class="form-grid-two-col">
+        <div class="form-row-group">
+          <label class="form-label-lbl">City<span class="required-star">*</span></label>
+          <select class="form-dropdown-ctrl" [(ngModel)]="projectData.city">
+            <option value="">Select City</option>
+            <option *ngFor="let city of cityList" [value]="city">{{ city }}</option>
+          </select>
+        </div>
+        <div class="form-row-group">
+          <label class="form-label-lbl">Locality<span class="required-star">*</span></label>
+          <input type="text" class="form-input-ctrl" placeholder="Locality" [(ngModel)]="projectData.locality" />
+        </div>
+      </div>
+
+      <div class="form-grid-two-col">
+        <div class="form-row-group">
+          <label class="form-label-lbl">Landmark</label>
+          <input type="text" class="form-input-ctrl" placeholder="Near milestone landmark" [(ngModel)]="projectData.landmark" />
+        </div>
+        <div class="form-row-group">
+          <label class="form-label-lbl">Pin Code</label>
+          <input type="text" class="form-input-ctrl" placeholder="6-digit PIN" [(ngModel)]="projectData.pinCode" />
+        </div>
+      </div>
+
+      <div class="wizard-footer-actions">
+        <button class="btn-primary-blue" (click)="nextStep()">CONTINUE <i class="fas fa-caret-right"></i></button>
+        <button class="btn-secondary-grey" (click)="prevStep()"><i class="fas fa-caret-left"></i> BACK</button>
+      </div>
+    </div>
+
+    <div class="step-content-view" *ngIf="currentStep === 5">
+      <p class="form-instruction-text">Great ! Lets Save and Publish the Project</p>
+
+      <div class="form-grid-two-col">
+        <div class="form-row-group">
+          <label class="form-label-lbl">Keyword</label>
+          <div class="input-action-wrapper" style="display: flex; gap: 8px;">
+            <input 
+              type="text" 
+              class="form-input-ctrl" 
+              placeholder="Type keyword and press Enter or comma (e.g. Premium Project)" 
+              [(ngModel)]="finalKeywordInputText" 
+              (keydown.enter)="$event.preventDefault(); addFinalKeywordTag()"
+              (keyup)="addFinalKeywordTagFromComma()"
+            />
+            <button type="button" class="btn-green-action" style="white-space: nowrap; padding: 0 16px; font-weight: 600;" (click)="addFinalKeywordTag()">
+              <i class="fas fa-plus"></i> ADD KEYWORD
+            </button>
+          </div>
+          <div class="chips-flex-wrapper" *ngIf="projectData.chosenFinalKeywords.length > 0" style="margin-top: 10px; display: flex; flex-wrap: wrap; gap: 8px;">
+            <span class="amenity-chip-pill" *ngFor="let kw of projectData.chosenFinalKeywords">
+              {{ kw }} <i class="fas fa-times-circle close-chip" (click)="removeFinalKeywordTag(kw)" style="cursor: pointer; margin-left: 6px; color: #e11d48;"></i>
+            </span>
+          </div>
+        </div>
+        <div class="form-row-group">
+          <label class="form-label-lbl">Folder</label>
+          <select class="form-dropdown-ctrl" [(ngModel)]="projectData.finalFolder">
+            <option value="">Select</option>
+            <option *ngFor="let f of folderList" [value]="f">{{ f }}</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="form-grid-two-col">
+        <div class="form-row-group">
+          <label class="form-label-lbl">Branch<span class="required-star">*</span></label>
+          <select class="form-dropdown-ctrl" [(ngModel)]="projectData.branch">
+            <option value="">Select</option>
+            <option *ngFor="let b of branchList" [value]="b">{{ b }}</option>
+          </select>
+        </div>
+        <div class="form-row-group">
+          <label class="form-label-lbl">Assignee</label>
+          <select class="form-dropdown-ctrl" [(ngModel)]="projectData.finalAssignee">
+            <option value="">Select Assignee</option>
+            <option *ngFor="let agent of agentsList" [value]="agent.id">
+              {{ agent.firstName }} {{ agent.lastName || '' }}
+            </option>
+          </select>
+        </div>
+      </div>
+
+      <div class="form-row-group toggle-row-flex">
+        <label class="form-label-lbl no-margin">Featured Project</label>
+        <label class="switch-toggle-btn">
+          <input type="checkbox" [(ngModel)]="projectData.isFeatured" />
+          <span class="slider-round-knob"></span>
+        </label>
+      </div>
+
+      <div class="form-row-group radio-row-flex">
+        <label class="custom-radio-lbl">
+          <input type="radio" name="visibilityScope" value="Private" [(ngModel)]="projectData.visibility" /> Private
+        </label>
+        <label class="custom-radio-lbl">
+          <input type="radio" name="visibilityScope" value="Branch" [(ngModel)]="projectData.visibility" /> Branch
+        </label>
+      </div>
+
+      <!-- Dynamic Matching Opportunity Alert -->
+      <div class="dynamic-matches-alert" style="margin-top: 15px; margin-bottom: 20px; background-color: #f0fdf4; border: 1px solid #bbf7d0; padding: 12px 16px; border-radius: 8px; display: flex; align-items: center; gap: 10px;">
+        <i class="fas fa-check-circle" style="color: #22c55e; font-size: 20px;"></i>
+        <div>
+          <h4 style="margin: 0; color: #166534; font-size: 13px; font-weight: 700;">{{ getMatchingOpportunitiesCount() }} MATCHING OPPORTUNITIES FOUND</h4>
+          <p style="margin: 3px 0 0; color: #1e293b; font-size: 11px;">Based on the city, locality, price, area, type, and BHK config of this project.</p>
+        </div>
+      </div>
+
+      <!-- DETAILED ATTACHMENTS & IMAGES PREVIEW CARD BEFORE SAVING -->
+      <div class="saved-media-summary-card" style="margin-top: 20px; margin-bottom: 20px; background: #f8fafc; border: 1px solid #cbd5e1; border-radius: 12px; padding: 18px;">
+        <div style="display: flex; align-items: center; justify-content: space-between; border-bottom: 1px solid #e2e8f0; padding-bottom: 12px; margin-bottom: 16px; flex-wrap: wrap; gap: 10px;">
+          <div>
+            <h4 style="margin: 0; font-size: 15px; font-weight: 700; color: #0f172a; display: flex; align-items: center; gap: 8px;">
+              <i class="fas fa-folder-open" style="color: #2563eb;"></i> Attached Images & Documents Details
+            </h4>
+            <span style="font-size: 11px; color: #64748b; font-weight: 500;">
+              Review all media files that will be saved with this project record.
+            </span>
+          </div>
+          <div style="display: flex; align-items: center; gap: 10px;">
+            <span style="font-size: 12px; font-weight: 600; color: #0369a1; background: #e0f2fe; padding: 4px 10px; border-radius: 20px; display: inline-flex; align-items: center; gap: 5px;">
+              <i class="fas fa-database"></i> Total Size: {{ getTotalPayloadSizeFormatted() }}
+            </span>
+            <button type="button" (click)="goToStep(3)" style="background: #eff6ff; color: #2563eb; border: 1px solid #bfdbfe; font-size: 12px; font-weight: 600; cursor: pointer; padding: 5px 12px; border-radius: 6px; display: inline-flex; align-items: center; gap: 5px;">
+              <i class="fas fa-edit"></i> Modify Files in Step 3
+            </button>
+          </div>
+        </div>
+
+        <!-- Attached Gallery Images Detail Grid -->
+        <div style="margin-bottom: 20px;">
+          <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 10px;">
+            <span style="font-size: 13px; font-weight: 700; color: #334155; display: flex; align-items: center; gap: 6px;">
+              <i class="fas fa-images" style="color: #059669;"></i> Gallery Images ({{ projectData.images.length }}/8)
+            </span>
+          </div>
+
+          <div *ngIf="projectData.images.length === 0" style="background: #fff; border: 1px dashed #cbd5e1; border-radius: 8px; padding: 14px; text-align: center; color: #94a3b8; font-size: 12px;">
+            <i class="far fa-image" style="font-size: 18px; margin-right: 6px;"></i> No images attached. You can attach project photos in Step 3.
+          </div>
+
+          <div *ngIf="projectData.images.length > 0" style="display: grid; grid-template-columns: repeat(auto-fill, minmax(130px, 1fr)); gap: 12px;">
+            <div *ngFor="let img of projectData.images; let idx = index" (click)="openImagePreview(img)" style="background: #fff; border: 1px solid #e2e8f0; border-radius: 8px; overflow: hidden; box-shadow: 0 2px 4px rgba(0,0,0,0.04); cursor: pointer; transition: transform 0.15s ease;">
+              <div style="height: 90px; width: 100%; position: relative; background: #000;">
+                <img [src]="img.data" [alt]="img.name" style="width: 100%; height: 100%; object-fit: cover;" />
+                <span style="position: absolute; top: 4px; left: 4px; background: rgba(0,0,0,0.7); color: #fff; font-size: 9px; padding: 1px 6px; border-radius: 4px; font-weight: 600;">#{{ idx + 1 }}</span>
+              </div>
+              <div style="padding: 6px 8px;">
+                <div style="font-size: 11px; font-weight: 600; color: #1e293b; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;" [title]="img.name">{{ img.name }}</div>
+                <div style="font-size: 10px; color: #64748b; margin-top: 2px; display: flex; justify-content: space-between;">
+                  <span>{{ img.size }}</span>
+                  <span style="color: #2563eb;"><i class="fas fa-search-plus"></i> View</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Attached Documents Detail List -->
+        <div>
+          <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 10px;">
+            <span style="font-size: 13px; font-weight: 700; color: #334155; display: flex; align-items: center; gap: 6px;">
+              <i class="fas fa-file-pdf" style="color: #dc2626;"></i> Documents & Attachments ({{ projectData.documents.length }}/8)
+            </span>
+          </div>
+
+          <div *ngIf="projectData.documents.length === 0" style="background: #fff; border: 1px dashed #cbd5e1; border-radius: 8px; padding: 14px; text-align: center; color: #94a3b8; font-size: 12px;">
+            <i class="far fa-file-alt" style="font-size: 18px; margin-right: 6px;"></i> No documents attached. You can attach brochures, RERA certificates, or floor plans in Step 3.
+          </div>
+
+          <div *ngIf="projectData.documents.length > 0" style="display: flex; flex-direction: column; gap: 8px;">
+            <div *ngFor="let doc of projectData.documents; let idx = index" style="display: flex; align-items: center; justify-content: space-between; background: #fff; border: 1px solid #e2e8f0; border-radius: 8px; padding: 10px 14px;">
+              <div style="display: flex; align-items: center; gap: 10px;">
+                <div style="width: 34px; height: 34px; border-radius: 6px; background: #eff6ff; color: #2563eb; display: flex; align-items: center; justify-content: center; font-size: 16px;">
+                  <i class="fas" [ngClass]="doc.name.toLowerCase().endsWith('.pdf') ? 'fa-file-pdf' : (doc.name.toLowerCase().endsWith('.doc') || doc.name.toLowerCase().endsWith('.docx') ? 'fa-file-word' : 'fa-file-alt')"></i>
+                </div>
+                <div>
+                  <div style="font-size: 12px; font-weight: 600; color: #0f172a;">{{ doc.name }}</div>
+                  <div style="font-size: 11px; color: #64748b; display: flex; align-items: center; gap: 8px; margin-top: 2px;">
+                    <span style="background: #f1f5f9; color: #334155; padding: 1px 6px; border-radius: 4px; font-size: 10px; font-weight: 600; border: 1px solid #e2e8f0;">Category: {{ doc.category }}</span>
+                    <span>Size: {{ doc.size }}</span>
+                    <span>Date: {{ doc.uploadedAt }}</span>
+                  </div>
+                </div>
+              </div>
+              <div style="display: flex; align-items: center; gap: 8px;">
+                <button type="button" (click)="openDocPreview(doc)" style="background: #eff6ff; color: #2563eb; border: 1px solid #bfdbfe; font-size: 11px; font-weight: 600; cursor: pointer; padding: 4px 10px; border-radius: 6px; display: inline-flex; align-items: center; gap: 4px;">
+                  <i class="fas fa-eye"></i> Preview
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+      <div class="wizard-footer-actions">
+        <button class="btn-save-submit" (click)="submitProjectForm()" [disabled]="isSubmitting" [style.opacity]="isSubmitting ? '0.65' : '1'" [style.cursor]="isSubmitting ? 'not-allowed' : 'pointer'" style="display: inline-flex; align-items: center; justify-content: center; gap: 8px;">
+          <i class="fas fa-spinner fa-spin" *ngIf="isSubmitting"></i>
+          <i class="fas fa-check-circle" *ngIf="!isSubmitting"></i>
+          <span>{{ isSubmitting ? (isEditMode ? 'UPDATING...' : 'SAVING...') : (isEditMode ? 'UPDATE PROJECT' : 'SAVE & SUBMIT') }}</span>
+        </button>
+        <button class="btn-secondary-grey" (click)="prevStep()" [disabled]="isSubmitting"><i class="fas fa-caret-left"></i> BACK</button>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- Image Preview Modal -->
+  <div class="matching-opportunities-modal-backdrop" *ngIf="previewModalImage" (click)="closeImagePreview()">
+    <div class="matching-opportunities-modal-content" (click)="$event.stopPropagation()" style="max-width: 750px; width: 90%; background: #fff; border-radius: 12px; overflow: hidden;">
+      <div class="modal-header" style="display: flex; justify-content: space-between; align-items: center; padding: 14px 20px; background: #0f172a; color: #fff;">
+        <h3 style="margin: 0; font-size: 15px; font-weight: 600;"><i class="fas fa-image" style="color: #38bdf8; margin-right: 8px;"></i> Image Preview - {{ previewModalImage.name }}</h3>
+        <button type="button" class="close-btn" (click)="closeImagePreview()" style="background: none; border: none; color: #fff; font-size: 20px; cursor: pointer;">&times;</button>
+      </div>
+      <div class="modal-body" style="padding: 20px; text-align: center; background: #000; max-height: 75vh; overflow: auto; display: flex; justify-content: center; align-items: center;">
+        <img [src]="previewModalImage.data" [alt]="previewModalImage.name" style="max-width: 100%; max-height: 70vh; object-fit: contain; border-radius: 4px;" />
+      </div>
+      <div style="padding: 12px 20px; background: #f8fafc; border-top: 1px solid #e2e8f0; display: flex; justify-content: space-between; align-items: center; font-size: 12px; color: #64748b;">
+        <span>{{ previewModalImage.name }} ({{ previewModalImage.size }})</span>
+        <button type="button" class="btn-secondary-grey" (click)="closeImagePreview()" style="padding: 6px 16px; font-size: 12px;">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Document Preview Modal -->
+  <div class="matching-opportunities-modal-backdrop" *ngIf="previewModalDoc" (click)="closeDocPreview()">
+    <div class="matching-opportunities-modal-content" (click)="$event.stopPropagation()" style="max-width: 800px; width: 90%; background: #fff; border-radius: 12px; overflow: hidden;">
+      <div class="modal-header" style="display: flex; justify-content: space-between; align-items: center; padding: 14px 20px; background: #0f172a; color: #fff;">
+        <h3 style="margin: 0; font-size: 15px; font-weight: 600;"><i class="fas fa-file-alt" style="color: #38bdf8; margin-right: 8px;"></i> Document Preview - {{ previewModalDoc.name }}</h3>
+        <button type="button" class="close-btn" (click)="closeDocPreview()" style="background: none; border: none; color: #fff; font-size: 20px; cursor: pointer;">&times;</button>
+      </div>
+      <div class="modal-body" style="padding: 20px; min-height: 300px; max-height: 75vh; overflow: auto;">
+        <!-- PDF Preview -->
+        <iframe *ngIf="previewModalDoc.isPdf && previewModalDoc.safeUrl" [src]="previewModalDoc.safeUrl" style="width: 100%; height: 500px; border: none; border-radius: 6px;"></iframe>
+
+        <!-- Image Document Preview -->
+        <div *ngIf="previewModalDoc.isImage" style="text-align: center; background: #000; padding: 15px; border-radius: 6px;">
+          <img [src]="previewModalDoc.data" [alt]="previewModalDoc.name" style="max-width: 100%; max-height: 60vh; object-fit: contain;" />
+        </div>
+
+        <!-- General File Info Preview (e.g. Word, Excel, etc.) -->
+        <div *ngIf="!previewModalDoc.isPdf && !previewModalDoc.isImage" style="text-align: center; padding: 40px 20px;">
+          <i class="fas fa-file-word" style="font-size: 48px; color: #2563eb; margin-bottom: 16px;"></i>
+          <h4 style="margin: 0 0 8px; color: #0f172a;">{{ previewModalDoc.name }}</h4>
+          <p style="color: #64748b; font-size: 13px; margin: 0 0 20px;">Category: {{ previewModalDoc.category }} &bull; Size: {{ previewModalDoc.size }}</p>
+          <a [href]="previewModalDoc.data" [download]="previewModalDoc.name" class="btn-primary-blue" style="display: inline-flex; align-items: center; gap: 8px; text-decoration: none; padding: 8px 20px; font-size: 13px;">
+            <i class="fas fa-download"></i> Download File
+          </a>
+        </div>
+      </div>
+      <div style="padding: 12px 20px; background: #f8fafc; border-top: 1px solid #e2e8f0; display: flex; justify-content: space-between; align-items: center; font-size: 12px; color: #64748b;">
+        <span>Category: {{ previewModalDoc.category }}</span>
+        <button type="button" class="btn-secondary-grey" (click)="closeDocPreview()" style="padding: 6px 16px; font-size: 12px;">Close</button>
+      </div>
+    </div>
+  </div>
+
+</div>

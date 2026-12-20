@@ -1,0 +1,38 @@
+﻿===== all-opp (all-opp.ts) =====
+   75: ngOnInit() {
+   169: const firstLead = this.leadsListRaw[0];
+   172: this.selectLead(firstLead);
+   186: selectLead(lead: any) {
+   205: clearSelection() {
+   519: this.selectLead(this.selectedLead);
+   527: this.clearSelection();
+===== my-opportunities (my-opportunities.ts) =====
+   72: ngOnInit() {
+   163: selectLead(lead: any) {
+   181: clearSelection() {
+   648: this.selectLead(this.selectedLead);
+   656: this.clearSelection();
+===== open-opp (open-opp.ts) =====
+   72: ngOnInit() {
+   187: const firstLead = this.leadsListRaw[0];
+   189: this.selectLead(firstLead);
+   202: selectLead(lead: any) {
+   207: clearSelection() {
+   530: this.selectLead(this.selectedLead);
+   538: this.clearSelection();
+===== opp-backlog (opp-backlog.ts) =====
+   72: ngOnInit() {
+   191: const firstLead = this.leadsListRaw[0];
+   193: this.selectLead(firstLead);
+   206: selectLead(lead: any) {
+   211: clearSelection() {
+   534: this.selectLead(this.selectedLead);
+   542: this.clearSelection();
+===== today-followups-opp (today-followups.ts) =====
+   72: ngOnInit() {
+   180: const firstLead = this.leadsListRaw[0];
+   182: this.selectLead(firstLead);
+   195: selectLead(lead: any) {
+   200: clearSelection() {
+   523: this.selectLead(this.selectedLead);
+   531: this.clearSelection();

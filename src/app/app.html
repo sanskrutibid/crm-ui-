@@ -1,0 +1,15 @@
+<!-- [REPLACE] src/app/app.html : <app-footer> add -->
+@if (shouldShowSidebarAndHeader()) {
+
+  <app-header></app-header>
+
+  <div class="main-content">
+    <router-outlet></router-outlet>
+    <app-footer></app-footer>
+  </div>
+
+} @else {
+
+  <router-outlet></router-outlet>
+
+}

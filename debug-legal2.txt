@@ -1,0 +1,193 @@
+﻿===== .\src\app\pages\properties\actions\cards\property-attach-document\property-attach-document.ts [60-150] =====
+60:     }
+61:     if (!this.document.name) {
+62:       alert('Please enter document name.');
+63:       return;
+64:     }
+65:     if (!this.selectedFile) {
+66:       alert('Please select a document file to upload.');
+67:       return;
+68:     }
+69: 
+70:     this.isUploading = true;
+71: 
+72:     const reader = new FileReader();
+73:     reader.onload = () => {
+74:       const fileUrl = reader.result as string;
+75:       const fileSizeMB = this.selectedFile!.size / (1024 * 1024);
+76:       const sizeStr = fileSizeMB < 1 ? `${Math.round(this.selectedFile!.size / 1024)} KB` : `${fileSizeMB.toFixed(2)} MB`;
+77: 
+78:       const newDocItem = {
+79:         id: 'doc_' + Date.now() + '_' + Math.random().toString(36).substring(2, 7),
+80:         name: this.document.name,
+81:         type: this.document.type,
+82:         branch: this.document.branch || '',
+83:         assignee: this.document.assignee || '',
+84:         isPublic: !!this.document.isPublic,
+85:         url: fileUrl,
+86:         size: sizeStr,
+87:         date: new Date().toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' })
+88:       };
+89: 
+90:       const existingLegalDocs = Array.isArray(this.property?.legalDocuments) ? [...this.property.legalDocuments] : [];
+91: 
+92:       const savedDocsRaw = localStorage.getItem(`property_legal_docs_${this.propertyId}`);
+93:       let localDocs: any = {};
+94:       if (savedDocsRaw) {
+95:         try { localDocs = JSON.parse(savedDocsRaw); } catch(e) {}
+96:       }
+97:       const localLegalDocs = Array.isArray(localDocs.legalDocuments) ? localDocs.legalDocuments : [];
+98: 
+99:       const combinedDocs = [...existingLegalDocs];
+100:       localLegalDocs.forEach((ld: any) => {
+101:         if (!combinedDocs.some(cd => cd.name === ld.name && cd.url === ld.url)) {
+102:           combinedDocs.push(ld);
+103:         }
+104:       });
+105:       combinedDocs.push(newDocItem);
+106: 
+107:       // Store in localStorage for instant fallback & persistence
+108:       localDocs.legalDocuments = combinedDocs;
+109:       try {
+110:         localStorage.setItem(`property_legal_docs_${this.propertyId}`, JSON.stringify(localDocs));
+111:       } catch(e) {
+112:         console.warn('LocalStorage quota warning:', e);
+113:       }
+114: 
+115:       // Update backend
+116:       this.propertiesService.updateProperty(this.propertyId, { legalDocuments: combinedDocs }).subscribe({
+117:         next: () => {
+118:           this.isUploading = false;
+119:           alert('Document uploaded and saved successfully.');
+120:           this.documentSaved.emit(newDocItem);
+121:           this.close.emit();
+122:         },
+123:         error: (err) => {
+124:           console.warn('Backend update note (saved in local data):', err);
+125:           this.isUploading = false;
+126:           alert('Document uploaded and saved successfully.');
+127:           this.documentSaved.emit(newDocItem);
+128:           this.close.emit();
+129:         }
+130:       });
+131:     };
+132:     reader.onerror = () => {
+133:       this.isUploading = false;
+134:       alert('Failed to read document file.');
+135:     };
+136:     reader.readAsDataURL(this.selectedFile);
+137:   }
+138: 
+139:   cancel() {
+140:     this.close.emit();
+141:   }
+142: 
+143: }
+===== .\src\app\pages\properties\all-property\all-property.ts [396-440] =====
+396:       ['nocCertificateDoc', 'NOC Certificate'],
+397:       ['fireCertificateDoc', 'Fire Safety Certificate']
+398:     ];
+399:     certificates.forEach(([key, label]) => {
+400:       if (property[key]) add(property[key], label);
+401:     });
+402: 
+403:     if (Array.isArray(property.legalDocuments)) {
+404:       property.legalDocuments.forEach((d: any) => {
+405:         if (!d || d.type === 'KML File') return;
+406:         add(d, d.name || d.type || 'Document');
+407:       });
+408:     }
+409: 
+410:     return out;
+411:   }
+412: 
+413:   // =====================================================================
+414:   // SHARE / WHATSAPP  (original logic kept; BHK rule + height + documents added)
+415:   // =====================================================================
+416:   generatePropertyShareDetails(property: any): string {
+417:     if (!property) return '';
+418: 
+419:     const title = property.title || property.name || property.buildingProject || 'Property Details';
+420:     const propType = property.propertyType || '';
+421:     const forType = property.forType || '';
+422:     const transaction = property.transaction || '';
+423:     const price = property.expectedPrice || property.price || property.rentPerMonth || '';
+424:     // CHANGE: BHK only for property types that have BHK
+425:     const bedroom = this.supportsBhk(property) ? (property.bedroom || '') : '';
+426:     const furnishing = property.furnishing || '';
+427:     const area = property.area || '';
+428:     const areaUnit = property.areaUnit || 'Sq-Ft';
+429:     const city = property.city || '';
+430:     const locality = property.locality || '';
+431:     const address = property.address || '';
+432:     const landmark = property.landmark || '';
+433:     const facing = property.facing || '';
+434:     const floor = (property.propertyOnFloor || property.totalFloor)
+435:       ? `${property.propertyOnFloor || ''}${property.totalFloor ? ' of ' + property.totalFloor : ''}`
+436:       : '';
+437: 
+438:     let mediaImageText = '';
+439:     if (Array.isArray(property.photos) && property.photos.length > 0) {
+440:       const cover = property.photos.find((p: any) => p.isCover) || property.photos[0];
+===== .\src\app\pages\properties\property-details\property-details.ts [290-330] =====
+290:   }
+291: 
+292:   private buildDocs(): void {
+293:     const p = this.p;
+294:     const list: { name: string; type: string; url: string }[] = [];
+295:     const single: Array<[string, string]> = [
+296:       ['completionCertificateDoc', 'Completion Certificate'], ['occupationCertificateDoc', 'Occupation Certificate'],
+297:       ['nocCertificateDoc', 'NOC Certificate'], ['fireCertificateDoc', 'Fire Safety Certificate'],
+298:     ];
+299:     single.forEach(([key, label]) => {
+300:       if (p[key]) list.push({ name: label, type: 'Certificate', url: this.mediaUrl(p[key]) });
+301:     });
+302:     [...(p.legalDocuments || []), ...(p.documents || [])].forEach((d: any) => {
+303:       const u = this.mediaUrl(d);
+304:       if (u) list.push({ name: d.name || 'Document', type: d.type || 'Legal Document', url: u });
+305:     });
+306:     this.docs = list;
+307:   }
+308: 
+309:   mediaUrl(item: any): string {
+310:     if (!item) return '';
+311:     const raw = typeof item === 'string' ? item : (item.url || item.data || item.src || item.path || item.link || '');
+312:     if (!raw) return '';
+313:     if (/^(data:|https?:|blob:)/.test(raw)) return raw;
+314:     const host = (environment.apiUrl || '').replace(/\/api\/v1\/?$/, '').replace(/\/+$/, '');
+315:     return `${host}${raw.startsWith('/') ? raw : '/' + raw}`;
+316:   }
+317: 
+318:   isEmbedVideo(url: string): boolean { return /youtube|youtu\.be|vimeo/i.test(url); }
+319:   safeVideo(url: string): SafeResourceUrl {
+320:     let u = url;
+321:     const yt = url.match(/(?:v=|youtu\.be\/)([\w-]{6,})/);
+322:     if (yt) u = `https://www.youtube.com/embed/${yt[1]}`;
+323:     return this.sanitizer.bypassSecurityTrustResourceUrl(u);
+324:   }
+325:   safeDoc(url: string): SafeResourceUrl { return this.sanitizer.bypassSecurityTrustResourceUrl(url); }
+326: 
+327:   openLightbox(i: number): void { this.activePhoto = i; this.lightbox = true; }
+328:   next(e?: Event): void { e?.stopPropagation(); this.activePhoto = (this.activePhoto + 1) % this.photos.length; }
+329:   prev(e?: Event): void { e?.stopPropagation(); this.activePhoto = (this.activePhoto - 1 + this.photos.length) % this.photos.length; }
+330: 
+===== .\src\app\pages\properties\property-details\property-details.html : doc|legal|certificate =====
+71: <!-- Documents -->
+72: <section class="pd-card" *ngIf="docs.length">
+73: <h2><i class="fa-solid fa-folder-open"></i> Certificates & legal documents</h2>
+74: <ul class="docs">
+75: <li *ngFor="let d of docs">
+===== .\src\app\pages\properties\backlog-property\backlog-property.ts : documents|Documents =====
+922: const customDocs = (Array.isArray(p.legalDocuments) && p.legalDocuments.length > 0)
+923: ? p.legalDocuments
+924: : (Array.isArray(localDocs.legalDocuments) ? localDocs.legalDocuments : []);
+1027: legalDocuments: customDocs
+1318: onDocumentSaved(newDoc: any) {
+1320: if (!Array.isArray(this.selectedProperty.legalDocuments)) {
+1321: this.selectedProperty.legalDocuments = [];
+1323: this.selectedProperty.legalDocuments.push(newDoc);
+1331: localDocs.legalDocuments = this.selectedProperty.legalDocuments;
+1340: if (this.selectedProperty && Array.isArray(this.selectedProperty.legalDocuments)) {
+1341: this.selectedProperty.legalDocuments.splice(docIndex, 1);
+1349: localDocs.legalDocuments = this.selectedProperty.legalDocuments;
+1353: this.propertiesService.updateProperty(propId, { legalDocuments: this.selectedProperty.legalDocuments }).subscribe({

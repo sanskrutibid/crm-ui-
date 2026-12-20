@@ -1,0 +1,120 @@
+﻿===== lead-backlog =====
+    this.route.queryParams.subscribe(params => {
+      const returnTo = params['returnTo'];
+      const action = params['action'];
+      this.loadLeads(() => {
+        if (returnTo) {
+          this.selectLead(returnTo, () => {
+            if (action) {
+              this.triggerAction(action);
+            }
+          });
+        }
+      });
+    });
+  }
+
+  loadLeads(callback?: () => void) {
+    this.leadsService.getTodayFollowup({
+      sortBy: this.sortBy,
+      orderBy: this.orderBy,
+      limit: 100
+    }).subscribe({
+      next: (res: any) => {
+  ngOnInit() {
+===== open-leads =====
+    this.route.queryParams.subscribe(params => {
+      const returnTo = params['returnTo'];
+      const action = params['action'];
+      this.loadLeads(() => {
+        if (returnTo) {
+          this.selectLead(returnTo, () => {
+            if (action) {
+              this.triggerAction(action);
+            }
+          });
+        }
+      });
+    });
+  }
+
+  loadLeads(callback?: () => void) {
+    this.leadsService.getOpenLeads({
+      sortBy: this.sortBy,
+      orderBy: this.orderBy,
+      limit: 100
+    }).subscribe({
+      next: (res: any) => {
+  ngOnInit() {
+===== todayfollow =====
+    this.route.queryParams.subscribe(params => {
+      const returnTo = params['returnTo'];
+      const action = params['action'];
+      this.loadTodayLeads(() => {
+        if (returnTo) {
+          this.selectLead(returnTo, () => {
+            if (action) {
+              this.triggerAction(action);
+            }
+          });
+        } else if (this.leadsListRaw.length > 0 && !this.selectedLead) {
+          this.selectLead(this.leadsListRaw[0].id);
+        }
+      });
+    });
+  }
+
+  loadTodayLeads(callback?: () => void): void {
+    this.leadsService.getTodayFollowup({ limit: 100 }).subscribe({
+      next: (res: any) => {
+        const payload = res.data || res;
+        this.leadsListRaw = payload.todayLeads || [];
+  ngOnInit(): void {
+===== todays-leads =====
+    this.loadMyLeads();
+    this.loadTodayLeadsCount();
+    this.route.queryParams.subscribe(params => {
+      const returnTo = params['returnTo'];
+      const action = params['action'];
+      if (returnTo) {
+        this.selectLead(returnTo, () => {
+          if (action) {
+            this.triggerAction(action);
+          }
+        });
+      }
+    });
+  }
+
+  isToday(dateInput: any): boolean {
+    if (!dateInput) return false;
+    const date = new Date(dateInput);
+    const today = new Date();
+    return date.getDate() === today.getDate() &&
+           date.getMonth() === today.getMonth() &&
+           date.getFullYear() === today.getFullYear();
+  ngOnInit(): void {
+===== my-leads =====
+    this.setupContactSearch();
+    this.loadMyLeads();
+    this.loadTodayLeadsCount();
+    this.route.queryParams.subscribe(params => {
+      const returnTo = params['returnTo'];
+      const action = params['action'];
+      if (returnTo) {
+        this.selectLead(returnTo, () => {
+          if (action) {
+            this.triggerAction(action);
+          }
+        });
+      }
+    });
+  }
+
+  loadTodayLeadsCount(): void {
+    this.leadsService.getTodayFollowup({ limit: 1 }).subscribe({
+      next: (res: any) => {
+        const payload = res.data || res;
+        this.todayLeadsCount = payload.summary?.totalToday || 0;
+        this.cdr.detectChanges();
+  ngOnInit(): void {

@@ -1,0 +1,165 @@
+﻿===== getMediaUrl / collectShareDocs usage =====
+233: const isImage = /^data:image\//i.test(docUrl) || /\.(jpg|jpeg|png|webp|gif|svg)(\?.*)?$/i.test(docUrl);
+234: const isPdf = /^data:application\/pdf/i.test(docUrl) || /\.pdf(\?.*)?$/i.test(docUrl);
+379: private collectShareDocs(property: any): Array<{ name: string; url: string }> {
+385: const url = this.getMediaUrl(item);
+538: const shareDocs = this.collectShareDocs(property);
+577: urlStr = this.getMediaUrl(urlStr || item);
+628: urlStr = this.getMediaUrl(urlStr || item);
+639: if (urlStr.startsWith('data:')) {
+640: const match = urlStr.match(/^data:([^;]+);base64,(.+)$/s);
+691: const shareDocs = this.collectShareDocs(property);
+859: getMediaUrl(item: any): string {
+868: if (rawUrl.startsWith('data:') || rawUrl.startsWith('http://') || rawUrl.startsWith('https://') || rawUrl.startsWith('blob:')) {
+924: const url = this.getMediaUrl(img);
+966: const url = this.getMediaUrl(vid);
+997: const formatted = this.getMediaUrl(p.videoUrl);
+===== getMediaUrl body =====
+425:     const bedroom = this.supportsBhk(property) ? (property.bedroom || '') : '';
+426:     const furnishing = property.furnishing || '';
+427:     const area = property.area || '';
+428:     const areaUnit = property.areaUnit || 'Sq-Ft';
+429:     const city = property.city || '';
+430:     const locality = property.locality || '';
+431:     const address = property.address || '';
+432:     const landmark = property.landmark || '';
+433:     const facing = property.facing || '';
+434:     const floor = (property.propertyOnFloor || property.totalFloor)
+435:       ? `${property.propertyOnFloor || ''}${property.totalFloor ? ' of ' + property.totalFloor : ''}`
+436:       : '';
+437: 
+438:     let mediaImageText = '';
+439:     if (Array.isArray(property.photos) && property.photos.length > 0) {
+440:       const cover = property.photos.find((p: any) => p.isCover) || property.photos[0];
+441:       if (cover && cover.url) {
+442:         mediaImageText = cover.url;
+443:       }
+444:     } else if (property.images && Array.isArray(property.images) && property.images.length > 0) {
+445:       const cover = property.images[0];
+446:       mediaImageText = typeof cover === 'string' ? cover : (cover.url || cover.data || '');
+447:     }
+448: 
+449:     let mediaVideoText = '';
+450:     if (property.videoUrl) {
+451:       mediaVideoText = property.videoUrl;
+452:     } else if (Array.isArray(property.videos) && property.videos.length > 0) {
+453:       const firstVid = property.videos[0];
+454:       if (firstVid && firstVid.url) {
+455:         mediaVideoText = firstVid.url;
+456:       }
+457:     }
+458: 
+459:     const amenities = Array.isArray(property.amenities) ? property.amenities.join(', ') : (property.amenities || '');
+460:     const uniqueFeatures = Array.isArray(property.uniqueFeatures) ? property.uniqueFeatures.join(', ') : (property.uniqueFeatures || '');
+461:     const description = property.description || property.remark || '';
+462: 
+463:     const lines: string[] = [];
+464:     lines.push(`ðŸ  *${title.toUpperCase()}*`);
+465:     lines.push(``);
+466: 
+467:     if (propType || forType || transaction) {
+468:       const specs = [propType, forType, transaction].filter(Boolean).join(' â€¢ ');
+469:       lines.push(`ðŸ“‹ *Type:* ${specs}`);
+470:     }
+471: 
+472:     if (price && price !== 'â€”') {
+473:       lines.push(`ðŸ’° *Price:* ${price}`);
+474:     }
+475: 
+476:     if (bedroom || furnishing) {
+477:       const bedFurn = [bedroom, furnishing].filter(Boolean).join(' | ');
+478:       lines.push(`ðŸ› *Configuration:* ${bedFurn}`);
+479:     }
+480: 
+481:     if (area) {
+482:       lines.push(`ðŸ“ *Area:* ${this.formatArea(area, areaUnit)}`);
+483:     }
+484: 
+485:     if (locality || city || address) {
+486:       const locStr = [locality, city, landmark].filter(Boolean).join(', ');
+487:       lines.push(`ðŸ“ *Location:* ${locStr}`);
+488:       if (address && address !== locStr && address !== 'â€”') {
+489:         lines.push(`ðŸ—º *Address:* ${address}`);
+490:       }
+491:     }
+492: 
+493:     if (facing || floor) {
+494:       const flFc = [facing ? `Facing: ${facing}` : '', floor ? `Floor: ${floor}` : ''].filter(Boolean).join(' | ');
+495:       lines.push(`ðŸ§­ *Details:* ${flFc}`);
+496:     }
+497: 
+498:     // NEW: Floor to Ceiling / Floor to Beam Bottom height
+499:     if (property.floorToCeilingHeight) {
+500:       lines.push(`ðŸ“ *Floor to Ceiling Height:* ${property.floorToCeilingHeight}`);
+501:     }
+502:     if (property.floorToBeamBottomHeight) {
+503:       lines.push(`ðŸ“ *Floor to Beam Bottom Height:* ${property.floorToBeamBottomHeight}`);
+504:     }
+505: 
+506:     if (property.khasraNumber || property.village) {
+507:       const agriParts = [
+508:         property.khasraNumber ? `Khasra: ${property.khasraNumber}` : '',
+509:         property.village ? `Village: ${property.village}` : '',
+510:         property.taluka ? `Taluka: ${property.taluka}` : ''
+511:       ].filter(Boolean).join(' | ');
+512:       lines.push(`ðŸŒ¾ *Land Details:* ${agriParts}`);
+513:     }
+514: 
+515:     if (property.irrigation) {
+516:       const irrText = property.irrigationType && property.irrigation === 'Irrigation'
+517:         ? `${property.irrigation} (${property.irrigationType})`
+518:         : property.irrigation;
+519:       lines.push(`ðŸ’§ *Irrigation:* ${irrText}`);
+520:     }
+===== share function end =====
+780:             } catch (shareErr: any) {
+781:               if (shareErr.name === 'AbortError') return;
+782:             }
+783:           }
+784:         }
+785: 
+786:         if (shared) {
+787:           return;
+788:         }
+789: 
+790:         if (files.length === 0) {
+791:           await navigator.share({ title: shareTitle, text });
+792:           return;
+793:         }
+794:       } catch (e: any) {
+795:         if (e && e.name === 'AbortError') {
+796:           return;
+797:         }
+798:         console.warn('Native navigator.share failed or cancelled:', e);
+799:       }
+800:     }
+801: 
+802:     let targetUrl = `https://api.whatsapp.com/send?text=${encodeURIComponent(text)}`;
+803:     if (directToOwner && property.ownerMobile) {
+804:       const cleanMobile = String(property.ownerMobile).replace(/[^0-9]/g, '');
+805:       if (cleanMobile) {
+806:         targetUrl = `https://api.whatsapp.com/send?phone=${cleanMobile}&text=${encodeURIComponent(text)}`;
+807:       }
+808:     }
+809:     window.open(targetUrl, '_blank');
+810:   }
+811: 
+812:   shareOnWhatsApp(property: any, directToOwner: boolean = false) {
+813:     if (directToOwner) {
+814:       return this.openOwnerWhatsApp(property);
+815:     }
+816:     return this.shareProperty(property, directToOwner);
+817:   }
+818: 
+819:   shareOnLinkedIn(property: any) {
+820:     if (!property) return;
+821:     const text = this.generatePropertyShareDetails(property);
+822:     const postUrl = `https://www.linkedin.com/feed/?shareActive=true&text=${encodeURIComponent(text)}`;
+823:     window.open(postUrl, '_blank');
+824:     this.showShareMenu = false;
+825:   }
+826: 
+827:   shareOnTwitter(property: any) {
+828:     if (!property) return;
+829:     const text = this.generatePropertyShareDetails(property);
+830:     const url = window.location.href;
