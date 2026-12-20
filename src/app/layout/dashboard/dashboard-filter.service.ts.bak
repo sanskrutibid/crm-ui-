@@ -1,0 +1,38 @@
+import { Injectable } from '@angular/core';
+import { BehaviorSubject } from 'rxjs';
+
+/** Dashboard ke filters. Zarurat ho to yahan fields add kar sakte ho. */
+export interface DashboardFilters {
+  [key: string]: any;
+}
+
+@Injectable({ providedIn: 'root' })
+export class DashboardFilterService {
+  private filtersSubject = new BehaviorSubject<DashboardFilters>({});
+  private editorSubject = new BehaviorSubject<boolean>(false);
+
+  /** Filters ki stream (dashboard subscribe kar sakta hai) */
+  filters$ = this.filtersSubject.asObservable();
+
+  /** Edit Dashboard popup open/closed state */
+  editorOpen$ = this.editorSubject.asObservable();
+
+  /** Current filters ki value (dashboard.ts: this.filterService.value) */
+  get value(): DashboardFilters {
+    return this.filtersSubject.value;
+  }
+
+  /** Filters apply karo (dashboard.ts: this.filterService.apply({...})) */
+  apply(filters: DashboardFilters): void {
+    this.filtersSubject.next({ ...filters });
+  }
+
+  /** Header -> Settings -> Edit Dashboard */
+  openEditor(): void {
+    this.editorSubject.next(true);
+  }
+
+  closeEditor(): void {
+    this.editorSubject.next(false);
+  }
+}

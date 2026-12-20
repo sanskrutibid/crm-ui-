@@ -1,4 +1,3 @@
-// [REPLACE] src/app/layout/header/header.ts : imports mein ...ACCESS_DIRECTIVES add hua hai
 import { Component, EventEmitter, Output, inject, HostListener, ElementRef, ViewChild, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { RouterModule } from '@angular/router';
@@ -9,12 +8,15 @@ import { NotificationService } from '../../services/notification.service';
 import { GpsTrackingService } from '../../services/gps-tracking.service';
 import { GpsPunchModal } from '../../pages/attendance/gps-punch-modal/gps-punch-modal';
 import { GlobalSearchService, SearchResultItem } from '../../services/global-search.service';
-
+import { EditDashboard } from '../edit-dashboard/edit-dashboard';
+import { DashboardFilterService } from '../dashboard/dashboard-filter.service';
+// NEW: permission-based disabled tabs
 import { ACCESS_DIRECTIVES } from '../../shared/directives/access-lock.directive';
+
 @Component({
   selector: 'app-header',
   standalone: true,
-  imports: [CommonModule, RouterModule, FormsModule, GpsPunchModal, ...ACCESS_DIRECTIVES],
+  imports: [CommonModule, RouterModule, FormsModule, GpsPunchModal, EditDashboard, ...ACCESS_DIRECTIVES],
   templateUrl: './header.html',
   styleUrls: ['./header.css']
 })
@@ -25,6 +27,7 @@ export class Header implements OnInit {
   public gpsTrackingService = inject(GpsTrackingService);
   public globalSearchService = inject(GlobalSearchService);
   private elementRef = inject(ElementRef);
+  private dashboardFilterService = inject(DashboardFilterService);
 
   userName = '';
   searchQuery = '';
@@ -127,7 +130,7 @@ onDocumentClick() {
   }
 
   ngOnInit() {
-    // Owner ne access badla ho to naya login kiye bina fresh permissions mil jayein
+    // NEW: Owner ne access badla ho to naya login kiye bina fresh permissions mil jayein
     if (this.authService.isAuthenticated()) {
       this.authService.refreshAccess().subscribe({ error: () => {} });
     }
@@ -172,6 +175,7 @@ onDocumentClick() {
     this.isGpsModalOpen = false;
   }
 
+  // NEW: event param (html mein toggleNotifications($event) use hota hai)
   toggleNotifications(event?: Event): void {
     if (event) {
       event.stopPropagation();
@@ -361,7 +365,12 @@ mobileMenuOpen = false;
 
 toggleMenu1() {
   this.isMenuOpen = !this.isMenuOpen;
-  console.log(this.isMenuOpen);
+}
+
+/** Settings -> Edit Dashboard */
+openEditDashboard() {
+  this.isMenuOpen = false;
+  this.dashboardFilterService.openEditor();
 }
 logout() {
   console.log('Logout');

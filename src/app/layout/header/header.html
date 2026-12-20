@@ -1,4 +1,4 @@
-<!-- [REPLACE] src/app/layout/header/header.html : aapka header + sirf permission ngIf -> disabled tabs. Purana code/comments same. -->
+<!-- src/app/layout/header/header.html : purana code + permission lock (appNavLock) -> disabled tabs -->
 <!-- ================= TOP HEADER ================= -->
 
 <div class="top-header">
@@ -138,6 +138,11 @@
       <!-- <span>Administrator</span> -->
     </div>
  
+
+  <a (click)="openEditDashboard(); $event.stopPropagation()">
+    <i class="fas fa-sliders-h"></i>
+    Edit Dashboard
+  </a>
 
   <a routerLink="/change-password">
     <i class="fas fa-lock"></i>
@@ -770,3 +775,6 @@
 <!-- GPS Punching Modal Popup -->
 <app-gps-punch-modal [isOpen]="isGpsModalOpen" (close)="closeGpsModal()">
 </app-gps-punch-modal>
+
+<!-- Edit Dashboard modal (opened from Settings -> Edit Dashboard) -->
+<app-edit-dashboard></app-edit-dashboard>

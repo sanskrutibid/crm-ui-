@@ -1,0 +1,529 @@
+<!-- ================= BANNER (unchanged) ================= -->
+<div class="page-banner">
+
+  <div class="banner-left">
+    @if(currentUser$ | async; as user){
+
+      <div class="user-info">
+        <img
+          src="https://i.pravatar.cc/150?img=12"
+          class="user-avatar"
+          alt="User"
+        >
+
+        <div>
+          <h5>{{ user.firstName }} {{ user.lastName }}</h5>
+          <p>{{ user.role }}</p>
+        </div>
+      </div>
+
+    }
+  </div>
+
+  <div class="banner-center">
+    <h2 class="welcome-title">Welcome to Vaultstone</h2>
+  </div>
+
+  <div class="banner-right">
+    <div class="breadcrumb-pill">
+      <i class="fas fa-home"></i>
+      <span>Vaultstone</span>
+      <span>/</span>
+      <span>Dashboard</span>
+    </div>
+  </div>
+
+</div>
+
+<!-- ================= SUPER ADMIN DASHBOARD ================= -->
+<div class="dashboard-content sa">
+
+  @if (error) {
+    <div class="sa-alert">
+      {{ error }}
+      <button type="button" class="sa-btn" (click)="reload()">Retry</button>
+    </div>
+  }
+
+  @if (!data && loading) {
+    <div class="sa-card sa-center">Loading dashboard…</div>
+  }
+
+  @if (data) {
+
+    <!-- ---------- filter summary + actions ---------- -->
+    <div class="sa-filterbar">
+      <div class="sa-chips">
+        <span class="sa-lbl">Showing</span>
+        @for (c of activeChips; track c.k) {
+          <span class="sa-chip"><b>{{ c.l }}:</b> {{ c.v }}</span>
+        }
+        @if (loading) { <span class="sa-muted">Updating…</span> }
+      </div>
+      <div class="sa-actions">
+        <button type="button" class="sa-btn" (click)="openEditor()"><i class="fas fa-sliders-h"></i> Edit Dashboard</button>
+        <button type="button" class="sa-btn" (click)="clearFilters()">Reset filters</button>
+        <button type="button" class="sa-btn sa-pri" (click)="exportKpi()"><i class="fas fa-file-excel"></i> Export KPI</button>
+      </div>
+    </div>
+    <div class="sa-muted sa-range">
+      Lead creation dates {{ data.meta.range.from }} to {{ data.meta.range.to }} ·
+      compared with {{ data.meta.range.prevFrom }} to {{ data.meta.range.prevTo }}
+      @if (data.meta.scope === 'own') { · showing only your assigned data }
+    </div>
+
+    <!-- ---------- KPI cards + occasions ---------- -->
+    <div class="sa-top">
+
+      <div class="sa-kpis">
+
+        <!-- Total leads -->
+        <div class="sa-card sa-kpi2" routerLink="/all-leads" role="button">
+          <div class="sa-kt">Total leads</div>
+          <div class="sa-kr">
+            <div class="sa-pills">
+              <span class="sa-pl">Assigned {{ data.kpis.leads.assigned }}</span>
+              <span class="sa-pl r">Unassigned {{ data.kpis.leads.unassigned }}</span>
+            </div>
+            <div class="sa-big">{{ fmtN(data.kpis.leads.total) }}</div>
+          </div>
+          <div class="sa-s">
+            <span class="sa-pill {{ delta(data.kpis.leads.total, data.kpis.leads.prev).k }}">{{ delta(data.kpis.leads.total, data.kpis.leads.prev).t }}</span>
+            <span>vs {{ fmtN(data.kpis.leads.prev) }}</span>
+          </div>
+          <svg class="sa-spark" viewBox="0 0 100 26" preserveAspectRatio="none" aria-hidden="true">
+            <polygon [attr.points]="spark(data.kpis.leads.spark).area" fill="var(--sa-c8)" opacity=".15"/>
+            <polyline [attr.points]="spark(data.kpis.leads.spark).line" fill="none" stroke="var(--sa-c8)" stroke-width="1.5" vector-effect="non-scaling-stroke"/>
+          </svg>
+        </div>
+
+        <!-- New leads (period selector) -->
+        <div class="sa-card sa-kpi2">
+          <div class="sa-kr">
+            <span class="sa-kt">New leads</span>
+            <select class="sa-sel sa-chipsel" [(ngModel)]="lp" aria-label="Period">
+              @for (o of lpOptions; track o.v) { <option [value]="o.v">{{ o.l }}</option> }
+            </select>
+          </div>
+          <div class="sa-kr" style="margin-top:auto">
+            <span class="sa-pill {{ delta(lpCard.count, lpCard.prev).k }}">{{ delta(lpCard.count, lpCard.prev).t }} vs {{ fmtN(lpCard.prev) }}</span>
+            <div class="sa-big">{{ fmtN(lpCard.count) }}</div>
+          </div>
+        </div>
+
+        <!-- Opportunities -->
+        <div class="sa-card sa-kpi2" routerLink="/all-opp" role="button">
+          <div class="sa-kt">Opportunities</div>
+          <div class="sa-kr">
+            <div class="sa-pills">
+              <span class="sa-pl">Open {{ data.kpis.opportunities.open }}</span>
+              <span class="sa-pl r">Lost {{ data.kpis.opportunities.lost }}</span>
+            </div>
+            <div class="sa-big">{{ fmtN(data.kpis.opportunities.total) }}</div>
+          </div>
+          <div class="sa-s">
+            <span class="sa-pill {{ delta(data.kpis.opportunities.total, data.kpis.opportunities.prev).k }}">{{ delta(data.kpis.opportunities.total, data.kpis.opportunities.prev).t }}</span>
+            <span>vs {{ fmtN(data.kpis.opportunities.prev) }}</span>
+          </div>
+          <svg class="sa-spark" viewBox="0 0 100 26" preserveAspectRatio="none" aria-hidden="true">
+            <polygon [attr.points]="spark(data.kpis.opportunities.spark).area" fill="var(--sa-c8)" opacity=".15"/>
+            <polyline [attr.points]="spark(data.kpis.opportunities.spark).line" fill="none" stroke="var(--sa-c8)" stroke-width="1.5" vector-effect="non-scaling-stroke"/>
+          </svg>
+        </div>
+
+        <!-- Properties -->
+        <div class="sa-card sa-kpi2" routerLink="/all-properties" role="button">
+          <div class="sa-kt">Properties</div>
+          <div class="sa-kr">
+            <div class="sa-pills">
+              <span class="sa-pl">Available {{ data.kpis.properties.available }}</span>
+              <span class="sa-pl n">Sold {{ data.kpis.properties.sold }}</span>
+            </div>
+            <div class="sa-big">{{ fmtN(data.kpis.properties.total) }}</div>
+          </div>
+          <div class="sa-s">
+            <span class="sa-pill {{ delta(data.kpis.properties.total, data.kpis.properties.prev).k }}">{{ delta(data.kpis.properties.total, data.kpis.properties.prev).t }}</span>
+            <span>vs {{ fmtN(data.kpis.properties.prev) }}</span>
+          </div>
+          <svg class="sa-spark" viewBox="0 0 100 26" preserveAspectRatio="none" aria-hidden="true">
+            <polygon [attr.points]="spark(data.kpis.properties.spark).area" fill="var(--sa-c8)" opacity=".15"/>
+            <polyline [attr.points]="spark(data.kpis.properties.spark).line" fill="none" stroke="var(--sa-c8)" stroke-width="1.5" vector-effect="non-scaling-stroke"/>
+          </svg>
+        </div>
+
+        <!-- Projects -->
+        <div class="sa-card sa-kpi2" routerLink="/all-projects" role="button">
+          <div class="sa-kt">Projects</div>
+          <div class="sa-kr">
+            <div class="sa-pills">
+              <span class="sa-pl">Available {{ data.kpis.projects.available }}</span>
+              <span class="sa-pl n">Sold out {{ data.kpis.projects.soldOut }}</span>
+            </div>
+            <div class="sa-big">{{ fmtN(data.kpis.projects.total) }}</div>
+          </div>
+          <div class="sa-s">
+            <span class="sa-pill {{ delta(data.kpis.projects.total, data.kpis.projects.prev).k }}">{{ delta(data.kpis.projects.total, data.kpis.projects.prev).t }}</span>
+            <span>vs {{ fmtN(data.kpis.projects.prev) }}</span>
+          </div>
+          <svg class="sa-spark" viewBox="0 0 100 26" preserveAspectRatio="none" aria-hidden="true">
+            <polygon [attr.points]="spark(data.kpis.projects.spark).area" fill="var(--sa-c8)" opacity=".15"/>
+            <polyline [attr.points]="spark(data.kpis.projects.spark).line" fill="none" stroke="var(--sa-c8)" stroke-width="1.5" vector-effect="non-scaling-stroke"/>
+          </svg>
+        </div>
+
+        <!-- Employees (admin only) -->
+        @if (data.kpis.employees) {
+          <div class="sa-card sa-kpi2" routerLink="/admin-dashboard/employees" role="button">
+            <div class="sa-kt">Employees</div>
+            <div class="sa-kr">
+              <div class="sa-pills"><span class="sa-pl n">In organisation</span></div>
+              <div class="sa-big">{{ fmtN(data.kpis.employees.total) }}</div>
+            </div>
+          </div>
+        }
+
+        <!-- Revenue -->
+        <div class="sa-card sa-kpi2" routerLink="/all-opp" role="button">
+          <div class="sa-kt">Revenue / deal value</div>
+          <div class="sa-kr">
+            <div class="sa-pills"><span class="sa-pl">Won deals {{ data.kpis.revenue.wonDeals }}</span></div>
+            <div class="sa-big">{{ money(data.kpis.revenue.value) }}</div>
+          </div>
+          <div class="sa-s">
+            <span class="sa-pill {{ delta(data.kpis.revenue.value, data.kpis.revenue.prev).k }}">{{ delta(data.kpis.revenue.value, data.kpis.revenue.prev).t }}</span>
+            <span>vs {{ money(data.kpis.revenue.prev) }}</span>
+          </div>
+          <svg class="sa-spark" viewBox="0 0 100 26" preserveAspectRatio="none" aria-hidden="true">
+            <polygon [attr.points]="spark(data.kpis.revenue.spark).area" fill="var(--sa-c8)" opacity=".15"/>
+            <polyline [attr.points]="spark(data.kpis.revenue.spark).line" fill="none" stroke="var(--sa-c8)" stroke-width="1.5" vector-effect="non-scaling-stroke"/>
+          </svg>
+        </div>
+
+      </div>
+
+      <!-- Birthdays / special days / holidays -->
+      <aside class="sa-card sa-occ">
+        <h3>Birthdays, special days &amp; holidays</h3>
+        <div class="sa-tabs">
+          @for (t of occTabs; track t.v) {
+            <button type="button" class="sa-tab" [class.on]="occView === t.v" (click)="occView = $any(t.v)">{{ t.l }}</button>
+          }
+        </div>
+        @if (occasion.note) { <div class="sa-msg">{{ occasion.note }}</div> }
+        <div class="sa-occ-list">
+          @for (o of occasion.rows; track $index) {
+            <div class="sa-occrow" [class.today]="o.days === 0">
+              <div class="sa-ava">{{ initials(o.name) }}</div>
+              <div class="sa-occt">
+                <b>{{ o.name }}</b>
+                <span>{{ o.company ? 'Company-wide' : (o.designation || '') + (o.department ? ' · ' + o.department : '') }}</span><br>
+                <span>{{ o.type }}@if (o.type === 'Work anniversary') { ({{ o.years }} yr) } · {{ o.date | date:'d MMM' }}</span>
+              </div>
+              <span class="sa-pill" [class.up]="o.days === 0" [class.fl]="o.days !== 0">{{ whenLabel(o.days) }}</span>
+            </div>
+          } @empty {
+            <p class="sa-muted">No upcoming occasions.</p>
+          }
+        </div>
+      </aside>
+
+    </div>
+
+    <!-- ---------- Lead status ---------- -->
+    <section class="sa-sec">
+      <h2>Lead status</h2>
+      <div class="sa-grid sa-sg">
+        @for (s of data.leadStatus; track s.key) {
+          <button type="button" class="sa-mini" [routerLink]="routeForStatus()">
+            <span class="sa-lbl">{{ s.label }}</span>
+            <b>{{ fmtN(s.count) }}</b>
+            <span class="sa-muted sa-xs">{{ statusLabel(s.percent, s.key) }}</span>
+          </button>
+        }
+      </div>
+    </section>
+
+    <!-- ---------- Single employee panel ---------- -->
+    @if (data.employeePanel) {
+      <section class="sa-sec">
+        <h2>{{ data.employeePanel.name }}</h2>
+        <div class="sa-grid sa-sg">
+          @for (i of data.employeePanel.items; track i.label) {
+            <div class="sa-card sa-stat">
+              <div class="sa-lbl">{{ i.label }}</div>
+              <div class="sa-v">
+                @if (i.type === 'money') { {{ money(i.value) }} }
+                @else if (i.type === 'pct') { {{ i.value }}% }
+                @else { {{ fmtN(i.value) }} }
+              </div>
+            </div>
+          }
+        </div>
+      </section>
+    }
+
+    <!-- ---------- Funnel + Sources ---------- -->
+    <div class="sa-sec sa-two">
+
+      <div class="sa-card">
+        <h2>Lead conversion funnel</h2>
+        <div class="sa-mt">
+          @for (s of data.funnel; track s.label; let i = $index) {
+            <div class="sa-fun">
+              <span>{{ s.label }}</span>
+              <div class="sa-bar"><i [style.width.%]="s.count ? barW(s.ofTotal, 100) || 1 : 0"></i></div>
+              <span class="sa-m">
+                <b>{{ fmtN(s.count) }}</b> · {{ s.ofTotal }}% of total
+                @if (i > 0) { <br>{{ s.ofPrev }}% of prev · {{ s.drop }}% drop }
+              </span>
+            </div>
+          }
+          <p class="sa-muted sa-xs">Stage history is not stored, so a lead counts for a stage when it is at, or beyond, that stage.</p>
+        </div>
+      </div>
+
+      <div class="sa-card">
+        <h2>Lead source analytics</h2>
+        <div class="sa-piewrap sa-mt">
+          <svg viewBox="0 0 140 140" width="140" height="140" role="img" aria-label="Lead sources">
+            @for (p of pieSlices(data.sources.pie); track p.label) {
+              <path [attr.d]="p.path" [attr.fill]="p.color" stroke="#fff" stroke-width="1.5"><title>{{ p.label }}: {{ p.value }}</title></path>
+            }
+          </svg>
+          <div class="sa-leg">
+            @for (p of pieSlices(data.sources.pie); track p.label) {
+              <span><i [style.background]="p.color"></i>{{ p.label }} · {{ p.value }}</span>
+            } @empty { <span class="sa-muted">No leads in this range.</span> }
+          </div>
+        </div>
+
+        <h3 class="sa-h3">Conversion rate by source</h3>
+        @for (r of data.sources.rows; track r.source; let i = $index) {
+          <div class="sa-hb">
+            <span>{{ r.source }}</span>
+            <div class="sa-bar sm"><i [style.width.%]="barW(r.rate, maxOf(data.sources.rows, 'rate'))" [style.background]="color(i)"></i></div>
+            <b>{{ r.rate }}%</b>
+          </div>
+        }
+
+        <div class="sa-scroll" style="max-height:300px;margin-top:10px">
+          <table class="sa-table">
+            <thead><tr><th>Source</th><th class="n">Leads</th><th class="n">Interested</th><th class="n">Follow-ups</th><th class="n">Visits</th><th class="n">Converted</th><th class="n">Rate</th><th class="n">Deal value</th></tr></thead>
+            <tbody>
+              @for (r of data.sources.rows; track r.source) {
+                <tr>
+                  <td>{{ r.source }}</td><td class="n">{{ r.leads }}</td><td class="n">{{ r.interested }}</td>
+                  <td class="n">{{ r.followups }}</td><td class="n">{{ r.visits }}</td><td class="n">{{ r.converted }}</td>
+                  <td class="n">{{ r.rate }}%</td><td class="n">{{ money(r.value) }}</td>
+                </tr>
+              }
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- ---------- Leaderboard ---------- -->
+    <section class="sa-sec">
+      <h2>
+        Employee performance leaderboard
+        <span class="sa-inline">
+          <label class="sa-lbl" for="lbSort">Sort by</label>
+          <select id="lbSort" class="sa-sel" [(ngModel)]="lbSort">
+            @for (o of lbOptions; track o.v) { <option [value]="o.v">{{ o.l }}</option> }
+          </select>
+        </span>
+      </h2>
+      <div class="sa-card sa-scroll">
+        <table class="sa-table">
+          <thead>
+            <tr><th>#</th><th>Employee</th><th class="n">Assigned</th><th class="n">Contacted</th><th class="n">Follow-up completion</th><th class="n">Interested</th><th class="n">Visits done</th><th class="n">Converted</th><th class="n">Conv. rate</th><th class="n">Deal value</th><th class="n">Avg deal</th><th class="n">Overdue</th></tr>
+          </thead>
+          <tbody>
+            @for (r of leaderboardRows; track r.id; let i = $index) {
+              <tr>
+                <td>{{ i + 1 }}</td><td><b>{{ r.name }}</b></td>
+                <td class="n">{{ r.assigned }}</td><td class="n">{{ r.contacted }}</td><td class="n">{{ r.fuRate }}%</td>
+                <td class="n">{{ r.interested }}</td><td class="n">{{ r.visits }}</td><td class="n">{{ r.converted }}</td>
+                <td class="n">{{ r.rate }}%</td><td class="n">{{ money(r.value) }}</td><td class="n">{{ money(r.avg) }}</td>
+                <td class="n" [class.sa-bad]="r.overdue">{{ r.overdue }}</td>
+              </tr>
+            } @empty {
+              <tr><td colspan="12" class="sa-muted">No employee data for these filters.</td></tr>
+            }
+          </tbody>
+        </table>
+        <p class="sa-muted sa-xs" style="margin:8px 4px 0">Ranking uses the selected outcome measure, so lead volume alone does not decide position unless chosen.</p>
+      </div>
+    </section>
+
+    <!-- ---------- Employee comparison ---------- -->
+    @if (data.meta.permissions.compare && data.leaderboard.length) {
+      <details class="sa-sec">
+        <summary><h2 style="display:inline">Employee comparison</h2></summary>
+        <div class="sa-two sa-mt">
+          <div class="sa-card">
+            <h3>Converted leads and conversion rate</h3>
+            <div class="sa-mt">
+              @for (r of data.leaderboard; track r.id; let i = $index) {
+                <div class="sa-hb">
+                  <span>{{ r.name }}</span>
+                  <div class="sa-bar sm"><i [style.width.%]="barW(r.converted, maxOf(data.leaderboard, 'converted'))" [style.background]="color(i)"></i></div>
+                  <b>{{ r.converted }}</b>
+                </div>
+              }
+            </div>
+            <div class="sa-mt">
+              @for (r of data.leaderboard; track r.id) {
+                <span class="sa-pill fl" style="margin-right:4px">{{ r.name.split(' ')[0] }} {{ r.rate }}%</span>
+              }
+            </div>
+          </div>
+
+          <div class="sa-card">
+            <h3>Monthly trend: conversions by lead creation month</h3>
+            <div class="sa-trend">
+              @for (m of data.comparison.months; track $index; let mi = $index) {
+                <div class="sa-trend-col">
+                  <div class="sa-trend-bars">
+                    @for (s of data.comparison.series; track s.name; let si = $index) {
+                      <i [style.height.%]="barW(s.data[mi], maxTrend)" [style.background]="color(si)" [title]="s.name + ': ' + s.data[mi]"></i>
+                    }
+                  </div>
+                  <span class="sa-xs sa-muted">{{ m }}</span>
+                </div>
+              }
+            </div>
+            <div class="sa-leg">
+              @for (s of data.comparison.series; track s.name; let si = $index) {
+                <span><i [style.background]="color(si)"></i>{{ s.name }}</span>
+              }
+            </div>
+          </div>
+        </div>
+      </details>
+    }
+
+    <!-- ---------- Follow-ups + Opportunities ---------- -->
+    <div class="sa-sec sa-two">
+
+      <div>
+        <h2 class="sa-mb">Follow-up analytics</h2>
+        <div class="sa-card">
+          <div class="sa-tabs sa-mb">
+            @for (t of fuTabs; track t.v) {
+              <button type="button" class="sa-tab" [class.on]="fuTab === t.v" (click)="fuTab = $any(t.v)">{{ t.l }} ({{ fuCount(t.v) }})</button>
+            }
+          </div>
+          <div class="sa-scroll" style="max-height:340px">
+            <table class="sa-table">
+              <thead><tr><th>Lead</th><th>Assigned to</th><th>Date</th><th>Time</th><th>Status</th><th>Last interaction</th><th>Next action</th></tr></thead>
+              <tbody>
+                @for (f of followUpRows; track f.id) {
+                  <tr><td>{{ f.lead }}</td><td>{{ f.emp }}</td><td>{{ f.date }}</td><td>{{ f.time }}</td><td>{{ f.status }}</td><td>{{ f.last }}</td><td>{{ f.next }}</td></tr>
+                } @empty {
+                  <tr><td colspan="7" class="sa-muted">No follow-ups in this view.</td></tr>
+                }
+              </tbody>
+            </table>
+          </div>
+          <p class="sa-muted sa-xs" style="margin:6px 0 0">Showing up to 60. Follow-ups follow the Edit Dashboard filters; the date filter applies to the scheduled follow-up date.</p>
+        </div>
+      </div>
+
+      <div>
+        <h2 class="sa-mb">Opportunity analytics</h2>
+        <div class="sa-card" routerLink="/all-opp" role="button">
+          <div class="sa-grid sa-mini-grid">
+            <div><div class="sa-lbl">Total</div><b class="sa-num">{{ fmtN(data.opportunities.total) }}</b></div>
+            <div><div class="sa-lbl">Open</div><b class="sa-num">{{ fmtN(data.opportunities.open) }}</b></div>
+            <div><div class="sa-lbl">Won</div><b class="sa-num">{{ fmtN(data.opportunities.won) }}</b></div>
+            <div><div class="sa-lbl">Lost</div><b class="sa-num">{{ fmtN(data.opportunities.lost) }}</b></div>
+            <div><div class="sa-lbl">Pipeline value</div><b class="sa-num">{{ money(data.opportunities.pipelineValue) }}</b></div>
+            <div><div class="sa-lbl">Closed deal value</div><b class="sa-num">{{ money(data.opportunities.closedValue) }}</b></div>
+            <div><div class="sa-lbl">Average deal</div><b class="sa-num">{{ money(data.opportunities.avgDeal) }}</b></div>
+            <div><div class="sa-lbl">Win rate</div><b class="sa-num">{{ data.opportunities.winRate }}%</b></div>
+          </div>
+          <h3 class="sa-h3">Stage funnel</h3>
+          @for (s of data.opportunities.stages; track s.label; let i = $index) {
+            <div class="sa-hb">
+              <span>{{ s.label }}</span>
+              <div class="sa-bar sm"><i [style.width.%]="barW(s.count, maxOf(data.opportunities.stages))" [style.background]="color(i)"></i></div>
+              <b>{{ s.count }}</b>
+            </div>
+          }
+        </div>
+      </div>
+
+    </div>
+
+    <!-- ---------- Property + Project ---------- -->
+    <div class="sa-sec sa-two">
+
+      <div>
+        <h2 class="sa-mb">Property analytics</h2>
+        <div class="sa-card" routerLink="/all-properties" role="button">
+          <div class="sa-grid sa-mini-grid">
+            <div><div class="sa-lbl">Total</div><b class="sa-num">{{ fmtN(data.properties.total) }}</b></div>
+            @for (s of data.properties.status; track s.label) {
+              <div><div class="sa-lbl">{{ s.label }}</div><b class="sa-num">{{ fmtN(s.count) }}</b></div>
+            }
+            <div><div class="sa-lbl">Total value</div><b class="sa-num">{{ money(data.properties.totalValue) }}</b></div>
+          </div>
+          <h3 class="sa-h3">Type distribution</h3>
+          @for (t of data.properties.types; track t.label; let i = $index) {
+            <div class="sa-hb"><span>{{ t.label }}</span><div class="sa-bar sm"><i [style.width.%]="barW(t.count, maxOf(data.properties.types))" [style.background]="color(i)"></i></div><b>{{ t.count }}</b></div>
+          }
+          <h3 class="sa-h3">Location distribution</h3>
+          @for (t of data.properties.locations; track t.label; let i = $index) {
+            <div class="sa-hb"><span>{{ t.label }}</span><div class="sa-bar sm"><i [style.width.%]="barW(t.count, maxOf(data.properties.locations))" [style.background]="color(i)"></i></div><b>{{ t.count }}</b></div>
+          }
+        </div>
+      </div>
+
+      <div>
+        <h2 class="sa-mb">Project analytics</h2>
+        <div class="sa-card" routerLink="/all-projects" role="button">
+          <div class="sa-grid sa-mini-grid">
+            <div><div class="sa-lbl">Total</div><b class="sa-num">{{ fmtN(data.projects.total) }}</b></div>
+            @for (s of data.projects.status; track s.label) {
+              <div><div class="sa-lbl">{{ s.label }}</div><b class="sa-num">{{ fmtN(s.count) }}</b></div>
+            }
+          </div>
+          <div class="sa-scroll" style="margin-top:12px;max-height:340px">
+            <table class="sa-table">
+              <thead><tr><th>Project</th><th>Status</th><th class="n">Properties</th><th class="n">Available</th><th class="n">Sales</th><th class="n">Revenue</th></tr></thead>
+              <tbody>
+                @for (r of data.projects.rows; track r.name) {
+                  <tr><td>{{ r.name }}</td><td>{{ r.status }}</td><td class="n">{{ r.properties }}</td><td class="n">{{ r.available }}</td><td class="n">{{ r.sales }}</td><td class="n">{{ money(r.revenue) }}</td></tr>
+                } @empty {
+                  <tr><td colspan="6" class="sa-muted">No projects.</td></tr>
+                }
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- ---------- Recent activities ---------- -->
+    <details class="sa-sec">
+      <summary><h2 style="display:inline">Recent CRM activities</h2></summary>
+      <div class="sa-card sa-scroll sa-mt" style="max-height:360px">
+        <table class="sa-table">
+          <thead><tr><th>When</th><th>Employee</th><th>Type</th><th>Activity</th></tr></thead>
+          <tbody>
+            @for (a of data.activities; track $index) {
+              <tr><td>{{ a.when | date:'d MMM y, h:mm a' }}</td><td>{{ a.emp }}</td><td>{{ a.type }}</td><td class="wrap">{{ a.text }}</td></tr>
+            } @empty {
+              <tr><td colspan="4" class="sa-muted">No recorded activity.</td></tr>
+            }
+          </tbody>
+        </table>
+      </div>
+    </details>
+
+  }
+</div>

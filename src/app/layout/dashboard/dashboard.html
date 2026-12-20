@@ -1,14 +1,8 @@
-<!-- [REPLACE] src/app/layout/dashboard/dashboard.html : UI same; sirf owner button "Admin Access". Cards/quick buttons ab RouteAccessDirective se role ke hisaab se disable hote hain -->
+<!-- src/app/layout/dashboard/dashboard.html : naya Super Admin dashboard + purana owner "Admin Access" button -->
 
-
-
-
-<!-- ================= PAGE HEADER ================= -->
-
-
+<!-- ================= BANNER ================= -->
 <div class="page-banner">
 
-  <!-- Left -->
   <div class="banner-left">
     @if(currentUser$ | async; as user){
 
@@ -28,12 +22,10 @@
     }
   </div>
 
-  <!-- Center -->
   <div class="banner-center">
-    <h2>Welcome to Vaultstone</h2>
+    <h2 class="welcome-title">Welcome to Vaultstone</h2>
   </div>
 
-  <!-- Right -->
   <div class="banner-right">
 
     <!-- Sirf OWNER ko: roles banane / role ko tabs dene / employee ko role dene ke liye -->
@@ -53,1387 +45,496 @@
   </div>
 
 </div>
-<!-- ================= DASHBOARD CARDS ================= -->
 
-<div class="dashboard-content">
+<!-- ================= SUPER ADMIN DASHBOARD ================= -->
+<div class="dashboard-content sa">
 
-<div class="row dashboard-cards mt-3">
+  @if (error) {
+    <div class="sa-alert">
+      {{ error }}
+      <button type="button" class="sa-btn" (click)="reload()">Retry</button>
+    </div>
+  }
 
-  <!-- 1. CONTACTS -->
-  <div class="col-xl-2 col-md-6 mb-4">
-    <div class="stats-card" routerLink="/all-contacts" role="button" title="View All Contacts">
-      <div class="card-top">
-        <div>
-          <h5>Contacts</h5>
-          <div class="badge-group">
-            <span class="status-badge success" routerLink="/all-contacts" (click)="$event.stopPropagation()" title="View Active Contacts">
-              ACTIVE {{ stats?.contacts?.active || 0 }}
-            </span>
-            <span class="status-badge danger" routerLink="/all-contacts" (click)="$event.stopPropagation()" title="View Inactive Contacts">
-              INACTIVE {{ stats?.contacts?.inactive || 0 }}
-            </span>
-          </div>
-        </div>
-        <h2>{{ stats?.contacts?.total || 0 }}</h2>
+  @if (!data && loading) {
+    <div class="sa-card sa-center">Loading dashboard…</div>
+  }
+
+  @if (data) {
+
+    <!-- ---------- filter summary + actions ---------- -->
+    <div class="sa-filterbar">
+      <div class="sa-chips">
+        <span class="sa-lbl">Showing</span>
+        @for (c of activeChips; track c.k) {
+          <span class="sa-chip"><b>{{ c.l }}:</b> {{ c.v }}</span>
+        }
+        @if (loading) { <span class="sa-muted">Updating…</span> }
       </div>
-      <div class="graph purple"></div>
-    </div>
-  </div>
-
-  <!-- 2. LEADS -->
-  <div class="col-xl-2 col-md-6 mb-4">
-    <div class="stats-card" routerLink="/all-leads" role="button" title="View All Leads">
-      <div class="card-top">
-        <div>
-          <h5>Leads</h5>
-          <div class="badge-group">
-            <span class="status-badge success" routerLink="/open-leads" (click)="$event.stopPropagation()" title="View Open Leads">
-              OPEN {{ stats?.leads?.open || 0 }}
-            </span>
-            <span class="status-badge danger" routerLink="/all-leads" (click)="$event.stopPropagation()" title="View Closed Leads">
-              CLOSED {{ stats?.leads?.closed || 0 }}
-            </span>
-          </div>
-        </div>
-        <h2>{{ stats?.leads?.total || 0 }}</h2>
+      <div class="sa-actions">
+        <button type="button" class="sa-btn" (click)="openEditor()"><i class="fas fa-sliders-h"></i> Edit Dashboard</button>
+        <button type="button" class="sa-btn" (click)="clearFilters()">Reset filters</button>
+        <button type="button" class="sa-btn sa-pri" (click)="exportKpi()"><i class="fas fa-file-excel"></i> Export KPI</button>
       </div>
-      <div class="graph blue"></div>
     </div>
-  </div>
+    <div class="sa-muted sa-range">
+      Lead creation dates {{ data.meta.range.from }} to {{ data.meta.range.to }} ·
+      compared with {{ data.meta.range.prevFrom }} to {{ data.meta.range.prevTo }}
+      @if (data.meta.scope === 'own') { · showing only your assigned data }
+    </div>
 
-  <!-- 3. OPPORTUNITIES -->
-  <div class="col-xl-2 col-md-6 mb-4">
-    <div class="stats-card" routerLink="/all-opp" role="button" title="View All Opportunities">
-      <div class="card-top">
-        <div>
-          <h5>Opportunities</h5>
-          <div class="badge-group">
-            <span class="status-badge success" routerLink="/open-opp" (click)="$event.stopPropagation()" title="View Active Opportunities">
-              ACTIVE {{ stats?.opportunities?.active || 0 }}
-            </span>
-            <span class="status-badge danger" routerLink="/opp-backlog" (click)="$event.stopPropagation()" title="View Lost Opportunities">
-              LOST {{ stats?.opportunities?.lost || 0 }}
-            </span>
+    <!-- ---------- KPI cards + occasions ---------- -->
+    <div class="sa-top">
+
+      <div class="sa-kpis">
+
+        <!-- Total leads -->
+        <div class="sa-card sa-kpi2" routerLink="/all-leads" role="button">
+          <div class="sa-kt">Total leads</div>
+          <div class="sa-kr">
+            <div class="sa-pills">
+              <span class="sa-pl">Assigned {{ data.kpis.leads.assigned }}</span>
+              <span class="sa-pl r">Unassigned {{ data.kpis.leads.unassigned }}</span>
+            </div>
+            <div class="sa-big">{{ fmtN(data.kpis.leads.total) }}</div>
           </div>
-        </div>
-        <h2>{{ stats?.opportunities?.total || 0 }}</h2>
-      </div>
-      <div class="graph orange"></div>
-    </div>
-  </div>
-
-  <!-- 4. WON -->
-  <div class="col-xl-2 col-md-6 mb-4">
-    <div class="stats-card" routerLink="/all-opp" role="button" title="View Won Deals">
-      <div class="card-top">
-        <div>
-          <h5>Won</h5>
-          <div class="badge-group">
-            <span class="status-badge success" routerLink="/all-opp" (click)="$event.stopPropagation()" title="View Closed Won">
-              CLOSED {{ stats?.won?.closed || 0 }}
-            </span>
-            <span class="status-badge danger" routerLink="/opp-backlog" (click)="$event.stopPropagation()" title="View Lost Deals">
-              LOST {{ stats?.won?.lost || 0 }}
-            </span>
+          <div class="sa-s">
+            <span class="sa-pill {{ delta(data.kpis.leads.total, data.kpis.leads.prev).k }}">{{ delta(data.kpis.leads.total, data.kpis.leads.prev).t }}</span>
+            <span>vs {{ fmtN(data.kpis.leads.prev) }}</span>
           </div>
+          <svg class="sa-spark" viewBox="0 0 100 26" preserveAspectRatio="none" aria-hidden="true">
+            <polygon [attr.points]="spark(data.kpis.leads.spark).area" fill="var(--sa-c8)" opacity=".15"/>
+            <polyline [attr.points]="spark(data.kpis.leads.spark).line" fill="none" stroke="var(--sa-c8)" stroke-width="1.5" vector-effect="non-scaling-stroke"/>
+          </svg>
         </div>
-        <h2>{{ stats?.won?.total || 0 }}</h2>
-      </div>
-      <div class="graph green"></div>
-    </div>
-  </div>
 
-  <!-- 5. PROPERTIES -->
-  <div class="col-xl-2 col-md-6 mb-4">
-    <div class="stats-card" routerLink="/all-properties" role="button" title="View All Properties">
-      <div class="card-top">
-        <div>
-          <h5>Properties</h5>
-          <div class="badge-group">
-            <span class="status-badge success" routerLink="/available-properties" (click)="$event.stopPropagation()" title="View Open Properties">
-              OPEN {{ stats?.properties?.open || 0 }}
-            </span>
-            <span class="status-badge danger" routerLink="/all-properties" (click)="$event.stopPropagation()" title="View Closed Properties">
-              CLOSED {{ stats?.properties?.closed || 0 }}
-            </span>
-          </div>
-        </div>
-        <h2>{{ stats?.properties?.total || 0 }}</h2>
-      </div>
-      <div class="graph green"></div>
-    </div>
-  </div>
-
-  <!-- 6. PROJECTS -->
-  <div class="col-xl-2 col-md-6 mb-4">
-    <div class="stats-card" routerLink="/all-projects" role="button" title="View All Projects">
-      <div class="card-top">
-        <div>
-          <h5>Projects</h5>
-          <div class="badge-group">
-            <span class="status-badge success" routerLink="/available-projects" (click)="$event.stopPropagation()" title="View Open Projects">
-              OPEN {{ stats?.projects?.open || 0 }}
-            </span>
-            <span class="status-badge danger" routerLink="/all-projects" (click)="$event.stopPropagation()" title="View Closed Projects">
-              CLOSED {{ stats?.projects?.closed || 0 }}
-            </span>
-          </div>
-        </div>
-        <h2>{{ stats?.projects?.total || 0 }}</h2>
-      </div>
-      <div class="graph green"></div>
-    </div>
-  </div>
-
-</div>
-
-<!-- ================= QUICK ACTIONS ================= -->
-
-<div class="quick-actions-card mt-2">
-
-  <div class="section-header">
-    <h4>Quick Actions</h4>
-  </div>
-
-  <div class="row g-3">
-
-    <div class="col-xl-2 col-lg-3 col-md-4 col-6">
-      <button class="quick-btn" routerLink="/create-leads">
-        <span>+ Add Lead</span>
-      </button>
-    </div>
-
-    <div class="col-xl-2 col-lg-3 col-md-4 col-6">
-      <button class="quick-btn" routerLink="/create-contact">
-       
-        <span>+ Add Contact</span>
-      </button>
-    </div>
-
-    <div class="col-xl-2 col-lg-3 col-md-4 col-6">
-      <button class="quick-btn" routerLink="/create-opportunities">
-       
-        <span>+ Opportunity</span>
-      </button>
-    </div>
-
-    <div class="col-xl-2 col-lg-3 col-md-4 col-6">
-      <button class="quick-btn" routerLink="/create-property">
-        
-        <span>+ Add Property</span>
-      </button>
-    </div>
-
-    <div class="col-xl-2 col-lg-3 col-md-4 col-6">
-      <button class="quick-btn" routerLink="/add-task">
-      
-        <span>+ Create Task</span>
-      </button>
-    </div>
-
-    <div class="col-xl-2 col-lg-3 col-md-4 col-6">
-      <button class="quick-btn" routerLink="/crm/calendar">
-       
-        <span>+ Meeting</span>
-      </button>
-    </div>
-
-  </div>
-
-</div>
-
-<div class="row mt-4">
-
-    <!-- Sales Pipeline -->
-    <div class="col-lg-4 mb-4">
-
-       <div class="dashboard-card chart-card">
-
-    <div class="card-header-custom">
-
-        <h5>Sales Pipeline</h5>
-
-        <select
-            class="form-select filter-select"
-            [(ngModel)]="pipelineFilter"
-            (change)="changePipelineFilter()">
-
-            <option value="day">Day</option>
-            <option value="month">Month</option>
-            <option value="year">Year</option>
-
-        </select>
-
-    </div>
-
-    <apx-chart
-        [series]="pipelineChart.series"
-        [chart]="pipelineChart.chart"
-        [plotOptions]="pipelineChart.plotOptions"
-        [xaxis]="pipelineChart.xaxis"
-        [dataLabels]="pipelineChart.dataLabels"
-        [colors]="pipelineChart.colors">
-    </apx-chart>
-
-</div>
-
-    </div>
-
-    <!-- Revenue -->
-
-  <!-- Revenue Trend -->
-
-<div class="col-lg-4 mb-4">
-
-    <div class="dashboard-card chart-card">
-
-        <div class="card-header-custom">
-
-            <h5>Revenue Trend</h5>
-
-            <select
-                class="form-select filter-select"
-                [(ngModel)]="revenueFilter"
-                (change)="changeRevenueFilter()">
-
-                <option value="day">Day</option>
-                <option value="month">Month</option>
-                <option value="year">Year</option>
-
+        <!-- New leads (period selector) -->
+        <div class="sa-card sa-kpi2">
+          <div class="sa-kr">
+            <span class="sa-kt">New leads</span>
+            <select class="sa-sel sa-chipsel" [(ngModel)]="lp" aria-label="Period">
+              @for (o of lpOptions; track o.v) { <option [value]="o.v">{{ o.l }}</option> }
             </select>
-
-        </div>
-
-        <apx-chart
-            [series]="revenueChart.series"
-            [chart]="revenueChart.chart"
-            [stroke]="revenueChart.stroke"
-            [fill]="revenueChart.fill"
-            [xaxis]="revenueChart.xaxis"
-            [colors]="revenueChart.colors"
-            [dataLabels]="revenueChart.dataLabels">
-        </apx-chart>
-
-    </div>
-
-</div>
-
-    <!-- Lead Source -->
-
-    <div class="col-lg-4 mb-4">
-
-     <div class="dashboard-card chart-card">
-
-    <div class="card-header-custom">
-
-        <h5>Lead Sources</h5>
-
-        <select
-            class="form-select filter-select"
-            [(ngModel)]="leadFilter"
-            (change)="changeLeadFilter()">
-
-            <option value="day">Day</option>
-            <option value="month">Month</option>
-            <option value="year">Year</option>
-
-        </select>
-
-    </div>
-
-    <apx-chart
-        [series]="leadChart.series"
-        [chart]="leadChart.chart"
-        [labels]="leadChart.labels"
-        [legend]="leadChart.legend"
-        [colors]="leadChart.colors">
-    </apx-chart>
-
-</div>
-
-    </div>
-
-</div>
-
-
-<div class="row mt-4">
-
-    <!-- Property Status -->
-    <div class="col-lg-4 mb-4">
-
-        <div class="table-card">
-
-            <div class="table-header">
-                <h5>Property Status</h5>
-            </div>
-
-            <div class="table-wrapper">
-
-                <table class="table table-hover table-bordered align-middle">
-
-                    <thead>
-                        <tr>
-                            <th>Property</th>
-                            <th>Status</th>
-                            <th>Price</th>
-                        </tr>
-                    </thead>
-
-                    <tbody>
-
-                        <tr *ngFor="let item of propertyStatus">
-                            <td>{{item.name}}</td>
-                            <td>{{item.status}}</td>
-                            <td>{{item.price}}</td>
-                        </tr>
-
-                    </tbody>
-
-                </table>
-
-            </div>
-
-        </div>
-
-    </div>
-
-    <!-- Project Performance -->
-
-    <div class="col-lg-4 mb-4">
-
-        <div class="table-card">
-
-            <div class="table-header">
-                <h5>Project Performance</h5>
-            </div>
-
-            <div class="table-wrapper">
-
-                <table class="table table-hover table-bordered align-middle">
-
-                    <thead>
-                        <tr>
-                            <th>Project</th>
-                            <th>Sold</th>
-                            <th>Available</th>
-                            <th>Revenue</th>
-                        </tr>
-                    </thead>
-
-                    <tbody>
-
-                        <tr *ngFor="let item of projectPerformance">
-                            <td>{{item.project}}</td>
-                            <td>{{item.sold}}</td>
-                            <td>{{item.available}}</td>
-                            <td>{{item.revenue}}</td>
-                        </tr>
-
-                    </tbody>
-
-                </table>
-
-            </div>
-
-        </div>
-
-    </div>
-
-    <!-- Today's Follow Up -->
-
-    <div class="col-lg-4 mb-4">
-
-        <div class="table-card">
-
-            <div class="table-header">
-                <h5>Today's Follow-up</h5>
-            </div>
-
-            <div class="table-wrapper">
-
-                <table class="table table-hover table-bordered align-middle">
-
-                    <thead>
-                        <tr>
-                            <th>Customer</th>
-                            <th>Time</th>
-                            <th>Agent</th>
-                            <th>Status</th>
-                        </tr>
-                    </thead>
-
-                    <tbody>
-
-                        <tr *ngFor="let item of followUps">
-                            <td>{{item.customer}}</td>
-                            <td>{{item.time}}</td>
-                            <td>{{item.agent}}</td>
-                            <td>{{item.status}}</td>
-                        </tr>
-
-                    </tbody>
-
-                </table>
-
-            </div>
-
-        </div>
-
-    </div>
-
-</div>
-
-
-<div class="row mt-4">
-
-    <!-- Recent Activity -->
-
-    <div class="col-lg-4 mb-4">
-
-        <div class="table-card">
-
-            <div class="table-header">
-                <h5>Recent Activity</h5>
-            </div>
-
-            <div class="table-wrapper">
-
-                <table class="table table-hover table-bordered">
-
-                    <thead>
-                        <tr>
-                            <th>Activity</th>
-                            <th>User</th>
-                            <th>Time</th>
-                        </tr>
-                    </thead>
-
-                    <tbody>
-
-                        <tr *ngFor="let item of recentActivities">
-
-                            <td>{{item.activity}}</td>
-                            <td>{{item.user}}</td>
-                            <td>{{item.time}}</td>
-
-                        </tr>
-
-                    </tbody>
-
-                </table>
-
-            </div>
-
-        </div>
-
-    </div>
-
-
-
-    <!-- Upcoming Meetings -->
-
-    <div class="col-lg-4 mb-4">
-
-        <div class="table-card">
-
-            <div class="table-header">
-                <h5>Upcoming Meetings</h5>
-            </div>
-
-            <div class="table-wrapper">
-
-                <table class="table table-hover table-bordered">
-
-                    <thead>
-                        <tr>
-                            <th>Meeting</th>
-                            <th>Date</th>
-                            <th>Time</th>
-                            <th>Owner</th>
-                        </tr>
-                    </thead>
-
-                    <tbody>
-
-                        <tr *ngFor="let item of upcomingMeetings">
-
-                            <td>{{item.title}}</td>
-                            <td>{{item.date}}</td>
-                            <td>{{item.time}}</td>
-                            <td>{{item.owner}}</td>
-
-                        </tr>
-
-                    </tbody>
-
-                </table>
-
-            </div>
-
-        </div>
-
-    </div>
-
-
-
-    <!-- Top Performing Employees -->
-
-    <div class="col-lg-4 mb-4">
-
-        <div class="table-card">
-
-            <div class="table-header">
-                <h5>Top Performing Employees</h5>
-            </div>
-
-            <div class="table-wrapper">
-
-                <table class="table table-hover table-bordered">
-
-                    <thead>
-                        <tr>
-                            <th>Employee</th>
-                            <th>Leads</th>
-                            <th>Sales</th>
-                            <th>Revenue</th>
-                        </tr>
-                    </thead>
-
-                    <tbody>
-
-                        <tr *ngFor="let item of topEmployees">
-
-                            <td>{{item.name}}</td>
-                            <td>{{item.leads}}</td>
-                            <td>{{item.sales}}</td>
-                            <td>{{item.revenue}}</td>
-
-                        </tr>
-
-                    </tbody>
-
-                </table>
-
-            </div>
-
-        </div>
-
-    </div>
-
-</div>
-
-
-<div class="row mt-4">
-
-    <!-- Top Projects -->
-    <div class="col-xl-3 col-lg-6 mb-4">
-
-        <div class="table-card">
-
-            <div class="table-header">
-                <h5>Top Projects</h5>
-            </div>
-
-            <div class="table-wrapper">
-
-                <table class="table table-hover table-bordered">
-
-                    <thead>
-                        <tr>
-                            <th>Project</th>
-                            <th>Sold</th>
-                            <th>Revenue</th>
-                        </tr>
-                    </thead>
-
-                    <tbody>
-
-                        <tr *ngFor="let item of topProjects">
-                            <td>{{item.project}}</td>
-                            <td>{{item.sold}}</td>
-                            <td>{{item.revenue}}</td>
-                        </tr>
-
-                    </tbody>
-
-                </table>
-
-            </div>
-
-        </div>
-
-    </div>
-
-
-
-    <!-- Recent Customers -->
-
-    <div class="col-xl-3 col-lg-6 mb-4">
-
-        <div class="table-card">
-
-            <div class="table-header">
-                <h5>Recent Customers</h5>
-            </div>
-
-            <div class="table-wrapper">
-
-                <table class="table table-hover table-bordered">
-
-                    <thead>
-                        <tr>
-                            <th>Customer</th>
-                            <th>Project</th>
-                            <th>Status</th>
-                        </tr>
-                    </thead>
-
-                    <tbody>
-
-                        <tr *ngFor="let item of recentCustomers">
-                            <td>{{item.customer}}</td>
-                            <td>{{item.project}}</td>
-                            <td>{{item.status}}</td>
-                        </tr>
-
-                    </tbody>
-
-                </table>
-
-            </div>
-
-        </div>
-
-    </div>
-
-
-
-    <!-- Pending Approvals -->
-
-    <div class="col-xl-3 col-lg-6 mb-4">
-
-        <div class="table-card">
-
-            <div class="table-header">
-                <h5>Pending Approvals</h5>
-            </div>
-
-            <div class="table-wrapper">
-
-                <table class="table table-hover table-bordered">
-
-                    <thead>
-                        <tr>
-                            <th>Request</th>
-                            <th>User</th>
-                            <th>Status</th>
-                        </tr>
-                    </thead>
-
-                    <tbody>
-
-                        <tr *ngFor="let item of pendingApprovals">
-                            <td>{{item.request}}</td>
-                            <td>{{item.user}}</td>
-                            <td>
-                                <span class="badge bg-warning text-dark">
-                                    {{item.status}}
-                                </span>
-                            </td>
-                        </tr>
-
-                    </tbody>
-
-                </table>
-
-            </div>
-
-        </div>
-
-    </div>
-
-
-
-    <!-- Notifications -->
-
-    <div class="col-xl-3 col-lg-6 mb-4">
-
-        <div class="table-card">
-
-            <div class="table-header">
-                <h5>Notifications</h5>
-            </div>
-
-            <div class="table-wrapper">
-
-                <table class="table table-hover table-bordered">
-
-                    <thead>
-                        <tr>
-                            <th>Notification</th>
-                            <th>Time</th>
-                        </tr>
-                    </thead>
-
-                    <tbody>
-
-                        <tr *ngFor="let item of notifications">
-                            <td>{{item.message}}</td>
-                            <td>{{item.time}}</td>
-                        </tr>
-
-                    </tbody>
-
-                </table>
-
-            </div>
-
-        </div>
-
-    </div>
-
-</div>
-
-<div class="row mt-4">
-
-    <!-- Calendar -->
-
-    <div class="col-lg-4 mb-4">
-
-        <div class="dashboard-card">
-
-            <div class="table-header">
-
-                <h5>Calendar</h5>
-
-            </div>
-
-            <full-calendar
-                *ngIf="isBrowser"
-                [options]="calendarOptions">
-            </full-calendar>
-
-        </div>
-
-    </div>
-
-
-
-    <!-- Goal Progress -->
-
-    <div class="col-lg-4 mb-4">
-
-        <div class="dashboard-card">
-
-            <div class="table-header">
-
-                <h5>Goal Progress</h5>
-
-            </div>
-
-            <div class="goal-box">
-
-                <div class="circle">
-
-                    <span>82%</span>
-
-                </div>
-
-                <h4>Monthly Sales Target</h4>
-
-                <p>
-
-                    ₹8.2 Cr Achieved of ₹10 Cr
-
-                </p>
-
-                <div class="progress mt-4">
-
-                    <div
-                        class="progress-bar bg-success"
-                        style="width:82%">
-
-                    </div>
-
-                </div>
-
-            </div>
-
-        </div>
-
-    </div>
-
-
-
-    <!-- Performance Comparison -->
-
-    <div class="col-lg-4 mb-4">
-
-        <div class="dashboard-card">
-
-            <div class="table-header">
-
-                <h5>Performance Comparison</h5>
-
-            </div>
-
-            <apx-chart
-
-                [series]="performanceChart.series"
-
-                [chart]="performanceChart.chart"
-
-                [plotOptions]="performanceChart.plotOptions"
-
-                [dataLabels]="performanceChart.dataLabels"
-
-                [xaxis]="performanceChart.xaxis"
-
-                [colors]="performanceChart.colors">
-
-            </apx-chart>
-
-        </div>
-
-    </div>
-
-</div>
-
-
-<!-- ================= CHART SECTION ================= -->
-
-<!-- <div class="dashboard-content mt-5">
-
-  <div class="row mt-4">
-
- 
-    <div class="col-xl-4 mb-4">
-
-      <div class="chart-card">
-
-        <div class="card-title">
-          <span class="title-line"></span>
-
-          <h4>
-            <span>Total</span> Properties
-          </h4>
-        </div>
-
-        <apx-chart
-          [series]="donutChartOptions.series"
-          [chart]="donutChartOptions.chart"
-          [labels]="donutChartOptions.labels"
-          [colors]="donutChartOptions.colors"
-          [legend]="donutChartOptions.legend"
-          [dataLabels]="donutChartOptions.dataLabels"
-          [stroke]="donutChartOptions.stroke">
-        </apx-chart>
-
-      </div>
-
-    </div>
-
-    <div class="col-xl-8 mb-4">
-
-      <div class="chart-card">
-
-        <div class="card-title">
-          <span class="title-line"></span>
-
-          <h4>
-            <span>Graph</span> this year
-          </h4>
-        </div>
-
-        <apx-chart
-          [series]="barChartOptions.series"
-          [chart]="barChartOptions.chart"
-          [xaxis]="barChartOptions.xaxis"
-          [plotOptions]="barChartOptions.plotOptions"
-          [colors]="barChartOptions.colors"
-          [legend]="barChartOptions.legend"
-          [dataLabels]="barChartOptions.dataLabels"
-          [grid]="barChartOptions.grid">
-        </apx-chart>
-
-      </div>
-
-    </div>
-
-  </div>
-
-</div> -->
-
-<!-- ================= TOP STATS ================= -->
-
-<!-- <div class="row mt-4">
-
-  <div class="col-xl-3 col-md-6 mb-4">
-
-    <div class="mini-stats-card">
-
-      <div class="icon yellow">
-        <i class="fas fa-eye"></i>
-      </div>
-
-      <h3>15,453</h3>
-
-      <p>View</p>
-
-    </div>
-
-  </div>
-
- 
-  <div class="col-xl-3 col-md-6 mb-4">
-
-    <div class="mini-stats-card">
-
-      <div class="icon blue">
-        <i class="fas fa-thumbs-up"></i>
-      </div>
-
-      <h3>921</h3>
-
-      <p>Likes</p>
-
-    </div>
-
-  </div>
-
-
-  <div class="col-xl-3 col-md-6 mb-4">
-
-    <div class="mini-stats-card">
-
-      <div class="icon pink">
-        <i class="fas fa-comment-alt"></i>
-      </div>
-
-      <h3>215</h3>
-
-      <p>Comments</p>
-
-    </div>
-
-  </div>
-
-
-  <div class="col-xl-3 col-md-6 mb-4">
-
-    <div class="mini-stats-card">
-
-      <div class="icon green">
-        <i class="fas fa-user"></i>
-      </div>
-
-      <h3>2,55</h3>
-
-      <p>Total Agent</p>
-
-    </div>
-
-  </div>
-
-</div> -->
-
-<!-- ================= CHART SECTION ================= -->
-
-<!-- <div class="row">
-
-  <div class="col-xl-8 mb-4">
-
-    <div class="analytics-card">
-
-     
-      <div class="analytics-header">
-
-        <h4>
-          <span>Total</span> Revenue
-        </h4>
-
-        <div class="actions">
-
-          <i class="fas fa-ellipsis-h"></i>
-
-          <i class="fas fa-times"></i>
-
-        </div>
-
-      </div>
-
-     
-      <div class="analytics-body">
-
-        <div class="revenue-left">
-
-          <h2>Total Sale</h2>
-
-          <h3>2,45,124</h3>
-
-          <div class="progress-circle">
-
-            <div class="circle-inner">
-              66
-            </div>
-
           </div>
-
-          <h5>SATISFACTION RATE</h5>
-
-          <p>47% Average</p>
-
+          <div class="sa-kr" style="margin-top:auto">
+            <span class="sa-pill {{ delta(lpCard.count, lpCard.prev).k }}">{{ delta(lpCard.count, lpCard.prev).t }} vs {{ fmtN(lpCard.prev) }}</span>
+            <div class="sa-big">{{ fmtN(lpCard.count) }}</div>
+          </div>
         </div>
 
-        <div class="revenue-right">
+        <!-- Opportunities -->
+        <div class="sa-card sa-kpi2" routerLink="/all-opp" role="button">
+          <div class="sa-kt">Opportunities</div>
+          <div class="sa-kr">
+            <div class="sa-pills">
+              <span class="sa-pl">Open {{ data.kpis.opportunities.open }}</span>
+              <span class="sa-pl r">Lost {{ data.kpis.opportunities.lost }}</span>
+            </div>
+            <div class="sa-big">{{ fmtN(data.kpis.opportunities.total) }}</div>
+          </div>
+          <div class="sa-s">
+            <span class="sa-pill {{ delta(data.kpis.opportunities.total, data.kpis.opportunities.prev).k }}">{{ delta(data.kpis.opportunities.total, data.kpis.opportunities.prev).t }}</span>
+            <span>vs {{ fmtN(data.kpis.opportunities.prev) }}</span>
+          </div>
+          <svg class="sa-spark" viewBox="0 0 100 26" preserveAspectRatio="none" aria-hidden="true">
+            <polygon [attr.points]="spark(data.kpis.opportunities.spark).area" fill="var(--sa-c8)" opacity=".15"/>
+            <polyline [attr.points]="spark(data.kpis.opportunities.spark).line" fill="none" stroke="var(--sa-c8)" stroke-width="1.5" vector-effect="non-scaling-stroke"/>
+          </svg>
+        </div>
 
-          <div class="revenue-item">
+        <!-- Properties -->
+        <div class="sa-card sa-kpi2" routerLink="/all-properties" role="button">
+          <div class="sa-kt">Properties</div>
+          <div class="sa-kr">
+            <div class="sa-pills">
+              <span class="sa-pl">Available {{ data.kpis.properties.available }}</span>
+              <span class="sa-pl n">Sold {{ data.kpis.properties.sold }}</span>
+            </div>
+            <div class="sa-big">{{ fmtN(data.kpis.properties.total) }}</div>
+          </div>
+          <div class="sa-s">
+            <span class="sa-pill {{ delta(data.kpis.properties.total, data.kpis.properties.prev).k }}">{{ delta(data.kpis.properties.total, data.kpis.properties.prev).t }}</span>
+            <span>vs {{ fmtN(data.kpis.properties.prev) }}</span>
+          </div>
+          <svg class="sa-spark" viewBox="0 0 100 26" preserveAspectRatio="none" aria-hidden="true">
+            <polygon [attr.points]="spark(data.kpis.properties.spark).area" fill="var(--sa-c8)" opacity=".15"/>
+            <polyline [attr.points]="spark(data.kpis.properties.spark).line" fill="none" stroke="var(--sa-c8)" stroke-width="1.5" vector-effect="non-scaling-stroke"/>
+          </svg>
+        </div>
 
-            <div class="revenue-top">
+        <!-- Projects -->
+        <div class="sa-card sa-kpi2" routerLink="/all-projects" role="button">
+          <div class="sa-kt">Projects</div>
+          <div class="sa-kr">
+            <div class="sa-pills">
+              <span class="sa-pl">Available {{ data.kpis.projects.available }}</span>
+              <span class="sa-pl n">Sold out {{ data.kpis.projects.soldOut }}</span>
+            </div>
+            <div class="sa-big">{{ fmtN(data.kpis.projects.total) }}</div>
+          </div>
+          <div class="sa-s">
+            <span class="sa-pill {{ delta(data.kpis.projects.total, data.kpis.projects.prev).k }}">{{ delta(data.kpis.projects.total, data.kpis.projects.prev).t }}</span>
+            <span>vs {{ fmtN(data.kpis.projects.prev) }}</span>
+          </div>
+          <svg class="sa-spark" viewBox="0 0 100 26" preserveAspectRatio="none" aria-hidden="true">
+            <polygon [attr.points]="spark(data.kpis.projects.spark).area" fill="var(--sa-c8)" opacity=".15"/>
+            <polyline [attr.points]="spark(data.kpis.projects.spark).line" fill="none" stroke="var(--sa-c8)" stroke-width="1.5" vector-effect="non-scaling-stroke"/>
+          </svg>
+        </div>
 
-              <div>
-                <h3>240</h3>
-                <p>New Feedbacks</p>
+        <!-- Employees (admin only) -->
+        @if (data.kpis.employees) {
+          <div class="sa-card sa-kpi2" routerLink="/administrator/employees" role="button">
+            <div class="sa-kt">Employees</div>
+            <div class="sa-kr">
+              <div class="sa-pills"><span class="sa-pl n">In organisation</span></div>
+              <div class="sa-big">{{ fmtN(data.kpis.employees.total) }}</div>
+            </div>
+          </div>
+        }
+
+        <!-- Revenue -->
+        <div class="sa-card sa-kpi2" routerLink="/all-opp" role="button">
+          <div class="sa-kt">Revenue / deal value</div>
+          <div class="sa-kr">
+            <div class="sa-pills"><span class="sa-pl">Won deals {{ data.kpis.revenue.wonDeals }}</span></div>
+            <div class="sa-big">{{ money(data.kpis.revenue.value) }}</div>
+          </div>
+          <div class="sa-s">
+            <span class="sa-pill {{ delta(data.kpis.revenue.value, data.kpis.revenue.prev).k }}">{{ delta(data.kpis.revenue.value, data.kpis.revenue.prev).t }}</span>
+            <span>vs {{ money(data.kpis.revenue.prev) }}</span>
+          </div>
+          <svg class="sa-spark" viewBox="0 0 100 26" preserveAspectRatio="none" aria-hidden="true">
+            <polygon [attr.points]="spark(data.kpis.revenue.spark).area" fill="var(--sa-c8)" opacity=".15"/>
+            <polyline [attr.points]="spark(data.kpis.revenue.spark).line" fill="none" stroke="var(--sa-c8)" stroke-width="1.5" vector-effect="non-scaling-stroke"/>
+          </svg>
+        </div>
+
+      </div>
+
+      <!-- Birthdays / special days / holidays -->
+      <aside class="sa-card sa-occ">
+        <h3>Birthdays, special days &amp; holidays</h3>
+        <div class="sa-tabs">
+          @for (t of occTabs; track t.v) {
+            <button type="button" class="sa-tab" [class.on]="occView === t.v" (click)="occView = $any(t.v)">{{ t.l }}</button>
+          }
+        </div>
+        @if (occasion.note) { <div class="sa-msg">{{ occasion.note }}</div> }
+        <div class="sa-occ-list">
+          @for (o of occasion.rows; track $index) {
+            <div class="sa-occrow" [class.today]="o.days === 0">
+              <div class="sa-ava">{{ initials(o.name) }}</div>
+              <div class="sa-occt">
+                <b>{{ o.name }}</b>
+                <span>{{ o.company ? 'Company-wide' : (o.designation || '') + (o.department ? ' · ' + o.department : '') }}</span><br>
+                <span>{{ o.type }}@if (o.type === 'Work anniversary') { ({{ o.years }} yr) } · {{ o.date | date:'d MMM' }}</span>
               </div>
-
-              <i class="fas fa-expand-arrows-alt"></i>
-
+              <span class="sa-pill" [class.up]="o.days === 0" [class.fl]="o.days !== 0">{{ whenLabel(o.days) }}</span>
             </div>
+          } @empty {
+            <p class="sa-muted">No upcoming occasions.</p>
+          }
+        </div>
+      </aside>
 
-            <div class="progress-line">
-              <span class="line red-line"></span>
-            </div>
+    </div>
 
-            <small>Change 15%</small>
+    <!-- ---------- Lead status ---------- -->
+    <section class="sa-sec">
+      <h2>Lead status</h2>
+      <div class="sa-grid sa-sg">
+        @for (s of data.leadStatus; track s.key) {
+          <button type="button" class="sa-mini" [routerLink]="routeForStatus()">
+            <span class="sa-lbl">{{ s.label }}</span>
+            <b>{{ fmtN(s.count) }}</b>
+            <span class="sa-muted sa-xs">{{ statusLabel(s.percent, s.key) }}</span>
+          </button>
+        }
+      </div>
+    </section>
 
-          </div>
-
-      
-          <div class="revenue-item">
-
-            <div class="revenue-top">
-
-              <div>
-                <h3>50.5 Gb</h3>
-                <p>Traffic this month</p>
+    <!-- ---------- Single employee panel ---------- -->
+    @if (data.employeePanel) {
+      <section class="sa-sec">
+        <h2>{{ data.employeePanel.name }}</h2>
+        <div class="sa-grid sa-sg">
+          @for (i of data.employeePanel.items; track i.label) {
+            <div class="sa-card sa-stat">
+              <div class="sa-lbl">{{ i.label }}</div>
+              <div class="sa-v">
+                @if (i.type === 'money') { {{ money(i.value) }} }
+                @else if (i.type === 'pct') { {{ i.value }}% }
+                @else { {{ fmtN(i.value) }} }
               </div>
-
-              <i class="fas fa-expand-arrows-alt"></i>
-
             </div>
+          }
+        </div>
+      </section>
+    }
 
-            <div class="progress-line">
-              <span class="line cyan-line"></span>
+    <!-- ---------- Funnel + Sources ---------- -->
+    <div class="sa-sec sa-two">
+
+      <div class="sa-card">
+        <h2>Lead conversion funnel</h2>
+        <div class="sa-mt">
+          @for (s of data.funnel; track s.label; let i = $index) {
+            <div class="sa-fun">
+              <span>{{ s.label }}</span>
+              <div class="sa-bar"><i [style.width.%]="s.count ? barW(s.ofTotal, 100) || 1 : 0"></i></div>
+              <span class="sa-m">
+                <b>{{ fmtN(s.count) }}</b> · {{ s.ofTotal }}% of total
+                @if (i > 0) { <br>{{ s.ofPrev }}% of prev · {{ s.drop }}% drop }
+              </span>
             </div>
+          }
+          <p class="sa-muted sa-xs">Stage history is not stored, so a lead counts for a stage when it is at, or beyond, that stage.</p>
+        </div>
+      </div>
 
-            <small>Change 5%</small>
-
+      <div class="sa-card">
+        <h2>Lead source analytics</h2>
+        <div class="sa-piewrap sa-mt">
+          <svg viewBox="0 0 140 140" width="140" height="140" role="img" aria-label="Lead sources">
+            @for (p of pieSlices(data.sources.pie); track p.label) {
+              <path [attr.d]="p.path" [attr.fill]="p.color" stroke="#fff" stroke-width="1.5"><title>{{ p.label }}: {{ p.value }}</title></path>
+            }
+          </svg>
+          <div class="sa-leg">
+            @for (p of pieSlices(data.sources.pie); track p.label) {
+              <span><i [style.background]="p.color"></i>{{ p.label }} · {{ p.value }}</span>
+            } @empty { <span class="sa-muted">No leads in this range.</span> }
           </div>
-
         </div>
 
+        <h3 class="sa-h3">Conversion rate by source</h3>
+        @for (r of data.sources.rows; track r.source; let i = $index) {
+          <div class="sa-hb">
+            <span>{{ r.source }}</span>
+            <div class="sa-bar sm"><i [style.width.%]="barW(r.rate, maxOf(data.sources.rows, 'rate'))" [style.background]="color(i)"></i></div>
+            <b>{{ r.rate }}%</b>
+          </div>
+        }
+
+        <div class="sa-scroll" style="max-height:300px;margin-top:10px">
+          <table class="sa-table">
+            <thead><tr><th>Source</th><th class="n">Leads</th><th class="n">Interested</th><th class="n">Follow-ups</th><th class="n">Visits</th><th class="n">Converted</th><th class="n">Rate</th><th class="n">Deal value</th></tr></thead>
+            <tbody>
+              @for (r of data.sources.rows; track r.source) {
+                <tr>
+                  <td>{{ r.source }}</td><td class="n">{{ r.leads }}</td><td class="n">{{ r.interested }}</td>
+                  <td class="n">{{ r.followups }}</td><td class="n">{{ r.visits }}</td><td class="n">{{ r.converted }}</td>
+                  <td class="n">{{ r.rate }}%</td><td class="n">{{ money(r.value) }}</td>
+                </tr>
+              }
+            </tbody>
+          </table>
+        </div>
       </div>
 
     </div>
 
-  </div>
-
-
-
-
-  <div class="col-xl-4 mb-4">
-
-    <div class="analytics-card">
-
-     
-      <div class="analytics-header">
-
-        <h4>
-          <span>Browser</span> Usage
-        </h4>
-
-        <div class="actions">
-
-          <i class="fas fa-ellipsis-h"></i>
-
-          <i class="fas fa-times"></i>
-
-        </div>
-
+    <!-- ---------- Leaderboard ---------- -->
+    <section class="sa-sec">
+      <h2>
+        Employee performance leaderboard
+        <span class="sa-inline">
+          <label class="sa-lbl" for="lbSort">Sort by</label>
+          <select id="lbSort" class="sa-sel" [(ngModel)]="lbSort">
+            @for (o of lbOptions; track o.v) { <option [value]="o.v">{{ o.l }}</option> }
+          </select>
+        </span>
+      </h2>
+      <div class="sa-card sa-scroll">
+        <table class="sa-table">
+          <thead>
+            <tr><th>#</th><th>Employee</th><th class="n">Assigned</th><th class="n">Contacted</th><th class="n">Follow-up completion</th><th class="n">Interested</th><th class="n">Visits done</th><th class="n">Converted</th><th class="n">Conv. rate</th><th class="n">Deal value</th><th class="n">Avg deal</th><th class="n">Overdue</th></tr>
+          </thead>
+          <tbody>
+            @for (r of leaderboardRows; track r.id; let i = $index) {
+              <tr>
+                <td>{{ i + 1 }}</td><td><b>{{ r.name }}</b></td>
+                <td class="n">{{ r.assigned }}</td><td class="n">{{ r.contacted }}</td><td class="n">{{ r.fuRate }}%</td>
+                <td class="n">{{ r.interested }}</td><td class="n">{{ r.visits }}</td><td class="n">{{ r.converted }}</td>
+                <td class="n">{{ r.rate }}%</td><td class="n">{{ money(r.value) }}</td><td class="n">{{ money(r.avg) }}</td>
+                <td class="n" [class.sa-bad]="r.overdue">{{ r.overdue }}</td>
+              </tr>
+            } @empty {
+              <tr><td colspan="12" class="sa-muted">No employee data for these filters.</td></tr>
+            }
+          </tbody>
+        </table>
+        <p class="sa-muted sa-xs" style="margin:8px 4px 0">Ranking uses the selected outcome measure, so lead volume alone does not decide position unless chosen.</p>
       </div>
+    </section>
 
-    
-      <div class="browser-chart">
-
-        <div class="donut-chart"></div>
-
-      </div>
-
-      <div class="browser-legend">
-
-        <div class="legend-item">
-          <span class="dot chrome"></span>
-          Chrome
-        </div>
-
-        <div class="legend-item">
-          <span class="dot safari"></span>
-          Safari
-        </div>
-
-        <div class="legend-item">
-          <span class="dot firefox"></span>
-          Firefox
-        </div>
-
-        <div class="legend-item">
-          <span class="dot edge"></span>
-          Edge
-        </div>
-
-      </div>
-
-    
-      <div class="browser-table">
-
-        <div class="browser-row">
-          <span>Chrome</span>
-          <span>6985</span>
-        </div>
-
-        <div class="browser-row">
-          <span>Other</span>
-          <span>2697</span>
-        </div>
-
-        <div class="browser-row">
-          <span>Safari</span>
-          <span>3597</span>
-        </div>
-
-      </div>
-
-    </div>
-
-  </div> 
-
-</div> -->
-
-<!-- <div class="row mt-4 mb-5">
-  
-  <div class="col-md-4 mb-3 d-flex align-items-stretch">
-    <div class="card dashboard-card w-100 p-3">
-      <h6 class="text-muted mb-4 table-header-title">Opportunities Stage</h6>
-      
-      <div class="d-flex flex-column gap-3">
-        <div class="d-flex align-items-center justify-content-between text-muted fs-7">
-          <div class="d-flex align-items-center gap-3">
-            <span class="index-num">1</span>
-            <span class="source-name">Initiated</span>
+    <!-- ---------- Employee comparison ---------- -->
+    @if (data.meta.permissions.compare && data.leaderboard.length) {
+      <details class="sa-sec">
+        <summary><h2 style="display:inline">Employee comparison</h2></summary>
+        <div class="sa-two sa-mt">
+          <div class="sa-card">
+            <h3>Converted leads and conversion rate</h3>
+            <div class="sa-mt">
+              @for (r of data.leaderboard; track r.id; let i = $index) {
+                <div class="sa-hb">
+                  <span>{{ r.name }}</span>
+                  <div class="sa-bar sm"><i [style.width.%]="barW(r.converted, maxOf(data.leaderboard, 'converted'))" [style.background]="color(i)"></i></div>
+                  <b>{{ r.converted }}</b>
+                </div>
+              }
+            </div>
+            <div class="sa-mt">
+              @for (r of data.leaderboard; track r.id) {
+                <span class="sa-pill fl" style="margin-right:4px">{{ r.name.split(' ')[0] }} {{ r.rate }}%</span>
+              }
+            </div>
           </div>
-          <div class="d-flex align-items-center gap-3">
-            <span class="fw-bold text-dark">1</span>
-            <div class="progress-bar-wrapper">
-              <div class="custom-progress" style="width: 25%;"></div>
+
+          <div class="sa-card">
+            <h3>Monthly trend: conversions by lead creation month</h3>
+            <div class="sa-trend">
+              @for (m of data.comparison.months; track $index; let mi = $index) {
+                <div class="sa-trend-col">
+                  <div class="sa-trend-bars">
+                    @for (s of data.comparison.series; track s.name; let si = $index) {
+                      <i [style.height.%]="barW(s.data[mi], maxTrend)" [style.background]="color(si)" [title]="s.name + ': ' + s.data[mi]"></i>
+                    }
+                  </div>
+                  <span class="sa-xs sa-muted">{{ m }}</span>
+                </div>
+              }
+            </div>
+            <div class="sa-leg">
+              @for (s of data.comparison.series; track s.name; let si = $index) {
+                <span><i [style.background]="color(si)"></i>{{ s.name }}</span>
+              }
             </div>
           </div>
         </div>
-      </div>
+      </details>
+    }
 
-    </div>
-  </div>
+    <!-- ---------- Follow-ups + Opportunities ---------- -->
+    <div class="sa-sec sa-two">
 
-  <div class="col-md-4 mb-3 d-flex align-items-stretch">
-    <div class="card dashboard-card w-100 p-3">
-      <h6 class="text-muted mb-4 table-header-title">Property Source</h6>
-      <div class="d-flex align-items-center justify-content-center h-100 text-muted fs-7 italic">
-        No records found
-      </div>
-    </div>
-  </div>
-
-  <div class="col-md-4 mb-3 d-flex align-items-stretch">
-    <div class="card dashboard-card w-100 p-3">
-      <h6 class="text-muted mb-4 table-header-title">Top Lead Sources</h6>
-      
-      <div class="d-flex flex-column gap-3">
-        
-        <div class="d-flex align-items-center justify-content-between text-muted fs-7">
-          <div class="d-flex align-items-center gap-3">
-            <span class="index-num">1</span>
-            <span class="source-name">FaceBook</span>
+      <div>
+        <h2 class="sa-mb">Follow-up analytics</h2>
+        <div class="sa-card">
+          <div class="sa-tabs sa-mb">
+            @for (t of fuTabs; track t.v) {
+              <button type="button" class="sa-tab" [class.on]="fuTab === t.v" (click)="fuTab = $any(t.v)">{{ t.l }} ({{ fuCount(t.v) }})</button>
+            }
           </div>
-          <div class="d-flex align-items-center gap-3">
-            <span class="fw-bold text-dark">28</span>
-            <div class="progress-bar-wrapper">
-              <div class="custom-progress" style="width: 85%;"></div>
+          <div class="sa-scroll" style="max-height:340px">
+            <table class="sa-table">
+              <thead><tr><th>Lead</th><th>Assigned to</th><th>Date</th><th>Time</th><th>Status</th><th>Last interaction</th><th>Next action</th></tr></thead>
+              <tbody>
+                @for (f of followUpRows; track f.id) {
+                  <tr><td>{{ f.lead }}</td><td>{{ f.emp }}</td><td>{{ f.date }}</td><td>{{ f.time }}</td><td>{{ f.status }}</td><td>{{ f.last }}</td><td>{{ f.next }}</td></tr>
+                } @empty {
+                  <tr><td colspan="7" class="sa-muted">No follow-ups in this view.</td></tr>
+                }
+              </tbody>
+            </table>
+          </div>
+          <p class="sa-muted sa-xs" style="margin:6px 0 0">Showing up to 60. Follow-ups follow the Edit Dashboard filters; the date filter applies to the scheduled follow-up date.</p>
+        </div>
+      </div>
+
+      <div>
+        <h2 class="sa-mb">Opportunity analytics</h2>
+        <div class="sa-card" routerLink="/all-opp" role="button">
+          <div class="sa-grid sa-mini-grid">
+            <div><div class="sa-lbl">Total</div><b class="sa-num">{{ fmtN(data.opportunities.total) }}</b></div>
+            <div><div class="sa-lbl">Open</div><b class="sa-num">{{ fmtN(data.opportunities.open) }}</b></div>
+            <div><div class="sa-lbl">Won</div><b class="sa-num">{{ fmtN(data.opportunities.won) }}</b></div>
+            <div><div class="sa-lbl">Lost</div><b class="sa-num">{{ fmtN(data.opportunities.lost) }}</b></div>
+            <div><div class="sa-lbl">Pipeline value</div><b class="sa-num">{{ money(data.opportunities.pipelineValue) }}</b></div>
+            <div><div class="sa-lbl">Closed deal value</div><b class="sa-num">{{ money(data.opportunities.closedValue) }}</b></div>
+            <div><div class="sa-lbl">Average deal</div><b class="sa-num">{{ money(data.opportunities.avgDeal) }}</b></div>
+            <div><div class="sa-lbl">Win rate</div><b class="sa-num">{{ data.opportunities.winRate }}%</b></div>
+          </div>
+          <h3 class="sa-h3">Stage funnel</h3>
+          @for (s of data.opportunities.stages; track s.label; let i = $index) {
+            <div class="sa-hb">
+              <span>{{ s.label }}</span>
+              <div class="sa-bar sm"><i [style.width.%]="barW(s.count, maxOf(data.opportunities.stages))" [style.background]="color(i)"></i></div>
+              <b>{{ s.count }}</b>
             </div>
+          }
+        </div>
+      </div>
+
+    </div>
+
+    <!-- ---------- Property + Project ---------- -->
+    <div class="sa-sec sa-two">
+
+      <div>
+        <h2 class="sa-mb">Property analytics</h2>
+        <div class="sa-card" routerLink="/all-properties" role="button">
+          <div class="sa-grid sa-mini-grid">
+            <div><div class="sa-lbl">Total</div><b class="sa-num">{{ fmtN(data.properties.total) }}</b></div>
+            @for (s of data.properties.status; track s.label) {
+              <div><div class="sa-lbl">{{ s.label }}</div><b class="sa-num">{{ fmtN(s.count) }}</b></div>
+            }
+            <div><div class="sa-lbl">Total value</div><b class="sa-num">{{ money(data.properties.totalValue) }}</b></div>
+          </div>
+          <h3 class="sa-h3">Type distribution</h3>
+          @for (t of data.properties.types; track t.label; let i = $index) {
+            <div class="sa-hb"><span>{{ t.label }}</span><div class="sa-bar sm"><i [style.width.%]="barW(t.count, maxOf(data.properties.types))" [style.background]="color(i)"></i></div><b>{{ t.count }}</b></div>
+          }
+          <h3 class="sa-h3">Location distribution</h3>
+          @for (t of data.properties.locations; track t.label; let i = $index) {
+            <div class="sa-hb"><span>{{ t.label }}</span><div class="sa-bar sm"><i [style.width.%]="barW(t.count, maxOf(data.properties.locations))" [style.background]="color(i)"></i></div><b>{{ t.count }}</b></div>
+          }
+        </div>
+      </div>
+
+      <div>
+        <h2 class="sa-mb">Project analytics</h2>
+        <div class="sa-card" routerLink="/all-projects" role="button">
+          <div class="sa-grid sa-mini-grid">
+            <div><div class="sa-lbl">Total</div><b class="sa-num">{{ fmtN(data.projects.total) }}</b></div>
+            @for (s of data.projects.status; track s.label) {
+              <div><div class="sa-lbl">{{ s.label }}</div><b class="sa-num">{{ fmtN(s.count) }}</b></div>
+            }
+          </div>
+          <div class="sa-scroll" style="margin-top:12px;max-height:340px">
+            <table class="sa-table">
+              <thead><tr><th>Project</th><th>Status</th><th class="n">Properties</th><th class="n">Available</th><th class="n">Sales</th><th class="n">Revenue</th></tr></thead>
+              <tbody>
+                @for (r of data.projects.rows; track r.name) {
+                  <tr><td>{{ r.name }}</td><td>{{ r.status }}</td><td class="n">{{ r.properties }}</td><td class="n">{{ r.available }}</td><td class="n">{{ r.sales }}</td><td class="n">{{ money(r.revenue) }}</td></tr>
+                } @empty {
+                  <tr><td colspan="6" class="sa-muted">No projects.</td></tr>
+                }
+              </tbody>
+            </table>
           </div>
         </div>
-
-        <div class="d-flex align-items-center justify-content-between text-muted fs-7">
-          <div class="d-flex align-items-center gap-3">
-            <span class="index-num">2</span>
-            <span class="source-name">99acres.com</span>
-          </div>
-          <div class="d-flex align-items-center gap-3">
-            <span class="fw-bold text-dark">15</span>
-            <div class="progress-bar-wrapper">
-              <div class="custom-progress" style="width: 45%;"></div>
-            </div>
-          </div>
-        </div>
-
       </div>
+
     </div>
-  </div>
 
-</div> -->
+    <!-- ---------- Recent activities ---------- -->
+    <details class="sa-sec">
+      <summary><h2 style="display:inline">Recent CRM activities</h2></summary>
+      <div class="sa-card sa-scroll sa-mt" style="max-height:360px">
+        <table class="sa-table">
+          <thead><tr><th>When</th><th>Employee</th><th>Type</th><th>Activity</th></tr></thead>
+          <tbody>
+            @for (a of data.activities; track $index) {
+              <tr><td>{{ a.when | date:'d MMM y, h:mm a' }}</td><td>{{ a.emp }}</td><td>{{ a.type }}</td><td class="wrap">{{ a.text }}</td></tr>
+            } @empty {
+              <tr><td colspan="4" class="sa-muted">No recorded activity.</td></tr>
+            }
+          </tbody>
+        </table>
+      </div>
+    </details>
 
+  }
 </div>
-
-<!-- ================= VISITOR STATISTICS ================= -->
-
-<!-- <div class="row mt-4">
-
-  <div class="col-12">
-
-    <div class="visitor-card">
-
-     
-      <div class="visitor-header">
-
-        <h4>
-          <span>Visitors</span> Statistics
-        </h4>
-
-        <div class="visitor-actions">
-
-          <i class="fas fa-ellipsis-h"></i>
-
-          <i class="fas fa-times"></i>
-
-        </div>
-
-      </div>
-
-     
-      <div class="map-wrapper">
-
-   <img src="https://img.magnific.com/premium-vector/state-map-india_500034-368.jpg?semt=ais_hybrid&w=740&q=80" alt="india-map"
->
-
-      
-        <span class="map-dot maharashtra"></span>
-        <span class="map-dot madhyapradesh"></span>
-        <span class="map-dot chhattisgarh"></span>
-        <span class="map-dot gujarat"></span>
-        <span class="map-dot goa"></span>
-        <span class="map-dot bihar"></span>
-
-      </div>
-
-     
-      <div class="row">
-
-     
-        <div class="col-md-6">
-
-       
-          <div class="country-item">
-
-            <div class="country-top">
-              <span>VISITOR FROM MAHARASHTRA</span>
-              <span>86%</span>
-            </div>
-
-            <div class="country-line">
-              <span class="line purple-line"></span>
-            </div>
-
-          </div>
-
-        
-          <div class="country-item">
-
-            <div class="country-top">
-              <span>VISITOR FROM MADHYA PRADESH</span>
-              <span>86%</span>
-            </div>
-
-            <div class="country-line">
-              <span class="line red-line"></span>
-            </div>
-
-          </div>
-
-        
-          <div class="country-item">
-
-            <div class="country-top">
-              <span>VISITOR FROM CHHATTISGARH</span>
-              <span>86%</span>
-            </div>
-
-            <div class="country-line">
-              <span class="line blue-line"></span>
-            </div>
-
-          </div>
-
-        </div>
-
-      
-        <div class="col-md-6">
-
-      
-          <div class="country-item">
-
-            <div class="country-top">
-              <span>VISITOR FROM GUJARAT</span>
-              <span>86%</span>
-            </div>
-
-            <div class="country-line">
-              <span class="line gray-line"></span>
-            </div>
-
-          </div>
-
-      
-          <div class="country-item">
-
-            <div class="country-top">
-              <span>VISITOR FROM GOA</span>
-              <span>86%</span>
-            </div>
-
-            <div class="country-line">
-              <span class="line violet-line"></span>
-            </div>
-
-          </div>
-
-      
-          <div class="country-item">
-
-            <div class="country-top">
-              <span>VISITOR FROM BIHAR</span>
-              <span>86%</span>
-            </div>
-
-            <div class="country-line">
-              <span class="line orange-line"></span>
-            </div>
-
-          </div>
-
-        </div>
-
-      </div>
-
-    </div>
-
-  </div>
-
-</div> -->
