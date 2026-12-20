@@ -1,4 +1,4 @@
-/* You can add global styles to this file, and also import other style files */
+﻿/* You can add global styles to this file, and also import other style files */
 /* src/styles.css - Sabse top par import karein */
 
 
@@ -1103,3 +1103,13 @@ html body button.btn.btn-search.btn-search:hover { background: #1a4230 !importan
   box-shadow: none !important;
 }
 /* ===== END CUSTOM-MODAL-FIX ===== */
+/* [APPEND] src/styles.css ke END mein paste karo - disabled tab ka look (UI same, bas grey + click band) */
+.nav-disabled {
+  opacity: 0.45 !important;
+  cursor: not-allowed !important;
+  filter: grayscale(0.6);
+  user-select: none;
+}
+.nav-disabled * {
+  pointer-events: none !important;
+}

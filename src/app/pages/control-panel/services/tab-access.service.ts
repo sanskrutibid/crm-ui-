@@ -4,33 +4,59 @@ import { Observable } from 'rxjs';
 import { map } from 'rxjs/operators';
 import { environment } from '../../../../environments/environment';
 
-export interface EmployeeAccess {
-  employeeId: string;
+export interface AccessRole {
+  id: string;
   name: string;
-  role: string;
-  status: string;
-  tabAccess: string[]; // e.g. ['data.leads', 'office.reports']
+  description: string;
+  isSystem: boolean;
+  perms: string[];
 }
 
-/** Owner ki Permission screen ke liye backend calls. */
-@Injectable({
-  providedIn: 'root'
-})
+export interface EmployeeRow {
+  employeeId: string;
+  name: string;
+  designation: string;
+  status: string;
+  role: string;
+}
+
+@Injectable({ providedIn: 'root' })
 export class TabAccessService {
   private http = inject(HttpClient);
-  private apiUrl = `${environment.apiUrl}/users`;
+  private rolesUrl = `${environment.apiUrl}/roles`;
+  private usersUrl = `${environment.apiUrl}/users`;
 
-  /** Saare employees (employee ID ke saath) aur unka access */
-  list(): Observable<EmployeeAccess[]> {
-    return this.http
-      .get<any>(`${this.apiUrl}/permissions/list`)
-      .pipe(map((res) => (res?.data ?? res)?.employees ?? []));
+  private unwrap = <T>(res: any): T => (res?.data ?? res) as T;
+
+  listRoles(): Observable<AccessRole[]> {
+    return this.http.get<any>(`${this.rolesUrl}/access/list`).pipe(map((r) => this.unwrap<any>(r)?.roles ?? []));
   }
 
-  /** Ek employee ke liye access save karna */
-  save(employeeId: string, ids: string[]): Observable<{ employeeId: string; tabAccess: string[] }> {
+  saveRole(name: string, perms: string[], description = ''): Observable<{ name: string; perms: string[] }> {
     return this.http
-      .put<any>(`${this.apiUrl}/permissions/employee/${encodeURIComponent(employeeId)}`, { tabs: ids })
-      .pipe(map((res) => res?.data ?? res));
+      .put<any>(`${this.rolesUrl}/access/${encodeURIComponent(name)}`, { perms, description })
+      .pipe(map((r) => this.unwrap(r)));
+  }
+
+  renameRole(name: string, newName: string): Observable<{ name: string }> {
+    return this.http
+      .put<any>(`${this.rolesUrl}/access/${encodeURIComponent(name)}/rename`, { newName })
+      .pipe(map((r) => this.unwrap(r)));
+  }
+
+  deleteRole(name: string): Observable<any> {
+    return this.http.delete<any>(`${this.rolesUrl}/${encodeURIComponent(name)}`);
+  }
+
+  listEmployees(): Observable<EmployeeRow[]> {
+    return this.http
+      .get<any>(`${this.usersUrl}/permissions/list`)
+      .pipe(map((r) => this.unwrap<any>(r)?.employees ?? []));
+  }
+
+  assignRole(employeeId: string, role: string): Observable<{ employeeId: string; role: string }> {
+    return this.http
+      .put<any>(`${this.usersUrl}/permissions/employee/${encodeURIComponent(employeeId)}/role`, { role })
+      .pipe(map((r) => this.unwrap(r)));
   }
 }

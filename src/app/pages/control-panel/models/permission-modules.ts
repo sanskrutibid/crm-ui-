@@ -138,6 +138,7 @@ export const ROUTE_ACCESS: Record<string, string> = {
   'merge-contacts': 'data.contacts',
 
   // ---- Data Management: Leads ----
+  'leads-dashboard': 'data.leads',
   'create-leads': 'data.leads',
   'my-leads': 'data.leads',
   'todays-leads': 'data.leads',

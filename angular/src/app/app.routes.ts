@@ -1,3 +1,4 @@
+
 import { Routes } from '@angular/router';
 import { LoginComponent } from './pages/auth/login/login';
 import { authGuard, publicGuard } from './pages/auth/auth.guard';
@@ -119,12 +120,10 @@ export const routes: Routes = [
         redirectTo: 'dashboard',
         pathMatch: 'full'
       },
-
       {
         path: 'dashboard',
         component: Dashboard
       },
-
       {
         path: 'create-contact',
         component: CreateContacts
@@ -272,7 +271,6 @@ export const routes: Routes = [
         path: 'property-backlog',
         component: BacklogProperty
       },
-
       {
         path: 'open-tasks',
         component: OpenTasks
@@ -293,37 +291,30 @@ export const routes: Routes = [
         path: 'route-for-today',
         component: RouteForToday
       },
-
       {
         path: 'live-location',
         component: LiveLocation
       },
-
-       {
+      {
         path: 'branches',
-        component:Branches
+        component: Branches
       },
-
-             {
+      {
         path: 'login-history',
-        component:LoginHistory
+        component: LoginHistory
       },
-
-
-       {
+      {
         path: 'sources',
-        component:Sources
+        component: Sources
       },
-
-         {
+      {
         path: 'databackup',
-        component:DatabaseBackup
+        component: DatabaseBackup
       },
-              {
+      {
         path: 'active-sessions',
-        component:ActiveSessions
+        component: ActiveSessions
       },
-
       {
         path: 'todays-call',
         component: Todayscall
@@ -387,7 +378,6 @@ export const routes: Routes = [
         path: 'all-templates',
         component: AllTemplates
       },
-
       {
         path: 'all-campaigns',
         component: AllCampaigns
@@ -400,12 +390,10 @@ export const routes: Routes = [
         path: 'add-campaign',
         component: AddCampaign
       },
-
       {
         path: 'sold-agreement',
         component: SoldAgreement
       },
-
       {
         path: 'create-sale-agreement',
         component: CreateAgreement
@@ -534,6 +522,8 @@ export const routes: Routes = [
         path: 'property-download-action',
         component: PropertyDownlaodAction
       },
+
+      // Admin Access Management
       {
         path: 'roles',
         component: Roles
@@ -542,7 +532,8 @@ export const routes: Routes = [
         path: 'create-role',
         component: CreateRole
       },
-        {
+
+      {
         path: 'change-password',
         component: ChangePassword
       },
@@ -554,16 +545,13 @@ export const routes: Routes = [
         path: 'google-callback',
         component: GoogleCallbackComponent
       },
-
       {
         path: 'admin-dashboard',
         component: AdministratorDashboard
       },
-
       {
         path: 'administrator',
         children: [
-
           {
             path: 'dashboard',
             component: AdministratorDashboard
@@ -572,7 +560,6 @@ export const routes: Routes = [
             path: 'empattendance',
             component: Empattendance
           },
-
           {
             path: 'leave',
             component: Leave
@@ -589,7 +576,6 @@ export const routes: Routes = [
             path: 'assets',
             component: Assets
           },
-
           {
             path: 'holidays',
             component: Holidays
@@ -599,56 +585,45 @@ export const routes: Routes = [
             loadComponent: () =>
               import('./pages/administrator/employees/employee/employee')
                 .then(c => c.Employee),
-
             children: [
-
               {
                 path: '',
                 redirectTo: 'list',
                 pathMatch: 'full'
               },
-
               {
                 path: 'list',
                 loadComponent: () =>
                   import('./pages/administrator/employees/employee-list/employee-list')
                     .then(c => c.EmployeeList)
               },
-
               {
                 path: 'add',
                 loadComponent: () =>
                   import('./pages/administrator/employees/employee-add/employee-add')
                     .then(c => c.EmployeeAdd)
               },
-
               {
                 path: 'profile/:id',
                 loadComponent: () =>
                   import('./pages/administrator/employees/employee-profile/employee-profile')
                     .then(c => c.EmployeeProfile)
               },
-
               {
                 path: 'details/:id',
                 loadComponent: () =>
                   import('./pages/administrator/employees/employee-details/employee-details')
                     .then(c => c.EmployeeDetails)
               },
-
               {
                 path: 'edit/:id',
                 loadComponent: () =>
                   import('./pages/administrator/employees/employee-edit/employee-edit')
                     .then(c => c.EmployeeEdit)
               }
-
             ]
-
           }
-
         ]
-
       }
     ]
   }

@@ -1,0 +1,110 @@
+<div class="kpi" #dash>
+  <div class="crumb">Office Operations &rsaquo; Reports &rsaquo; KPI Dashboard</div>
+  <h1>CRM Performance Dashboard</h1>
+
+  <div class="bar" data-x="1">
+    <div>
+      <label>Date Range</label>
+      <select [(ngModel)]="q.range" (change)="load()">
+        <option value="today">Today</option>
+        <option value="week">This Week</option>
+        <option value="month">This Month</option>
+        <option value="year">This Year</option>
+        <option value="custom">Custom Range</option>
+      </select>
+    </div>
+    <ng-container *ngIf="q.range === 'custom'">
+      <div><label>From</label><input type="date" [(ngModel)]="q.from" (change)="load()" /></div>
+      <div><label>To</label><input type="date" [(ngModel)]="q.to" (change)="load()" /></div>
+    </ng-container>
+    <div>
+      <label>Department</label>
+      <select [(ngModel)]="q.department" (change)="onDepartmentChange()">
+        <option value="all">All Departments</option>
+        <option *ngFor="let d of filters.departments" [value]="d">{{ d }}</option>
+      </select>
+    </div>
+    <div>
+      <label>Employee</label>
+      <select [(ngModel)]="q.employee" (change)="load()">
+        <option value="all">All Employees</option>
+        <option *ngFor="let e of employeeOptions" [value]="e.id">{{ e.name }}</option>
+      </select>
+    </div>
+    <div>
+      <label>Report Type</label>
+      <select [(ngModel)]="reportType">
+        <option value="all">All Reports</option>
+        <option value="prod">Productivity</option>
+        <option value="lead">Customers</option>
+        <option value="att">Attendance</option>
+      </select>
+    </div>
+    <div class="grow"></div>
+    <button class="btn b1" (click)="exportPdf()" [disabled]="!data || exporting">
+      {{ exporting ? 'Preparing…' : 'Export Dashboard (PDF)' }}
+    </button>
+    <button class="btn b2" (click)="exportExcel()" [disabled]="!data">Export to Excel</button>
+  </div>
+
+  <div class="fsum">{{ summaryLine }}</div>
+  <div class="msg err" *ngIf="error">{{ error }} <button class="link" (click)="load()">Retry</button></div>
+  <div class="msg" *ngIf="loading">Loading KPI data…</div>
+
+  <h2>KPI Summary</h2>
+  <div class="grid">
+    <div class="empty" *ngIf="isEmpty">No CRM records found for the selected filters.</div>
+    <div class="card" *ngFor="let c of cards; let i = index; trackBy: trackCard">
+      <div class="t">{{ c.title }}<span class="ic">{{ c.icon }}</span></div>
+      <div class="v">{{ c.value }}</div>
+      <ng-container *ngIf="c.cmp as m; else dash0">
+        <ng-container *ngIf="m.change !== null; else noPrev">
+          <span [class.up]="m.change >= 0" [class.dn]="m.change < 0">{{ m.change >= 0 ? '▲' : '▼' }} {{ m.change < 0 ? -m.change : m.change }}%</span>
+          <span class="d"> vs prev ({{ m.previous }}{{ m.suffix }})</span>
+        </ng-container>
+        <ng-template #noPrev><span class="d">No previous data</span></ng-template>
+      </ng-container>
+      <ng-template #dash0><span class="d">—</span></ng-template>
+      <br /><button class="x" data-x="1" (click)="exportKpi(i)">⬇ Export</button>
+    </div>
+  </div>
+
+  <div [hidden]="!show('prod')">
+    <h2>Employee Productivity</h2>
+    <div class="charts">
+      <div class="box"><h3>Employee Productivity Overview (follow-ups)<span data-x="1"><button (click)="exportChartPng('c1')">PNG</button><button (click)="exportChartXlsx('c1')">XLSX</button></span></h3><div class="cv"><canvas #c1></canvas></div></div>
+      <div class="box"><h3>Employee-wise Productivity &amp; Attendance %<span data-x="1"><button (click)="exportChartPng('c4')">PNG</button><button (click)="exportChartXlsx('c4')">XLSX</button></span></h3><div class="cv"><canvas #c4></canvas></div></div>
+    </div>
+  </div>
+
+  <div [hidden]="!show('lead')">
+    <h2>Customer Analytics</h2>
+    <div class="charts">
+      <div class="box"><h3>Monthly Customers &amp; Follow-ups<span data-x="1"><button (click)="exportChartPng('c3')">PNG</button><button (click)="exportChartXlsx('c3')">XLSX</button></span></h3><div class="cv"><canvas #c3></canvas></div></div>
+      <div class="box"><h3>Customer Growth Trend<span data-x="1"><button (click)="exportChartPng('c6')">PNG</button><button (click)="exportChartXlsx('c6')">XLSX</button></span></h3><div class="cv"><canvas #c6></canvas></div></div>
+    </div>
+  </div>
+
+  <div [hidden]="!show('att')">
+    <h2>Attendance Overview</h2>
+    <div class="charts">
+      <div class="box"><h3>Attendance Statistics<span data-x="1"><button (click)="exportChartPng('c5')">PNG</button><button (click)="exportChartXlsx('c5')">XLSX</button></span></h3><div class="cv"><canvas #c5></canvas></div></div>
+    </div>
+  </div>
+
+  <h2>Employee-wise Performance <button class="btn b3" data-x="1" (click)="exportTable()" [disabled]="!data">Export Table</button></h2>
+  <div class="wrap">
+    <table>
+      <thead>
+        <tr><th>Employee</th><th>Department</th><th>Status</th><th>Customers</th><th>Follow-ups Done</th><th>Follow-ups Pending</th><th>Productivity %</th><th>Attendance %</th></tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let r of data?.perEmployee">
+          <td>{{ r.name }}</td><td>{{ r.department }}</td><td>{{ r.status }}</td><td>{{ r.customers }}</td>
+          <td>{{ r.followupsDone }}</td><td>{{ r.followupsPending }}</td><td>{{ r.productivity }}</td><td>{{ r.attendance }}</td>
+        </tr>
+        <tr *ngIf="data && !data.perEmployee.length"><td colspan="8" class="empty">No data</td></tr>
+      </tbody>
+    </table>
+  </div>
+</div>

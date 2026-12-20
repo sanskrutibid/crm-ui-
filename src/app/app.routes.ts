@@ -1,6 +1,6 @@
 ﻿import { Routes } from '@angular/router';
 import { LoginComponent } from './pages/auth/login/login';
-import { authGuard, publicGuard, permissionGuard } from './pages/auth/auth.guard';
+import { authGuard, publicGuard } from './pages/auth/auth.guard';
 
 import { Dashboard } from './layout/dashboard/dashboard';
 import { CreateContacts } from './pages/contacts/create-contacts/create-contacts';
@@ -20,6 +20,7 @@ import { OpenLeads } from './pages/leads/open-leads/open-leads';
 import { AllLeads } from './pages/leads/all-leads/all-leads';
 import { LeadBacklog } from './pages/leads/lead-backlog/lead-backlog';
 import { LeadCalendar } from './pages/leads/lead-calender/calender';
+import { LeadsDashboard } from './pages/leads/leads-dashboard/leads-dashboard';
 import { ConvertComponent } from './pages/contacts/convert/convert';
 import { CreateOpportunity } from './pages/opportunities/create-opportunity/create-opportunity';
 import { MyOpportunities } from './pages/opportunities/my-opportunities/my-opportunities';
@@ -29,7 +30,6 @@ import { AllOpp } from './pages/opportunities/all-opp/all-opp';
 import { OppBacklog } from './pages/opportunities/opp-backlog/opp-backlog';
 import { OppCalendar } from './pages/opportunities/opp-calendar/opp-calendar';
 import { CreateProperty } from './pages/properties/create-property/create-property';
-import { PropertyDetails } from './pages/properties/property-details/property-details';
 import { MyProperty } from './pages/properties/my-property/my-property';
 import { PropertyFollowups } from './pages/properties/property-todayfollowups/property-followups';
 import { AvailableProperty } from './pages/properties/available-property/available-property';
@@ -84,8 +84,8 @@ import { CreateFolderOpp } from './pages/opportunities/create-folder-opp/create-
 import { PropertyTransfer } from './pages/properties/property-transfer/property-transfer';
 import { PropertyCreateFolder } from './pages/properties/property-create-folder/property-create-folder';
 import { PropertyDownlaodAction } from './pages/properties/actions/property-downlaod-action/property-downlaod-action';
-import { Roles } from './pages/control-panel/roles/roles';
 import { CreateRole } from './pages/control-panel/create-role/create-role';
+// [NEW] Admin Access Management (role-wise) screen
 import { Permissions } from './pages/control-panel/permissions/permissions';
 import { AdministratorDashboard } from './pages/administrator/administrator-dashboard/administrator-dashboard';
 import { Empattendance } from './pages/administrator/attendance/empattendance/empattendance';
@@ -105,23 +105,16 @@ import { LoginHistory } from './pages/control-panel/login-history/login-history'
 import { ChangePassword } from './pages/setting/change-password/change-password';
 import { GoogleCalendarSettingsComponent } from './pages/setting/google-calendar/google-calendar';
 import { GoogleCallbackComponent } from './pages/setting/google-callback/google-callback';
-import { VerifyEmailComponent } from './pages/contacts/verify-email/verify-email';
 
 export const routes: Routes = [
-  {
-    path: 'verify-email',
-    component: VerifyEmailComponent
-  },
   {
     path: 'login',
     component: LoginComponent,
     canActivate: [publicGuard]
   },
-  { path: 'signup', redirectTo: 'login' },
   {
     path: '',
     canActivate: [authGuard],
-    canActivateChild: [permissionGuard],
     children: [
       {
         path: '',
@@ -134,7 +127,6 @@ export const routes: Routes = [
         component: Dashboard
       },
 
-      // Contacts
       {
         path: 'create-contact',
         component: CreateContacts
@@ -168,7 +160,11 @@ export const routes: Routes = [
         component: CreateFolder
       },
 
-      // Leads
+      // Leads — naya HTML dashboard (menu me sirf yehi dikhta hai)
+      {
+        path: 'leads-dashboard',
+        component: LeadsDashboard
+      },
       {
         path: 'create-leads',
         component: CreateLeads
@@ -190,6 +186,10 @@ export const routes: Routes = [
         component: Todayfollow
       },
       {
+        path: 'open-leads',
+        component: OpenLeads
+      },
+      {
         path: 'all-leads',
         component: AllLeads
       },
@@ -205,8 +205,6 @@ export const routes: Routes = [
         path: 'convert/:id',
         component: ConvertComponent
       },
-
-      // Opportunities
       {
         path: 'create-opportunities',
         component: CreateOpportunity
@@ -239,19 +237,9 @@ export const routes: Routes = [
         path: 'today-followups-opp',
         component: TodayFollowups
       },
-
-      // Properties
       {
         path: 'create-property',
         component: CreateProperty
-      },
-      {
-        path: 'edit-property/:id',
-        component: CreateProperty
-      },
-      {
-        path: 'property-details/:id',
-        component: PropertyDetails
       },
       {
         path: 'my-properties',
@@ -293,7 +281,6 @@ export const routes: Routes = [
         component: BacklogProperty
       },
 
-      // Tasks
       {
         path: 'open-tasks',
         component: OpenTasks
@@ -306,8 +293,6 @@ export const routes: Routes = [
         path: 'add-task',
         component: AddTask
       },
-
-      // Geo location
       {
         path: 'time-line',
         component: TimeLines
@@ -320,8 +305,6 @@ export const routes: Routes = [
         path: 'live-location',
         component: LiveLocation
       },
-
-      // Control panel
       {
         path: 'branches',
         component: Branches
@@ -343,7 +326,6 @@ export const routes: Routes = [
         component: ActiveSessions
       },
 
-      // Prospects
       {
         path: 'todays-call',
         component: Todayscall
@@ -356,8 +338,6 @@ export const routes: Routes = [
         path: 'backlog',
         component: Backlog
       },
-
-      // Projects
       {
         path: 'create-project',
         component: CreateProject
@@ -389,8 +369,6 @@ export const routes: Routes = [
         redirectTo: 'rera-projects',
         pathMatch: 'full'
       },
-
-      // Site visits
       {
         path: 'create-visit',
         component: CreateVisit
@@ -403,8 +381,6 @@ export const routes: Routes = [
         path: 'all-visits',
         component: AllVisits
       },
-
-      // Templates
       {
         path: 'create-template',
         component: CreateTemplate
@@ -414,7 +390,6 @@ export const routes: Routes = [
         component: AllTemplates
       },
 
-      // Campaigns
       {
         path: 'all-campaigns',
         component: AllCampaigns
@@ -428,7 +403,6 @@ export const routes: Routes = [
         component: AddCampaign
       },
 
-      // Agreements
       {
         path: 'sold-agreement',
         component: SoldAgreement
@@ -445,8 +419,6 @@ export const routes: Routes = [
         path: 'rent-agreement',
         component: RentAgreement
       },
-
-      // Documents & reports
       {
         path: 'createdocument',
         component: CreateDocument
@@ -467,8 +439,6 @@ export const routes: Routes = [
       //   path: 'attendance',
       //   component: AttendanceComponent
       // },
-
-      // Mailbox & SMS
       {
         path: 'compose-mail',
         component: ComposeMail
@@ -493,8 +463,6 @@ export const routes: Routes = [
         path: 'scheduled-sms',
         component: ScheduledSms
       },
-
-      // API configuration
       {
         path: 'integration',
         component: Integration
@@ -507,8 +475,6 @@ export const routes: Routes = [
         path: 'webhook',
         component: Webhook
       },
-
-      // Contact actions
       {
         path: 'create-audience',
         component: CreateAudience
@@ -545,8 +511,6 @@ export const routes: Routes = [
         path: 'merge-contacts',
         component: MergeContacts
       },
-
-      // Opportunity & property actions
       {
         path: 'group-transfer-opp',
         component: GroupTransferOpp
@@ -572,23 +536,22 @@ export const routes: Routes = [
         component: PropertyDownlaodAction
       },
 
-      // Roles
+      // [CHANGED] Admin Access Management (sirf owner, guard mein check hota hai)
+      {
+        path: 'permissions',
+        component: Permissions
+      },
+      // Purana /roles link ab naye screen par jata hai
       {
         path: 'roles',
-        component: Roles
+        redirectTo: 'permissions',
+        pathMatch: 'full'
       },
       {
         path: 'create-role',
         component: CreateRole
       },
 
-      // Owner permission screen (sirf owner ko, guard me check hota hai)
-      {
-        path: 'permissions',
-        component: Permissions
-      },
-
-      // Settings
       {
         path: 'change-password',
         component: ChangePassword
@@ -602,11 +565,11 @@ export const routes: Routes = [
         component: GoogleCallbackComponent
       },
 
-      // Administrator
       {
         path: 'admin-dashboard',
         component: AdministratorDashboard
       },
+
       {
         path: 'administrator',
         children: [
@@ -643,6 +606,7 @@ export const routes: Routes = [
             loadComponent: () =>
               import('./pages/administrator/employees/employee/employee')
                 .then(c => c.Employee),
+
             children: [
               {
                 path: '',

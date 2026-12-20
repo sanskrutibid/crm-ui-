@@ -1,198 +1,152 @@
+
 import { Injectable, inject } from '@angular/core';
 import { AuthService } from '../../auth/auth.service';
-import { RoleServiceTs } from './role.service';
 
 @Injectable({
   providedIn: 'root'
 })
 export class PermissionService {
   private authService = inject(AuthService);
-  private roleService = inject(RoleServiceTs);
 
-  /**
-   * Helper to look up a role configuration, normalized and case-insensitively,
-   * handling variations such as Agent vs Agent/Broker or Admin vs Super Admin.
-   */
-  private getRoleConfig(userRoleName: string): any {
-    const roles = this.roleService.getAllRoles() || [];
-    const normalizedUserRole = userRoleName.trim().toLowerCase();
+  private readonly MODULE_TO_GROUP: Record<string, string> = {
+    'Task Management': 'dashboard.todo',
+    'Contact Management': 'data.contacts',
+    'Lead Management': 'data.leads',
+    'Opportunity Management': 'data.opportunities',
+    'Property Management': 'data.properties',
+    'Project Management': 'data.projects',
+    'Site Visits': 'data.sitevisit',
+    'Agreement Management': 'office.agreements',
+    'Document Management': 'office.documents',
+    'Report Management': 'office.reports'
+  };
 
-    // Try exact normalized match first
-    let role = roles.find(r => r.roleName.trim().toLowerCase() === normalizedUserRole);
+  private readonly ACTION_MAP: Record<string, string> = {
+    Edit: 'edit',
+    Delete: 'delete',
+    Transfer: 'assign',
+    Export: 'export',
+    Import: 'import',
+    Create: 'create'
+  };
 
-    // Match 'agent' to 'agent/broker' if exact match fails
-    if (!role) {
-      if (normalizedUserRole === 'agent' || normalizedUserRole === 'agent/broker') {
-        role = roles.find(r => {
-          const name = r.roleName.trim().toLowerCase();
-          return name === 'agent' || name === 'agent/broker';
-        });
-      }
-    }
+  private readonly OTHER_TO_PREFIX: Record<string, string[]> = {
+    Communication: ['comm'],
+    'Attendance (Selfie)': ['dashboard.geo'],
+    'API Configurations': ['control.setup'],
+    Setup: ['control.setup'],
+    'Data Security and Audit': ['control.security', 'control.audit'],
+    'Control Panel': ['control']
+  };
 
-    // Match 'admin' to 'super admin' if exact match fails
-    if (!role) {
-      if (normalizedUserRole === 'admin' || normalizedUserRole === 'super admin') {
-        role = roles.find(r => {
-          const name = r.roleName.trim().toLowerCase();
-          return name === 'admin' || name === 'super admin';
-        });
-      }
-    }
+  get isOwner(): boolean {
+    return !!this.authService.currentUserValue?.isOwner;
+  }
 
-    return role;
+  private get perms(): string[] {
+    return this.authService.currentUserValue?.tabAccess || [];
   }
 
   /**
-   * Safe fallback for standard roles in case local storage configurations
-   * are cleared or not initialized.
+   * Exact permission:
+   * has('data.leads.leads')
+   *
+   * Group permission:
+   * has('data.leads')
+   *
+   * Action permission:
+   * has('data.leads.leads#delete')
    */
-  private getFallbackRoleConfig(userRoleName: string): any {
-    const normalizedUserRole = userRoleName.trim().toLowerCase();
+  has(id: string): boolean {
+    const user = this.authService.currentUserValue;
 
-    const defaultAgentPermissions = {
-      'Task Management': ['View', 'Add', 'Edit'],
-      'Contact Management': ['View', 'Add', 'Edit', 'Transfer', 'History'],
-      'Lead Management': ['View', 'Add', 'Edit', 'Transfer', 'History', 'Follow-Up', 'Status', 'Re-open', 'Duplicate'],
-      'Opportunity Management': ['View', 'Add', 'Edit', 'Transfer', 'History', 'Follow-Up', 'Status', 'Re-open'],
-      'Property Management': ['View', 'Add', 'Edit', 'Transfer', 'History', 'Follow-Up', 'Status', 'Re-open'],
-      'Project Management': ['View', 'Add'],
-      'Document Management': ['View', 'Add', 'Edit'],
-      'Agreement Management': ['View', 'Add', 'Edit'],
-      'Report Management': ['Reports'],
-      'Site Visits': ['View', 'Add'],
-      'Marketing & Campaign Management': ['Marketing & Campaign'],
-      'User Management': ['View'],
-      'Other Permissions': [
-        'Activity',
-        'Send Proposal',
-        'Agent Networking',
-        'Download',
-        'Website / Social Media Publish',
-        'Group Transfer',
-        'Communication',
-        'AI Assistant',
-        'Attendance (Selfie)'
-      ]
-    };
+    if (!user || !id) return false;
 
-    if (normalizedUserRole === 'agent' || normalizedUserRole === 'agent/broker') {
-      return {
-        roleName: 'Agent',
-        permissions: defaultAgentPermissions
-      };
-    }
+    if (user.isOwner) return true;
 
-    return null;
+    return this.perms.some((permission) => {
+      if (permission === id) return true;
+
+      // Group/parent access: feature or action permission.
+      if (!id.includes('#')) {
+        return (
+          permission.startsWith(id + '.') ||
+          permission.startsWith(id + '#')
+        );
+      }
+
+      return false;
+    });
   }
 
-  /**
-   * Checks if the current user has permission for a specific module and action.
-   * @param module The module name (e.g., 'Lead Management', 'Contact Management')
-   * @param action The action name (e.g., 'View', 'Add', 'Edit', 'Delete', 'Transfer', 'History')
-   */
+  hasAny(...ids: string[]): boolean {
+    return ids.some((id) => this.has(id));
+  }
+
+  can(featureId: string, action?: string): boolean {
+    return this.has(
+      action ? `${featureId}#${action.toLowerCase()}` : featureId
+    );
+  }
+
+  hasModuleAny(moduleId: string): boolean {
+    return this.has(moduleId);
+  }
+
+  private groupHasAction(group: string, action: string): boolean {
+    if (this.isOwner) return true;
+
+    return this.perms.some((permission) => {
+      const [feature, permissionAction] = permission.split('#');
+
+      return (
+        feature.startsWith(group + '.') &&
+        permissionAction === action
+      );
+    });
+  }
+
   hasPermission(module: string, action: string): boolean {
-    const user = this.authService.currentUserValue;
-    if (!user) {
-      return false;
-    }
-    return true;
+    if (!this.authService.currentUserValue) return false;
 
-    /*
-    const userRoleName = user.role;
-    if (!userRoleName) {
-      return false;
+    if (this.isOwner) return true;
+
+    if (module === 'Other Permissions') {
+      const prefixes = this.OTHER_TO_PREFIX[action];
+
+      return prefixes ? this.hasAny(...prefixes) : false;
     }
 
-    // Try reading configuration from storage
-    let role = this.getRoleConfig(userRoleName);
-
-    // Use secure hardcoded fallback if not found in local storage
-    if (!role) {
-      role = this.getFallbackRoleConfig(userRoleName);
+    if (module === 'Marketing & Campaign Management') {
+      return this.has('marketing');
     }
 
-    if (!role) {
-      // Default fallback: if role is Admin/Super Admin and not configured in roles, allow everything.
-      if (userRoleName.toLowerCase() === 'admin' || userRoleName.toLowerCase() === 'super admin') {
-        return true;
-      }
-      return false;
+    const group = this.MODULE_TO_GROUP[module];
+
+    if (!group) return false;
+
+    if (action === 'View') {
+      return this.has(group);
     }
 
-    // Admin role override
-    if (role.roleName.toLowerCase() === 'admin' || role.roleName.toLowerCase() === 'super admin') {
-      const modulePermissions = role.permissions[module];
-      if (modulePermissions && modulePermissions.length > 0) {
-        return modulePermissions.includes(action);
-      }
-      return true;
+    const mappedAction = this.ACTION_MAP[action];
+
+    if (mappedAction) {
+      return this.groupHasAction(group, mappedAction);
     }
 
-    // Check specific module permissions
-    const modulePermissions = role.permissions[module];
-    if (modulePermissions) {
-      if (modulePermissions.includes(action)) {
-        return true;
-      }
+    if (action === 'Add') {
+      return (
+        this.has(`${group}.create`) ||
+        this.groupHasAction(group, 'create')
+      );
     }
 
-    // Check Other Permissions category
-    const otherPermissions = role.permissions['Other Permissions'];
-    if (otherPermissions) {
-      if (otherPermissions.includes(action)) {
-        return true;
-      }
-    }
-
-    return false;
-    */
+    // Other actions require at least feature access.
+    return this.has(group);
   }
 
-  /**
-   * Checks if the current user has permission to view a module at all.
-   * @param module The module name (e.g., 'Lead Management')
-   */
   hasModulePermission(module: string): boolean {
-    const user = this.authService.currentUserValue;
-    if (!user) {
-      return false;
-    }
-    return true;
-
-    /*
-    const userRoleName = user.role;
-    if (!userRoleName) {
-      return false;
-    }
-
-    // Default fallback: Admin/Super Admin has everything
-    if (userRoleName.toLowerCase() === 'admin' || userRoleName.toLowerCase() === 'super admin') {
-      return true;
-    }
-
-    let role = this.getRoleConfig(userRoleName);
-
-    if (!role) {
-      role = this.getFallbackRoleConfig(userRoleName);
-    }
-
-    if (!role) {
-      return false;
-    }
-
-    // If role is admin/super admin, allow
-    if (role.roleName.toLowerCase() === 'admin' || role.roleName.toLowerCase() === 'super admin') {
-      return true;
-    }
-
-    // User is permitted if they have at least one permission in the module
-    const modulePermissions = role.permissions[module];
-    if (modulePermissions && modulePermissions.length > 0) {
-      return true;
-    }
-
-    return false;
-    */
+    return this.hasPermission(module, 'View');
   }
 }

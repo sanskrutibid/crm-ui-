@@ -1,3 +1,4 @@
+<!-- [REPLACE] src/app/layout/dashboard/dashboard.html : UI same; sirf owner button "Admin Access". Cards/quick buttons ab RouteAccessDirective se role ke hisaab se disable hote hain -->
 
 
 
@@ -35,11 +36,11 @@
   <!-- Right -->
   <div class="banner-right">
 
-    <!-- Sirf owner ko: employees ko tab access dene ke liye -->
+    <!-- Sirf OWNER ko: roles banane / role ko tabs dene / employee ko role dene ke liye -->
     @if ((currentUser$ | async)?.isOwner) {
-      <button type="button" class="permission-btn" routerLink="/permissions" title="Employee permissions">
+      <button type="button" class="permission-btn" routerLink="/permissions" title="Admin Access Management">
         <i class="fas fa-user-shield"></i>
-        <span>Permission</span>
+        <span>Admin Access</span>
       </button>
     }
 

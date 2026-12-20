@@ -7,6 +7,18 @@
     </div>
     
     <ul class="report-list">
+      <li [class.active]="isKpiOpen" (click)="openKpiDashboard()">
+        <div class="report-item-layout">
+          <i class="fas fa-gauge-high sidebar-icon"></i>
+          <div class="report-info">
+            <span class="report-title">KPI DASHBOARD</span>
+            <span class="next-run-sub">Next Run: Live</span>
+          </div>
+          <div class="sidebar-badge-action">
+            <span class="badge monthly">LIVE</span>
+          </div>
+        </div>
+      </li>
       <li 
         *ngFor="let report of getFilteredReports()" 
         [class.active]="selectedReport?.id === report.id"
@@ -42,6 +54,8 @@
     </header>
 
     <div class="workspace-body">
+
+      <app-kpi-dashboard *ngIf="isKpiOpen"></app-kpi-dashboard>
 
       <div *ngIf="isAddingReport || isEditingReport" class="form-container">
         <h2 class="form-heading">{{ isEditingReport ? 'Edit Report' : 'Create Report' }}</h2>
@@ -228,7 +242,7 @@
         </div>
       </div>
 
-      <div *ngIf="!selectedReport && !isAddingReport && !isEditingReport" class="search-fallback-view">
+      <div *ngIf="!selectedReport && !isAddingReport && !isEditingReport && !isKpiOpen" class="search-fallback-view">
         <i class="fas fa-chart-pie large-pie-icon"></i>
         <h2>All Reports</h2>
         <p class="helper-text">

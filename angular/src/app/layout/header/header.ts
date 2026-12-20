@@ -1,3 +1,4 @@
+// [REPLACE] src/app/layout/header/header.ts : imports mein ...ACCESS_DIRECTIVES add hua hai
 import { Component, EventEmitter, Output, inject, HostListener, ElementRef, ViewChild, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { RouterModule } from '@angular/router';
@@ -9,10 +10,11 @@ import { GpsTrackingService } from '../../services/gps-tracking.service';
 import { GpsPunchModal } from '../../pages/attendance/gps-punch-modal/gps-punch-modal';
 import { GlobalSearchService, SearchResultItem } from '../../services/global-search.service';
 
+import { ACCESS_DIRECTIVES } from '../../shared/directives/access-lock.directive';
 @Component({
   selector: 'app-header',
   standalone: true,
-  imports: [CommonModule, RouterModule, FormsModule, GpsPunchModal],
+  imports: [CommonModule, RouterModule, FormsModule, GpsPunchModal, ...ACCESS_DIRECTIVES],
   templateUrl: './header.html',
   styleUrls: ['./header.css']
 })
@@ -73,6 +75,7 @@ onDocumentClick() {
   this.openSubMenu = null;
   this.isMenuOpen = false;
   this.isThemeMenuOpen = false;
+  this.isNotificationOpen = false;
 }
 
   focusSearchInput(): void {
@@ -124,6 +127,11 @@ onDocumentClick() {
   }
 
   ngOnInit() {
+    // Owner ne access badla ho to naya login kiye bina fresh permissions mil jayein
+    if (this.authService.isAuthenticated()) {
+      this.authService.refreshAccess().subscribe({ error: () => {} });
+    }
+
     if (typeof window !== 'undefined') {
       const storedUser = localStorage.getItem('vaultstone_user');
       if (storedUser) {
@@ -164,7 +172,10 @@ onDocumentClick() {
     this.isGpsModalOpen = false;
   }
 
-  toggleNotifications(): void {
+  toggleNotifications(event?: Event): void {
+    if (event) {
+      event.stopPropagation();
+    }
     this.isNotificationOpen = !this.isNotificationOpen;
   }
 

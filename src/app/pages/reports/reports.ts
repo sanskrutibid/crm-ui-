@@ -4,6 +4,7 @@ import { FormsModule } from '@angular/forms';
 import { HttpClient } from '@angular/common/http';
 import { environment } from '../../../environments/environment';
 import * as XLSX from 'xlsx';
+import { KpiDashboard } from './kpi-dashboard/kpi-dashboard';
 
 export interface Report {
   id: string;
@@ -20,7 +21,7 @@ export interface Report {
 @Component({
   selector: 'app-reports',
   standalone: true,
-  imports: [CommonModule, FormsModule],
+  imports: [CommonModule, FormsModule, KpiDashboard],
   templateUrl: './reports.html',
   styleUrls: ['./reports.css']
 })
@@ -30,6 +31,7 @@ export class Reports implements OnInit {
   isAddingReport: boolean = false;
   isEditingReport: boolean = false;
   isProcessing: boolean = false;
+  isKpiOpen: boolean = false;
   
   reportPreviewData: { headers: string[]; rows: string[][]; reportName: string } | null = null;
   isPreviewLoading: boolean = false;
@@ -155,7 +157,15 @@ export class Reports implements OnInit {
     );
   }
 
+  openKpiDashboard(): void {
+    this.selectedReport = null;
+    this.isAddingReport = false;
+    this.isEditingReport = false;
+    this.isKpiOpen = true;
+  }
+
   selectReport(report: Report): void {
+    this.isKpiOpen = false;
     this.isAddingReport = false;
     this.isEditingReport = false;
     this.selectedReport = report;
@@ -182,6 +192,7 @@ export class Reports implements OnInit {
   }
 
   openAddReportForm(): void {
+    this.isKpiOpen = false;
     this.selectedReport = null;
     this.isAddingReport = true;
     this.isEditingReport = false;
@@ -208,6 +219,7 @@ export class Reports implements OnInit {
   }
 
   closeViews(): void {
+    this.isKpiOpen = false;
     this.selectedReport = null;
     this.isAddingReport = false;
     this.isEditingReport = false;
@@ -404,4 +416,4 @@ export class Reports implements OnInit {
       }
     });
   }
-}
+}

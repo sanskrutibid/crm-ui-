@@ -361,7 +361,20 @@ export class CreateProperty implements OnInit, OnDestroy {
   }
 
   showBedroomDetailsSection(): boolean {
-    return !this.isAgriculturalCategory() && !this.isIndustrialCategory();
+    if (this.isAgriculturalCategory() || this.isIndustrialCategory()) return false;
+    // Commercial + Office Space -> no bedroom details
+    if (
+      this.propertyData.category === 'Commercial' &&
+      (this.propertyData.propertyType || '').trim().toLowerCase() === 'office space'
+    ) {
+      return false;
+    }
+    return true;
+  }
+
+  // Furnishing = Bareshell -> hide Commercial Workspaces Layout
+  isBareshell(): boolean {
+    return (this.propertyData.furnishing || '').trim().toLowerCase() === 'bareshell';
   }
 
   showStructuralFeaturesSection(): boolean {

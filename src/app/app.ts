@@ -1,12 +1,14 @@
+// [REPLACE] src/app/app.ts : Footer import + imports mein add
 import { Component, signal, inject, OnInit } from '@angular/core';
 import { RouterOutlet, Router } from '@angular/router';
 import { NgApexchartsModule } from "ng-apexcharts";
 import { Header } from './layout/header/header';
 import { AuthService } from './pages/auth/auth.service';
+import { Footer } from './layout/footer/footer';
 
 @Component({
   selector: 'app-root',
-  imports: [RouterOutlet, NgApexchartsModule, Header],
+  imports: [RouterOutlet, NgApexchartsModule, Header, Footer],
   templateUrl: './app.html',
   styleUrl: './app.css',
   standalone: true,

@@ -1,13 +1,15 @@
+// [REPLACE] src/app/layout/sidebar/sidebar.ts : imports mein ...ACCESS_DIRECTIVES add hua hai
 import { Component, HostListener, Input, inject, OnInit } from '@angular/core';
 import { RouterModule, RouterLinkActive, RouterLink } from '@angular/router';
 import { CommonModule } from '@angular/common';
 import { AuthService } from '../../pages/auth/auth.service';
 import { PermissionService } from '../../pages/control-panel/services/permission.service';
 
+import { ACCESS_DIRECTIVES } from '../../shared/directives/access-lock.directive';
 @Component({
   selector: 'app-sidebar',
   standalone: true,
-  imports: [CommonModule, RouterModule, RouterLink, RouterLinkActive],
+  imports: [CommonModule, RouterModule, RouterLink, RouterLinkActive, ...ACCESS_DIRECTIVES],
   templateUrl: './sidebar.html',
   styleUrl: './sidebar.css',
 })

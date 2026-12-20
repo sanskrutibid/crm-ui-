@@ -1,332 +1,309 @@
-<!-- ================= TOOLS BAR ================= -->
-<div class="topbar">
-  <div class="wrap tools-row">
-    <div class="search-group">
-      <label class="search">
-        <i class="fas fa-magnifying-glass"></i>
-        <input
-          #searchBox
-          type="search"
-          [value]="query"
-          (input)="query = $any($event.target).value"
-          placeholder="Search modules or permissions…"
-          autocomplete="off"
-          aria-label="Search modules and permissions" />
-        <kbd>Ctrl K</kbd>
-      </label>
-
-      <div class="pop-anchor">
-        <button
-          type="button"
-          class="icon-btn emp-btn"
-          [attr.aria-expanded]="popup === 'emp'"
-          (click)="openPopup('emp')"
-          title="Select employee">
-          <i class="fas fa-users"></i>
-          <span class="lbl">{{ emp ? emp.name : 'Select employee' }}</span>
-        </button>
-
-        @if (popup === 'emp') {
-          <div class="pop" role="dialog" aria-label="Select employee">
-            <div class="pop-search">
-              <i class="fas fa-magnifying-glass"></i>
-              <input
-                #empSearchBox
-                type="search"
-                [value]="empQuery"
-                (input)="empQuery = $any($event.target).value"
-                placeholder="Search by name or employee ID"
-                autocomplete="off" />
-            </div>
-            <ul class="emp-list">
-              @for (e of filteredEmployees; track e.employeeId) {
-                <li>
-                  <button
-                    type="button"
-                    class="emp-item"
-                    [attr.aria-current]="e.employeeId === empId"
-                    (click)="requestSwitch(e.employeeId)">
-                    <span class="avatar">{{ initials(e.name) }}</span>
-                    <span>
-                      <div class="nm">{{ e.name }}</div>
-                      <div class="sub-t">{{ e.employeeId }} · {{ e.role }}</div>
-                    </span>
-                    <span class="cnt">{{ employeeCount(e) }} / {{ allIds.length }}</span>
-                  </button>
-                </li>
-              } @empty {
-                <li class="pop-empty">No employees match "{{ empQuery }}"</li>
+<!-- [REPLACE] pages/control-panel/permissions/permissions.html : Admin Access Management (aapke HTML jaisa UI) -->
+<header class="ra-top">
+  <div class="ra-wrap">
+    <span class="ra-logo">VAULTSTONE</span><span class="ra-sep"></span>
+    <span class="ra-ttl">Role access</span><span class="ra-crumbs">Administrator / Control Panel / Role-Based Access</span>
+    <span class="ra-grow"></span>
+    <label class="ra-search">
+      <span [innerHTML]="ic('search')"></span>
+      <input type="search" placeholder="Search headings or features…" autocomplete="off" aria-label="Search headings or features"
+             [(ngModel)]="query" name="treeSearch" />
+    </label>
+    <div class="ra-pop-anchor">
+      <button type="button" class="ra-ibtn" aria-label="Recent changes" (click)="toggleBell($event)">
+        <span [innerHTML]="ic('bell')"></span>
+        @if (unread > 0) { <span class="ra-badge">{{ unread }}</span> }
+      </button>
+      @if (bellOpen) {
+        <div class="ra-pop" role="dialog" aria-label="Recent changes" (click)="$event.stopPropagation()">
+          <div class="ra-pop-head">Recent changes</div>
+          @if (log.length) {
+            <ul class="ra-log">
+              @for (e of log; track $index) {
+                <li><div>{{ e.msg }}</div><div class="ra-t">{{ fmtTime(e.time) }}</div></li>
               }
             </ul>
-          </div>
-        }
-      </div>
-    </div>
-
-    <div class="tools">
-      <div class="pop-anchor">
-        <button
-          type="button"
-          class="icon-btn"
-          [attr.aria-expanded]="popup === 'bell'"
-          (click)="openPopup('bell')"
-          aria-label="Recent permission changes">
-          <i class="fas fa-bell"></i>
-          @if (unread > 0) {
-            <span class="badge">{{ unread > 9 ? 9 : unread }}</span>
-          }
-        </button>
-
-        @if (popup === 'bell') {
-          <div class="pop" role="dialog" aria-label="Recent permission changes">
-            <div class="pop-head">Recent permission changes</div>
-            <ul class="log">
-              @for (it of log.slice(0, 8); track it.at) {
-                <li>
-                  <div>{{ it.text }}</div>
-                  <div class="t">{{ it.at | date: 'd MMM, h:mm a' }}</div>
-                </li>
-              } @empty {
-                <li class="pop-empty">No changes saved yet.</li>
-              }
-            </ul>
-          </div>
-        }
-      </div>
-    </div>
-  </div>
-</div>
-
-<!-- ================= HERO ================= -->
-<section class="hero">
-  <div class="wrap hero-grid">
-    <div class="me">
-      <div class="avatar">{{ ownerInitials }}</div>
-      <div>
-        <b>{{ ownerName }}</b>
-        <span>Super Admin</span>
-      </div>
-    </div>
-    <div>
-      <h1>Admin Access Management</h1>
-      <p class="hint">Choose which modules each employee can open</p>
-    </div>
-    <div class="crumb">
-      <i class="fas fa-house"></i><span>Vaultstone</span><span class="sep">/</span>
-      <span>Administrator</span><span class="sep">/</span><span>Access Management</span>
-    </div>
-  </div>
-</section>
-
-<!-- ================= MAIN ================= -->
-<main class="wrap main">
-  <div class="layout">
-    <div>
-      @if (!isOwner) {
-        <div class="card empty">
-          <div class="big"><i class="fas fa-lock"></i></div>
-          <h2>Super Admin access required</h2>
-          <p>Only a Super Admin can manage employee permissions.</p>
-        </div>
-      } @else if (loading) {
-        <div class="card empty"><p>Loading employees…</p></div>
-      } @else if (loadError) {
-        <div class="card empty">
-          <div class="big"><i class="fas fa-triangle-exclamation"></i></div>
-          <h2>Something went wrong</h2>
-          <p>{{ loadError }}</p>
-        </div>
-      } @else if (!emp) {
-        <div class="card empty">
-          <div class="big"><i class="fas fa-users"></i></div>
-          <h2>No employee selected</h2>
-          <p>Pick an employee to view and edit which modules they can access.</p>
-          <button type="button" class="btn primary" id="chooseBtn" (click)="openPopup('emp')">Choose employee</button>
-        </div>
-      } @else {
-        <!-- Selected employee -->
-        <section class="card emp-card" aria-label="Selected employee">
-          <div class="avatar big-avatar">{{ initials(emp.name) }}</div>
-          <dl class="facts">
-            <div class="fact"><dt>Employee name</dt><dd>{{ emp.name }}</dd></div>
-            <div class="fact"><dt>Employee ID</dt><dd>{{ emp.employeeId }}</dd></div>
-            <div class="fact"><dt>Role</dt><dd>{{ emp.role }}</dd></div>
-            <div class="fact"><dt>Access status</dt><dd><span class="pill">{{ emp.status }}</span></dd></div>
-          </dl>
-          <div class="emp-actions">
-            <button type="button" class="btn" (click)="selectAll()"><i class="fas fa-check-double"></i>Select All</button>
-            <button type="button" class="btn" (click)="clearAll()"><i class="fas fa-xmark"></i>Clear All</button>
-          </div>
-        </section>
-
-        <div class="toolbar">
-          <h2>Module permissions</h2>
-          <button type="button" class="link-btn" (click)="toggleAllOpen()">
-            {{ open.size === modules.length ? 'Collapse all' : 'Expand all' }}
-          </button>
-        </div>
-
-        <!-- Module tree -->
-        <div class="mods">
-          @for (m of modules; track m.id) {
-            @if (moduleVisible(m)) {
-              <section
-                class="mod"
-                [id]="'mod-' + m.id"
-                [attr.data-state]="moduleState(m)"
-                [attr.data-open]="isOpen(m) ? '1' : '0'">
-                <div class="mod-head">
-                  <label class="mod-label">
-                    <span class="cb">
-                      <input
-                        type="checkbox"
-                        [checked]="moduleState(m) === 'full'"
-                        [indeterminate]="moduleState(m) === 'partial'"
-                        (change)="toggleModule(m, $any($event.target).checked)"
-                        [attr.aria-label]="'Give access to all of ' + m.name" />
-                      <span class="box">
-                        <i class="fas fa-check i-check"></i>
-                        <i class="fas fa-minus i-dash"></i>
-                      </span>
-                    </span>
-                    <span class="mod-icon"><i class="fas" [ngClass]="m.icon"></i></span>
-                    <span class="mod-name">{{ m.name }}</span>
-                  </label>
-
-                  <div class="mod-meta">
-                    <span class="count">{{ moduleCount(m) }} of {{ m.subs.length }}</span>
-                    <div class="bar"><i [style.width.%]="(moduleCount(m) / m.subs.length) * 100"></i></div>
-                    <span class="chip">{{ chipText[moduleState(m)] }}</span>
-                  </div>
-
-                  <button
-                    type="button"
-                    class="chev"
-                    [attr.aria-expanded]="isOpen(m)"
-                    [attr.aria-label]="(isOpen(m) ? 'Collapse ' : 'Expand ') + m.name"
-                    (click)="toggleOpen(m)">
-                    <i class="fas fa-chevron-down"></i>
-                  </button>
-                </div>
-
-                <div class="subs">
-                  @for (s of m.subs; track s.id) {
-                    @if (subVisible(m, s.name)) {
-                      <label class="sub" [class.on]="draft.has(s.id)">
-                        <span class="cb">
-                          <input
-                            type="checkbox"
-                            [checked]="draft.has(s.id)"
-                            (change)="toggleSub(s.id, $any($event.target).checked)"
-                            [attr.aria-label]="m.name + ': ' + s.name" />
-                          <span class="box"><i class="fas fa-check i-check"></i></span>
-                        </span>
-                        <span class="nm">{{ s.name }}</span>
-                      </label>
-                    }
-                  }
-                </div>
-              </section>
-            }
-          }
-          @if (visibleModuleCount === 0) {
-            <div class="card no-match">No modules or permissions match your search.</div>
+          } @else {
+            <div class="ra-pop-empty">No changes yet.</div>
           }
         </div>
       }
     </div>
+    <div class="ra-avatar" [attr.title]="userTitle">{{ userInitials }}</div>
+  </div>
+</header>
 
-    <!-- ================= SUMMARY ================= -->
-    <aside class="aside" aria-label="Permission summary">
-      <section class="card sum">
-        <h2>Permission summary</h2>
-        <div class="sum-emp">
-          <div class="avatar">{{ emp ? initials(emp.name) : '–' }}</div>
-          <div>
-            <b>{{ emp ? emp.name : 'No employee' }}</b>
-            <div class="sum-sub">{{ emp ? emp.employeeId + ' · ' + emp.role : 'Select an employee' }}</div>
-          </div>
-        </div>
+<div class="ra-wrap">
+  @if (!isOwner) {
+    <div class="ra-empty"><h3>Owner access required</h3><p>Only the owner can manage roles and permissions.</p></div>
+  } @else if (loading && !roles.length) {
+    <div class="ra-empty"><p>Loading roles…</p></div>
+  } @else if (loadError) {
+    <div class="ra-empty"><h3>Something went wrong</h3><p>{{ loadError }}</p></div>
+  } @else {
+    <div class="ra-shell">
 
-        <dl class="rows">
-          <div><dt>Total modules</dt><dd>{{ summary.totalModules }}</dd></div>
-          <div><dt>Modules enabled</dt><dd>{{ emp ? summary.modulesEnabled : 0 }} of {{ summary.totalModules }}</dd></div>
-          <div><dt>Sub-modules enabled</dt><dd>{{ emp ? summary.subsEnabled : 0 }} of {{ summary.totalSubs }}</dd></div>
-          <div><dt>Total permissions granted</dt><dd>{{ emp ? summary.granted : 0 }}</dd></div>
-          <div class="last"><dt>Total permissions restricted</dt><dd>{{ emp ? summary.restricted : 0 }}</dd></div>
-        </dl>
-
-        <div class="overall">
-          <div class="head"><span>Overall access</span><b>{{ emp ? summary.pct : 0 }}%</b></div>
-          <div class="bar" role="progressbar" aria-label="Overall access" aria-valuemin="0" aria-valuemax="100"
-               [attr.aria-valuenow]="emp ? summary.pct : 0">
-            <i [style.width.%]="emp ? summary.pct : 0"></i>
-          </div>
-        </div>
-
-        <div class="by-mod">
-          <h3>By module</h3>
-          @for (m of modules; track m.id) {
-            <div class="bm" [attr.data-state]="emp ? moduleState(m) : 'none'">
-              <span class="n">{{ m.name }}</span>
-              <span class="v">{{ emp ? moduleCount(m) + ' / ' + m.subs.length : '–' }}</span>
-              <div class="bar"><i [style.width.%]="emp ? (moduleCount(m) / m.subs.length) * 100 : 0"></i></div>
-            </div>
+      <aside class="ra-rail" aria-label="Roles">
+        <div class="ra-rail-head"><span>Roles</span><small>{{ roles.length }}</small></div>
+        <button type="button" class="ra-btn ra-primary ra-full" (click)="openAddRole()"><span [innerHTML]="ic('plus')"></span>ADD ROLE</button>
+        <div class="ra-roles">
+          @for (r of roles; track r.name) {
+            <button type="button" class="ra-role" [attr.aria-current]="r.name === roleName" (click)="requestSwitch(r.name)">
+              <b>{{ r.name }}</b>
+              <span>{{ plural(employeesOf(r.name).length, 'employee') }} · {{ grantedOf(r) }}/{{ totalLeaves }} granted</span>
+            </button>
           }
         </div>
+      </aside>
 
-        <p class="note">
-          A permission is one module (granted only when all its sub-modules are on) or one sub-module.
-          "Modules enabled" counts modules with at least one sub-module on.
-        </p>
+      <section class="ra-main">
+        @if (!role) {
+          <div class="ra-empty"><h3>No role selected</h3><p>Pick a role on the left, or add a new one.</p></div>
+        } @else {
+          <div>
+            <div class="ra-head">
+              <h2>{{ role.name }}@if (role.isSystem) {<span class="ra-tag">Default</span>}</h2>
+              <button type="button" class="ra-btn" (click)="openEditRole()"><span [innerHTML]="ic('pencil')"></span>Edit</button>
+              @if (!role.isSystem) {
+                <button type="button" class="ra-btn ra-danger" (click)="openDelete()"><span [innerHTML]="ic('trash')"></span>Delete</button>
+              }
+              <div class="ra-stats">
+                <div class="ra-stat">Employees<b>{{ members.length }}</b></div>
+                <div class="ra-stat">Headings<b>{{ summary.headings }}/{{ totalHeadings }}</b></div>
+                <div class="ra-stat">Features<b>{{ summary.leaves }}/{{ totalLeaves }}</b></div>
+                <div class="ra-stat ra-meter">Granted <b>{{ summary.pct }}%</b>
+                  <div class="ra-bar" role="progressbar" aria-label="Permissions granted" aria-valuemin="0" aria-valuemax="100" [attr.aria-valuenow]="summary.pct"><i [style.width.%]="summary.pct"></i></div>
+                </div>
+              </div>
+              @if (role.description) { <p class="ra-desc">{{ role.description }}</p> }
+            </div>
+
+            <div class="ra-tabs" role="tablist">
+              <button type="button" class="ra-tab" role="tab" [attr.aria-selected]="tab === 'perms'" (click)="tab = 'perms'">Permissions</button>
+              <button type="button" class="ra-tab" role="tab" [attr.aria-selected]="tab === 'preview'" (click)="tab = 'preview'">Navigation preview</button>
+              <button type="button" class="ra-tab" role="tab" [attr.aria-selected]="tab === 'emps'" (click)="tab = 'emps'">Employees</button>
+            </div>
+
+            <!-- ============ PERMISSIONS ============ -->
+            @if (tab === 'perms') {
+              <div>
+                <div class="ra-tools">
+                  <button type="button" class="ra-btn" (click)="selectAll()">Select All</button>
+                  <button type="button" class="ra-btn" (click)="clearAll()">Deselect All</button>
+                  <button type="button" class="ra-btn" (click)="expandAll()">Expand All</button>
+                  <button type="button" class="ra-btn" (click)="collapseAll()">Collapse All</button>
+                  <span class="ra-sp"></span>
+                  <span class="ra-hint">Tick the features this role can open.</span>
+                </div>
+
+                <div class="ra-tree">
+                  @for (h of tree; track h.id) {
+                    @if (headingVisible(h)) {
+                      <div class="ra-hd ra-nd" [attr.data-open]="isOpen(h) ? 1 : 0">
+                        <div class="ra-row">
+                          <label class="ra-lab">
+                            <span class="ra-cb">
+                              <input type="checkbox" [checked]="stateH(h) === 'full'" [indeterminate]="stateH(h) === 'partial'"
+                                     (change)="toggleH(h, $any($event.target).checked)" [attr.aria-label]="'Allow all in ' + h.name" />
+                              <span class="ra-box"><span [innerHTML]="ic('check', 'i-check')"></span><span [innerHTML]="ic('dash', 'i-dash')"></span></span>
+                            </span>
+                            <span class="ra-ico" [innerHTML]="ic(hIcon(h))"></span>
+                            <span class="ra-nm">{{ h.name }}</span>
+                          </label>
+                          <span class="ra-cnt">{{ cntH(h) }}</span>
+                          <button type="button" class="ra-chev" (click)="toggleOpen(h)" aria-label="Expand or collapse"><span [innerHTML]="ic('chevron')"></span></button>
+                        </div>
+                        <div class="ra-kids">
+                          @for (g of h.groups; track g.id) {
+                            @if (groupVisible(h, g)) {
+                              <div class="ra-gp ra-nd" data-open="1">
+                                @if (showGroupRow(h, g)) {
+                                  <div class="ra-row">
+                                    <label class="ra-lab">
+                                      <span class="ra-cb">
+                                        <input type="checkbox" [checked]="stateG(g) === 'full'" [indeterminate]="stateG(g) === 'partial'"
+                                               (change)="toggleG(g, $any($event.target).checked)" [attr.aria-label]="'Allow all in ' + g.name" />
+                                        <span class="ra-box"><span [innerHTML]="ic('check', 'i-check')"></span><span [innerHTML]="ic('dash', 'i-dash')"></span></span>
+                                      </span>
+                                      <span class="ra-nm">{{ g.name }}</span>
+                                    </label>
+                                    <span class="ra-cnt">{{ cntG(g) }}</span>
+                                  </div>
+                                }
+                                <div class="ra-kids">
+                                  @for (l of g.leaves; track l.id) {
+                                    @if (leafVisible(h, g, l)) {
+                                      <div class="ra-leaf">
+                                        <label class="ra-lab">
+                                          <span class="ra-cb">
+                                            <input type="checkbox" [checked]="on(l)" (change)="toggleLeaf(l, $any($event.target).checked)"
+                                                   [attr.aria-label]="'Allow ' + l.name" />
+                                            <span class="ra-box"><span [innerHTML]="ic('check', 'i-check')"></span><span [innerHTML]="ic('dash', 'i-dash')"></span></span>
+                                          </span>
+                                          <span class="ra-nm">{{ l.name }}</span>
+                                        </label>
+                                      </div>
+                                    }
+                                  }
+                                </div>
+                              </div>
+                            }
+                          }
+                        </div>
+                      </div>
+                    }
+                  }
+                </div>
+                @if (!anyVisible) { <div class="ra-none-match">Nothing matches your search.</div> }
+              </div>
+            }
+
+            <!-- ============ NAVIGATION PREVIEW ============ -->
+            @if (tab === 'preview') {
+              <div>
+                <div class="ra-tools"><span class="ra-hint">What an employee with this role sees, including unsaved selections. Every item stays visible; only allowed ones respond.</span></div>
+                <div class="ra-pv">
+                  <div class="ra-pv-nav" aria-label="CRM navigation preview">
+                    @for (h of tree; track h.id) {
+                      <details open>
+                        <summary [class.ra-dim]="stateH(h) === 'none'">
+                          <span [innerHTML]="ic(hIcon(h))"></span><span class="ra-n">{{ h.name }}</span><span class="ra-cnt">{{ cntH(h) }}</span>
+                        </summary>
+                        @for (g of h.groups; track g.id) {
+                          @if (showGroupRow(h, g)) { <div class="ra-pv-sub">{{ g.name }}</div> }
+                          @for (l of g.leaves; track l.id) {
+                            <button type="button" class="ra-nv" [disabled]="!on(l)" [attr.aria-current]="pv === l.id && !pvDenied"
+                                    [attr.aria-label]="on(l) ? null : l.name + ' (no access)'" (click)="openLeaf(l)">{{ l.name }}</button>
+                          }
+                        }
+                      </details>
+                    }
+                  </div>
+
+                  <div class="ra-pg">
+                    @if (!pvLeaf) {
+                      <p class="ra-note" style="color:var(--fg-2)">Pick an item on the left to open it. Greyed items are visible but locked for this role.</p>
+                    } @else if (pvDenied) {
+                      <div class="ra-denied">
+                        <div class="ra-big" [innerHTML]="ic('lock')"></div>
+                        <b>403 · Access denied</b>
+                        <p class="ra-note" style="margin:0 auto">You don't have permission to access this section. Please contact your administrator.</p>
+                        <p style="margin-top:8px"><span class="ra-route">{{ route(pvLeaf.id) }}</span></p>
+                      </div>
+                    } @else {
+                      <span class="ra-route">{{ route(pvLeaf.id) }}</span>
+                      <h3>{{ pvLeaf.name }}</h3>
+                      <div class="ra-bc">{{ trail(pvLeaf.id) }}</div>
+                      <p class="ra-note">This role can open this page. The server still checks the role before returning any data.</p>
+                    }
+                    <div class="ra-urlbar">
+                      <span class="ra-hint">Try a direct URL:</span>
+                      <select aria-label="Page to open by URL" [(ngModel)]="pvUrl" name="pvUrl">
+                        @for (h of tree; track h.id) {
+                          <optgroup [label]="h.name">
+                            @for (l of leavesOfH(h); track l.id) { <option [value]="l.id">{{ route(l.id) }}</option> }
+                          </optgroup>
+                        }
+                      </select>
+                      <button type="button" class="ra-btn" (click)="openUrl()">Open URL</button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            }
+
+            <!-- ============ EMPLOYEES ============ -->
+            @if (tab === 'emps') {
+              <div>
+                <div class="ra-tools"><span class="ra-hint">Employees inherit permissions from their role. Changing a role applies immediately.</span></div>
+                <div class="ra-emps">
+                  @for (e of employees; track e.employeeId) {
+                    <div class="ra-emp">
+                      <span class="ra-avatar">{{ initials(e.name) }}</span>
+                      <div class="ra-who"><b>{{ e.name }}</b><span>{{ e.employeeId }}</span></div>
+                      <select [attr.aria-label]="'Role for ' + e.name" [ngModel]="e.role" (ngModelChange)="assign(e, $event)" [name]="'role-' + e.employeeId">
+                        <option value="" disabled>— no role —</option>
+                        @for (r of roles; track r.name) { <option [value]="r.name">{{ r.name }}</option> }
+                      </select>
+                    </div>
+                  } @empty {
+                    <div class="ra-none-match">No employees found.</div>
+                  }
+                </div>
+              </div>
+            }
+          </div>
+        }
       </section>
+    </div>
+  }
+</div>
+<p class="ra-foot">Roles and permissions are saved on the server and only the owner can change them. Every page and API is also checked against the role.</p>
 
-      <section class="card sec">
-        <b>Access rules.</b> Only a Super Admin can open this page. Nobody can edit their own permissions here.
-        Administrator is configured separately from every other module.
-      </section>
-    </aside>
-  </div>
-</main>
-
-<!-- ================= ACTION BAR ================= -->
-@if (isOwner && emp) {
-  <div class="actionbar">
-    <div class="wrap actionbar-row">
-      <div class="state" [attr.data-dirty]="dirty ? '1' : '0'">
-        <span class="dot"></span>
-        <span>{{ dirty ? 'Unsaved changes · ' + changedCount + ' modified' : 'All changes saved' }}</span>
-      </div>
-      <button type="button" class="btn" (click)="cancel()">Cancel</button>
-      <button type="button" class="btn" [disabled]="!dirty" (click)="reset()"><i class="fas fa-rotate-left"></i>Reset Changes</button>
-      <button type="button" class="btn primary" [disabled]="!dirty || saving" (click)="save()">
-        <i class="fas fa-floppy-disk"></i>{{ saving ? 'Saving…' : 'Save Changes' }}
-      </button>
+@if (isOwner && role) {
+  <div class="ra-bar-act">
+    <div class="ra-wrap">
+      <div class="ra-state" [attr.data-dirty]="dirty ? 1 : 0"><span class="ra-dot"></span><span>{{ dirty ? 'Unsaved changes · ' + changedCount + ' modified' : 'All changes saved' }}</span></div>
+      <button type="button" class="ra-btn" (click)="cancel()">Cancel</button>
+      <button type="button" class="ra-btn" [disabled]="!dirty || saving" (click)="reset()"><span [innerHTML]="ic('undo')"></span>Reset</button>
+      <button type="button" class="ra-btn ra-primary" [disabled]="!dirty || saving" (click)="save()"><span [innerHTML]="ic('save')"></span><span>{{ saving ? 'Saving…' : 'Save Permissions' }}</span></button>
     </div>
   </div>
 }
 
-<!-- ================= UNSAVED DIALOG ================= -->
-@if (dlgOpen) {
-  <div class="scrim">
-    <div class="dialog" role="dialog" aria-modal="true" aria-labelledby="dlgT">
-      <h3 id="dlgT">Unsaved changes</h3>
-      <p>
-        You have unsaved changes for {{ emp?.name }}. Save them before switching to {{ pendingName }}?
-      </p>
-      <div class="dlg-actions">
-        <button type="button" class="btn" (click)="dlgStay()">Stay here</button>
-        <button type="button" class="btn" (click)="dlgDiscard()">Discard changes</button>
-        <button type="button" class="btn primary" [disabled]="saving" (click)="dlgSave()">Save and switch</button>
-      </div>
+<!-- ============ DIALOGS ============ -->
+@if (unsavedOpen) {
+  <div class="ra-scrim"><div class="ra-dialog" role="dialog" aria-modal="true">
+    <h3>Unsaved changes</h3><p>{{ unsavedText }}</p>
+    <div class="ra-dlg-actions">
+      <button type="button" class="ra-btn" (click)="stay()">Stay here</button>
+      <button type="button" class="ra-btn" (click)="discard()">Discard changes</button>
+      <button type="button" class="ra-btn ra-primary" (click)="saveAndContinue()">Save and continue</button>
     </div>
-  </div>
+  </div></div>
 }
 
-<!-- ================= TOAST ================= -->
+@if (roleDlg.open) {
+  <div class="ra-scrim"><form class="ra-dialog" role="dialog" aria-modal="true" (ngSubmit)="submitRole()" novalidate>
+    <h3>{{ roleDlg.mode === 'add' ? 'Add role' : 'Edit role' }}</h3>
+    <div class="ra-fg">
+      <label class="ra-fl" for="rName">Role name</label>
+      <input class="ra-field" id="rName" name="rName" maxlength="40" autocomplete="off" placeholder="e.g. Sales Manager" [(ngModel)]="roleDlg.name"
+             [disabled]="roleDlg.mode === 'edit' && !!role?.isSystem" />
+      <div class="ra-err" role="alert">{{ roleDlg.err }}</div>
+    </div>
+    <div class="ra-fg">
+      <label class="ra-fl" for="rDesc">Description (optional)</label>
+      <textarea class="ra-field" id="rDesc" name="rDesc" maxlength="200" placeholder="What does this role do?" [(ngModel)]="roleDlg.desc"></textarea>
+    </div>
+    <div class="ra-dlg-actions">
+      <button type="button" class="ra-btn" (click)="roleDlg.open = false">Cancel</button>
+      <button type="submit" class="ra-btn ra-primary">Save role</button>
+    </div>
+  </form></div>
+}
+
+@if (delDlg.open) {
+  <div class="ra-scrim"><div class="ra-dialog" role="dialog" aria-modal="true">
+    <h3>Delete role</h3>
+    <p>@if (members.length) { "{{ roleName }}" has {{ plural(members.length, 'employee') }}. Move them to another role before deleting. } @else { Delete role "{{ roleName }}"? This cannot be undone. }</p>
+    @if (members.length) {
+      <div class="ra-fg">
+        <label class="ra-fl" for="ddTarget">Move these employees to</label>
+        <select id="ddTarget" name="ddTarget" class="ra-field" [(ngModel)]="delDlg.target">
+          @for (r of otherRoles; track r.name) { <option [value]="r.name">{{ r.name }}</option> }
+        </select>
+      </div>
+    }
+    <div class="ra-dlg-actions">
+      <button type="button" class="ra-btn" (click)="delDlg.open = false">Cancel</button>
+      <button type="button" class="ra-btn ra-danger" (click)="confirmDelete()">Delete role</button>
+    </div>
+  </div></div>
+}
+
 @if (toastVisible) {
-  <div class="toast" role="status" aria-live="polite" [attr.data-kind]="toastKind">
-    <i class="fas" [ngClass]="toastKind === 'error' ? 'fa-xmark' : 'fa-check'"></i>
-    <span>{{ toastMsg }}</span>
+  <div class="ra-toast" role="status" aria-live="polite" [attr.data-kind]="toastKind">
+    <span [innerHTML]="ic(toastKind === 'error' ? 'x' : 'check')"></span><span>{{ toastMsg }}</span>
   </div>
 }

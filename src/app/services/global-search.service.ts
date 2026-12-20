@@ -40,13 +40,7 @@ export class GlobalSearchService {
     { title: 'Create Contact', subtitle: 'Add new contact profile', category: 'Navigation', icon: 'fas fa-user-plus', route: '/create-contact', tags: ['add contact', 'new contact', 'create contact'] },
     { title: 'Advanced Search', subtitle: 'Filter records with detailed options', category: 'Navigation', icon: 'fas fa-search-plus', route: '/advanced-search', tags: ['search', 'filter', 'advanced'] },
     
-    { title: 'All Leads', subtitle: 'Complete leads pipeline & management', category: 'Navigation', icon: 'fas fa-bullseye', route: '/all-leads', tags: ['leads', 'all leads', 'pipeline', 'prospects', 'inquiry'] },
-    { title: 'My Leads', subtitle: 'Leads assigned to you', category: 'Navigation', icon: 'fas fa-user-check', route: '/my-leads', tags: ['my leads', 'assigned leads'] },
-    { title: 'Today\'s Followups', subtitle: 'Leads scheduled for followup today', category: 'Navigation', icon: 'fas fa-calendar-day', route: '/leadtodays-followups', badge: 'Today', badgeClass: 'badge-primary', tags: ['followup', 'today followup', 'lead followup'] },
-    { title: 'Open Leads', subtitle: 'Active leads requiring attention', category: 'Navigation', icon: 'fas fa-folder-open', route: '/open-leads', tags: ['open leads', 'active leads'] },
-    { title: 'Create Lead', subtitle: 'Add a new lead to system', category: 'Navigation', icon: 'fas fa-plus-circle', route: '/create-leads', tags: ['create lead', 'new lead', 'add lead'] },
-    { title: 'Lead Backlog', subtitle: 'Overdue & backlog leads', category: 'Navigation', icon: 'fas fa-history', route: '/lead-backlog', tags: ['backlog', 'overdue'] },
-    { title: 'Lead Calendar', subtitle: 'Schedule & calendar view of leads', category: 'Navigation', icon: 'fas fa-calendar-alt', route: '/lead-calendar', tags: ['calendar', 'schedule'] },
+    { title: 'Leads', subtitle: 'Leads dashboard — all views, follow-ups, import', category: 'Navigation', icon: 'fas fa-bullseye', route: '/leads-dashboard', tags: ['leads', 'all leads', 'my leads', 'follow-up', 'followup', 'open leads', 'backlog', 'import leads'] },
 
     { title: 'All Opportunities', subtitle: 'Deals and sales pipeline', category: 'Navigation', icon: 'fas fa-briefcase', route: '/all-opp', tags: ['opportunities', 'deals', 'sales', 'pipeline'] },
     { title: 'My Opportunities', subtitle: 'Deals assigned to your profile', category: 'Navigation', icon: 'fas fa-user-tie', route: '/my-opportunities', tags: ['my opportunities', 'my deals'] },

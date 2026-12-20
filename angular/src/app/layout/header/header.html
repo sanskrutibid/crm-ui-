@@ -1,3 +1,4 @@
+<!-- [REPLACE] src/app/layout/header/header.html : aapka header + sirf permission ngIf -> disabled tabs. Purana code/comments same. -->
 <!-- ================= TOP HEADER ================= -->
 
 <div class="top-header">
@@ -223,13 +224,13 @@
 
 
         <div class="submenu-level-2"
-         [class.show]="openSubMenu === 'todo'" *ngIf="permissionService.hasModulePermission('Task Management')">
+         [class.show]="openSubMenu === 'todo'" [appNavLock]="!(permissionService.hasModulePermission('Task Management'))">
 
-          <a routerLink="/open-tasks" *ngIf="permissionService.hasPermission('Task Management', 'View')">
+          <a routerLink="/open-tasks">
             Open Tasks
           </a>
 
-          <a routerLink="/all-tasks" *ngIf="permissionService.hasPermission('Task Management', 'View')">
+          <a routerLink="/all-tasks">
             All Tasks
           </a>
 
@@ -247,17 +248,17 @@
 
 
         <div class="submenu-level-2"
-         [class.show]="openSubMenu === 'geo'" *ngIf="permissionService.hasModulePermission('Task Management')">
+         [class.show]="openSubMenu === 'geo'" [appNavLock]="!(permissionService.has('dashboard.geo'))">
 
-          <a routerLink="/time-line" *ngIf="permissionService.hasPermission('Task Management', 'View')">
+          <a routerLink="/time-line">
             Time Lines
           </a>
 
-          <a routerLink="/live-location" *ngIf="permissionService.hasPermission('Task Management', 'View')">
+          <a routerLink="/live-location">
             Live Location
           </a>
 
-          <a routerLink="/route-for-today" *ngIf="permissionService.hasPermission('Task Management', 'View')">
+          <a routerLink="/route-for-today">
             Route for Today
           </a>
 
@@ -270,8 +271,7 @@
   </div>
 
   <!-- Data Management -->
-  <div class="nav-item"
-    *ngIf="permissionService.hasModulePermission('Contact Management') || permissionService.hasModulePermission('Lead Management') || permissionService.hasModulePermission('Opportunity Management') || permissionService.hasModulePermission('Property Management') || permissionService.hasModulePermission('Project Management') || permissionService.hasModulePermission('Site Visits')">
+  <div class="nav-item" [appNavLock]="!(permissionService.hasModulePermission('Contact Management') || permissionService.hasModulePermission('Lead Management') || permissionService.hasModulePermission('Opportunity Management') || permissionService.hasModulePermission('Property Management') || permissionService.hasModulePermission('Project Management') || permissionService.hasModulePermission('Site Visits'))">
 
 
 
@@ -287,7 +287,7 @@
        [class.show]="openMenu === 'data'">
 
       <!-- Contacts -->
-      <div class="submenu-wrapper" *ngIf="permissionService.hasModulePermission('Contact Management')">
+      <div class="submenu-wrapper" [appNavLock]="!(permissionService.hasModulePermission('Contact Management'))">
          <a class="submenu-parent"
        (click)="toggleSubMenu('contacts'); $event.stopPropagation()">
           Contacts
@@ -296,9 +296,9 @@
 
         <div class="submenu-level-2"
          [class.show]="openSubMenu === 'contacts'">
-          <a routerLink="/create-contact" *ngIf="permissionService.hasPermission('Contact Management', 'Add')">Create
+          <a routerLink="/create-contact">Create
             Contact</a>
-          <a routerLink="/all-contacts" *ngIf="permissionService.hasPermission('Contact Management', 'View')">All
+          <a routerLink="/all-contacts">All
             Contacts</a>
         </div>
       </div>
@@ -320,37 +320,15 @@
         </div>
       </div> -->
 
-      <!-- Leads -->
-      <div class="submenu-wrapper" *ngIf="permissionService.hasModulePermission('Lead Management')">
-        <a class="submenu-parent"
-       (click)="toggleSubMenu('leads'); $event.stopPropagation()">
+      <!-- Leads (single link -> naya Leads dashboard) -->
+      <div class="submenu-wrapper" [appNavLock]="!(permissionService.hasModulePermission('Lead Management'))">
+        <a class="submenu-parent" routerLink="/leads-dashboard" routerLinkActive="active-sub">
           Leads
-          <i class="fas fa-chevron-right"></i>
         </a>
-
-       <div class="submenu-level-2"
-         [class.show]="openSubMenu === 'leads'">
-          <a routerLink="/create-leads" routerLinkActive="active-sub" class="submenu-link"
-            *ngIf="permissionService.hasPermission('Lead Management', 'Add')">Create Lead</a>
-          <a routerLink="/my-leads" routerLinkActive="active-sub" class="submenu-link"
-            *ngIf="permissionService.hasPermission('Lead Management', 'View')">My Leads</a>
-          <a routerLink="/todays-leads" routerLinkActive="active-sub" class="submenu-link"
-            *ngIf="permissionService.hasPermission('Lead Management', 'View')">Today's Leads</a>
-          <a routerLink="/leadtodays-followups" routerLinkActive="active-sub" class="submenu-link"
-            *ngIf="permissionService.hasPermission('Lead Management', 'View')">Today's Follow-ups</a>
-          <a routerLink="/open-leads" routerLinkActive="active-sub" class="submenu-link"
-            *ngIf="permissionService.hasPermission('Lead Management', 'View')">Open Leads</a>
-          <a routerLink="/all-leads" routerLinkActive="active-sub" class="submenu-link"
-            *ngIf="permissionService.hasPermission('Lead Management', 'View')">All Leads</a>
-          <a routerLink="/lead-backlog" routerLinkActive="active-sub" class="submenu-link"
-            *ngIf="permissionService.hasPermission('Lead Management', 'View')">Backlog(Pending)</a>
-          <a routerLink="/lead-calendar" routerLinkActive="active-sub" class="submenu-link"
-            *ngIf="permissionService.hasPermission('Lead Management', 'View')">Lead Calendar</a>
-        </div>
       </div>
 
       <!-- Opportunities -->
-      <div class="submenu-wrapper" *ngIf="permissionService.hasModulePermission('Opportunity Management')">
+      <div class="submenu-wrapper" [appNavLock]="!(permissionService.hasModulePermission('Opportunity Management'))">
         <a class="submenu-parent"
        (click)="toggleSubMenu('opportunities'); $event.stopPropagation()">
           Opportunities
@@ -359,25 +337,18 @@
 
         <div class="submenu-level-2"
          [class.show]="openSubMenu === 'opportunities'">
-          <a routerLink="/create-opportunities" routerLinkActive="active-sub" class="submenu-link"
-            *ngIf="permissionService.hasPermission('Opportunity Management', 'Add')">Create Opportunity</a>
-          <a routerLink="/my-opportunities" routerLinkActive="active-sub" class="submenu-link"
-            *ngIf="permissionService.hasPermission('Opportunity Management', 'View')">My Opportunities</a>
-          <a routerLink="/today-followups-opp" routerLinkActive="active-sub" class="submenu-link"
-            *ngIf="permissionService.hasPermission('Opportunity Management', 'View')">Today's Follow-ups</a>
-          <a routerLink="/open-opp" routerLinkActive="active-sub" class="submenu-link"
-            *ngIf="permissionService.hasPermission('Opportunity Management', 'View')">Open Opportunities</a>
-          <a routerLink="/all-opp" routerLinkActive="active-sub" class="submenu-link"
-            *ngIf="permissionService.hasPermission('Opportunity Management', 'View')">All Opportunities</a>
-          <a routerLink="/opp-backlog" routerLinkActive="active-sub" class="submenu-link"
-            *ngIf="permissionService.hasPermission('Opportunity Management', 'View')">Backlog(Pending)</a>
-          <a routerLink="/opp-calendar" routerLinkActive="active-sub" class="submenu-link"
-            *ngIf="permissionService.hasPermission('Opportunity Management', 'View')">Calendar</a>
+          <a routerLink="/create-opportunities" routerLinkActive="active-sub" class="submenu-link">Create Opportunity</a>
+          <a routerLink="/my-opportunities" routerLinkActive="active-sub" class="submenu-link">My Opportunities</a>
+          <a routerLink="/today-followups-opp" routerLinkActive="active-sub" class="submenu-link">Today's Follow-ups</a>
+          <a routerLink="/open-opp" routerLinkActive="active-sub" class="submenu-link">Open Opportunities</a>
+          <a routerLink="/all-opp" routerLinkActive="active-sub" class="submenu-link">All Opportunities</a>
+          <a routerLink="/opp-backlog" routerLinkActive="active-sub" class="submenu-link">Backlog(Pending)</a>
+          <a routerLink="/opp-calendar" routerLinkActive="active-sub" class="submenu-link">Calendar</a>
         </div>
       </div>
 
       <!-- Properties -->
-      <div class="submenu-wrapper" *ngIf="permissionService.hasModulePermission('Property Management')">
+      <div class="submenu-wrapper" [appNavLock]="!(permissionService.hasModulePermission('Property Management'))">
         <a class="submenu-parent"
        (click)="toggleSubMenu('properties'); $event.stopPropagation()">
           Properties
@@ -386,25 +357,21 @@
 
         <div class="submenu-level-2"
          [class.show]="openSubMenu === 'properties'">
-          <a routerLink="/create-property" *ngIf="permissionService.hasPermission('Property Management', 'Add')">Create
+          <a routerLink="/create-property">Create
             Property</a>
-          <a routerLink="/my-properties" *ngIf="permissionService.hasPermission('Property Management', 'View')">My
+          <a routerLink="/my-properties">My
             Properties</a>
-          <a routerLink="/property-todayfollowups"
-            *ngIf="permissionService.hasPermission('Property Management', 'View')">Today's Follow-ups</a>
-          <a routerLink="/available-properties"
-            *ngIf="permissionService.hasPermission('Property Management', 'View')">Available Properties</a>
-          <a routerLink="/all-properties" *ngIf="permissionService.hasPermission('Property Management', 'View')">All
+          <a routerLink="/property-todayfollowups">Today's Follow-ups</a>
+          <a routerLink="/available-properties">Available Properties</a>
+          <a routerLink="/all-properties">All
             Properties</a>
-          <a routerLink="/followups-properties"
-            *ngIf="permissionService.hasPermission('Property Management', 'View')">Follow-ups Properties</a>
-          <a routerLink="/property-backlog"
-            *ngIf="permissionService.hasPermission('Property Management', 'View')">Backlog(Pending)</a>
+          <a routerLink="/followups-properties">Follow-ups Properties</a>
+          <a routerLink="/property-backlog">Backlog(Pending)</a>
         </div>
       </div>
 
       <!-- Projects -->
-      <div class="submenu-wrapper" *ngIf="permissionService.hasModulePermission('Project Management')">
+      <div class="submenu-wrapper" [appNavLock]="!(permissionService.hasModulePermission('Project Management'))">
         <a class="submenu-parent"
        (click)="toggleSubMenu('projects'); $event.stopPropagation()">
           Projects
@@ -413,19 +380,18 @@
 
           <div class="submenu-level-2"
          [class.show]="openSubMenu === 'projects'">
-          <a routerLink="/create-project" *ngIf="permissionService.hasPermission('Project Management', 'Add')">Create
+          <a routerLink="/create-project">Create
             Project</a>
-          <a routerLink="/available-projects"
-            *ngIf="permissionService.hasPermission('Project Management', 'View')">Available Projects</a>
-          <a routerLink="/all-projects" *ngIf="permissionService.hasPermission('Project Management', 'View')">All
+          <a routerLink="/available-projects">Available Projects</a>
+          <a routerLink="/all-projects">All
             Projects</a>
-          <a routerLink="/rera-projects" *ngIf="permissionService.hasPermission('Project Management', 'View')">RERA/HIRA
+          <a routerLink="/rera-projects">RERA/HIRA
             Projects</a>
         </div>
       </div>
 
       <!-- Site Visits -->
-      <div class="submenu-wrapper" *ngIf="permissionService.hasModulePermission('Site Visits')">
+      <div class="submenu-wrapper" [appNavLock]="!(permissionService.hasModulePermission('Site Visits'))">
          <a class="submenu-parent"
        (click)="toggleSubMenu('site'); $event.stopPropagation()">
           Site Visits
@@ -434,8 +400,8 @@
 
            <div class="submenu-level-2"
          [class.show]="openSubMenu === 'site'">
-          <a routerLink="/create-visit" *ngIf="permissionService.hasPermission('Site Visits', 'Add')">Create Visit</a>
-          <a routerLink="/all-visits" *ngIf="permissionService.hasPermission('Site Visits', 'View')">All Visits</a>
+          <a routerLink="/create-visit">Create Visit</a>
+          <a routerLink="/all-visits">All Visits</a>
         </div>
       </div>
 
@@ -445,7 +411,7 @@
 
   <!-- Marketing -->
   <!-- MARKETING & CAMPAIGN -->
-  <div class="nav-item" *ngIf="permissionService.hasModulePermission('Marketing & Campaign Management')">
+  <div class="nav-item" [appNavLock]="!(permissionService.hasModulePermission('Marketing & Campaign Management'))">
 
      <a class="nav-link"
      (click)="toggleDropdown('marketing'); $event.stopPropagation()">
@@ -512,8 +478,7 @@
 
 
   <!-- OFFICE OPERATIONS -->
-  <div class="nav-item"
-    *ngIf="permissionService.hasModulePermission('Agreement Management') || permissionService.hasModulePermission('Document Management') || permissionService.hasModulePermission('Report Management')">
+  <div class="nav-item" [appNavLock]="!(permissionService.hasModulePermission('Agreement Management') || permissionService.hasModulePermission('Document Management') || permissionService.hasModulePermission('Report Management'))">
 
       <a class="nav-link"
      (click)="toggleDropdown('office'); $event.stopPropagation()">
@@ -525,7 +490,7 @@
        [class.show]="openMenu === 'office'">
 
       <!-- Agreements -->
-      <div class="submenu-wrapper" *ngIf="permissionService.hasModulePermission('Agreement Management')">
+      <div class="submenu-wrapper" [appNavLock]="!(permissionService.hasModulePermission('Agreement Management'))">
 
         <a class="submenu-parent"
        (click)="toggleSubMenu('agreements'); $event.stopPropagation()">
@@ -549,7 +514,7 @@
       </div>
 
       <!-- Documents -->
-      <div class="submenu-wrapper" *ngIf="permissionService.hasModulePermission('Document Management')">
+      <div class="submenu-wrapper" [appNavLock]="!(permissionService.hasModulePermission('Document Management'))">
 
         <a class="submenu-parent"
        (click)="toggleSubMenu('documents'); $event.stopPropagation()">
@@ -560,16 +525,16 @@
         <div class="submenu-level-2"
          [class.show]="openSubMenu === 'documents'">
 
-          <a routerLink="/createdocument" *ngIf="permissionService.hasPermission('Document Management', 'Add')">
+          <a routerLink="/createdocument">
             Create Document
           </a>
 
 
-          <a routerLink="/all-documents" *ngIf="permissionService.hasPermission('Document Management', 'View')">
+          <a routerLink="/all-documents">
             All Document
           </a>
 
-          <a routerLink="/legal-documents" *ngIf="permissionService.hasPermission('Document Management', 'View')">
+          <a routerLink="/legal-documents">
             Legal Document
           </a>
 
@@ -578,7 +543,7 @@
       </div>
 
       <!-- Reports -->
-      <div class="submenu-wrapper" *ngIf="permissionService.hasModulePermission('Report Management')">
+      <div class="submenu-wrapper" [appNavLock]="!(permissionService.hasModulePermission('Report Management'))">
 
         <a class="submenu-parent" routerLink="/reports">
           Reports
@@ -589,7 +554,7 @@
     </div>
   </div>
   <!-- COMMUNICATION -->
-  <div class="nav-item" *ngIf="permissionService.hasPermission('Other Permissions', 'Communication')">
+  <div class="nav-item" [appNavLock]="!(permissionService.hasPermission('Other Permissions', 'Communication'))">
 
     <a class="nav-link"
      (click)="toggleDropdown('communication'); $event.stopPropagation()">
@@ -663,11 +628,7 @@
 
 
   <!-- CONTROL PANEL -->
-  <div class="nav-item"
-  *ngIf="permissionService.hasPermission('Other Permissions', 'API Configurations')
-      || permissionService.hasPermission('Other Permissions', 'Control Panel')
-      || permissionService.hasPermission('Other Permissions', 'Setup')
-      || permissionService.hasPermission('Other Permissions', 'Data Security and Audit')">
+  <div class="nav-item" [appNavLock]="!(permissionService.hasPermission('Other Permissions', 'API Configurations') || permissionService.hasPermission('Other Permissions', 'Control Panel') || permissionService.hasPermission('Other Permissions', 'Setup') || permissionService.hasPermission('Other Permissions', 'Data Security and Audit'))">
 
   <!-- Main Menu -->
   <a class="nav-link"
@@ -709,8 +670,7 @@
     </div> -->
 
     <!-- Data Security -->
-    <div class="submenu-wrapper"
-         *ngIf="permissionService.hasPermission('Other Permissions','Data Security and Audit')">
+    <div class="submenu-wrapper" [appNavLock]="!(permissionService.hasPermission('Other Permissions','Data Security and Audit'))">
 
       <a class="submenu-parent"
          (click)="toggleSubMenu('security'); $event.stopPropagation()">
@@ -731,8 +691,7 @@
     </div>
 
     <!-- Setup -->
-    <div class="submenu-wrapper"
-         *ngIf="permissionService.hasPermission('Other Permissions','Setup')">
+    <div class="submenu-wrapper" [appNavLock]="!(permissionService.hasPermission('Other Permissions','Setup'))">
 
       <a class="submenu-parent"
          (click)="toggleSubMenu('setup'); $event.stopPropagation()">
@@ -755,7 +714,7 @@
 </div>
 
   <!-- Administrator PANEL -->
-  <div class="nav-item" *ngIf="permissionService.hasPermission('Other Permissions', 'Control Panel')">
+  <div class="nav-item" [appNavLock]="!(permissionService.hasModuleAny('admin'))">
 
     <a class="nav-link"
      (click)="toggleDropdown('administrator'); $event.stopPropagation()">

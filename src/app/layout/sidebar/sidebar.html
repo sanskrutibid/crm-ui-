@@ -205,114 +205,15 @@
 
 </div>
 
-<!-- ================= LEADS ================= -->
-
-<div class="submenu-container" *ngIf="permissionService.hasModulePermission('Lead Management')">
-
-  <input
-    type="checkbox"
-    id="leads-toggle"
-    class="submenu-state-check"
-  />
-
-  <label
-    for="leads-toggle"
-    class="dropdown-trigger-label"
-  >
-    <i class="fas fa-thumbtack menu-icon"></i>
-
-    <span class="menu-text-label">
-      Leads
-    </span>
-
-    <i class="fas fa-chevron-right right-icon toggle-arrow"></i>
-  </label>
-
-  <div class="submenu-links-wrapper">
-
-    <a
-      routerLink="/create-leads"
-      routerLinkActive="active-sub"
-      class="submenu-link"
-      *ngIf="permissionService.hasPermission('Lead Management', 'Add')"
-    >
-      <i class="far fa-circle-dot sub-bullet-icon"></i>
-      Create Lead
-    </a>
-
-    <a
-      routerLink="/my-leads"
-      routerLinkActive="active-sub"
-      class="submenu-link"
-      *ngIf="permissionService.hasPermission('Lead Management', 'View')"
-    >
-      <i class="far fa-circle-dot sub-bullet-icon"></i>
-      My Leads
-    </a>
-
-    <a
-      routerLink="/todays-leads"
-      routerLinkActive="active-sub"
-      class="submenu-link"
-      *ngIf="permissionService.hasPermission('Lead Management', 'View')"
-    >
-      <i class="far fa-circle-dot sub-bullet-icon"></i>
-      Today's Leads
-    </a>
-
-    <a
-      routerLink="/leadtodays-followups"
-      routerLinkActive="active-sub"
-      class="submenu-link"
-      *ngIf="permissionService.hasPermission('Lead Management', 'View')"
-    >
-      <i class="far fa-circle-dot sub-bullet-icon"></i>
-      Today's follow-ups
-    </a>
-
-    <a
-      routerLink="/open-leads"
-      routerLinkActive="active-sub"
-      class="submenu-link"
-      *ngIf="permissionService.hasPermission('Lead Management', 'View')"
-    >
-      <i class="far fa-circle-dot sub-bullet-icon"></i>
-      Open Leads
-    </a>
-
-    <a
-      routerLink="/all-leads"
-      routerLinkActive="active-sub"
-      class="submenu-link"
-      *ngIf="permissionService.hasPermission('Lead Management', 'View')"
-    >
-      <i class="far fa-circle-dot sub-bullet-icon"></i>
-      All Leads
-    </a>
-
-    <a
-      routerLink="/lead-backlog"
-      routerLinkActive="active-sub"
-      class="submenu-link"
-      *ngIf="permissionService.hasPermission('Lead Management', 'View')"
-    >
-      <i class="far fa-circle-dot sub-bullet-icon"></i>
-      Backlog(Pending)
-    </a>
-
-    <a
-      routerLink="/lead-calendar"
-      routerLinkActive="active-sub"
-      class="submenu-link"
-      *ngIf="permissionService.hasPermission('Lead Management', 'View')"
-    >
-      <i class="far fa-calendar-alt sub-bullet-icon"></i>
-      Lead Calendar
-    </a>
-
-  </div>
-
-</div>
+<!-- ================= LEADS (single link -> naya Leads dashboard) ================= -->
+<a
+  routerLink="/leads-dashboard"
+  routerLinkActive="active"
+  *ngIf="permissionService.hasModulePermission('Lead Management')"
+>
+  <i class="fas fa-thumbtack menu-icon"></i>
+  <span class="menu-text-label">Leads</span>
+</a>
 
 <!-- ================= OPPORTUNITIES ================= -->
 
@@ -1071,3 +972,41 @@
 
   </div>
 </div>
+$css = "src\styles.css"
+$sel = Select-String -Path "src\app\pages\templates\create-template\create-template.ts" -Pattern "selector:" | ForEach-Object { $_.Line.Trim() }
+Write-Host "Component selector: $sel"
+
+$block = @'
+
+/* === Create Template header spacing (auto-added) === */
+app-create-template {
+  display: block !important;
+}
+
+app-create-template .page-title,
+app-create-template .page-subtitle {
+  margin: 0 !important;
+}
+
+app-create-template .page-title {
+  display: block !important;
+  padding: 36px 32px 6px 32px !important;
+  line-height: 1.2 !important;
+}
+
+app-create-template .page-subtitle {
+  display: block !important;
+  padding: 0 32px 28px 32px !important;
+  line-height: 1.4 !important;
+}
+'@
+
+$p = Resolve-Path $css
+$text = [IO.File]::ReadAllText($p)
+if ($text -match 'Create Template header spacing') {
+  Write-Host "Pehle se add hai"
+} else {
+  Copy-Item $p "$p.bak" -Force
+  [IO.File]::AppendAllText($p, $block, (New-Object Text.UTF8Encoding($false)))
+  Write-Host "styles.css me add ho gaya"
+}

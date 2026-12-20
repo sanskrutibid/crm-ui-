@@ -1,3 +1,4 @@
+// [REPLACE] src/app/layout/header/header.ts : imports mein ...ACCESS_DIRECTIVES add hua hai
 import { Component, EventEmitter, Output, inject, HostListener, ElementRef, ViewChild, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { RouterModule } from '@angular/router';
@@ -9,10 +10,11 @@ import { GpsTrackingService } from '../../services/gps-tracking.service';
 import { GpsPunchModal } from '../../pages/attendance/gps-punch-modal/gps-punch-modal';
 import { GlobalSearchService, SearchResultItem } from '../../services/global-search.service';
 
+import { ACCESS_DIRECTIVES } from '../../shared/directives/access-lock.directive';
 @Component({
   selector: 'app-header',
   standalone: true,
-  imports: [CommonModule, RouterModule, FormsModule, GpsPunchModal],
+  imports: [CommonModule, RouterModule, FormsModule, GpsPunchModal, ...ACCESS_DIRECTIVES],
   templateUrl: './header.html',
   styleUrls: ['./header.css']
 })

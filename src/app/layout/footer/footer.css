@@ -1,0 +1,20 @@
+/* [NEW] layout/footer/footer.css */
+.app-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 20px;
+  font-size: 12px;
+  color: #6b7280;
+  border-top: 1px solid #e5e7eb;
+  background: #fff;
+}
+.who { display: inline-flex; align-items: center; gap: 6px; }
+.role-pill {
+  background: #e8f5ee;
+  color: #176f49;
+  padding: 2px 8px;
+  border-radius: 999px;
+  font-weight: 600;
+}

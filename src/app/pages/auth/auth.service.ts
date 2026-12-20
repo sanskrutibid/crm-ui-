@@ -1,4 +1,5 @@
-﻿import { Injectable, inject } from '@angular/core';
+﻿
+import { Injectable, inject } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { Router } from '@angular/router';
 import {
@@ -44,8 +45,7 @@ export class AuthService {
   private gpsTrackingService = inject(GpsTrackingService);
   private loginHistoryService = inject(LoginHistoryService);
 
-  private apiUrl =
-    `${environment.apiUrl}/auth`;
+  private apiUrl = `${environment.apiUrl}/auth`;
 
   private currentUserSubject =
     new BehaviorSubject<User | null>(null);
@@ -71,27 +71,35 @@ export class AuthService {
   constructor() {
     if (typeof window !== 'undefined') {
       const storedUser =
-        localStorage.getItem(
-          'vaultstone_user'
-        );
+        localStorage.getItem('vaultstone_user');
 
       const token =
-        localStorage.getItem(
-          'vaultstone_token'
-        );
+        localStorage.getItem('vaultstone_token');
 
       if (storedUser && token) {
         try {
-          const user =
-            JSON.parse(storedUser);
+          const parsedUser = JSON.parse(storedUser);
 
-          this.currentUserSubject.next(
-            user
+          // Restore Owner access correctly
+          const user: User = {
+            ...parsedUser,
+            isOwner:
+              parsedUser.isOwner === true ||
+              String(parsedUser.role || '').trim().toLowerCase() === 'owner',
+            tabAccess: Array.isArray(parsedUser.tabAccess)
+              ? parsedUser.tabAccess
+              : []
+          };
+
+          this.currentUserSubject.next(user);
+
+          localStorage.setItem(
+            'vaultstone_user',
+            JSON.stringify(user)
           );
 
           setTimeout(
-            () =>
-              this.gpsTrackingService.startTracking(),
+            () => this.gpsTrackingService.startTracking(),
             500
           );
         } catch (e) {
@@ -102,8 +110,8 @@ export class AuthService {
   }
 
   /**
-   * Backend se fresh owner flag aur allowed sub-modules lata hai,
-   * taaki owner ne access badla ho to employee ko naya login na karna pade.
+   * Backend se fresh owner flag aur allowed sub-modules lata hai.
+   * Missing fields hone par existing access preserve rahega.
    */
   refreshAccess(): Observable<any> {
     return this.http
@@ -119,10 +127,15 @@ export class AuthService {
 
           const user: User = {
             ...current,
-            isOwner: !!data.isOwner,
+
+            isOwner:
+              typeof data.isOwner === 'boolean'
+                ? data.isOwner
+                : current.isOwner === true,
+
             tabAccess: Array.isArray(data.tabAccess)
               ? data.tabAccess
-              : []
+              : (current.tabAccess || [])
           };
 
           if (typeof window !== 'undefined') {
@@ -143,9 +156,7 @@ export class AuthService {
 
   public get token(): string | null {
     if (typeof window !== 'undefined') {
-      return localStorage.getItem(
-        'vaultstone_token'
-      );
+      return localStorage.getItem('vaultstone_token');
     }
 
     return null;
@@ -158,9 +169,7 @@ export class AuthService {
   /**
    * Check if an email address is valid
    */
-  public isOfficialEmail(
-    email: string
-  ): boolean {
+  public isOfficialEmail(email: string): boolean {
     if (
       !email ||
       typeof email !== 'string' ||
@@ -172,10 +181,7 @@ export class AuthService {
     return true;
   }
 
-  checkEmployee(
-    email: string,
-    name: string
-  ): Observable<any> {
+  checkEmployee(email: string, name: string): Observable<any> {
     return this.http.get<any>(
       `${this.apiUrl}/check-employee`,
       {
@@ -187,9 +193,7 @@ export class AuthService {
     );
   }
 
-  register(
-    userData: any
-  ): Observable<any> {
+  register(userData: any): Observable<any> {
     const emailInput = (
       userData.officialEmail ||
       userData.email ||
@@ -199,8 +203,7 @@ export class AuthService {
     if (!this.isOfficialEmail(emailInput)) {
       return throwError(() => ({
         error: {
-          message:
-            'Please enter a valid email address.'
+          message: 'Please enter a valid email address.'
         }
       }));
     }
@@ -217,12 +220,9 @@ export class AuthService {
       payload
     ).pipe(
       tap((res) => {
-        this.saveEmployeeFromSignup(
-          payload
-        );
+        this.saveEmployeeFromSignup(payload);
 
-        const payloadRes =
-          res?.data || res;
+        const payloadRes = res?.data || res;
 
         if (
           payloadRes?.accessToken ||
@@ -235,50 +235,34 @@ export class AuthService {
       }),
 
       catchError((err) => {
-        if (
-          err.status &&
-          err.status !== 0
-        ) {
-          return throwError(
-            () => err
-          );
+        if (err.status && err.status !== 0) {
+          return throwError(() => err);
         }
 
         // Fallback for local offline development
         // when backend server is unreachable
-        this.saveEmployeeFromSignup(
-          payload
-        );
+        this.saveEmployeeFromSignup(payload);
 
-        const mockToken =
-          'mock_jwt_token_' +
-          Date.now();
+        const mockToken = 'mock_jwt_token_' + Date.now();
 
         const offlineRes = {
           accessToken: mockToken,
           user: payload
         };
 
-        this.handleAuthSuccess(
-          offlineRes
-        );
+        this.handleAuthSuccess(offlineRes);
 
         return of({
           success: true,
-          message:
-            'Registration successful',
+          message: 'Registration successful',
           data: payload
         });
       })
     );
   }
 
-  private saveEmployeeFromSignup(
-    payload: any
-  ): void {
-    if (
-      typeof window === 'undefined'
-    ) {
+  private saveEmployeeFromSignup(payload: any): void {
+    if (typeof window === 'undefined') {
       return;
     }
 
@@ -293,29 +277,22 @@ export class AuthService {
         return;
       }
 
-      const saved =
-        localStorage.getItem(
-          'crm_employees'
-        );
+      const saved = localStorage.getItem('crm_employees');
 
-      let list: any[] = saved
-        ? JSON.parse(saved)
-        : [];
+      let list: any[] = saved ? JSON.parse(saved) : [];
 
       if (!Array.isArray(list)) {
         list = [];
       }
 
-      const exists =
-        list.some(
-          emp =>
-            String(
-              emp.email ||
-              emp.officialEmail ||
-              ''
-            ).toLowerCase() ===
-            email.toLowerCase()
-        );
+      const exists = list.some(
+        emp =>
+          String(
+            emp.email ||
+            emp.officialEmail ||
+            ''
+          ).toLowerCase() === email.toLowerCase()
+      );
 
       const nameParts = (
         payload.name ||
@@ -338,33 +315,18 @@ export class AuthService {
 
       if (!exists) {
         const nextEmp = {
-          id:
-            `EMP${Date.now()}`,
-
-          employeeId:
-            `EMP${Date.now()}`,
-
+          id: `EMP${Date.now()}`,
+          employeeId: `EMP${Date.now()}`,
           firstName,
-
           lastName,
-
           name:
             payload.name ||
             `${firstName} ${lastName}`.trim(),
-
           email,
-
           officialEmail: email,
-
           status: 'Active',
-
-          department:
-            payload.department ||
-            'General',
-
-          designation:
-            payload.designation ||
-            'Employee'
+          department: payload.department || 'General',
+          designation: payload.designation || 'Employee'
         };
 
         list.unshift(nextEmp);
@@ -378,67 +340,44 @@ export class AuthService {
       // Save to crm_registered_users
       // for local offline fallback authentication
       const regUsersSaved =
-        localStorage.getItem(
-          'crm_registered_users'
-        );
+        localStorage.getItem('crm_registered_users');
 
       let regUsers: any[] =
-        regUsersSaved
-          ? JSON.parse(regUsersSaved)
-          : [];
+        regUsersSaved ? JSON.parse(regUsersSaved) : [];
 
       if (!Array.isArray(regUsers)) {
         regUsers = [];
       }
 
-      const regExistsIndex =
-        regUsers.findIndex(
-          u =>
-            String(
-              u.email ||
-              u.officialEmail ||
-              ''
-            ).toLowerCase() ===
-            email.toLowerCase()
-        );
+      const regExistsIndex = regUsers.findIndex(
+        u =>
+          String(
+            u.email ||
+            u.officialEmail ||
+            ''
+          ).toLowerCase() === email.toLowerCase()
+      );
 
       const userObj = {
-        id:
-          `USER_${Date.now()}`,
-
+        id: `USER_${Date.now()}`,
         email,
-
         officialEmail: email,
-
         firstName,
-
         lastName,
-
         name:
           payload.name ||
           `${firstName} ${lastName}`.trim(),
-
-        role:
-          payload.role ||
-          'Admin',
-
-        password:
-          payload.password
+        role: payload.role || 'Admin',
+        password: payload.password
       };
 
       if (regExistsIndex >= 0) {
-        regUsers[
-          regExistsIndex
-        ] = {
-          ...regUsers[
-            regExistsIndex
-          ],
+        regUsers[regExistsIndex] = {
+          ...regUsers[regExistsIndex],
           ...userObj
         };
       } else {
-        regUsers.push(
-          userObj
-        );
+        regUsers.push(userObj);
       }
 
       localStorage.setItem(
@@ -454,32 +393,24 @@ export class AuthService {
     }
   }
 
-  login(
-    credentials: any
-  ): Observable<any> {
+  login(credentials: any): Observable<any> {
     const inputEmail = (
       credentials.email ||
       credentials.officialEmail ||
       ''
     ).trim();
 
-    if (
-      !this.isOfficialEmail(
-        inputEmail
-      )
-    ) {
+    if (!this.isOfficialEmail(inputEmail)) {
       return throwError(() => ({
         error: {
-          message:
-            'Please enter a valid email address.'
+          message: 'Please enter a valid email address.'
         }
       }));
     }
 
     const payload = {
       email: inputEmail,
-      password:
-        credentials.password
+      password: credentials.password
     };
 
     return this.http.post<any>(
@@ -496,85 +427,57 @@ export class AuthService {
         // If HTTP status is 0,
         // backend server offline / network error,
         // attempt offline fallback
-        if (
-          !err.status ||
-          err.status === 0
-        ) {
-          if (
-            typeof window !==
-            'undefined'
-          ) {
+        if (!err.status || err.status === 0) {
+          if (typeof window !== 'undefined') {
             const regUsersSaved =
-              localStorage.getItem(
-                'crm_registered_users'
-              );
+              localStorage.getItem('crm_registered_users');
 
             const regUsers: any[] =
-              regUsersSaved
-                ? JSON.parse(
-                    regUsersSaved
-                  )
-                : [];
+              regUsersSaved ? JSON.parse(regUsersSaved) : [];
 
-            const foundUser =
-              regUsers.find(
-                u =>
-                  String(
-                    u.email ||
-                    u.officialEmail ||
-                    ''
-                  ).toLowerCase() ===
-                  inputEmail.toLowerCase()
-              );
+            const foundUser = regUsers.find(
+              u =>
+                String(
+                  u.email ||
+                  u.officialEmail ||
+                  ''
+                ).toLowerCase() === inputEmail.toLowerCase()
+            );
 
             if (foundUser) {
               if (
                 credentials.password &&
                 foundUser.password &&
-                credentials.password !==
-                  foundUser.password
+                credentials.password !== foundUser.password
               ) {
-                return throwError(
-                  () => ({
-                    error: {
-                      message:
-                        'Invalid email or password.'
-                    }
-                  })
-                );
+                return throwError(() => ({
+                  error: {
+                    message: 'Invalid email or password.'
+                  }
+                }));
               }
 
-              const mockToken =
-                'mock_jwt_token_' +
-                Date.now();
+              const mockToken = 'mock_jwt_token_' + Date.now();
 
               const offlineRes = {
-                accessToken:
-                  mockToken,
-                user:
-                  foundUser
+                accessToken: mockToken,
+                user: foundUser
               };
 
-              this.handleAuthSuccess(
-                offlineRes
-              );
+              this.handleAuthSuccess(offlineRes);
 
               this.gpsTrackingService.startTracking();
 
               return of({
                 success: true,
-                message:
-                  'Offline login successful',
-                data:
-                  offlineRes
+                message: 'Offline login successful',
+                data: offlineRes
               });
             }
           }
         }
 
-        return throwError(
-          () => err
-        );
+        return throwError(() => err);
       })
     );
   }
@@ -582,36 +485,22 @@ export class AuthService {
   logout(): void {
     this.gpsTrackingService.stopTracking();
 
-    if (
-      typeof window !== 'undefined'
-    ) {
-      const theme =
-        localStorage.getItem(
-          'theme'
-        );
+    if (typeof window !== 'undefined') {
+      const theme = localStorage.getItem('theme');
 
       localStorage.clear();
 
       if (theme) {
-        localStorage.setItem(
-          'theme',
-          theme
-        );
+        localStorage.setItem('theme', theme);
       }
     }
 
-    this.currentUserSubject.next(
-      null
-    );
+    this.currentUserSubject.next(null);
 
-    this.router.navigate([
-      '/login'
-    ]);
+    this.router.navigate(['/login']);
   }
 
-  private handleAuthSuccess(
-    resPayload: any
-  ): void {
+  private handleAuthSuccess(resPayload: any): void {
     if (!resPayload) {
       return;
     }
@@ -672,7 +561,6 @@ export class AuthService {
           '',
 
         firstName,
-
         lastName,
 
         name:
@@ -683,8 +571,11 @@ export class AuthService {
           rawUser.role ||
           'Admin',
 
+        // Owner gets full frontend permissions.
+        // Backend isOwner flag is preferred.
         isOwner:
-          !!rawUser.isOwner,
+          rawUser.isOwner === true ||
+          String(rawUser.role || '').trim().toLowerCase() === 'owner',
 
         tabAccess:
           Array.isArray(rawUser.tabAccess)
@@ -692,10 +583,7 @@ export class AuthService {
             : []
       };
 
-      if (
-        typeof window !==
-        'undefined'
-      ) {
+      if (typeof window !== 'undefined') {
         localStorage.setItem(
           'vaultstone_token',
           token
@@ -707,9 +595,7 @@ export class AuthService {
         );
       }
 
-      this.currentUserSubject.next(
-        user
-      );
+      this.currentUserSubject.next(user);
 
       try {
         this.loginHistoryService
@@ -741,9 +627,7 @@ export class AuthService {
 
   getAgents(): Observable<any> {
     return this.http
-      .get<any>(
-        `${environment.apiUrl}/employees`
-      )
+      .get<any>(`${environment.apiUrl}/employees`)
       .pipe(
         map((res: any) => {
           const list =
@@ -755,12 +639,62 @@ export class AuthService {
                   []
                 );
 
-          const mappedList =
-            list
+          const mappedList = list
+            .filter(
+              (emp: any) =>
+                emp.status !== 'Inactive'
+            )
+            .map(
+              (emp: any) => ({
+                ...emp,
+
+                id:
+                  emp.id ||
+                  emp._id,
+
+                firstName:
+                  emp.firstName ||
+                  '',
+
+                lastName:
+                  emp.lastName ||
+                  ''
+              })
+            );
+
+          return {
+            success: true,
+            data: mappedList
+          };
+        }),
+
+        catchError(() => {
+          let localList: any[] = [];
+
+          if (typeof window !== 'undefined') {
+            const saved =
+              localStorage.getItem('crm_employees');
+
+            if (saved) {
+              try {
+                localList = JSON.parse(saved);
+              } catch (e) {
+                console.error(
+                  'Error parsing stored employees in getAgents fallback',
+                  e
+                );
+              }
+            }
+          }
+
+          if (
+            Array.isArray(localList) &&
+            localList.length > 0
+          ) {
+            const mappedLocal = localList
               .filter(
                 (emp: any) =>
-                  emp.status !==
-                  'Inactive'
+                  emp.status !== 'Inactive'
               )
               .map(
                 (emp: any) => ({
@@ -780,71 +714,6 @@ export class AuthService {
                 })
               );
 
-          return {
-            success: true,
-            data: mappedList
-          };
-        }),
-
-        catchError(() => {
-          let localList: any[] =
-            [];
-
-          if (
-            typeof window !==
-            'undefined'
-          ) {
-            const saved =
-              localStorage.getItem(
-                'crm_employees'
-              );
-
-            if (saved) {
-              try {
-                localList =
-                  JSON.parse(
-                    saved
-                  );
-              } catch (e) {
-                console.error(
-                  'Error parsing stored employees in getAgents fallback',
-                  e
-                );
-              }
-            }
-          }
-
-          if (
-            Array.isArray(
-              localList
-            ) &&
-            localList.length > 0
-          ) {
-            const mappedLocal =
-              localList
-                .filter(
-                  (emp: any) =>
-                    emp.status !==
-                    'Inactive'
-                )
-                .map(
-                  (emp: any) => ({
-                    ...emp,
-
-                    id:
-                      emp.id ||
-                      emp._id,
-
-                    firstName:
-                      emp.firstName ||
-                      '',
-
-                    lastName:
-                      emp.lastName ||
-                      ''
-                  })
-                );
-
             return of({
               success: true,
               data: mappedLocal
@@ -862,261 +731,125 @@ export class AuthService {
   // ============================================================
   // EMPLOYEE SOURCE OPTIONS
   // ============================================================
-  //
-  // IMPORTANT:
-  // This method gets employees DIRECTLY FROM THE BACKEND.
-  //
-  // Backend endpoint:
-  //
-  // GET /employees/source-options
-  //
-  // No hardcoded employee names.
-  // No localStorage employee fallback.
-  //
-  // ============================================================
 
   getSourceOptions(): Observable<any> {
     const url =
       `${environment.apiUrl}/employees/source-options`;
 
-    console.log(
-      '=========================================='
-    );
-
-    console.log(
-      'CALLING EMPLOYEE SOURCE API:'
-    );
-
-    console.log(
-      url
-    );
-
-    console.log(
-      '=========================================='
-    );
+    console.log('==========================================');
+    console.log('CALLING EMPLOYEE SOURCE API:');
+    console.log(url);
+    console.log('==========================================');
 
     return this.http
       .get<any>(url)
       .pipe(
-
         map((response: any) => {
-          console.log(
-            '=========================================='
-          );
-
-          console.log(
-            'RAW EMPLOYEE SOURCE API RESPONSE:'
-          );
-
-          console.log(
-            response
-          );
-
-          console.log(
-            '=========================================='
-          );
+          console.log('==========================================');
+          console.log('RAW EMPLOYEE SOURCE API RESPONSE:');
+          console.log(response);
+          console.log('==========================================');
 
           let employees: any[] = [];
 
-          // ------------------------------------------
-          // Response: []
-          // ------------------------------------------
-
-          if (
-            Array.isArray(response)
-          ) {
-            employees =
-              response;
-          }
-
-          // ------------------------------------------
-          // Response: { data: [] }
-          // ------------------------------------------
-
-          else if (
+          if (Array.isArray(response)) {
+            employees = response;
+          } else if (
             response &&
-            Array.isArray(
-              response.data
-            )
+            Array.isArray(response.data)
           ) {
-            employees =
-              response.data;
-          }
-
-          // ------------------------------------------
-          // Response:
-          // { data: { data: [] } }
-          // ------------------------------------------
-
-          else if (
+            employees = response.data;
+          } else if (
             response &&
             response.data &&
-            Array.isArray(
-              response.data.data
-            )
+            Array.isArray(response.data.data)
           ) {
-            employees =
-              response.data.data;
-          }
-
-          // ------------------------------------------
-          // Response:
-          // { employees: [] }
-          // ------------------------------------------
-
-          else if (
+            employees = response.data.data;
+          } else if (
             response &&
-            Array.isArray(
-              response.employees
-            )
+            Array.isArray(response.employees)
           ) {
-            employees =
-              response.employees;
-          }
-
-          // ------------------------------------------
-          // Response:
-          // { results: [] }
-          // ------------------------------------------
-
-          else if (
+            employees = response.employees;
+          } else if (
             response &&
-            Array.isArray(
-              response.results
-            )
+            Array.isArray(response.results)
           ) {
-            employees =
-              response.results;
-          }
-
-          // ------------------------------------------
-          // Response:
-          // { data: { employees: [] } }
-          // ------------------------------------------
-
-          else if (
+            employees = response.results;
+          } else if (
             response &&
             response.data &&
-            Array.isArray(
-              response.data.employees
-            )
+            Array.isArray(response.data.employees)
           ) {
-            employees =
-              response.data.employees;
+            employees = response.data.employees;
           }
 
           console.log(
-            'EMPLOYEE ARRAY EXTRACTED FROM BACKEND:'
-          );
-
-          console.log(
+            'EMPLOYEE ARRAY EXTRACTED FROM BACKEND:',
             employees
           );
 
-          // ------------------------------------------
-          // Convert backend employee objects
-          // into SourceOption objects
-          // ------------------------------------------
+          const mappedEmployees = employees
+            .filter(
+              (employee: any) =>
+                employee &&
+                employee.status !== 'Inactive'
+            )
+            .map(
+              (employee: any) => {
+                const firstName =
+                  employee.firstName || '';
 
-          const mappedEmployees =
-            employees
-              .filter(
-                (employee: any) =>
-                  employee &&
-                  employee.status !==
-                    'Inactive'
-              )
-              .map(
-                (employee: any) => {
-                  const firstName =
-                    employee.firstName ||
-                    '';
+                const lastName =
+                  employee.lastName || '';
 
-                  const lastName =
-                    employee.lastName ||
-                    '';
+                let fullName =
+                  employee.fullName || '';
 
-                  let fullName =
-                    employee.fullName ||
-                    '';
-
-                  if (
-                    !fullName
-                  ) {
-                    fullName =
-                      `${firstName} ${lastName}`.trim();
-                  }
-
-                  if (
-                    !fullName
-                  ) {
-                    fullName =
-                      employee.name ||
-                      employee.employeeName ||
-                      employee.employee_id ||
-                      employee.employeeId ||
-                      '';
-                  }
-
-                  return {
-                    id: String(
-                      employee.id ||
-                      employee._id ||
-                      employee.employeeId ||
-                      ''
-                    ),
-
-                    employeeId:
-                      String(
-                        employee.employeeId ||
-                        ''
-                      ),
-
-                    firstName:
-                      String(
-                        firstName
-                      ),
-
-                    lastName:
-                      String(
-                        lastName
-                      ),
-
-                    fullName:
-                      String(
-                        fullName
-                      ).trim(),
-
-                    type:
-                      'employee'
-                  };
+                if (!fullName) {
+                  fullName =
+                    `${firstName} ${lastName}`.trim();
                 }
-              )
-              .filter(
-                (employee: any) =>
-                  !!employee.fullName
-              );
 
-          console.log(
-            '=========================================='
-          );
+                if (!fullName) {
+                  fullName =
+                    employee.name ||
+                    employee.employeeName ||
+                    employee.employee_id ||
+                    employee.employeeId ||
+                    '';
+                }
 
-          console.log(
-            'FINAL EMPLOYEE SOURCE OPTIONS:'
-          );
+                return {
+                  id: String(
+                    employee.id ||
+                    employee._id ||
+                    employee.employeeId ||
+                    ''
+                  ),
 
-          console.log(
-            mappedEmployees
-          );
+                  employeeId: String(
+                    employee.employeeId || ''
+                  ),
 
-          console.log(
-            'TOTAL EMPLOYEES:',
-            mappedEmployees.length
-          );
+                  firstName: String(firstName),
+                  lastName: String(lastName),
 
-          console.log(
-            '=========================================='
-          );
+                  fullName: String(fullName).trim(),
+
+                  type: 'employee'
+                };
+              }
+            )
+            .filter(
+              (employee: any) =>
+                !!employee.fullName
+            );
+
+          console.log('==========================================');
+          console.log('FINAL EMPLOYEE SOURCE OPTIONS:');
+          console.log(mappedEmployees);
+          console.log('TOTAL EMPLOYEES:', mappedEmployees.length);
+          console.log('==========================================');
 
           /*
            * Return the same structure that
@@ -1124,46 +857,24 @@ export class AuthService {
            */
           return {
             success: true,
-            data:
-              mappedEmployees
+            data: mappedEmployees
           };
         }),
 
         catchError((error) => {
-          console.error(
-            '=========================================='
-          );
-
-          console.error(
-            'EMPLOYEE SOURCE API FAILED'
-          );
-
-          console.error(
-            'URL:',
-            url
-          );
-
-          console.error(
-            'ERROR:',
-            error
-          );
-
-          console.error(
-            '=========================================='
-          );
+          console.error('==========================================');
+          console.error('EMPLOYEE SOURCE API FAILED');
+          console.error('URL:', url);
+          console.error('ERROR:', error);
+          console.error('==========================================');
 
           /*
            * IMPORTANT:
-           *
            * We are NOT using localStorage here.
-           *
-           * The Source employee list is supposed
-           * to come from the backend.
+           * Source employee list comes from backend.
            */
 
-          return throwError(
-            () => error
-          );
+          return throwError(() => error);
         })
       );
   }

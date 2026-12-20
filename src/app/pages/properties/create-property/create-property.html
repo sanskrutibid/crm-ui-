@@ -1552,6 +1552,7 @@
 
                 <!-- ======================================================= -->
                 <!-- CHANGED: BEDROOM DETAILS NOW SHOW FOR ALL CATEGORIES    -->
+                <!-- (hidden for Commercial + Office Space via TS method)    -->
                 <!-- ======================================================= -->
                 <ng-container *ngIf="showBedroomDetailsSection()">
                   <p class="step-instruction-text">
@@ -1767,6 +1768,33 @@
 
                 </div>
 
+                <!-- NEW: Power Backup + DG Backup moved here from Commercial Workspaces Layout -->
+                <div class="form-grid-two-column">
+
+                  <div class="form-group">
+
+                    <label>Power Backup</label>
+
+                    <input type="text" [(ngModel)]="propertyData.powerKva" name="powerKva" placeholder="In KVA"
+                      class="form-control-input">
+
+                  </div>
+
+                  <div class="form-group">
+
+                    <label>DG Backup</label>
+
+                    <select [(ngModel)]="propertyData.dbBackup" name="dbBackup" class="form-control-input">
+
+                      <option [ngValue]="false">No</option>
+                      <option [ngValue]="true">Yes</option>
+
+                    </select>
+
+                  </div>
+
+                </div>
+
                 <div class="form-group select-list-row">
 
                   <label>Amenities</label>
@@ -1861,8 +1889,8 @@
                 </div>
                 </ng-container>
 
-                <!-- Commercial Workspaces Layout: Toggle for Industrial, Hidden for Agricultural -->
-                <div class="form-section-header-strip flex-header-toggle" *ngIf="isIndustrialCategory()">
+                <!-- Commercial Workspaces Layout: Toggle for Industrial, Hidden for Agricultural, Hidden when Furnishing = Bareshell -->
+                <div class="form-section-header-strip flex-header-toggle" *ngIf="isIndustrialCategory() && !isBareshell()">
                   <span>Commercial Workspaces Layout</span>
                   <label class="toggle-switch-lbl">
                     <input type="checkbox" [(ngModel)]="propertyData.isCommercialLayoutEnabled"
@@ -1874,11 +1902,11 @@
                   </label>
                 </div>
 
-                <div class="form-section-header-strip" *ngIf="!isIndustrialCategory() && !isAgriculturalCategory()">
+                <div class="form-section-header-strip" *ngIf="!isIndustrialCategory() && !isAgriculturalCategory() && !isBareshell()">
                   Commercial Workspaces Layout
                 </div>
 
-                <div *ngIf="!isAgriculturalCategory() && (!isIndustrialCategory() || propertyData.isCommercialLayoutEnabled)">
+                <div *ngIf="!isAgriculturalCategory() && !isBareshell() && (!isIndustrialCategory() || propertyData.isCommercialLayoutEnabled)">
 
                   <div class="form-grid-two-column">
 
@@ -1917,27 +1945,6 @@
                       <label>Reception Area</label>
 
                       <input type="text" [(ngModel)]="propertyData.reception" name="reception" class="form-control-input">
-
-                    </div>
-
-                  </div>
-
-                  <div class="form-grid-two-column">
-
-                    <div class="form-group">
-
-                      <label>Power Backup</label>
-
-                      <input type="text" [(ngModel)]="propertyData.powerKva" name="powerKva" placeholder="In KVA"
-                        class="form-control-input">
-
-                    </div>
-
-                    <div class="form-group">
-
-                      <label>DB Backup</label>
-
-                      <input type="text" [(ngModel)]="propertyData.dbBackup" name="dbBackup" class="form-control-input">
 
                     </div>
 
