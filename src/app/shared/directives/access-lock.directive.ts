@@ -58,7 +58,7 @@ export class RouteAccessDirective implements OnDestroy {
 
   get blocked(): boolean {
     const need = permissionForUrl(this.url);
-    return !!need && !this.permissionService.hasAny(...need);
+    return !!need && !this.permissionService.has(need);
   }
   ngOnDestroy() { this.off(); }
 }

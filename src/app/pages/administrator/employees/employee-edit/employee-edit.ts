@@ -355,6 +355,11 @@ export class EmployeeEdit implements OnInit {
           employeeId: data.employeeId || data.id || data._id || id,
           dob: formattedDob,
           joiningDate: formattedJoiningDate,
+          // [NEW] Purani values (Office / Work From Home) -> On Job / Off Job
+          workLocation: (() => {
+            const v = String(data.workLocation || '').trim().toLowerCase();
+            return v === 'off job' || v === 'work from home' ? 'Off Job' : 'On Job';
+          })(),
           confirmAccountNumber: data.accountNumber || '',
           confirmPassword: data.password || ''
         });

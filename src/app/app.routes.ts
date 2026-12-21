@@ -34,6 +34,7 @@ import { MyProperty } from './pages/properties/my-property/my-property';
 import { PropertyFollowups } from './pages/properties/property-todayfollowups/property-followups';
 import { AvailableProperty } from './pages/properties/available-property/available-property';
 import { AllProperty } from './pages/properties/all-property/all-property';
+import { PropertyDetails } from './pages/properties/property-details/property-details';
 import { FollowUpsProperty } from './pages/properties/follow-ups-property/follow-ups-property';
 import { BacklogProperty } from './pages/properties/backlog-property/backlog-property';
 import { CreateProject } from './pages/project/create-project/create-project';
@@ -261,6 +262,11 @@ export const routes: Routes = [
       {
         path: 'all-properties',
         component: AllProperty
+      },
+      {
+        // [NEW] "View More" page of a property
+        path: 'property-details/:id',
+        component: PropertyDetails
       },
       {
         path: 'all-property',

@@ -28,9 +28,10 @@
 
   <div class="banner-right">
 
-    <!-- Sirf OWNER ko: roles banane / role ko tabs dene / employee ko role dene ke liye -->
-    @if ((currentUser$ | async)?.isOwner) {
-      <button type="button" class="permission-btn" routerLink="/permissions" title="Admin Access Management">
+    <!-- Sirf OWNER ko dikhta hai. Employee (Agent/Broker, Editor, Client/Buyer ...) ko ye button bilkul nahi dikhta.
+         Roles banane / role ko tabs dene / employee ko role dene ke liye. -->
+    @if ((currentUser$ | async)?.isOwner === true) {
+      <button type="button" class="permission-btn" routerLink="/permissions" title="Admin Access Management" aria-label="Admin Access">
         <i class="fas fa-user-shield"></i>
         <span>Admin Access</span>
       </button>
@@ -61,27 +62,6 @@
   }
 
   @if (data) {
-
-    <!-- ---------- filter summary + actions ---------- -->
-    <div class="sa-filterbar">
-      <div class="sa-chips">
-        <span class="sa-lbl">Showing</span>
-        @for (c of activeChips; track c.k) {
-          <span class="sa-chip"><b>{{ c.l }}:</b> {{ c.v }}</span>
-        }
-        @if (loading) { <span class="sa-muted">Updating…</span> }
-      </div>
-      <div class="sa-actions">
-        <button type="button" class="sa-btn" (click)="openEditor()"><i class="fas fa-sliders-h"></i> Edit Dashboard</button>
-        <button type="button" class="sa-btn" (click)="clearFilters()">Reset filters</button>
-        <button type="button" class="sa-btn sa-pri" (click)="exportKpi()"><i class="fas fa-file-excel"></i> Export KPI</button>
-      </div>
-    </div>
-    <div class="sa-muted sa-range">
-      Lead creation dates {{ data.meta.range.from }} to {{ data.meta.range.to }} ·
-      compared with {{ data.meta.range.prevFrom }} to {{ data.meta.range.prevTo }}
-      @if (data.meta.scope === 'own') { · showing only your assigned data }
-    </div>
 
     <!-- ---------- KPI cards + occasions ---------- -->
     <div class="sa-top">

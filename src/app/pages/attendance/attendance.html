@@ -6,6 +6,10 @@
       <p>Monitor real-time coordinates, shifts, stops, and active routing path.</p>
     </div>
     <div class="header-actions">
+      <span *ngIf="myWorkLocation" class="status-indicator" title="Set by owner - you cannot change this">
+        <i class="fas" [ngClass]="myWorkLocation === 'Off Job' ? 'fa-pause-circle' : 'fa-briefcase'"></i>
+        {{ myWorkLocation }}
+      </span>
       <span *ngIf="geoError" class="geo-warning-badge"><i class="fas fa-exclamation-triangle"></i> GPS Warn</span>
       <span class="status-indicator" [class.active-status]="isPunchedIn">
         {{ isPunchedIn ? 'ACTIVE SHIFT' : 'SHIFT OUT' }}

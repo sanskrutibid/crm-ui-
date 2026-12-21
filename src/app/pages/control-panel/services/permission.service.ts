@@ -45,7 +45,8 @@ export class PermissionService {
     const user = this.authService.currentUserValue;
     if (!user) return false;
     if (user.isOwner) return true;
-    return (user.tabAccess || []).includes(id);
+    // 'a|b' = inme se koi ek
+    return id.split('|').some((x) => (user.tabAccess || []).includes(x));
   }
 
   /** Sub-modules mein se koi ek bhi mila ho to true */

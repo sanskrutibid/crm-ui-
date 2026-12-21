@@ -478,10 +478,11 @@
 
                     <label>Work Location</label>
 
-                    <input
-                        type="text"
-                        class="form-control"
-                        formControlName="workLocation">
+                    <select class="form-select" formControlName="workLocation">
+                        <option value="On Job">On Job</option>
+                        <option value="Off Job">Off Job</option>
+                    </select>
+                    <small class="text-muted">Only the owner can set or change this.</small>
 
                 </div>
 

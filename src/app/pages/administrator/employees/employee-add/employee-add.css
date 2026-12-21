@@ -347,3 +347,15 @@ input[type=file] {
     }
 
 }
+
+/* [NEW] Location section */
+.location-heading {
+  font-size: 15px;
+  font-weight: 600;
+  margin: 8px 0 4px;
+  padding-bottom: 6px;
+  border-bottom: 1px solid #e5e7eb;
+  color: #1f2937;
+}
+.location-heading i { margin-right: 6px; color: #2563eb; }
+.form-check-label { cursor: pointer; }

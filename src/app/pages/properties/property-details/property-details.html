@@ -2,9 +2,79 @@
   <div class="pd-topbar">
     <button type="button" class="pd-btn ghost" (click)="goBack()"><i class="fa-solid fa-arrow-left"></i> Back</button>
     <div style="display:flex; gap:8px; align-items:center;" *ngIf="p">
-      <button type="button" class="pd-btn ghost" (click)="shareProperty()" [disabled]="sharing" title="Share details, photos, videos & documents on WhatsApp">
-        <i class="fa-brands fa-whatsapp"></i> {{ sharing ? 'Preparing...' : 'Share' }}
-      </button>
+      <!-- [NEW] Share dropdown: choose what to share, then WhatsApp / Email / Other apps -->
+      <div class="share-wrap" (click)="$event.stopPropagation()">
+        <button type="button" class="pd-btn ghost" (click)="toggleSharePanel($event)" title="Choose what to share">
+          <i class="fa-solid fa-share-nodes"></i> Share <i class="fa-solid fa-chevron-down share-caret"></i>
+        </button>
+
+        <div class="share-panel" *ngIf="shareOpen">
+          <div class="share-head">
+            <strong>Select what to share</strong>
+            <span class="share-count">{{ selectedCount }} selected</span>
+          </div>
+          <div class="share-quick">
+            <button type="button" class="link-btn" (click)="selectAll()">Select all</button>
+            <button type="button" class="link-btn" (click)="clearAll()">Clear</button>
+          </div>
+
+          <div class="share-body">
+            <div class="share-group" *ngFor="let g of shareGroups">
+              <div class="share-group-head">
+                <input type="checkbox"
+                  [checked]="groupState(g) === 'all'"
+                  [indeterminate]="groupState(g) === 'some'"
+                  (change)="toggleGroup(g)" />
+                <span class="g-title" (click)="toggleExpand(g, $event)">
+                  <i class="fa-solid" [ngClass]="g.icon"></i> {{ g.title }}
+                  <small>({{ groupCount(g) }}/{{ g.items.length }})</small>
+                </span>
+                <button type="button" class="expand-btn" (click)="toggleExpand(g, $event)">
+                  <i class="fa-solid" [ngClass]="g.expanded ? 'fa-chevron-up' : 'fa-chevron-down'"></i>
+                </button>
+              </div>
+
+              <!-- photos: thumbnails -->
+              <div class="share-photos" *ngIf="g.expanded && g.kind === 'photos'">
+                <label class="photo-pick" *ngFor="let it of g.items" [class.on]="isSel(it.key)">
+                  <input type="checkbox" [checked]="isSel(it.key)" (change)="toggleItem(it.key)" />
+                  <img [src]="it.thumb" [alt]="it.label" />
+                </label>
+              </div>
+
+              <!-- everything else: one line per item -->
+              <ul class="share-items" *ngIf="g.expanded && g.kind !== 'photos'">
+                <li *ngFor="let it of g.items">
+                  <label>
+                    <input type="checkbox" [checked]="isSel(it.key)" (change)="toggleItem(it.key)" />
+                    <span class="it-label">{{ it.label }}</span>
+                    <span class="it-value" *ngIf="it.value">{{ it.value }}</span>
+                    <small class="it-sub" *ngIf="it.sub">{{ it.sub }}</small>
+                  </label>
+                </li>
+              </ul>
+            </div>
+            <p class="share-empty" *ngIf="!shareGroups.length">Nothing available to share for this property.</p>
+          </div>
+
+          <p class="share-note" *ngIf="shareNote">{{ shareNote }}</p>
+
+          <div class="share-actions">
+            <button type="button" class="share-btn wa" (click)="shareWhatsApp()" [disabled]="sharing">
+              <i class="fa-brands fa-whatsapp"></i> {{ sharing ? 'Preparing...' : 'WhatsApp' }}
+            </button>
+            <button type="button" class="share-btn mail" (click)="shareEmail()" [disabled]="sharing">
+              <i class="fa-solid fa-envelope"></i> Email
+            </button>
+            <button type="button" class="share-btn other" (click)="shareOther()" [disabled]="sharing">
+              <i class="fa-solid fa-share-from-square"></i> Other apps
+            </button>
+            <button type="button" class="share-btn copy" (click)="copyText()" title="Copy selected details">
+              <i class="fa-regular fa-copy"></i>
+            </button>
+          </div>
+        </div>
+      </div>
       <button type="button" class="pd-btn solid" (click)="edit()"><i class="fa-solid fa-pen"></i> Edit property</button>
     </div>
   </div>

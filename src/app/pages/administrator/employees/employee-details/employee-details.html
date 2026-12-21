@@ -219,7 +219,21 @@
             </div>
             <div class="col-md-4 mb-4">
                 <label>Work Location</label>
-                <p>{{ employee.workLocation || '-' }}</p>
+                <!-- Owner: can change -->
+                <div *ngIf="isOwner" class="d-flex gap-2 align-items-center">
+                    <select class="form-select form-select-sm" style="max-width: 180px;" [(ngModel)]="selectedWorkLocation">
+                        <option *ngFor="let w of workLocations" [value]="w">{{ w }}</option>
+                    </select>
+                    <button type="button" class="btn btn-sm btn-primary"
+                        (click)="saveWorkLocation()"
+                        [disabled]="savingWorkLocation || selectedWorkLocation === displayWorkLocation(employee.workLocation)">
+                        {{ savingWorkLocation ? 'Saving...' : 'Update' }}
+                    </button>
+                </div>
+                <!-- Everyone else: read only -->
+                <p *ngIf="!isOwner">{{ displayWorkLocation(employee.workLocation) }}
+                    <small class="text-muted d-block">Set by owner</small>
+                </p>
             </div>
             <div class="col-md-4 mb-4">
                 <label>Status</label>

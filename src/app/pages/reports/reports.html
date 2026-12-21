@@ -161,7 +161,9 @@
           </div>
 
           <div class="action-buttons">
-            <button class="btn-download" (click)="downloadReport(selectedReport)"><i class="fas fa-download"></i> DOWNLOAD REPORT</button>
+            <button class="btn-download" (click)="exportToExcel(selectedReport)" [disabled]="isPreviewLoading || !reportPreviewData" title="Export this report to Excel">
+              <i class="fas fa-file-excel"></i> EXPORT TO EXCEL
+            </button>
             <button class="btn-drive" (click)="uploadToGoogleDrive(selectedReport)" [disabled]="isProcessing">
               <i class="fab fa-google-drive"></i> GOOGLE DRIVE
             </button>
@@ -209,6 +211,10 @@
               <span class="preview-count" *ngIf="reportPreviewData">
                 (Total Records: {{ reportPreviewData.rows.length }})
               </span>
+              <!-- [NEW] Export to Excel (every report except KPI Dashboard Live) -->
+              <button type="button" class="btn-export-excel" (click)="exportToExcel(selectedReport)" [disabled]="isPreviewLoading || !reportPreviewData">
+                <i class="fas fa-file-excel"></i> Export to Excel
+              </button>
             </div>
 
             <div *ngIf="isPreviewLoading" class="preview-loading">

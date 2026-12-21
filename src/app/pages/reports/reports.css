@@ -793,3 +793,22 @@ textarea.form-control {
   font-size: 13px;
   background-color: #ffffff;
 }
+
+
+/* [NEW] Export to Excel button in preview header */
+.btn-export-excel {
+  margin-left: auto;
+  background: #16a34a;
+  color: #fff;
+  border: none;
+  border-radius: 6px;
+  padding: 6px 14px;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.btn-export-excel:hover:not(:disabled) { background: #15803d; }
+.btn-export-excel:disabled { opacity: .6; cursor: not-allowed; }

@@ -1,4 +1,4 @@
-import { Component, OnInit, inject } from '@angular/core';
+import { Component, HostListener, OnInit, inject } from '@angular/core';
 import { CommonModule, Location } from '@angular/common';
 import { ActivatedRoute, Router, RouterModule } from '@angular/router';
 import { DomSanitizer, SafeResourceUrl } from '@angular/platform-browser';
@@ -9,6 +9,26 @@ import { formatAreaWithHectare } from '../../../services/area-converter.util';
 
 interface Row { label: string; value: string; }
 interface Section { title: string; icon: string; rows: Row[]; chips?: string[]; }
+
+// ---- [NEW] Share selection model ----
+// Every thing shown on the "view more details" page becomes one selectable item.
+interface ShareItem {
+  key: string;
+  kind: 'row' | 'chip' | 'photo' | 'video' | 'videoLink' | 'doc' | 'owner';
+  label: string;
+  value?: string;     // row value / owner value / link
+  thumb?: string;     // photo thumbnail
+  url?: string;       // photo / video / document url
+  sub?: string;       // small grey text (document type etc.)
+}
+interface ShareGroup {
+  id: string;
+  title: string;
+  icon: string;
+  kind: 'details' | 'chips' | 'photos' | 'videos' | 'docs' | 'owner';
+  items: ShareItem[];
+  expanded: boolean;
+}
 
 @Component({
   selector: 'app-property-details',
@@ -38,6 +58,12 @@ export class PropertyDetails implements OnInit {
   agents: any[] = [];
   sharing = false;
 
+  // [NEW] Share panel (dropdown with checkboxes)
+  shareOpen = false;
+  shareGroups: ShareGroup[] = [];
+  private shareSel: Record<string, boolean> = {};
+  shareNote = '';
+
   ngOnInit(): void {
     this.authService.getAgents().subscribe({
       next: (r: any) => { this.agents = r.data || r || []; if (this.p) this.build(); },
@@ -50,6 +76,10 @@ export class PropertyDetails implements OnInit {
         this.p = res?.data || res;
         this.build();
         this.loading = false;
+        // [NEW] coming from the Share button of a list page -> open the share dropdown directly
+        if (this.route.snapshot.queryParamMap.get('share')) {
+          setTimeout(() => { this.buildShareGroups(); this.shareOpen = true; });
+        }
       },
       error: () => { this.error = 'Property details load nahi ho payi.'; this.loading = false; }
     });
@@ -358,8 +388,11 @@ export class PropertyDetails implements OnInit {
   edit(): void { this.router.navigate(['/edit-property', this.p?.id || this.p?._id]); }
 
   // =====================================================================
-  // SHARE (WhatsApp): details + photos + videos + documents
-  // Mobile: real files are attached. Desktop / fallback: links go in the text.
+  // [NEW] SHARE WITH SELECTION
+  // 1. Tap "Share"  -> a dropdown opens with everything that is on this page
+  //    (details, photos, videos, documents) as checkboxes.
+  // 2. Tick only what you want to send.
+  // 3. Choose WhatsApp / Email / Other apps -> ONLY the ticked items are shared.
   // =====================================================================
   private readonly NON_BHK_TYPES = [
     'commercial', 'office', 'shop', 'showroom', 'retail', 'warehouse', 'godown',
@@ -377,83 +410,144 @@ export class PropertyDetails implements OnInit {
     return /^https?:\/\//i.test(u) && !/localhost|127\.0\.0\.1/i.test(u);
   }
 
-  private shareDocs(): { name: string; type: string; url: string }[] {
-    return this.docs.filter(d => d.type !== 'KML File' && !/^data:/.test(d.url));
+  @HostListener('document:click')
+  onDocumentClick(): void {
+    this.shareOpen = false;
   }
 
-  private buildShareText(includeLinks: boolean): string {
-    const p = this.p || {};
-    const L: string[] = [];
-    L.push(`🏠 *${this.title.toUpperCase()}*`);
-    L.push('');
+  toggleSharePanel(event: Event): void {
+    event.stopPropagation();
+    if (!this.shareOpen) this.buildShareGroups();
+    this.shareOpen = !this.shareOpen;
+  }
 
-    const type = [p.propertyType, p.forType, p.transaction].filter(Boolean).join(' • ');
-    if (type) L.push(`📋 *Type:* ${type}`);
-    if (this.headlinePrice) L.push(`💰 *Price:* ${this.headlinePrice}`);
+  closeSharePanel(): void { this.shareOpen = false; }
 
-    const bed = this.supportsBhk() ? (p.bedroom || '') : '';
-    const bedFurn = [bed, p.furnishing].filter(Boolean).join(' | ');
-    if (bedFurn) L.push(`🛏 *Configuration:* ${bedFurn}`);
+  /** Builds the checkbox list from exactly what the details page shows. */
+  private buildShareGroups(): void {
+    const groups: ShareGroup[] = [];
+    const showBhk = this.supportsBhk();
 
-    const area = this.withUnit(p.area ?? p.sqft, p.areaUnit);
-    if (area) L.push(`📐 *Area:* ${area}`);
-
-    const loc = [p.locality, p.city, p.landmark].filter(Boolean).join(', ');
-    if (loc) L.push(`📍 *Location:* ${loc}`);
-    if (p.address && p.address !== loc) L.push(`🗺 *Address:* ${p.address}`);
-
-    const floor = (p.propertyOnFloor || p.totalFloor)
-      ? `${p.propertyOnFloor || ''}${p.totalFloor ? ' of ' + p.totalFloor : ''}` : '';
-    const flFc = [p.facing ? `Facing: ${p.facing}` : '', floor ? `Floor: ${floor}` : ''].filter(Boolean).join(' | ');
-    if (flFc) L.push(`🧭 *Details:* ${flFc}`);
-
-    if (p.floorToCeilingHeight) L.push(`📏 *Floor to Ceiling Height:* ${p.floorToCeilingHeight}`);
-    if (p.floorToBeamBottomHeight) L.push(`📏 *Floor to Beam Bottom Height:* ${p.floorToBeamBottomHeight}`);
-
-    if (p.khasraNumber || p.village) {
-      const agri = [
-        p.khasraNumber ? `Khasra: ${p.khasraNumber}` : '',
-        p.village ? `Village: ${p.village}` : '',
-        p.taluka ? `Taluka: ${p.taluka}` : ''
-      ].filter(Boolean).join(' | ');
-      L.push(`🌾 *Land Details:* ${agri}`);
-    }
-    if (p.irrigation) {
-      L.push(`💧 *Irrigation:* ${p.irrigationType && p.irrigation === 'Irrigation' ? `${p.irrigation} (${p.irrigationType})` : p.irrigation}`);
-    }
-
-    const amen = Array.isArray(p.amenities) ? p.amenities.join(', ') : (p.amenities || '');
-    if (amen) L.push(`✨ *Amenities:* ${amen}`);
-
-    // video links (always as links; large video files are not attached)
-    const vids: string[] = [];
-    this.videos.forEach(v => vids.push(v.url));
-    [p.videoUrl, p.virtualVideoUrl].forEach((u: any) => { if (u) vids.push(this.mediaUrl(u)); });
-    Array.from(new Set(vids)).filter(u => this.isPublicLink(u)).forEach((u, i) => {
-      L.push(`🎥 *Video ${i + 1}:* ${u}`);
+    // 1) every detail section (rows + chips)
+    this.sections.forEach((sec, si) => {
+      if (sec.rows.length) {
+        const items: ShareItem[] = sec.rows
+          .filter(r => showBhk || r.label !== 'Bedroom')
+          .map((r, ri) => ({ key: `s${si}r${ri}`, kind: 'row' as const, label: r.label, value: r.value }));
+        if (items.length) {
+          groups.push({ id: `s${si}`, title: sec.title, icon: sec.icon, kind: 'details', items, expanded: false });
+        }
+      }
+      if (sec.chips && sec.chips.length) {
+        groups.push({
+          id: `s${si}c`, title: sec.title, icon: sec.icon, kind: 'chips', expanded: false,
+          items: sec.chips.map((c, ci) => ({ key: `s${si}c${ci}`, kind: 'chip' as const, label: c }))
+        });
+      }
     });
 
-    if (includeLinks) {
-      const photoLinks = this.photos.filter(u => this.isPublicLink(u)).slice(0, 5);
-      if (photoLinks.length) {
-        L.push('');
-        L.push('📸 *Photos:*');
-        photoLinks.forEach((u, i) => L.push(`• Photo ${i + 1}: ${u}`));
-      }
+    // 2) photos
+    if (this.photos.length) {
+      groups.push({
+        id: 'photos', title: 'Photos', icon: 'fa-images', kind: 'photos', expanded: true,
+        items: this.photos.map((u, i) => ({ key: `ph${i}`, kind: 'photo' as const, label: `Photo ${i + 1}`, thumb: u, url: u }))
+      });
     }
 
-    const docs = this.shareDocs();
+    // 3) videos (uploaded files + video links)
+    const vItems: ShareItem[] = [];
+    this.videos.forEach((v, i) => vItems.push({ key: `v${i}`, kind: 'video', label: v.name || `Video ${i + 1}`, url: v.url, sub: 'Uploaded video' }));
+    [this.p?.videoUrl, this.p?.virtualVideoUrl].forEach((u: any, i: number) => {
+      if (u) vItems.push({ key: `vl${i}`, kind: 'videoLink', label: i === 0 ? 'Video link' : 'Virtual tour link', url: this.mediaUrl(u), sub: 'Link' });
+    });
+    if (vItems.length) {
+      groups.push({ id: 'videos', title: 'Videos', icon: 'fa-film', kind: 'videos', expanded: true, items: vItems });
+    }
+
+    // 4) documents
+    const docs = this.docs.filter(d => d.type !== 'KML File');
     if (docs.length) {
-      L.push('');
-      L.push('📎 *Documents:*');
-      docs.forEach(d => L.push(this.isPublicLink(d.url) ? `• ${d.name}: ${d.url}` : `• ${d.name}`));
+      groups.push({
+        id: 'docs', title: 'Certificates & legal documents', icon: 'fa-folder-open', kind: 'docs', expanded: true,
+        items: docs.map((d, i) => ({ key: `d${i}`, kind: 'doc' as const, label: d.name, url: d.url, sub: d.type }))
+      });
     }
 
-    const desc = p.description || p.remark || '';
-    if (desc) {
-      L.push('');
-      L.push('📝 *Description:*');
-      L.push(desc.length > 300 ? desc.substring(0, 300) + '...' : desc);
+    // 5) owner (private - never ticked by default)
+    if (this.ownerName) {
+      const oi: ShareItem[] = [{ key: 'o0', kind: 'owner', label: 'Owner / Landlord', value: this.ownerName }];
+      if (this.ownerPhone) oi.push({ key: 'o1', kind: 'owner', label: 'Phone', value: this.ownerPhone });
+      if (this.ownerEmail) oi.push({ key: 'o2', kind: 'owner', label: 'Email', value: this.ownerEmail });
+      groups.push({ id: 'owner', title: 'Owner contact (private)', icon: 'fa-user', kind: 'owner', items: oi, expanded: false });
+    }
+
+    this.shareGroups = groups;
+    this.shareSel = {};          // nothing is ticked at the start
+    this.shareNote = '';
+  }
+
+  // ---------- checkbox helpers ----------
+  isSel(key: string): boolean { return !!this.shareSel[key]; }
+  toggleItem(key: string): void { this.shareSel[key] = !this.shareSel[key]; }
+
+  groupState(g: ShareGroup): 'all' | 'some' | 'none' {
+    const n = g.items.filter(i => this.shareSel[i.key]).length;
+    return n === 0 ? 'none' : (n === g.items.length ? 'all' : 'some');
+  }
+  groupCount(g: ShareGroup): number { return g.items.filter(i => this.shareSel[i.key]).length; }
+  toggleGroup(g: ShareGroup): void {
+    const turnOn = this.groupState(g) !== 'all';
+    g.items.forEach(i => (this.shareSel[i.key] = turnOn));
+  }
+  toggleExpand(g: ShareGroup, event: Event): void { event.stopPropagation(); g.expanded = !g.expanded; }
+
+  get selectedCount(): number {
+    return this.shareGroups.reduce((n, g) => n + this.groupCount(g), 0);
+  }
+  selectAll(): void {
+    this.shareGroups.filter(g => g.kind !== 'owner').forEach(g => g.items.forEach(i => (this.shareSel[i.key] = true)));
+  }
+  clearAll(): void { this.shareSel = {}; }
+
+  private selected(g: ShareGroup): ShareItem[] { return g.items.filter(i => this.shareSel[i.key]); }
+
+  // ---------- build the message from ONLY the ticked items ----------
+  private buildSelectedText(includeLinks: boolean): string {
+    const L: string[] = [];
+    L.push(`🏠 *${this.title.toUpperCase()}*`);
+
+    for (const g of this.shareGroups) {
+      const items = this.selected(g);
+      if (!items.length) continue;
+
+      if (g.kind === 'details' || g.kind === 'owner') {
+        L.push('');
+        L.push(`*${g.title}*`);
+        items.forEach(i => L.push(`• ${i.label}: ${i.value}`));
+      } else if (g.kind === 'chips') {
+        L.push('');
+        L.push(`*${g.title}:* ${items.map(i => i.label).join(', ')}`);
+      } else if (g.kind === 'photos') {
+        if (includeLinks) {
+          const links = items.filter(i => i.url && this.isPublicLink(i.url));
+          if (links.length) {
+            L.push('');
+            L.push('📸 *Photos:*');
+            links.forEach((i, n) => L.push(`• Photo ${n + 1}: ${i.url}`));
+          }
+        }
+      } else if (g.kind === 'videos') {
+        const links = items.filter(i => i.url && this.isPublicLink(i.url));
+        if (links.length) {
+          L.push('');
+          L.push('🎥 *Videos:*');
+          links.forEach(i => L.push(`• ${i.label}: ${i.url}`));
+        }
+      } else if (g.kind === 'docs') {
+        L.push('');
+        L.push('📎 *Documents:*');
+        items.forEach(i => L.push(i.url && this.isPublicLink(i.url) ? `• ${i.label}: ${i.url}` : `• ${i.label}`));
+      }
     }
     return L.join('\n');
   }
@@ -489,47 +583,108 @@ export class PropertyDetails implements OnInit {
     }
   }
 
-  async shareProperty(): Promise<void> {
-    if (!this.p || this.sharing) return;
+  /** Downloads ONLY the ticked photos / videos / documents as real files (for mobile share sheet). */
+  private async collectSelectedFiles(): Promise<File[]> {
+    const jobs: Promise<File | null>[] = [];
+    for (const g of this.shareGroups) {
+      const items = this.selected(g);
+      if (g.kind === 'photos') items.forEach((i, n) => jobs.push(this.urlToFile(i.url || '', `photo_${n + 1}`, 'jpg')));
+      if (g.kind === 'videos') items.filter(i => i.kind === 'video').forEach((i, n) => jobs.push(this.urlToFile(i.url || '', i.label || `video_${n + 1}`, 'mp4')));
+      if (g.kind === 'docs') items.forEach(i => jobs.push(this.urlToFile(i.url || '', i.label, 'pdf')));
+    }
+    const files = (await Promise.all(jobs)).filter((f): f is File => !!f);
+    return files.slice(0, 30);   // WhatsApp accepts up to 30 files at a time
+  }
+
+  private hasSelectedMedia(): boolean {
+    return this.shareGroups.some(g => ['photos', 'videos', 'docs'].includes(g.kind) && this.selected(g).length > 0);
+  }
+
+  private guardSelection(): boolean {
+    if (!this.selectedCount) {
+      this.shareNote = 'Please tick at least one item to share.';
+      return false;
+    }
+    this.shareNote = '';
+    return true;
+  }
+
+  // ---------- Share targets ----------
+
+  /** WhatsApp: mobile -> share sheet with the ticked files; desktop -> WhatsApp web message with links. */
+  async shareWhatsApp(): Promise<void> {
+    if (!this.guardSelection() || this.sharing) return;
     this.sharing = true;
     try {
       const title = this.title;
-      const text = this.buildShareText(false);
-
-      const photoP = this.photos.slice(0, 10).map((u, i) => this.urlToFile(u, `photo_${i + 1}`, 'jpg'));
-      const videoP = this.videos.slice(0, 2).map((v, i) => this.urlToFile(v.url, v.name || `video_${i + 1}`, 'mp4'));
-      const docP = this.shareDocs().slice(0, 5).map(d => this.urlToFile(d.url, d.name, 'pdf'));
-      const all = (await Promise.all([...photoP, ...videoP, ...docP])).filter((f): f is File => !!f && (!navigator.canShare || navigator.canShare({ files: [f] })));
-
-      if (navigator.share) {
-        try {
-          const canShare = (files: File[]) => !!navigator.canShare && navigator.canShare({ files, text });
-          const media = all.filter(f => f.type.startsWith('image/') || f.type.startsWith('video/'));
-          const images = all.filter(f => f.type.startsWith('image/'));
-
-          // 1) everything (photos + videos + documents), 2) without documents, 3) photos only
-          const attempts: File[][] = [all, media, images].filter(a => a.length > 0);
-          for (const files of attempts) {
-            if (canShare(files)) {
-              await navigator.share({ title, text, files });
-              return;
-            }
-          }
-          if (all.length === 0) {
-            await navigator.share({ title, text });
+      if (this.hasSelectedMedia() && navigator.share && navigator.canShare) {
+        const files = await this.collectSelectedFiles();
+        const text = this.buildSelectedText(false);
+        if (files.length && navigator.canShare({ files, text })) {
+          try {
+            await navigator.share({ title, text, files });
+            this.shareOpen = false;
             return;
+          } catch (e: any) {
+            if (e && e.name === 'AbortError') return;
+            console.warn('Native share failed, falling back to WhatsApp link:', e);
           }
+        }
+      }
+      const fallback = this.buildSelectedText(true);
+      window.open(`https://api.whatsapp.com/send?text=${encodeURIComponent(fallback)}`, '_blank');
+      this.shareOpen = false;
+    } finally {
+      this.sharing = false;
+    }
+  }
+
+  /** Email (opens the default mail app with the ticked details + links). */
+  shareEmail(): void {
+    if (!this.guardSelection()) return;
+    const body = this.buildSelectedText(true).replace(/\*/g, '');
+    const subject = this.title;
+    window.location.href = `mailto:?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+    this.shareOpen = false;
+  }
+
+  /** Any other app (Telegram, Gmail app, Drive, Bluetooth ...) through the device share sheet. */
+  async shareOther(): Promise<void> {
+    if (!this.guardSelection() || this.sharing) return;
+    this.sharing = true;
+    try {
+      const title = this.title;
+      if (navigator.share) {
+        const files = this.hasSelectedMedia() ? await this.collectSelectedFiles() : [];
+        const text = this.buildSelectedText(files.length === 0);
+        try {
+          if (files.length && navigator.canShare && navigator.canShare({ files, text })) {
+            await navigator.share({ title, text, files });
+          } else {
+            await navigator.share({ title, text });
+          }
+          this.shareOpen = false;
+          return;
         } catch (e: any) {
           if (e && e.name === 'AbortError') return;
           console.warn('Native share failed:', e);
         }
       }
-
-      // Desktop / fallback: everything as links in the WhatsApp message
-      const fallback = this.buildShareText(true);
-      window.open(`https://api.whatsapp.com/send?text=${encodeURIComponent(fallback)}`, '_blank');
+      await this.copyText();
     } finally {
       this.sharing = false;
+    }
+  }
+
+  /** Copies the ticked details (with links) to the clipboard. */
+  async copyText(): Promise<void> {
+    if (!this.guardSelection()) return;
+    const text = this.buildSelectedText(true);
+    try {
+      await navigator.clipboard.writeText(text);
+      this.shareNote = 'Copied! You can paste it anywhere.';
+    } catch {
+      this.shareNote = 'Could not copy automatically on this browser.';
     }
   }
 }

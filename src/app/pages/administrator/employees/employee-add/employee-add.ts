@@ -1,9 +1,11 @@
 ﻿import { CommonModule } from '@angular/common';
-import { Component, EventEmitter, OnInit, Output } from '@angular/core';
+import { Component, EventEmitter, OnDestroy, OnInit, Output } from '@angular/core';
+import { Subscription } from 'rxjs';
 import {
   AbstractControl,
   FormBuilder,
   FormGroup,
+  FormsModule,
   ReactiveFormsModule,
   ValidationErrors,
   ValidatorFn,
@@ -11,31 +13,43 @@ import {
 } from '@angular/forms';
 import { EmployeesService } from '../employees.service';
 import { RoleServiceTs } from '../../../control-panel/services/role.service';
-import { ContactsService } from '../../../contacts/contacts.service';
+import { AddressLookupService } from '../address-lookup.service';
+import { AuthService } from '../../../auth/auth.service';
 
 @Component({
   selector: 'app-employee-add',
   standalone: true,
   imports: [
     CommonModule,
+    FormsModule,
     ReactiveFormsModule
   ],
   templateUrl: './employee-add.html',
   styleUrl: './employee-add.css'
 })
-export class EmployeeAdd implements OnInit {
+export class EmployeeAdd implements OnInit, OnDestroy {
   @Output() employeeAdded = new EventEmitter<void>();
 
   employeeForm!: FormGroup;
 
   previewImage: string = 'assets/images/user.png';
 
-  countryList: any[] = [];
-  selectedCountryIso: string = 'IN';
-  citiesList: string[] = [];
-  locationsList: any[] = [];
-  isCustomCity = false;
-  isCustomLocation = false;
+  // ==========================
+  // [NEW] Location / Address state
+  // ==========================
+  // Area dropdown options (filled automatically after a 6 digit PIN is typed)
+  areaList: string[] = [];
+  // "Other" selected in the Area dropdown -> show a box to add a new area
+  isOtherArea = false;
+  newAreaName = '';
+  savingArea = false;
+  pinLoading = false;
+  pinMessage = '';
+  permPinLoading = false;
+  permPinMessage = '';
+  private subs = new Subscription();
+
+  workLocations = ['On Job', 'Off Job'];
 
   // ==========================
   // Dropdown Data
@@ -76,75 +90,11 @@ export class EmployeeAdd implements OnInit {
     private fb: FormBuilder,
     private readonly employeesService: EmployeesService,
     private readonly roleService: RoleServiceTs,
-    private readonly contactsService: ContactsService
+    private readonly addressLookup: AddressLookupService,
+    private readonly authService: AuthService
   ) {}
 
-  loadCountries(): void {
-    this.contactsService.getCountries().subscribe({
-      next: (res: any) => {
-        const list = Array.isArray(res) ? res : (res && res.data ? res.data : []);
-        this.countryList = list.map((c: any) => ({
-          name: c.name,
-          isoCode: c.isoCode
-        }));
-      },
-      error: (err) => {
-        console.error('Failed to load countries:', err);
-      }
-    });
-  }
-
-  loadCities(countryIso: string, isInitial = false): void {
-    if (!countryIso) {
-      this.citiesList = [];
-      return;
-    }
-    this.contactsService.getCities(countryIso).subscribe({
-      next: (res: any) => {
-        this.citiesList = Array.isArray(res) ? res : (res && res.data ? res.data : []);
-        if (!isInitial) {
-          this.employeeForm.patchValue({
-            city: '',
-            location: '',
-            pincode: ''
-          });
-          this.locationsList = [];
-        }
-      },
-      error: (err) => {
-        console.error('Failed to load cities:', err);
-        this.citiesList = [];
-      }
-    });
-  }
-
-  loadLocations(city: string, isInitial = false): void {
-    if (!city || !this.selectedCountryIso) {
-      this.locationsList = [];
-      return;
-    }
-    this.contactsService.getPincodes(this.selectedCountryIso, city).subscribe({
-      next: (res: any) => {
-        const list = Array.isArray(res) ? res : (res && res.data ? res.data : []);
-        this.locationsList = list;
-        if (!isInitial) {
-          this.employeeForm.patchValue({
-            location: '',
-            pincode: ''
-          });
-        }
-      },
-      error: (err) => {
-        console.error('Failed to load locations:', err);
-        this.locationsList = [];
-      }
-    });
-  }
-
   ngOnInit(): void {
-    this.loadCountries();
-    this.loadCities('IN', true);
-
     this.roleService.roles$.subscribe(res => {
       this.designations = res.map(r => r.roleName);
     });
@@ -172,13 +122,25 @@ export class EmployeeAdd implements OnInit {
       officialEmail: ['', [Validators.required, Validators.email]],
       password: ['', [Validators.required, Validators.minLength(4)]],
       confirmPassword: ['', Validators.required],
-      currentAddress: [''],
-      permanentAddress: [''],
-      city: [''],
-      location: [''],
+      // ---- [NEW] Location (current address) ----
+      pincode: ['', [Validators.pattern(/^\d{6}$/)]],
       state: [''],
+      city: [''],
+      addressLine1: [''],
+      addressLine2: [''],
+      area: [''],
+      landmark: [''],
       country: ['India'],
-      pincode: [''],
+      // checked  => permanent address = same as above
+      // unchecked => Permanent Address block opens
+      sameAsPermanent: [true],
+
+      // ---- [NEW] Permanent address (only used when sameAsPermanent = false) ----
+      permanentPincode: ['', [Validators.pattern(/^\d{6}$/)]],
+      permanentState: [''],
+      permanentCity: [''],
+      permanentAddressLine1: [''],
+      permanentAddressLine2: [''],
 
       // Employment
       department: ['Sales', Validators.required],
@@ -186,7 +148,7 @@ export class EmployeeAdd implements OnInit {
       reportingManager: [''],
       joiningDate: [new Date().toISOString().substring(0, 10)],
       employmentType: ['Permanent'],
-      workLocation: ['Office'],
+      workLocation: ['On Job', Validators.required],
       shift: ['General'],
       salary: [''],
       salaryType: ['Monthly'],
@@ -221,122 +183,169 @@ export class EmployeeAdd implements OnInit {
     });
 
     this.setupEmployeeIdGeneration();
+    this.setupPinAutoFill();
 
+    // [NEW] browsers may auto-fill the logged-in owner's email/password into this form -> clear them
+    setTimeout(() => {
+      this.employeeForm.patchValue({
+        officialEmail: '', personalEmail: '', password: '', confirmPassword: ''
+      });
+      this.employeeForm.markAsPristine();
+    }, 300);
   }
 
-  onCountryChange(event: any): void {
-    const countryName = event.target.value;
-    const matched = this.countryList.find(c => c.name === countryName);
-    if (matched) {
-      this.selectedCountryIso = matched.isoCode;
-      this.employeeForm.patchValue({
-        country: matched.name,
-        state: '',
-        city: '',
-        location: '',
-        pincode: ''
-      });
-      this.loadCities(matched.isoCode);
-    } else {
-      this.selectedCountryIso = '';
-      this.employeeForm.patchValue({
-        country: countryName,
-        state: '',
-        city: '',
-        location: '',
-        pincode: ''
-      });
-      this.citiesList = [];
-      this.locationsList = [];
-    }
+  ngOnDestroy(): void {
+    this.subs.unsubscribe();
   }
 
-  onCityChange(event: any): void {
-    const value = event.target.value;
-    if (value === 'Other') {
-      this.isCustomCity = true;
-      this.isCustomLocation = true;
-      this.locationsList = [];
-      this.employeeForm.patchValue({
-        city: '',
-        location: '',
-        state: '',
-        pincode: ''
-      });
-    } else if (value && this.selectedCountryIso) {
-      this.isCustomCity = false;
-      this.isCustomLocation = false;
-      this.employeeForm.patchValue({
-        city: value,
-        location: '',
-        pincode: ''
-      });
-      this.loadLocations(value);
-    } else {
-      this.isCustomCity = false;
-      this.isCustomLocation = false;
-      this.locationsList = [];
-      this.employeeForm.patchValue({
-        city: '',
-        location: '',
-        pincode: ''
-      });
-    }
+  // =====================================================================
+  // [NEW] PIN CODE  ->  STATE + CITY + AREA LIST (automatic)
+  // Same behaviour for the Location block and for the Permanent block.
+  // =====================================================================
+  private setupPinAutoFill(): void {
+    // current address
+    this.subs.add(
+      this.employeeForm.get('pincode')!.valueChanges.subscribe((val: string) => {
+        const pin = String(val || '').replace(/\D/g, '').slice(0, 6);
+        if (pin !== val) {
+          this.employeeForm.get('pincode')!.setValue(pin, { emitEvent: false });
+        }
+        if (pin.length === 6) {
+          this.lookupCurrentPin(pin);
+        } else {
+          this.areaList = [];
+          this.isOtherArea = false;
+          this.pinMessage = '';
+        }
+      })
+    );
+
+    // permanent address
+    this.subs.add(
+      this.employeeForm.get('permanentPincode')!.valueChanges.subscribe((val: string) => {
+        const pin = String(val || '').replace(/\D/g, '').slice(0, 6);
+        if (pin !== val) {
+          this.employeeForm.get('permanentPincode')!.setValue(pin, { emitEvent: false });
+        }
+        if (pin.length === 6) {
+          this.lookupPermanentPin(pin);
+        } else {
+          this.permPinMessage = '';
+        }
+      })
+    );
   }
 
-  onLocationChange(event: any): void {
-    const value = event.target.value;
-    if (value === 'Other') {
-      this.isCustomLocation = true;
-      this.employeeForm.patchValue({
-        location: '',
-        pincode: ''
-      });
-    } else if (value) {
-      this.isCustomLocation = false;
-      const matched = this.locationsList.find(l => l.locality === value);
-      if (matched) {
+  private lookupCurrentPin(pin: string): void {
+    this.pinLoading = true;
+    this.pinMessage = '';
+    this.addressLookup.lookupPin(pin).subscribe({
+      next: (res) => {
+        this.pinLoading = false;
+        if (!res || (!res.state && !res.city && !(res.areas || []).length)) {
+          this.pinMessage = 'PIN code not found. Please enter State, City and Area manually.';
+          this.areaList = [];
+          return;
+        }
+        this.areaList = res.areas || [];
+        this.isOtherArea = false;
         this.employeeForm.patchValue({
-          location: value,
-          pincode: matched.pincode
+          state: res.state || '',
+          city: res.city || '',
+          area: this.areaList.length === 1 ? this.areaList[0] : ''
         });
+      },
+      error: () => {
+        this.pinLoading = false;
+        this.pinMessage = 'Could not fetch PIN details. Please enter State and City manually.';
       }
+    });
+  }
+
+  private lookupPermanentPin(pin: string): void {
+    this.permPinLoading = true;
+    this.permPinMessage = '';
+    this.addressLookup.lookupPin(pin).subscribe({
+      next: (res) => {
+        this.permPinLoading = false;
+        if (!res || (!res.state && !res.city)) {
+          this.permPinMessage = 'PIN code not found. Please enter State and City manually.';
+          return;
+        }
+        this.employeeForm.patchValue({
+          permanentState: res.state || '',
+          permanentCity: res.city || ''
+        });
+      },
+      error: () => {
+        this.permPinLoading = false;
+        this.permPinMessage = 'Could not fetch PIN details. Please enter State and City manually.';
+      }
+    });
+  }
+
+  // =====================================================================
+  // [NEW] AREA dropdown + "Other" (new area is saved permanently)
+  // =====================================================================
+  onAreaChange(event: any): void {
+    const value = event.target.value;
+    if (value === '__other__') {
+      this.isOtherArea = true;
+      this.newAreaName = '';
+      this.employeeForm.patchValue({ area: '' });
     } else {
-      this.isCustomLocation = false;
-      this.employeeForm.patchValue({
-        location: '',
-        pincode: ''
-      });
+      this.isOtherArea = false;
+      this.employeeForm.patchValue({ area: value });
     }
   }
 
-  toggleCustomCity(custom: boolean): void {
-    this.isCustomCity = custom;
-    if (!custom) {
-      this.locationsList = [];
-      this.employeeForm.patchValue({
-        city: '',
-        location: '',
-        state: '',
-        pincode: ''
-      });
-    } else {
-      this.isCustomLocation = true;
-    }
+  cancelOtherArea(): void {
+    this.isOtherArea = false;
+    this.newAreaName = '';
+    this.employeeForm.patchValue({ area: '' });
   }
 
-  toggleCustomLocation(custom: boolean): void {
-    this.isCustomLocation = custom;
-    if (!custom) {
-      const cityVal = this.employeeForm.get('city')?.value;
-      if (cityVal && this.selectedCountryIso) {
-        this.loadLocations(cityVal);
-      }
-      this.employeeForm.patchValue({
-        location: '',
-        pincode: ''
-      });
+  /** Saves the typed area to the database so it appears in the dropdown for everyone, forever. */
+  saveCustomArea(done?: () => void): void {
+    const area = (this.newAreaName || '').trim();
+    const pin = this.employeeForm.get('pincode')?.value;
+    if (!area) {
+      alert('Please type the area name.');
+      return;
     }
+    if (!pin || String(pin).length !== 6) {
+      alert('Please enter a valid 6 digit PIN code first.');
+      return;
+    }
+    this.savingArea = true;
+    this.addressLookup.saveArea({
+      pincode: pin,
+      area,
+      city: this.employeeForm.get('city')?.value,
+      state: this.employeeForm.get('state')?.value
+    }).subscribe({
+      next: (res: any) => {
+        this.savingArea = false;
+        const saved = (res && res.data ? res.data : res) || {};
+        const finalName = saved.area || area;
+        if (!this.areaList.some(a => a.toLowerCase() === finalName.toLowerCase())) {
+          this.areaList = [...this.areaList, finalName].sort((a, b) => a.localeCompare(b));
+        }
+        this.employeeForm.patchValue({ area: finalName });
+        this.isOtherArea = false;
+        this.newAreaName = '';
+        if (done) done();
+      },
+      error: (err) => {
+        this.savingArea = false;
+        console.error('Failed to save area:', err);
+        alert('Failed to save area: ' + (err.error?.message || err.message));
+      }
+    });
+  }
+
+  private composeAddress(parts: Array<string | undefined | null>): string {
+    return parts.map(p => (p || '').toString().trim()).filter(Boolean).join(', ');
   }
 
   setupEmployeeIdGeneration(): void {
@@ -475,6 +484,25 @@ export class EmployeeAdd implements OnInit {
   // ==========================
 
   saveEmployee(): void {
+    // An area typed in the "Other" box but not saved yet -> save it first, then continue
+    if (this.isOtherArea && (this.newAreaName || '').trim()) {
+      this.saveCustomArea(() => this.saveEmployee());
+      return;
+    }
+    if (this.isOtherArea) {
+      alert('Please type the new Area name and click "Save Area", or choose an Area from the list.');
+      return;
+    }
+
+    // [NEW] The employee must have his OWN email id - never the logged-in owner's email
+    const ownerEmail = String(this.authService.currentUserValue?.email || '').toLowerCase().trim();
+    const offEmail = String(this.employeeForm.get('officialEmail')?.value || '').toLowerCase().trim();
+    const perEmail = String(this.employeeForm.get('personalEmail')?.value || '').toLowerCase().trim();
+    if (ownerEmail && (offEmail === ownerEmail || perEmail === ownerEmail)) {
+      alert('This is your own login email (' + ownerEmail + '). Please enter the employee\'s own email id and password.');
+      return;
+    }
+
     if (this.employeeForm.invalid) {
       this.employeeForm.markAllAsTouched();
       
@@ -502,6 +530,26 @@ export class EmployeeAdd implements OnInit {
     payload.profileImage = this.previewImage;
     payload.status = 'Active';
 
+    // [NEW] keep old fields filled so Employee Details / other screens still show the address
+    payload.location = payload.area;
+    payload.currentAddress = this.composeAddress([
+      payload.addressLine1, payload.addressLine2, payload.area, payload.landmark,
+      payload.city, payload.state, payload.pincode
+    ]);
+    if (payload.sameAsPermanent) {
+      payload.permanentAddress = payload.currentAddress;
+      payload.permanentPincode = '';
+      payload.permanentState = '';
+      payload.permanentCity = '';
+      payload.permanentAddressLine1 = '';
+      payload.permanentAddressLine2 = '';
+    } else {
+      payload.permanentAddress = this.composeAddress([
+        payload.permanentAddressLine1, payload.permanentAddressLine2,
+        payload.permanentCity, payload.permanentState, payload.permanentPincode
+      ]);
+    }
+
     this.employeesService.createEmployee(payload).subscribe({
       next: () => {
         alert('Employee Added Successfully');
@@ -520,7 +568,15 @@ export class EmployeeAdd implements OnInit {
 
   resetForm(): void {
 
-    this.employeeForm.reset();
+    this.employeeForm.reset({
+      gender: 'Male', maritalStatus: 'Single', nationality: 'Indian', country: 'India',
+      sameAsPermanent: true, workLocation: 'On Job', department: 'Sales', designation: 'Sales Agent',
+      employmentType: 'Permanent', shift: 'General', salaryType: 'Monthly', salaryAccount: 'Yes',
+      joiningDate: new Date().toISOString().substring(0, 10)
+    });
+    this.areaList = [];
+    this.isOtherArea = false;
+    this.newAreaName = '';
 
     this.previewImage = 'assets/images/user.png';
 

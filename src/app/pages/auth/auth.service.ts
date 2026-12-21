@@ -1,5 +1,4 @@
-﻿
-import { Injectable, inject } from '@angular/core';
+﻿import { Injectable, inject } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { Router } from '@angular/router';
 import {
@@ -134,7 +133,7 @@ export class AuthService {
                 : current.isOwner === true,
 
             tabAccess: Array.isArray(data.tabAccess)
-              ? data.tabAccess
+              ? this.withAncestors(data.tabAccess)
               : (current.tabAccess || [])
           };
 
@@ -148,6 +147,23 @@ export class AuthService {
           this.currentUserSubject.next(user);
         })
       );
+  }
+
+  /**
+   * [NEW] 'data.leads.leads' -> ['data', 'data.leads', 'data.leads.leads'].
+   * Sidebar checks group ids (e.g. 'data.leads'), so ancestors must always be present.
+   */
+  private withAncestors(ids: string[]): string[] {
+    const out = new Set<string>();
+    for (const id of ids || []) {
+      const base = String(id).split('#')[0];
+      const parts = base.split('.');
+      for (let i = 1; i <= parts.length; i++) {
+        out.add(parts.slice(0, i).join('.'));
+      }
+      out.add(String(id));
+    }
+    return Array.from(out);
   }
 
   public get currentUserValue(): User | null {
@@ -417,6 +433,19 @@ export class AuthService {
       `${this.apiUrl}/login`,
       payload
     ).pipe(
+      // [NEW] Safety check: the account that opens MUST be the email that was typed.
+      // If the server ever answers with another person's account, do not log in.
+      map((res: any) => {
+        const returned = (res?.data || res)?.user;
+        const returnedEmail = String(returned?.email || '').toLowerCase().trim();
+        if (returnedEmail && returnedEmail !== inputEmail.toLowerCase()) {
+          throw {
+            status: 401,
+            error: { message: 'Login mismatch: this email could not be opened. Please try again.' }
+          };
+        }
+        return res;
+      }),
       tap(res => {
         this.handleAuthSuccess(res);
 
@@ -579,7 +608,7 @@ export class AuthService {
 
         tabAccess:
           Array.isArray(rawUser.tabAccess)
-            ? rawUser.tabAccess
+            ? this.withAncestors(rawUser.tabAccess)
             : []
       };
 

@@ -6,6 +6,7 @@ import { FormsModule } from '@angular/forms';
 import { RouterModule } from '@angular/router';
 import { AttendanceService, LocationPoint, HoldingPoint, AgentTimeline } from './attendance.service';
 import { AuthService } from '../auth/auth.service';
+import { EmployeesService } from '../administrator/employees/employees.service';
 
 @Component({
   selector: 'app-attendance',
@@ -17,6 +18,10 @@ import { AuthService } from '../auth/auth.service';
 export class AttendanceComponent implements OnInit, OnDestroy {
   private attendanceService = inject(AttendanceService);
   private authService = inject(AuthService);
+  private employeesService = inject(EmployeesService);
+
+  // [NEW] Read-only: On Job / Off Job as set by the owner
+  myWorkLocation: string = '';
   private cdr = inject(ChangeDetectorRef);
   private googleMapsLoader = inject(GoogleMapsLoaderService);
   private sanitizer = inject(DomSanitizer);
@@ -58,6 +63,12 @@ export class AttendanceComponent implements OnInit, OnDestroy {
   }
 
   ngOnInit(): void {
+    // [NEW] show the work location the owner has set for this employee
+    this.employeesService.getMyWorkLocation().subscribe({
+      next: (r) => { this.myWorkLocation = r?.workLocation || 'On Job'; this.cdr.markForCheck(); },
+      error: () => { this.myWorkLocation = ''; }
+    });
+
     this.updateMapSource();
     const user = this.authService.currentUserValue;
     if (user) {

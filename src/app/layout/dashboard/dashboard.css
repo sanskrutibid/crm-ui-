@@ -330,3 +330,61 @@ body:has(.dashboard-content),
 @media (max-width: 768px) {
   .dashboard-content.sa { padding: 0 12px 20px; }
 }
+
+
+/* ==========================================================================
+   [NEW] ADMIN ACCESS button (sirf OWNER ko dikhta hai) - "Permission" button jaisa
+   gold outline pill + gold icon + bold white text
+   ========================================================================== */
+.banner-right {
+  align-items: center;
+  gap: 14px;
+}
+
+.permission-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 24px;
+  border-radius: 999px;
+  border: 1.5px solid #c9a65f;
+  background: transparent;
+  color: #ffffff;
+  font-family: inherit;
+  font-size: var(--font-base, 15px);
+  font-weight: 700;
+  line-height: 1.2;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background 0.2s ease, box-shadow 0.2s ease, transform 0.15s ease;
+}
+
+.permission-btn i {
+  color: #c9a65f;
+  font-size: 17px;
+}
+
+.permission-btn span {
+  color: #ffffff;
+}
+
+.permission-btn:hover {
+  background: rgba(201, 166, 95, 0.14);
+  box-shadow: 0 0 0 3px rgba(201, 166, 95, 0.18);
+}
+
+.permission-btn:active {
+  transform: scale(0.97);
+}
+
+.permission-btn:focus-visible {
+  outline: 2px solid #c9a65f;
+  outline-offset: 3px;
+}
+
+@media (max-width: 768px) {
+  .permission-btn {
+    padding: 8px 16px;
+    font-size: 13px;
+  }
+}

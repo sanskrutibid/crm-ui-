@@ -353,6 +353,13 @@ export class Reports implements OnInit {
     });
   }
 
+  // [NEW] Export to Excel - works for every report in the list (existing + any new report added later).
+  // KPI Dashboard (LIVE) is excluded: it is a separate screen and keeps its own export.
+  exportToExcel(report: Report | null): void {
+    if (!report) return;
+    this.downloadReport(report);
+  }
+
   downloadReport(report: Report): void {
     if (!this.reportPreviewData) {
       alert('Report data is still loading. Please try again in a moment.');

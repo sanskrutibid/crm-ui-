@@ -222,7 +222,11 @@
                     <input
                         type="email"
                         class="form-control"
-                        formControlName="personalEmail">
+                        formControlName="personalEmail"
+                        name="emp-personal-email"
+                        autocomplete="off"
+                        readonly
+                        (focus)="$any($event.target).removeAttribute('readonly')">
 
                     <div *ngIf="employeeForm.get('personalEmail')?.touched && employeeForm.get('personalEmail')?.errors" class="text-danger small mt-1">
                         <div *ngIf="employeeForm.get('personalEmail')?.errors?.['required']">Personal Email is required.</div><div *ngIf="employeeForm.get('personalEmail')?.errors?.['email']">Please enter a valid email address.</div>
@@ -237,7 +241,11 @@
                     <input
                         type="email"
                         class="form-control"
-                        formControlName="officialEmail">
+                        formControlName="officialEmail"
+                        name="emp-official-email"
+                        autocomplete="off"
+                        readonly
+                        (focus)="$any($event.target).removeAttribute('readonly')">
 
                     <div *ngIf="employeeForm.get('officialEmail')?.touched && employeeForm.get('officialEmail')?.errors" class="text-danger small mt-1">
                         <div *ngIf="employeeForm.get('officialEmail')?.errors?.['required']">Official Email is required.</div>
@@ -252,6 +260,7 @@
                         type="password"
                         class="form-control"
                         formControlName="password"
+                        autocomplete="new-password"
                         placeholder="Min 8 chars, 1 Cap, 1 Small, 1 Num, 1 Spec">
                     <div *ngIf="employeeForm.get('password')?.touched && employeeForm.get('password')?.errors" class="text-danger small mt-1">
                         <div *ngIf="employeeForm.get('password')?.errors?.['required']">Password is required.</div>
@@ -267,6 +276,7 @@
                         type="password"
                         class="form-control"
                         formControlName="confirmPassword"
+                        autocomplete="new-password"
                         placeholder="Confirm Password">
                     <div *ngIf="employeeForm.get('confirmPassword')?.touched && (employeeForm.get('confirmPassword')?.errors || employeeForm.errors?.['passwordMismatch'])" class="text-danger small mt-1">
                         <div *ngIf="employeeForm.get('confirmPassword')?.errors?.['required']">Confirm password is required.</div>
@@ -274,102 +284,142 @@
                     </div>
                 </div>
 
-                <div class="col-md-8 mb-3">
-
-                    <label>Current Address</label>
-
-                    <textarea
-                        rows="3"
-                        class="form-control"
-                        formControlName="currentAddress"></textarea>
-
+                <!-- ===========================
+                     [NEW] LOCATION (replaces Current / Permanent Address tabs)
+                =========================== -->
+                <div class="col-12 mt-2">
+                    <h5 class="location-heading"><i class="fas fa-map-marker-alt"></i> Location</h5>
                 </div>
 
-                <div class="col-md-12 mb-3">
-
-                    <label>Permanent Address</label>
-
-                    <textarea
-                        rows="3"
-                        class="form-control"
-                        formControlName="permanentAddress"></textarea>
-
-                </div>
-
-                <!-- Country select dropdown -->
-                <div class="col-md-2 mb-3">
-                    <label>Country</label>
-                    <select
-                        class="form-select"
-                        (change)="onCountryChange($event)"
-                        formControlName="country">
-                        <option value="">Select Country</option>
-                        <option *ngFor="let c of countryList" [value]="c.name">{{ c.name }}</option>
-                    </select>
-                </div>
-
-                <!-- City Select Dropdown / Input fallback -->
-                <div class="col-md-3 mb-3" *ngIf="!isCustomCity">
-                    <label>City</label>
-                    <select
-                        class="form-select"
-                        (change)="onCityChange($event)"
-                        formControlName="city">
-                        <option value="">Select City</option>
-                        <option *ngFor="let item of citiesList" [value]="item">{{ item }}</option>
-                        <option value="Other">Other (Enter Manually)</option>
-                    </select>
-                </div>
-
-                <div class="col-md-3 mb-3" *ngIf="isCustomCity">
-                    <label>City <span class="text-primary" (click)="toggleCustomCity(false)" style="cursor: pointer; font-size: 0.8rem; text-decoration: underline;">(Select list)</span></label>
-                    <input
-                        class="form-control"
-                        formControlName="city"
-                        placeholder="Enter City">
-                </div>
-
-                <!-- Location Select Dropdown / Input fallback -->
-                <div class="col-md-3 mb-3" *ngIf="!isCustomLocation && !isCustomCity">
-                    <label>Location / Area</label>
-                    <select
-                        class="form-select"
-                        (change)="onLocationChange($event)"
-                        formControlName="location">
-                        <option value="">Select Location</option>
-                        <option *ngFor="let item of locationsList" [value]="item.locality">
-                            {{ item.locality }} ({{ item.pincode }})
-                        </option>
-                        <option value="Other">Other (Enter Manually)</option>
-                    </select>
-                </div>
-
-                <div class="col-md-3 mb-3" *ngIf="isCustomLocation || isCustomCity">
-                    <label>Location / Area <span class="text-primary" *ngIf="!isCustomCity" (click)="toggleCustomLocation(false)" style="cursor: pointer; font-size: 0.8rem; text-decoration: underline;">(Select list)</span></label>
-                    <input
-                        class="form-control"
-                        formControlName="location"
-                        placeholder="Enter Location">
-                </div>
-
-                <!-- State -->
-                <div class="col-md-2 mb-3">
-                    <label>State</label>
-                    <input
-                        class="form-control"
-                        formControlName="state"
-                        placeholder="State">
-                </div>
-
-                <!-- PIN Code -->
-                <div class="col-md-2 mb-3">
+                <!-- PIN -->
+                <div class="col-md-3 mb-3">
                     <label>PIN Code</label>
                     <input
                         class="form-control"
                         formControlName="pincode"
-                        [readonly]="!isCustomLocation && !isCustomCity"
-                        placeholder="PIN Code">
+                        maxlength="6"
+                        inputmode="numeric"
+                        placeholder="6 digit PIN">
+                    <small class="text-muted" *ngIf="pinLoading">Fetching State, City &amp; Areas...</small>
+                    <small class="text-danger" *ngIf="pinMessage">{{ pinMessage }}</small>
+                    <small class="text-danger" *ngIf="employeeForm.get('pincode')?.touched && employeeForm.get('pincode')?.errors?.['pattern']">PIN must be 6 digits.</small>
                 </div>
+
+                <!-- State (auto) -->
+                <div class="col-md-3 mb-3">
+                    <label>State</label>
+                    <input class="form-control" formControlName="state" placeholder="State (auto-filled)">
+                </div>
+
+                <!-- City (auto) -->
+                <div class="col-md-3 mb-3">
+                    <label>City</label>
+                    <input class="form-control" formControlName="city" placeholder="City (auto-filled)">
+                </div>
+
+                <!-- Address line 1 -->
+                <div class="col-md-3 mb-3">
+                    <label>Address Line 1</label>
+                    <input class="form-control" formControlName="addressLine1" placeholder="Flat / House no., Building">
+                </div>
+
+                <!-- Address line 2 -->
+                <div class="col-md-3 mb-3">
+                    <label>Address Line 2</label>
+                    <input class="form-control" formControlName="addressLine2" placeholder="Street, Colony">
+                </div>
+
+                <!-- Area dropdown + Other -->
+                <div class="col-md-3 mb-3">
+                    <label>Area</label>
+                    <select
+                        class="form-select"
+                        (change)="onAreaChange($event)">
+                        <option value="">Select Area</option>
+                        <option *ngFor="let a of areaList" [value]="a" [selected]="employeeForm.get('area')?.value === a && !isOtherArea">{{ a }}</option>
+                        <option value="__other__" [selected]="isOtherArea">Other</option>
+                    </select>
+                </div>
+
+                <!-- "Other" area box: type + save permanently -->
+                <div class="col-md-6 mb-3" *ngIf="isOtherArea">
+                    <label>Add New Area <small class="text-muted">(saved permanently in the Area list)</small></label>
+                    <div class="input-group">
+                        <input
+                            class="form-control"
+                            [(ngModel)]="newAreaName"
+                            [ngModelOptions]="{standalone: true}"
+                            placeholder="Type your area name">
+                        <button type="button" class="btn btn-primary" (click)="saveCustomArea()" [disabled]="savingArea">
+                            {{ savingArea ? 'Saving...' : 'Save Area' }}
+                        </button>
+                        <button type="button" class="btn btn-outline-secondary" (click)="cancelOtherArea()">Cancel</button>
+                    </div>
+                </div>
+
+                <!-- Landmark -->
+                <div class="col-md-3 mb-3">
+                    <label>Landmark</label>
+                    <input class="form-control" formControlName="landmark" placeholder="Near / Opposite ...">
+                </div>
+
+                <!-- Same as permanent address -->
+                <div class="col-12 mb-3">
+                    <div class="form-check">
+                        <input
+                            class="form-check-input"
+                            type="checkbox"
+                            id="sameAsPermanent"
+                            formControlName="sameAsPermanent">
+                        <label class="form-check-label" for="sameAsPermanent">
+                            Save as permanent address
+                        </label>
+                    </div>
+                </div>
+
+                <!-- ===========================
+                     PERMANENT ADDRESS (opens only when the checkbox is NOT ticked)
+                =========================== -->
+                <ng-container *ngIf="!employeeForm.get('sameAsPermanent')?.value">
+
+                    <div class="col-12 mt-2">
+                        <h5 class="location-heading"><i class="fas fa-home"></i> Permanent Address</h5>
+                    </div>
+
+                    <div class="col-md-3 mb-3">
+                        <label>PIN Code</label>
+                        <input
+                            class="form-control"
+                            formControlName="permanentPincode"
+                            maxlength="6"
+                            inputmode="numeric"
+                            placeholder="6 digit PIN">
+                        <small class="text-muted" *ngIf="permPinLoading">Fetching State &amp; City...</small>
+                        <small class="text-danger" *ngIf="permPinMessage">{{ permPinMessage }}</small>
+                        <small class="text-danger" *ngIf="employeeForm.get('permanentPincode')?.touched && employeeForm.get('permanentPincode')?.errors?.['pattern']">PIN must be 6 digits.</small>
+                    </div>
+
+                    <div class="col-md-3 mb-3">
+                        <label>State</label>
+                        <input class="form-control" formControlName="permanentState" placeholder="State (auto-filled)">
+                    </div>
+
+                    <div class="col-md-3 mb-3">
+                        <label>City</label>
+                        <input class="form-control" formControlName="permanentCity" placeholder="City (auto-filled)">
+                    </div>
+
+                    <div class="col-md-3 mb-3">
+                        <label>Address Line 1</label>
+                        <input class="form-control" formControlName="permanentAddressLine1" placeholder="Flat / House no., Building">
+                    </div>
+
+                    <div class="col-md-3 mb-3">
+                        <label>Address Line 2</label>
+                        <input class="form-control" formControlName="permanentAddressLine2" placeholder="Street, Colony">
+                    </div>
+
+                </ng-container>
 
             </div>
 
@@ -483,10 +533,10 @@
 
             <label>Work Location</label>
 
-            <input
-                type="text"
-                class="form-control"
-                formControlName="workLocation">
+            <select class="form-select" formControlName="workLocation">
+                <option *ngFor="let w of workLocations" [value]="w">{{ w }}</option>
+            </select>
+            <small class="text-muted">Only the owner can set or change this.</small>
 
         </div>
 

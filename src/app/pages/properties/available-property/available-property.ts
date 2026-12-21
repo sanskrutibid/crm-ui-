@@ -515,6 +515,15 @@ searchQuery: string = '';
   }
 
   async shareProperty(property: any, directToOwner: boolean = false) {
+    // [NEW] Share now opens the property's "View More" page with the
+    // "choose what to share" dropdown already open (tick items, then WhatsApp / Email / Other).
+    if (!directToOwner && property) {
+      const pid = property.id || property._id;
+      if (pid) {
+        this.router.navigate(['/property-details', pid], { queryParams: { share: 1 } });
+        return;
+      }
+    }
     if (!property) return;
     this.showShareMenu = false;
     const text = this.generatePropertyShareDetails(property);

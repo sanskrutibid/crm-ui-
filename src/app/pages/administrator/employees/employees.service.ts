@@ -61,4 +61,19 @@ export class EmployeesService {
   deleteEmployee(id: string): Observable<any> {
     return this.http.delete<any>(`${this.apiUrl}/${id}`);
   }
+
+  // ============================================================
+  // [NEW] WORK LOCATION  (On Job / Off Job)
+  // Only the OWNER can call updateWorkLocation (backend OwnerGuard).
+  // An employee can only READ his own value via getMyWorkLocation.
+  // ============================================================
+  updateWorkLocation(id: string, workLocation: string): Observable<any> {
+    return this.http.put<any>(`${this.apiUrl}/${id}/work-location`, { workLocation });
+  }
+
+  getMyWorkLocation(): Observable<{ employeeId: string; workLocation: string }> {
+    return this.http.get<any>(`${this.apiUrl}/me/work-location`).pipe(
+      map((res: any) => res?.data || res)
+    );
+  }
 }

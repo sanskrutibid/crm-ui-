@@ -60,7 +60,7 @@ export class RouteAccessDirective implements OnDestroy {
     // Admin Access screen sirf owner ke liye
     if (/^\/?permissions(\/|$)/.test(this.url)) return !this.permissionService.isOwner;
     const need = permissionForUrl(this.url);
-    return !!need && !this.permissionService.hasAny(...need);
+    return !!need && !this.permissionService.has(need);
   }
   ngOnDestroy() { this.off(); }
 }
