@@ -1,12 +1,12 @@
-import { HttpInterceptorFn } from '@angular/common/http';
+import { HttpErrorResponse, HttpInterceptorFn } from '@angular/common/http';
 import { inject } from '@angular/core';
+import { catchError, throwError } from 'rxjs';
 import { AuthService } from './auth.service';
 
 export const jwtInterceptor: HttpInterceptorFn = (req, next) => {
   const authService = inject(AuthService);
   const token = authService.token;
 
-  // Clone request and add Bearer token if it exists
   if (token) {
     req = req.clone({
       setHeaders: {
@@ -15,5 +15,13 @@ export const jwtInterceptor: HttpInterceptorFn = (req, next) => {
     });
   }
 
-  return next(req);
+  return next(req).pipe(
+    catchError((err: HttpErrorResponse) => {
+      // authService.token dobara check: ek se zyada 401 aaye to baar-baar logout na ho
+      if (err.status === 401 && authService.token && !req.url.includes('/auth/login')) {
+        authService.logout();
+      }
+      return throwError(() => err);
+    })
+  );
 };
