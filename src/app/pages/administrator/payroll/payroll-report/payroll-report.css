@@ -40,8 +40,8 @@
   font-size:24px;
 }
 
-.blue{background:#2563eb;}
-.green{background:#22c55e;}
+.blue{background:#5144cc;}
+.green{background:#5144cc;}
 .orange{background:#f59e0b;}
 .red{background:#ef4444;}
 
@@ -87,7 +87,7 @@
 }
 
 .table th{
-  background:#f5f7fb;
+  background:#f5f6fa;
   padding:16px;
   font-weight:700;
   white-space:nowrap;
@@ -98,7 +98,7 @@
 }
 
 .table tbody tr:hover{
-  background:#f8fbff;
+  background:#f5f6fa;
 }
 
 .badge{
@@ -118,7 +118,7 @@
 }
 
 body .payroll-report-page .btn.btn-success{
-  background:#198754 !important;
+  background:#5144cc !important;
   border:none !important;
   color:#fff !important;
 }
@@ -130,7 +130,7 @@ body .payroll-report-page .btn.btn-danger{
 }
 
 body .payroll-report-page .btn.btn-primary{
-  background:#2563eb !important;
+  background:#5144cc !important;
   border:none !important;
   color:#fff !important;
 }

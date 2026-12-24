@@ -89,7 +89,7 @@
 
 .table th{
 
-    background:#f5f7fb;
+    background:#f5f6fa;
 
     padding:16px;
 
@@ -175,13 +175,13 @@
 
 .table tbody tr:hover{
 
-    background:#f8fbff;
+    background:#f5f6fa;
 
 }
 
 .btn-primary{
 
-    background:#2563eb;
+    background:#5144cc;
 
     border:none;
 
@@ -189,7 +189,7 @@
 
 .btn-success{
 
-    background:#22c55e;
+    background:#5144cc;
 
     border:none;
 
@@ -242,4 +242,4 @@ min-width:1150px;
 .ps-export-menu { display: none; position: absolute; top: 110%; right: 0; min-width: 170px; background: #fff; border-radius: 8px; box-shadow: 0 6px 20px rgba(0,0,0,.15); z-index: 1000; overflow: hidden; }
 .ps-export-menu.show { display: block; }
 .ps-export-menu button { display: block; width: 100%; padding: 10px 14px; background: none; border: none; text-align: left; cursor: pointer; }
-.ps-export-menu button:hover { background: #f1f5f9; }
+.ps-export-menu button:hover { background: #f5f6fa; }

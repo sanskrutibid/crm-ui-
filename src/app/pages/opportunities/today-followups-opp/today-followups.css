@@ -5,7 +5,7 @@
   margin: 0;
   padding: 0;
   box-sizing: border-box;
-  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  font-family: var(--font-sans, 'Plus Jakarta Sans', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif);
 }
 
 /* Master full viewport wrapper canvas */
@@ -13,7 +13,7 @@
   width: 100%;
   height: 100vh;
   display: flex;
-  background: #f8fafc;
+  background: #f5f6fa;
   overflow: hidden;
 }
 
@@ -22,7 +22,7 @@
    ========================================================================== */
 .contacts-sidebar{
   width: 360px;
-  min-width: 360px;
+  min-width: min(100%, 360px);
   background: #fff;
   border-radius: 20px;
   margin: 15px;
@@ -32,7 +32,7 @@
 }
 .contacts-sidebar{
   width:360px;
-  min-width:360px;
+  min-width: min(100%, 360px);
   height:calc(100vh - 30px);
   display:flex;
   flex-direction:column;
@@ -41,7 +41,7 @@
 /* Metadata title strip container */
 .sidebar-top {
   padding: 16px;
-  border-bottom: 1px solid #edf2f7;
+  border-bottom: 1px solid #e8eeeb;
 }
 
 .sidebar-top h2 {
@@ -81,7 +81,7 @@
   padding: 0 12px;
   border: none;
   background: #f0f4f1 !important;
-  color: #062b1b !important;
+  color: #5144cc !important;
   border-radius: 4px;
   cursor: pointer;
   font-size: 12px;
@@ -101,7 +101,7 @@
   background: #ffffff;
   border-radius: 4px;
   box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
-  border: 1px solid #cbd5e1;
+  border: 1px solid #d4dbea;
   z-index: 9999; /* Higher layer index value ensures visibility above records list */
   padding: 4px 0;
 }
@@ -109,7 +109,7 @@
 .dropdown-menu p {
   padding: 10px 14px;
   font-size: 13px;
-  color: #334155;
+  color: #3b4660;
   cursor: pointer;
   margin: 0;
   text-align: left;
@@ -117,8 +117,8 @@
 }
 
 .dropdown-menu p:hover {
-  background-color: #f1f5f9;
-  color: #0284c7;
+  background-color: #f5f6fa;
+  color: #4034b0;
 }
 /* Scroll management node for overflow index matching */
 .contact-list {
@@ -144,8 +144,8 @@
 .contact-card.active-card{
   background:linear-gradient(
     135deg,
-    #062b1b,
-    #0d5a38
+    #5144cc,
+    #5144cc
   ) !important;
 }
 /* ==========================================================================
@@ -175,7 +175,7 @@
 
 
 .contact-card.active-card {
-  background-color: #0284c7 !important;
+  background-color: #4034b0 !important;
 } */
 
 /* Header Row: Requirement Title & New Pill Badge */
@@ -200,9 +200,9 @@
 .new-tag-pill {
   font-size: 9px;
   font-weight: 700;
-  color: #0284c7;
-  background: #e0f2fe;
-  border: 1px solid #bae6fd;
+  color: #4034b0;
+  background: #eef0f8;
+  border: 1px solid #dfe4ed;
   padding: 1px 5px;
   border-radius: 10px;
   text-transform: uppercase;
@@ -223,7 +223,7 @@
 
 .user-avatar-icon {
   font-size: 11px;
-  color: #0284c7;
+  color: #4034b0;
 }
 .contact-card.active-card .user-avatar-icon {
   color: #ffffff;
@@ -287,7 +287,7 @@
   font-size: 11px;
   font-weight: 500;
   color: #4f5d73;
-  background: #f1f5f9;
+  background: #f5f6fa;
   padding: 2px 6px;
   border-radius: 4px;
   display: flex;
@@ -307,7 +307,7 @@
   font-size: 11px;
   color: #7f8c8d;
   margin-bottom: 6px;
-  border-top: 1px dashed #e2e8f0;
+  border-top: 1px dashed #dfe4ed;
   padding-top: 6px;
 }
 .contact-card.active-card .card-footer-timestamp {
@@ -328,7 +328,7 @@
   gap: 6px;
   font-size: 11px;
   font-weight: 600;
-  color: #27ae60;
+  color: #5144cc;
 }
 .contact-card.active-card .card-status-pipeline {
   color: #2ed573;
@@ -364,7 +364,7 @@
 .top-actions button:hover,
 .folder-btn:hover,
 .action-trigger-btn:hover{
-  background:#062b1b;
+  background:#5144cc;
   color:#fff !important;
 }
 
@@ -383,7 +383,7 @@
   height: 34px;
   padding: 0 12px;
   border: none;
-  background: #0284c7; /* UI Blueprint Blue */
+  background: #4034b0; /* UI Blueprint Blue */
   color: #ffffff;
   border-radius: 4px;
   cursor: pointer;
@@ -398,7 +398,7 @@
 /* फ़िल्टर एरो आइकॉन का एनीमेशन */
 .filter-arrow {
   font-size: 11px;
-  color: #062b1b;
+  color: #5144cc;
   transition: transform 0.2s ease-in-out;
   display: inline-block;
 }
@@ -413,7 +413,7 @@
   background: #ffffff;
   border-radius: 4px;
   box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
-  border: 1px solid #cbd5e1;
+  border: 1px solid #d4dbea;
   z-index: 9999; /* सबसे ज़रूरी: ताकि यह नीचे वाले कांटेक्ट कार्ड्स के ऊपर दिखाई दे */
   margin-top: 5px;
   padding: 4px 0;
@@ -433,7 +433,7 @@
 .custom-filter-menu p {
   padding: 10px 12px;
   font-size: 13px;
-  color: #334155;
+  color: #3b4660;
   cursor: pointer;
   margin: 0;
   text-align: left;
@@ -442,8 +442,8 @@
 
 /* ऑप्शन्स पर होवर इफ़ेक्ट */
 .custom-filter-menu p:hover {
-  background-color: #f1f5f9;
-  color: #0284c7;
+  background-color: #f5f6fa;
+  color: #4034b0;
 }
 /* ==========================================================================
    4. CENTRAL WORKSPACE CENTER LAYOUT MATRIX
@@ -476,18 +476,18 @@
 }
 
 .search-container:focus-within{
-  border-color: #062b1b;
+  border-color: #5144cc;
 }
 
 .avatar-group-icon {
   font-size: 44px;
-  color: #94a3b8;
+  color: #8491a8;
   margin-bottom: 5px;
 }
 
 .dashboard-title {
   font-size: 22px;
-  color: #475569;
+  color: #495371;
   font-weight: 600;
   margin-bottom: 15px;
 }
@@ -509,7 +509,7 @@
 
 .desc-text {
   font-size: 13px;
-  color: #64748b;
+  color: #596781;
   line-height: 1.6;
   margin: 0;
 }
@@ -519,19 +519,19 @@
   height: 54px;
   border: none;
   border-radius: 50%;
-  background: #062b1b;  
+  background: #5144cc;  
   color: #ffffff;
   cursor: pointer;
   font-size: 20px;       /* Mic icon perfectly visible and sharp */
   display: flex;
   align-items: center;
   justify-content: center;
-  box-shadow: 0 4px 10px rgba(2, 132, 199, 0.2);
+  box-shadow: 0 4px 10px rgba(81, 68, 204, 0.2);
   transition: all 0.2s ease-in-out;
 }
 
 .mic-btn:hover {
-  background: #0369a1;
+  background: #5144cc;
   transform: scale(1.05);
   box-shadow: 0 6px 14px rgba(3, 105, 161, 0.3);
 }
@@ -544,7 +544,7 @@
   max-width: 580px;
   height: 46px;
   background: #ffffff;
-  border: 1px solid #cbd5e1;
+  border: 1px solid #d4dbea;
   border-radius: 25px;
   display: flex;
   align-items: center;
@@ -554,7 +554,7 @@
 }
 
 .search-lens {
-  color: #94a3b8;
+  color: #8491a8;
   font-size: 16px;
 }
 
@@ -563,7 +563,7 @@
   border: none;
   outline: none;
   font-size: 14px;
-  color: #334155;
+  color: #3b4660;
 }
 
 .search-btns-row {
@@ -577,7 +577,7 @@
   height: 44px;
   padding: 0 24px;
   border: none;
-  background: #062b1b;
+  background: #5144cc;
   color: #ffffff;
   font-weight: 600;
   font-size: 13px;
@@ -586,7 +586,7 @@
 }
 
 .btn-search-blue:hover {
-  background: #0369a1;
+  background: #5144cc;
 }
 
 /* Horizontal track container row styling cards layout block definition rules */
@@ -617,12 +617,12 @@
 .panel-icon-circle{
   width: 50px;
   height: 50px;
-  background: #062b1b;
+  background: #5144cc;
   color: white;
 }
 
 .panel-data h2{
-  color: #062b1b;
+  color: #5144cc;
   font-size: 32px;
 }
 
@@ -652,7 +652,7 @@
 
 .panel-data p {
   font-size: 11px;
-  color: #e2e8f0;
+  color: #dfe4ed;
   margin-bottom: 2px;
   white-space: nowrap;
 }
@@ -677,7 +677,7 @@
     width: 100%;
     height: 320px;
     border-right: none;
-    border-bottom: 1px solid #cbd5e1;
+    border-bottom: 1px solid #d4dbea;
   }
 
   .stats-grid {
@@ -706,7 +706,7 @@
   background: none;
   font-size: 13px;
   font-weight: 600;
-  color: #64748b;
+  color: #596781;
   cursor: pointer;
   display: flex;
   align-items: center;
@@ -718,13 +718,13 @@
 }
 
 .folder-btn:hover {
-  color: #0284c7;
+  color: #4034b0;
 }
 
 /* जब यह बटन एक्टिव स्टेट में हो */
 .folder-btn.active-btn {
-  color: #0284c7 !important;
-  border-bottom: 2px solid #0284c7;
+  color: #4034b0 !important;
+  border-bottom: 2px solid #4034b0;
   border-radius: 0;
 }
 
@@ -744,7 +744,7 @@
   background: #ffffff;
   border-radius: 4px;
   box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
-  border: 1px solid #e2e8f0;
+  border: 1px solid #dfe4ed;
   z-index: 9999; /* सबसे ज़रूरी: ताकि राइट सेक्शन के फॉर्म या कंटेंट के ऊपर तैरती हुई दिखे */
   margin-top: 2px;
   padding: 6px 0;
@@ -767,7 +767,7 @@
   gap: 8px;
   padding: 10px 16px;
   font-size: 13px;
-  color: #334155;
+  color: #3b4660;
   text-decoration: none;
   cursor: pointer;
   transition: background-color 0.2s, color 0.2s;
@@ -775,8 +775,8 @@
 
 /* 'Create Folder' लिंक पर होवर करने पर ब्लू थीम इफ़ेक्ट */
 .folder-menu-list a:hover {
-  background-color: #f1f5f9;
-  color: #0284c7;
+  background-color: #f5f6fa;
+  color: #4034b0;
 }
 
 
@@ -796,7 +796,7 @@
   background: none;
   font-size: 13px;
   font-weight: 600;
-  color: #64748b;
+  color: #596781;
   cursor: pointer;
   display: flex;
   align-items: center;
@@ -828,7 +828,7 @@
   background: #ffffff;
   border-radius: 6px;
   box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.1), 0 8px 10px -6px rgba(0, 0, 0, 0.05);
-  border: 1px solid #e2e8f0;
+  border: 1px solid #dfe4ed;
   z-index: 9999;
   margin-top: 4px;
   padding: 6px 0;
@@ -854,12 +854,12 @@
   display: block;
   padding: 10px 16px;
   text-decoration: none;
-  color: #334155;
+  color: #3b4660;
   transition: background-color 0.15s ease;
 }
 
 .dropdown-menu-list li a:hover {
-  background-color: #f8fafc;
+  background-color: #f5f6fa;
 }
 
 /* बूटस्ट्रैप मीडिया लेआउट अलाइनमेंट फिक्स */
@@ -871,7 +871,7 @@
 
 .dropdown-menu-list .media-left {
   flex-shrink: 0;
-  color: #64748b;
+  color: #596781;
   font-size: 14px;
   width: 24px;
   text-align: center;
@@ -879,7 +879,7 @@
 
 /* होवर करने पर आइकॉन का कलर भी चेंज होगा */
 .dropdown-menu-list li a:hover .media-left {
-  color: #0284c7;
+  color: #4034b0;
 }
 
 .dropdown-menu-list .media-body {
@@ -891,12 +891,12 @@
 
 .dropdown-menu-list .d-b {
   font-size: 13px;
-  color: #1e293b;
+  color: #17223b;
 }
 
 .dropdown-menu-list small {
   font-size: 11px;
-  color: #94a3b8;
+  color: #8491a8;
   margin-top: 1px;
 }
 
@@ -916,7 +916,7 @@
 
 /* Success status: Jisme conversation ho gayi ho */
 .green-text {
-  color: #22c55e !important; /* Perfect WhatsApp/Lead Green (#22c55e) */
+  color: #5144cc !important; /* Perfect WhatsApp/Lead Green (#5144cc) */
 }
 
 /* Alert/Failed status: Phone unreachable ya switched off */
@@ -927,14 +927,14 @@
 /* Action Badge: "Follow-Up Scheduled" ya "Call for Property" text ka color */
 .action-badge {
   font-weight: 600;
-  color: #475569; /* Sleek corporate slate color */
-  background: #f1f5f9; /* Muted background pill text background */
+  color: #495371; /* Sleek corporate slate color */
+  background: #f5f6fa; /* Muted background pill text background */
   padding: 1px 5px;
   border-radius: 3px;
   font-size: 10px;
   margin-left: 4px;
   display: inline-block;
-  border: 1px solid #e2e8f0;
+  border: 1px solid #dfe4ed;
 }
 
 /* Right Side: Lead Priority Badges */
@@ -950,15 +950,15 @@
 
 /* Cold Lead Tag */
 .cold-tag {
-  background: #64748b; /* Soft dark gray jaisa image me dikh raha hai */
+  background: #596781; /* Soft dark gray jaisa image me dikh raha hai */
   color: #ffffff;
 }
 
 /* In Progress Pipeline Tag */
 .progress-tag {
-  background: #f8fafc;
-  color: #475569;
-  border: 1px solid #cbd5e1;
+  background: #f5f6fa;
+  color: #495371;
+  border: 1px solid #d4dbea;
   font-size: 9px;
   letter-spacing: 0.3px;
 }
@@ -967,7 +967,7 @@
    MOCKUP PROFILE VIEWPORT ALIGNMENTS (IMAGE 2 MATCH)
    ========================================================================== */
 .contact-card.active-card {
-  background-color: #0284c7 !important; /* Active card complete blue highlight as per Image 2 */
+  background-color: #4034b0 !important; /* Active card complete blue highlight as per Image 2 */
   color: #ffffff !important;
 }
 .contact-card.active-card h4, 
@@ -980,14 +980,14 @@
 /* Header bar styling tweak for Profile Mode navigation */
 .profile-mode-actions {
   background: #ffffff !important;
-  border-bottom: 1px solid #e2e8f0;
+  border-bottom: 1px solid #dfe4ed;
 }
 .profile-mode-actions button {
-  color: #475569 !important;
+  color: #495371 !important;
   font-weight: 500;
 }
 .profile-mode-actions button:hover {
-  color: #0284c7 !important;
+  color: #4034b0 !important;
 }
 
 /* Master Workspace Container for Details */
@@ -1011,7 +1011,7 @@
 .hero-avatar {
   width: 90px;
   height: 90px;
-  background: #cbd5e1;
+  background: #d4dbea;
   border-radius: 50%;
   display: flex;
   align-items: center;
@@ -1042,7 +1042,7 @@
 
 .status-sub-line {
   font-size: 12px;
-  color: #22c55e;
+  color: #5144cc;
   margin-top: 6px;
 }
 .next-follow { color: #4a5568; margin-left: 6px; }
@@ -1055,7 +1055,7 @@
   align-items: center;
 }
 .pill-badge-dark { background: #4a5568; color: #ffffff; padding: 3px 10px; border-radius: 4px; font-size: 11px; font-weight: 600; }
-.pill-badge-outline { border: 1px solid #cbd5e1; color: #4a5568; padding: 3px 10px; border-radius: 4px; font-size: 11px; background: #f8fafc; font-weight: 500; }
+.pill-badge-outline { border: 1px solid #d4dbea; color: #4a5568; padding: 3px 10px; border-radius: 4px; font-size: 11px; background: #f5f6fa; font-weight: 500; }
 .pill-badge-hash { color: #a0aec0; letter-spacing: 1px; font-size: 11px; margin-left: 4px; }
 
 /* Round Communication utilities layout grid line bar */
@@ -1068,9 +1068,9 @@
   width: 36px;
   height: 36px;
   border-radius: 50%;
-  border: 1px solid #cbd5e1;
+  border: 1px solid #d4dbea;
   background: #ffffff;
-  color: #0284c7;
+  color: #4034b0;
   font-size: 13px;
   cursor: pointer;
   display: flex;
@@ -1078,7 +1078,7 @@
   justify-content: center;
   transition: background 0.2s;
 }
-.circle-btn:hover { background: #f1f5f9; }
+.circle-btn:hover { background: #f5f6fa; }
 
 .lead-info-table-sheet{
   display: grid;
@@ -1120,7 +1120,7 @@
 }
 
 .highlight-blue {
-  color: #3182ce !important;
+  color: #4034b0 !important;
   font-weight: 500;
 }
 .info-cell-icon { color: #a0aec0; font-size: 15px; margin-top: 2px; width: 20px; text-align: center; }
@@ -1132,7 +1132,7 @@
 /* Alert Strips error message states colors */
 .alert-light-pink { background: #fff5f5; border-bottom: 1px solid #fed7d7 !important; }
 .text-pink-error { color: #e53e3e; font-size: 12px; font-weight: 500; }
-.text-blue-info { color: #3182ce; }
+.text-blue-info { color: #4034b0; }
 
 /* Overriding panel grey card states color explicitly to match mockups */
 .panel-card.grey-style{
@@ -1142,8 +1142,8 @@
 
 /* User aur Date metadata labels block */
 .badge-user {
-  background: #e2e8f0;
-  color: #475569;
+  background: #dfe4ed;
+  color: #495371;
   padding: 2px 6px;
   border-radius: 3px;
   font-size: 11px;
@@ -1153,14 +1153,14 @@
 }
 
 .badge-date {
-  color: #64748b;
+  color: #596781;
   font-size: 12px;
   font-style: italic;
   margin-left: 6px;
 }
 
 .email-empty {
-  color: #cbd5e1;
+  color: #d4dbea;
   margin-left: 10px;
 }
 
@@ -1172,8 +1172,8 @@
 .lead-hero-section{
   background: linear-gradient(
     135deg,
-    #062b1b,
-    #0d5a38
+    #5144cc,
+    #5144cc
   );
   color: white;
   padding: 40px;
@@ -1196,13 +1196,13 @@
   background:
   linear-gradient(
     to bottom right,
-    #f8fafc,
-    #f1f5f9
+    #f5f6fa,
+    #f5f6fa
   );
 }
 
 /* .contacts-main{
-  background:#f8fafc !important;
+  background:#f5f6fa !important;
 } */
 
 .dashboard-title{
@@ -1220,7 +1220,7 @@
 }
 
 .panel-data h2{
-  color:#062b1b !important;
+  color:#5144cc !important;
   font-size:32px !important;
 }
 
@@ -1353,7 +1353,7 @@
 }
 
 .top-actions button:hover{
-    color:#062b1b;
+    color:#5144cc;
 }
 
 
@@ -1372,13 +1372,13 @@
 }
 
 .dropdown-menu button:hover{
-    background:#f3f8f5;
-    color:#062b1b;
+    background:#f5f6fa;
+    color:#5144cc;
 }
 
 .dropdown-menu i{
     width:18px;
-    color:#062b1b;
+    color:#5144cc;
 }
 
 .action-dropdown{
@@ -1422,51 +1422,4 @@
   font-weight: bold;
 }
 
-/* GREY-THEME-START */
-.contact-card.active-card { background:#e5e7eb !important; border:1px solid #9ca3af !important; border-left:4px solid #6b7280 !important; color:#1f2937 !important; text-shadow:none !important; }
-.contact-card.active-card * { color:#1f2937 !important; }
-.contact-card.active-card .metric-badge, .contact-card.active-card .new-tag-pill { background:#fff; border:1px solid #d1d5db; }
-.contact-card.active-card .priority-badge { background:#6b7280; color:#fff !important; }
 
-.lead-hero-section { background:linear-gradient(135deg,#f3f4f6,#e5e7eb) !important; border:1px solid #d1d5db; color:#1f2937 !important; text-shadow:none !important; }
-.lead-hero-section * { color:#374151 !important; }
-.lead-hero-section .hero-avatar { background:#d1d5db; border:3px solid #fff; }
-.lead-hero-section .pill-badge-dark { background:#6b7280; color:#fff !important; }
-
-.contacts-main .top-actions > button, .contacts-main .top-actions .folder-btn, .contacts-main .top-actions .action-trigger-btn { background:#eef0f3 !important; color:#1f2937 !important; }
-.contacts-main .top-actions > button:hover, .contacts-main .top-actions .folder-btn:hover, .contacts-main .top-actions .action-trigger-btn:hover { background:#d1d5db !important; color:#111827 !important; }
-.contacts-main .top-actions > button *, .contacts-main .top-actions .folder-btn *, .contacts-main .top-actions .action-trigger-btn * { color:inherit !important; }
-.contacts-main .top-actions > button.is-starred { background:#fef9c3 !important; color:#854d0e !important; }
-
-.dropdown-btn { background:#eef0f3 !important; color:#1f2937 !important; }
-.filter-arrow { color:#4b5563; }
-.btn-search-blue, .mic-btn, .panel-icon-circle, .view-more-btn { background:#e5e7eb; color:#1f2937; box-shadow:none; }
-.btn-search-blue:hover, .mic-btn:hover, .view-more-btn:hover { background:#d1d5db; }
-.search-container:focus-within { border-color:#6b7280; }
-.property-info-card i { background:#eef0f3; color:#4b5563; }
-.panel-data h2 { color:#1f2937 !important; }
-/* text ko dark karne ke liye strong rules */
-.contact-card.contact-card.active-card.active-card * { color:#1f2937 !important; text-shadow:none !important; }
-.contact-card.contact-card.active-card.active-card .priority-badge { color:#fff !important; }
-.lead-hero-section.lead-hero-section.lead-hero-section * { color:#374151 !important; text-shadow:none !important; opacity:1 !important; }
-.lead-hero-section.lead-hero-section.lead-hero-section .pill-badge-dark { color:#fff !important; }
-/* detail cards: hover ho ya na ho, text dark */
-.table-info-row.table-info-row *, .table-info-row.table-info-row:hover * { color:#111827 !important; opacity:1 !important; }
-.table-info-row.table-info-row .row-title-lbl, .table-info-row.table-info-row .info-cell-icon, .table-info-row.table-info-row .info-cell-icon * { color:#374151 !important; }
-.table-info-row.table-info-row .row-title-lbl { font-weight:600; }
-.table-info-row.table-info-row .highlight-blue { color:#1d4ed8 !important; }
-.property-info-card.property-info-card label, .property-info-card.property-info-card i { color:#374151 !important; opacity:1 !important; }
-.property-info-card.property-info-card h4 { color:#111827 !important; opacity:1 !important; }
-/* property cards: bada font, dark text */
-.property-info-card.property-info-card.property-info-card label { font-size:14px !important; font-weight:600 !important; color:#111827 !important; }
-.property-info-card.property-info-card.property-info-card h4 { font-size:15px !important; font-weight:700 !important; color:#030712 !important; }
-.property-info-card.property-info-card.property-info-card i { font-size:14px !important; color:#111827 !important; }
-/* opportunity cards: property jaisa font size */
-.table-info-row.table-info-row.table-info-row .row-title-lbl { font-size:14px !important; font-weight:600 !important; color:#111827 !important; }
-.table-info-row.table-info-row.table-info-row .row-desc-val { font-size:15px !important; font-weight:700 !important; color:#030712 !important; }
-.table-info-row.table-info-row.table-info-row .row-desc-val.highlight-blue { color:#1d4ed8 !important; }
-.table-info-row.table-info-row.table-info-row .info-cell-icon { font-size:14px !important; color:#111827 !important; }
-.table-info-row.table-info-row.table-info-row:hover { background:#f3f4f6 !important; }
-/* description line: thoda bada */
-.lead-hero-section.lead-hero-section p, .lead-hero-section.lead-hero-section .assignment-stamp, .lead-hero-section.lead-hero-section .status-sub-line, .lead-hero-section.lead-hero-section .status-sub-line * { font-size:17px !important; line-height:1.6 !important; }
-/* GREY-THEME-END */

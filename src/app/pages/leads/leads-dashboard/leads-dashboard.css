@@ -1,11 +1,11 @@
-/* Header 60px ka hai (header.css: .main-content{margin-top:60px}) */
+/* Header 64px */
 :host {
   display: block;
 }
 .ld-wrap {
-  height: calc(100vh - 60px);
+  height: calc(100dvh - 64px);
   width: 100%;
-  background: #fff;
+  background: #f5f6fa;
 }
 .ld-frame {
   display: block;

@@ -40,7 +40,7 @@
 .week-header{
     display:grid;
     grid-template-columns:repeat(7,1fr);
-    background:#2563eb;
+    background:#5144cc;
     color:#fff;
     text-align:center;
     font-weight:600;
@@ -80,9 +80,9 @@
 
 /* Card State Stylings */
 .card-present {
-    background-color: #f0fdf4 !important;
-    border: 1px solid #bbf7d0 !important;
-    color: #166534;
+    background-color: #f5f6fa !important;
+    border: 1px solid #dfe4ed !important;
+    color: #4034b0;
 }
 .card-absent {
     background-color: #fef2f2 !important;
@@ -100,9 +100,9 @@
     color: #c2410c;
 }
 .card-leave {
-    background-color: #eff6ff !important;
-    border: 1px solid #dbeafe !important;
-    color: #1e40af;
+    background-color: #f5f6fa !important;
+    border: 1px solid #eef0f8 !important;
+    color: #141d35;
 }
 .card-holiday {
     background-color: #f9fafb !important;
@@ -116,11 +116,11 @@
 }
 
 /* Status Text Stylings */
-.text-present { color: #10b981; }
+.text-present { color: #5144cc; }
 .text-absent { color: #ef4444; }
 .text-halfday { color: #f59e0b; }
 .text-late { color: #f97316; }
-.text-leave { color: #3b82f6; }
+.text-leave { color: #5144cc; }
 .text-holiday { color: #6b7280; }
 .text-future { color: #9ca3af; }
 
@@ -133,11 +133,11 @@
     color: #fff;
     text-transform: uppercase;
 }
-.day-badge.present { background-color: #10b981; }
+.day-badge.present { background-color: #5144cc; }
 .day-badge.absent { background-color: #ef4444; }
 .day-badge.halfday { background-color: #f59e0b; }
 .day-badge.late { background-color: #f97316; }
-.day-badge.leave { background-color: #3b82f6; }
+.day-badge.leave { background-color: #5144cc; }
 .day-badge.holiday { background-color: #6b7280; }
 
 /* Cell Details Stylings */
@@ -178,13 +178,13 @@
     gap: 4px;
 }
 .punch-in {
-    color: #166534;
+    color: #4034b0;
 }
 .punch-out {
     color: #991b1b;
 }
 .punch-out.active-pulse {
-    color: #3b82f6;
+    color: #5144cc;
     font-weight: 600;
     animation: activePulse 1.5s infinite;
 }
@@ -239,11 +239,11 @@
 
 /* Stat Card Colors */
 .stat-card.present {
-    background-color: #f0fdf4;
-    border: 1px solid #bbf7d0;
-    color: #166534;
+    background-color: #f5f6fa;
+    border: 1px solid #dfe4ed;
+    color: #4034b0;
 }
-.stat-card.present .stat-lbl { color: #15803d; }
+.stat-card.present .stat-lbl { color: #5144cc; }
 
 .stat-card.absent {
     background-color: #fef2f2;
@@ -267,11 +267,11 @@
 .stat-card.late .stat-lbl { color: #c2410c; }
 
 .stat-card.leave {
-    background-color: #eff6ff;
-    border: 1px solid #dbeafe;
-    color: #1e40af;
+    background-color: #f5f6fa;
+    border: 1px solid #eef0f8;
+    color: #141d35;
 }
-.stat-card.leave .stat-lbl { color: #1d4ed8; }
+.stat-card.leave .stat-lbl { color: #141d35; }
 
 .stat-card.holiday {
     background-color: #f9fafb;
@@ -281,9 +281,9 @@
 .stat-card.holiday .stat-lbl { color: #4b5563; }
 
 /* Legend Box Colors */
-.legend-box.present { background-color: #10b981; }
+.legend-box.present { background-color: #5144cc; }
 .legend-box.absent { background-color: #ef4444; }
-.legend-box.leave { background-color: #3b82f6; }
+.legend-box.leave { background-color: #5144cc; }
 .legend-box.holiday { background-color: #6b7280; }
 .legend-box.halfday { background-color: #f59e0b; }
 .legend-box.late { background-color: #f97316; }

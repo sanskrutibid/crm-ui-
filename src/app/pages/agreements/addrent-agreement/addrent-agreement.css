@@ -5,7 +5,7 @@
 }
 
 .page-top-header {
-  border-bottom: 1px solid #edf2f7;
+  border-bottom: 1px solid #e8eeeb;
   padding-bottom: 16px;
   margin-bottom: 25px;
 }
@@ -18,8 +18,8 @@
 
 .back-arrow-btn {
   background: #ffffff;
-  border: 1px solid #cbd5e1;
-  color: #64748b;
+  border: 1px solid #d4dbea;
+  color: #596781;
   width: 36px;
   height: 36px;
   border-radius: 50%;
@@ -43,7 +43,7 @@
   background: #ffffff;
   padding: 20px;
   border-radius: 10px;
-  border: 1px solid #e2e8f0;
+  border: 1px solid #dfe4ed;
 }
 
 .step-item {
@@ -59,8 +59,8 @@
   height: 34px;
   border-radius: 50%;
   background: #ffffff;
-  border: 2px solid #cbd5e1;
-  color: #64748b;
+  border: 2px solid #d4dbea;
+  color: #596781;
   font-size: 13px;
   font-weight: 600;
   display: flex;
@@ -71,19 +71,19 @@
 .step-item span {
   font-size: 12px;
   font-weight: 600;
-  color: #64748b;
+  color: #596781;
 }
 
 .step-line {
   flex-grow: 1;
   height: 2px;
-  background-color: #e2e8f0;
+  background-color: #dfe4ed;
   margin-top: -18px;
 }
 
 .step-item.active-step .step-circle {
-  border-color: #062b1b;
-  background-color: #062b1b;
+  border-color: #5144cc;
+  background-color: #5144cc;
   color: #ffffff;
 }
 
@@ -92,19 +92,19 @@
 }
 
 .step-item.completed-step .step-circle {
-  border-color: #062b1b;
-  background-color: #062b1b;
+  border-color: #5144cc;
+  background-color: #5144cc;
   color: #ffffff;
 }
 
 .step-line.line-active {
-  background-color: #062b1b;
+  background-color: #5144cc;
 }
 
 .template-main-card {
   background: #ffffff;
   border-radius: 12px;
-  border: 1px solid #e2e8f0;
+  border: 1px solid #dfe4ed;
   padding: 24px;
 }
 
@@ -114,13 +114,13 @@
 
 .section-title-area h2 {
   font-size: 15px;
-  color: #475569;
+  color: #495371;
   font-weight: 600;
 }
 
 .form-grid-layout {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(400px, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 400px), 1fr));
   gap: 20px;
 }
 
@@ -133,7 +133,7 @@
 .form-group label {
   font-size: 13px;
   font-weight: 600;
-  color: #334155;
+  color: #3b4660;
 }
 
 .form-group input,
@@ -144,7 +144,7 @@
   padding: 0 12px;
   font-size: 13.5px;
   color: #0f172a;
-  border: 1px solid #cbd5e1;
+  border: 1px solid #d4dbea;
   border-radius: 6px;
   outline: none;
   background: #ffffff;
@@ -181,7 +181,7 @@
 
 .custom-checkbox-row span {
   font-size: 13.5px;
-  color: #475569;
+  color: #495371;
 }
 
 .bottom-btn-row {
@@ -189,7 +189,7 @@
   justify-content: flex-end;
   gap: 12px;
   margin-top: 30px;
-  border-top: 1px solid #f1f5f9;
+  border-top: 1px solid #f5f6fa;
   padding-top: 20px;
 }
 
@@ -197,7 +197,7 @@
   height: 38px;
   padding: 0 20px;
   border: none;
-  background: #062b1b;
+  background: #5144cc;
   color: #ffffff;
   border-radius: 6px;
   font-size: 13px;
@@ -207,8 +207,8 @@
 
 .cancel-btn {
   background: #ffffff;
-  border: 1px solid #cbd5e1;
-  color: #475569;
+  border: 1px solid #d4dbea;
+  color: #495371;
   padding: 0 20px;
   height: 38px;
   border-radius: 6px;

@@ -21,7 +21,7 @@
 }
 
 .ed-head {
-  background: #162d25;
+  background: #5144cc;
   color: #fff;
   padding: 16px 20px;
   display: flex;
@@ -73,7 +73,7 @@
 }
 
 .ed-field select:focus,
-.ed-field input:focus { outline: 2px solid #162d25; outline-offset: 1px; }
+.ed-field input:focus { outline: 2px solid #5144cc; outline-offset: 1px; }
 
 .ed-hint { margin: 12px 0 0; font-size: 12.5px; color: #6b7280; }
 .ed-warn { color: #b7791f; }
@@ -107,7 +107,7 @@
   cursor: pointer;
 }
 .ed-btn:hover { background: #f3f4f6; }
-.ed-primary { background: #162d25; border-color: #162d25; color: #fff; }
+.ed-primary { background: #5144cc; border-color: #5144cc; color: #fff; }
 .ed-primary:hover { background: #1f3d33; }
 .ed-primary:disabled { opacity: 0.5; cursor: not-allowed; }
 

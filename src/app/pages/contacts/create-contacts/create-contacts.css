@@ -19,7 +19,7 @@
   position:sticky;
   top:20px;
   height:fit-content;
-  border:1px solid #edf2f7;
+  border:1px solid #e8eeeb;
 }
 
 .sidebar-header h3{
@@ -29,7 +29,7 @@
 }
 
 .sidebar-header span{
-  color:#64748b;
+  color:#596781;
 }
 
 /* STEP */
@@ -42,7 +42,7 @@
   margin-bottom:12px;
   border-radius:16px;
   background:#fff;
-  border:1px solid #e2e8f0;
+  border:1px solid #dfe4ed;
   cursor:pointer;
   transition:.3s;
 }
@@ -56,8 +56,8 @@
   width:48px;
   height:48px;
   border-radius:14px;
-  background:#f1f5f9;
-  color:#475569;
+  background:#f5f6fa;
+  color:#495371;
   font-weight:700;
   display:flex;
   align-items:center;
@@ -65,7 +65,7 @@
 }
 
 .process-step.active{
-  background:linear-gradient(135deg,#062b1b,#0f766e);
+  background:linear-gradient(135deg,#5144cc,#0f766e);
   border:none;
 }
 
@@ -76,7 +76,7 @@
 
 .process-step.active .step-number{
   background:#fff;
-  color:#062b1b;
+  color:#5144cc;
 }
 
 /* RIGHT FORM PANEL */
@@ -87,7 +87,7 @@
   border-radius:24px;
   padding:35px;
   box-shadow:0 10px 35px rgba(15,23,42,.08);
-  border:1px solid #edf2f7;
+  border:1px solid #e8eeeb;
 }
 
 .form-heading{
@@ -96,7 +96,7 @@
   color:#0f172a;
   margin-bottom:30px;
   padding-bottom:20px;
-  border-bottom:1px solid #e2e8f0;
+  border-bottom:1px solid #dfe4ed;
 }
 
 /* FORM ROW */
@@ -113,7 +113,7 @@
   min-width:220px;
   font-size:14px;
   font-weight:600;
-  color:#334155;
+  color:#3b4660;
   padding-top:14px;
 }
 
@@ -166,8 +166,8 @@
 }
 
 .radio-row label{
-  background:#f8fafc;
-  border:1px solid #e2e8f0;
+  background:#f5f6fa;
+  border:1px solid #dfe4ed;
   padding:12px 16px;
   border-radius:12px;
   cursor:pointer;
@@ -205,14 +205,14 @@
 }
 
 .email-input-container input.input-verified {
-  border-color: #10b981 !important;
-  background-color: #f0fdf4 !important;
+  border-color: #5144cc !important;
+  background-color: #f5f6fa !important;
 }
 
 .verified-icon-inline {
   position: absolute;
   right: 14px;
-  color: #10b981;
+  color: #5144cc;
   font-size: 18px;
   pointer-events: none;
 }
@@ -239,36 +239,36 @@
 }
 
 .verify-btn.btn-verified {
-  background: #10b981 !important;
+  background: #5144cc !important;
   color: #ffffff !important;
   cursor: default !important;
   opacity: 1 !important;
-  box-shadow: 0 4px 12px rgba(16, 185, 129, 0.25);
+  box-shadow: 0 4px 12px rgba(81, 68, 204, 0.25);
 }
 
 .verify-btn.btn-loading {
-  background: #64748b !important;
+  background: #596781 !important;
   cursor: not-allowed !important;
   opacity: 0.85;
 }
 
 .verify-btn.btn-checking {
-  background: #0369a1 !important;
+  background: #5144cc !important;
   color: #ffffff !important;
   box-shadow: 0 4px 12px rgba(3, 105, 161, 0.25);
 }
 
 .verify-btn.btn-checking:hover {
-  background: #0284c7 !important;
+  background: #4034b0 !important;
 }
 
 .verification-notice-banner {
   display: flex;
   align-items: center;
   gap: 10px;
-  background: #ecfdf5;
-  border: 1px solid #a7f3d0;
-  color: #065f46;
+  background: #f5f6fa;
+  border: 1px solid #d5dceb;
+  color: #4034b0;
   font-size: 13px;
   padding: 8px 14px;
   border-radius: 10px;
@@ -340,7 +340,7 @@
   display:flex;
   justify-content:flex-end;
   gap:12px;
-  border-top:1px solid #e2e8f0;
+  border-top:1px solid #dfe4ed;
   padding-top:25px;
 }
 
@@ -349,8 +349,8 @@
   padding:0 26px;
   border:none;
   border-radius:14px;
-  background:#f1f5f9;
-  color:#475569;
+  background:#f5f6fa;
+  color:#495371;
   font-weight:600;
 }
 
@@ -359,7 +359,7 @@
   padding:0 30px;
   border:none;
   border-radius:14px;
-  background:linear-gradient(135deg,#062b1b,#0f766e);
+  background:linear-gradient(135deg,#5144cc,#0f766e);
   color:#fff;
   font-weight:700;
   box-shadow:0 8px 20px rgba(15,118,110,.25);
@@ -447,7 +447,7 @@
   margin-top:10px;
   margin-bottom:30px;
   padding-bottom:20px;
-  border-bottom:1px solid #e2e8f0;
+  border-bottom:1px solid #dfe4ed;
 }
 
 .bank-toggle-header .bank-heading{
@@ -473,7 +473,7 @@
 .slider{
   position:absolute;
   inset:0;
-  background:#cbd5e1;
+  background:#d4dbea;
   border-radius:30px;
   transition:.3s;
 }
@@ -492,7 +492,7 @@
 }
 
 .switch input:checked + .slider{
-  background:linear-gradient(135deg,#062b1b,#0f766e);
+  background:linear-gradient(135deg,#5144cc,#0f766e);
 }
 
 .switch input:checked + .slider::before{
@@ -553,4 +553,4 @@
     opacity: 1;
     transform: translateY(0);
   }
-}
+}

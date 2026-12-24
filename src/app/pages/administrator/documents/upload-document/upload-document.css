@@ -3,16 +3,16 @@
 }
 
 .upload-box {
-  background-color: #f8fafc;
-  border: 2px dashed #cbd5e1 !important;
+  background-color: #f5f6fa;
+  border: 2px dashed #d4dbea !important;
   border-radius: 12px;
   position: relative;
   transition: all 0.2s ease;
 }
 
 .upload-box:hover {
-  background-color: #f1f5f9;
-  border-color: #3b82f6 !important;
+  background-color: #f5f6fa;
+  border-color: #5144cc !important;
 }
 
 .file-input-overlay {
@@ -38,7 +38,7 @@
 }
 
 .text-purple {
-  color: #8b5cf6;
+  color: #4034b0;
 }
 
 .page-header{

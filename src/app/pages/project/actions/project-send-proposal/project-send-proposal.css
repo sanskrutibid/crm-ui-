@@ -20,7 +20,7 @@
 }
 
 .proposal-header{
-    background:#062b1b;
+    background:#5144cc;
     color:#fff;
     padding:30px 35px;
 }
@@ -63,7 +63,7 @@
 }
 
 .form-control:focus{
-    border-color:#062b1b;
+    border-color:#5144cc;
     box-shadow:0 0 0 3px rgba(6,43,27,.12);
 }
 
@@ -87,7 +87,7 @@
 }
 
 .send-btn{
-    background:#062b1b;
+    background:#5144cc;
     color:#fff;
     border:none;
     padding:14px 28px;
@@ -111,7 +111,7 @@
     height:24px;
     border-radius:50%;
     background:#fff;
-    color:#062b1b;
+    color:#5144cc;
     display:flex;
     justify-content:center;
     align-items:center;

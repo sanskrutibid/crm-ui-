@@ -2158,12 +2158,3 @@ app-rera-project .contacts-main {
   min-width: 0 !important;
   overflow-x: hidden !important;
 }
-/* birthday-height-fix */
-app-dashboard .sa-occ .sa-occ-list {
-  flex-direction: column !important;
-  flex-wrap: nowrap !important;
-  align-items: stretch !important;
-  max-height: 240px !important;
-  overflow-y: auto !important;
-}
-app-dashboard .sa-occ .sa-occrow { flex-shrink: 0; }

@@ -19,7 +19,7 @@
 }
 
 .audience-header{
-  background:linear-gradient(135deg,#062b1b,#0f5132);
+  background:linear-gradient(135deg,#5144cc,#4034b0);
   color:#fff;
   text-align:center;
 }
@@ -38,7 +38,7 @@
 }
 
 .audience-header span{
-  color:#10b981;
+  color:#5144cc;
 }
 
 .audience-header p{
@@ -59,7 +59,7 @@ form{
   margin-bottom:8px;
   font-size:14px;
   font-weight:600;
-  color:#334155;
+  color:#3b4660;
 }
 
 .form-group label span{
@@ -79,13 +79,13 @@ form{
 .form-group input:focus,
 .form-group select:focus{
   outline:none;
-  border-color:#10b981;
-  box-shadow:0 0 0 4px rgba(16,185,129,.12);
+  border-color:#5144cc;
+  box-shadow:0 0 0 4px rgba(81, 68, 204,.12);
 }
 
 .schedule-box{
-  background:#f8fafc;
-  border:1px solid #e2e8f0;
+  background:#f5f6fa;
+  border:1px solid #dfe4ed;
   border-radius:16px;
   padding:20px;
   margin-bottom:20px;
@@ -135,7 +135,7 @@ form{
   min-width:180px;
   height:48px;
   border:none;
-  background:#062b1b;
+  background:#5144cc;
   color:#fff;
   border-radius:12px;
   font-weight:600;
@@ -143,7 +143,7 @@ form{
 }
 
 .btn-submit:hover{
-  background:#0b3d27;
+  background:#4034b0;
 }
 
 .audience-card{
@@ -157,6 +157,6 @@ form{
 }
 
 .audience-card::-webkit-scrollbar-thumb{
-  background:#062b1b;
+  background:#5144cc;
   border-radius:20px;
 }

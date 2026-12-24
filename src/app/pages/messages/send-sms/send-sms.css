@@ -2,9 +2,9 @@
   display: flex;
   width: 100%;
   min-height: 100vh;
-  background-color: #f8fafc;
-  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-  color: #334155;
+  background-color: #f5f6fa;
+  font-family: var(--font-sans, 'Plus Jakarta Sans', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif);
+  color: #3b4660;
 }
 
 .main-content {
@@ -18,7 +18,7 @@
   justify-content: space-between;
   align-items: center;
   margin-bottom: 25px;
-  border-bottom: 1px solid #e2e8f0;
+  border-bottom: 1px solid #dfe4ed;
   padding-bottom: 20px;
 }
 
@@ -31,7 +31,7 @@
 
 .page-subtitle {
   font-size: 13.5px;
-  color: #64748b;
+  color: #596781;
   margin: 0;
 }
 
@@ -45,16 +45,16 @@
   font-size: 14px;
   font-weight: 600;
   margin-bottom: 24px;
-  background-color: #e0f2fe;
-  color: #0369a1;
-  border: 1px solid #bae6fd;
+  background-color: #eef0f8;
+  color: #5144cc;
+  border: 1px solid #dfe4ed;
   animation: slideIn 0.3s ease-out;
 }
 
 .notification-bar.success {
-  background-color: #d1fae5;
-  color: #065f46;
-  border: 1px solid #a7f3d0;
+  background-color: #eef0f8;
+  color: #4034b0;
+  border: 1px solid #d5dceb;
 }
 
 .notification-bar.error {
@@ -71,7 +71,7 @@
 /* Composer Card */
 .composer-card {
   background: #ffffff;
-  border: 1px solid #e2e8f0;
+  border: 1px solid #dfe4ed;
   border-radius: 14px;
   padding: 30px;
   box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.02), 0 2px 4px -1px rgba(0, 0, 0, 0.01);
@@ -95,13 +95,13 @@
 
 .meta-indicator {
   font-size: 12px;
-  color: #64748b;
+  color: #596781;
 }
 
 .form-label {
   font-size: 12px;
   font-weight: 700;
-  color: #475569;
+  color: #495371;
   text-transform: uppercase;
   letter-spacing: 0.03em;
 }
@@ -110,10 +110,10 @@
   width: 100%;
   height: 44px;
   padding: 0 16px;
-  border: 1px solid #cbd5e1;
+  border: 1px solid #d4dbea;
   border-radius: 8px;
   font-size: 14.5px;
-  color: #1e293b;
+  color: #17223b;
   outline: none;
   background-color: #ffffff;
   transition: all 0.2s ease-in-out;
@@ -121,8 +121,8 @@
 }
 
 .form-input:focus {
-  border-color: #0284c7;
-  box-shadow: 0 0 0 3px rgba(2, 132, 199, 0.1);
+  border-color: #4034b0;
+  box-shadow: 0 0 0 3px rgba(81, 68, 204, 0.1);
 }
 
 /* Select Styling */
@@ -140,7 +140,7 @@
   position: absolute;
   right: 16px;
   top: 15px;
-  color: #64748b;
+  color: #596781;
   pointer-events: none;
   font-size: 14px;
 }
@@ -163,7 +163,7 @@
 
 /* Scheduling Section */
 .scheduling-section {
-  border-top: 1px solid #f1f5f9;
+  border-top: 1px solid #f5f6fa;
   padding-top: 20px;
   margin-top: 10px;
 }
@@ -178,17 +178,17 @@
 .schedule-label {
   font-size: 14px;
   font-weight: 600;
-  color: #334155;
+  color: #3b4660;
 }
 
 .schedule-picker-row {
   display: flex;
   gap: 20px;
   max-width: 550px;
-  background: #f8fafc;
+  background: #f5f6fa;
   padding: 20px;
   border-radius: 10px;
-  border: 1px dashed #cbd5e1;
+  border: 1px dashed #d4dbea;
 }
 
 .picker-group {
@@ -201,7 +201,7 @@
 .picker-label {
   font-size: 12px;
   font-weight: 700;
-  color: #64748b;
+  color: #596781;
   display: flex;
   align-items: center;
   gap: 6px;
@@ -228,7 +228,7 @@
   left: 0;
   right: 0;
   bottom: 0;
-  background-color: #cbd5e1;
+  background-color: #d4dbea;
   transition: .3s;
   border-radius: 24px;
 }
@@ -246,7 +246,7 @@
 }
 
 input:checked + .slider-switch {
-  background-color: #0284c7;
+  background-color: #4034b0;
 }
 
 input:checked + .slider-switch:before {
@@ -257,14 +257,14 @@ input:checked + .slider-switch:before {
 .composer-footer {
   display: flex;
   gap: 12px;
-  border-top: 1px solid #f1f5f9;
+  border-top: 1px solid #f5f6fa;
   padding-top: 24px;
 }
 
 .send-btn {
   height: 44px;
   padding: 0 24px;
-  background-color: #062b1b;
+  background-color: #5144cc;
   color: #ffffff;
   border: none;
   font-size: 14px;
@@ -278,12 +278,12 @@ input:checked + .slider-switch:before {
 }
 
 .send-btn:hover {
-  background-color: #062b1b;
+  background-color: #5144cc;
   transform: translateY(-1px);
 }
 
 .send-btn:disabled {
-  background-color: #94a3b8;
+  background-color: #8491a8;
   cursor: not-allowed;
   transform: none;
 }

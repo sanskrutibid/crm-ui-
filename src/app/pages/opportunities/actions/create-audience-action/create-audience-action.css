@@ -2,7 +2,7 @@
 
     min-height:100vh;
 
-    background:#f5f7fb;
+    background:#f5f6fa;
 
     display:flex;
 
@@ -15,7 +15,7 @@
 
 .audience-card{
 
-    width:720px;
+    width: 100%; max-width: 720px;
 
     background:#fff;
 
@@ -62,7 +62,7 @@
 
 .back-btn:hover{
 
-    background:#062b1b;
+    background:#5144cc;
 
     color:#fff;
 }
@@ -87,7 +87,7 @@
 
     margin-top:6px;
 
-    color:#062b1b;
+    color:#5144cc;
 
     font-weight:600;
 }
@@ -134,7 +134,7 @@
 
     outline:none;
 
-    border-color:#062b1b;
+    border-color:#5144cc;
 
     box-shadow:0 0 0 4px rgba(255,122,0,.15);
 }
@@ -158,7 +158,7 @@
 
     border-radius:12px;
 
-    background:#062b1b;
+    background:#5144cc;
 
     color:#fff;
 
@@ -240,7 +240,7 @@
   border: none;
   border-radius: 10px;
 
-  background: #062b1b;
+  background: #5144cc;
   color: #fff;
 
   font-size: 14px;

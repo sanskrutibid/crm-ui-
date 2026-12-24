@@ -526,7 +526,7 @@
 
                   <!-- Loading Overlay -->
                   <div *ngIf="isMapLoading"
-                    style="position: absolute; inset: 0; background: rgba(255, 255, 255, 0.85); display: flex; flex-direction: column; align-items: center; justify-content: center; z-index: 1000; gap: 8px; font-size: 13px; color: #0284c7; font-weight: 600;">
+                    style="position: absolute; inset: 0; background: rgba(255, 255, 255, 0.85); display: flex; flex-direction: column; align-items: center; justify-content: center; z-index: 1000; gap: 8px; font-size: 13px; color: #5144cc; font-weight: 600;">
                     <i class="fa-solid fa-spinner fa-spin" style="font-size: 24px;"></i>
                     <span>Loading Map...</span>
                   </div>
@@ -549,7 +549,7 @@
 
                   <!-- GPS Locate Me Button -->
                   <button type="button" (click)="locateCurrentPosition()" title="Detect current GPS location"
-                    style="position: absolute; top: 10px; right: 10px; z-index: 500; background: #ffffff; color: #0284c7; border: 1px solid #cbd5e1; border-radius: 8px; padding: 6px 12px; font-size: 12px; font-weight: 600; cursor: pointer; box-shadow: 0 2px 6px rgba(0,0,0,0.15); display: flex; align-items: center; gap: 6px;">
+                    style="position: absolute; top: 10px; right: 10px; z-index: 500; background: #ffffff; color: #5144cc; border: 1px solid #cbd5e1; border-radius: 8px; padding: 6px 12px; font-size: 12px; font-weight: 600; cursor: pointer; box-shadow: 0 2px 6px rgba(0,0,0,0.15); display: flex; align-items: center; gap: 6px;">
                     <i class="fa-solid fa-location-crosshairs"></i>
                     <span>My Location</span>
                   </button>
@@ -557,7 +557,7 @@
                   <!-- Guide Badge for Agricultural -->
                   <div *ngIf="isAgriculturalCategory() && (!propertyData.village || !propertyData.khasraNumber)"
                     style="position: absolute; top: 50px; left: 50%; transform: translateX(-50%); z-index: 500; background: rgba(15, 23, 42, 0.88); color: #fff; padding: 6px 16px; border-radius: 20px; font-size: 12px; font-weight: 500; display: flex; align-items: center; gap: 8px; backdrop-filter: blur(4px); border: 1px solid rgba(255, 255, 255, 0.2); pointer-events: none; box-shadow: 0 4px 12px rgba(0,0,0,0.15); white-space: nowrap;">
-                    <i class="fa-solid fa-seedling" style="color: #4ade80;"></i>
+                    <i class="fa-solid fa-seedling" style="color: #8376ef;"></i>
                     <span *ngIf="!propertyData.state">Select State &rarr; District &rarr; Tehsil &rarr; Village</span>
                     <span *ngIf="propertyData.state && !propertyData.district">State selected &bull; Now select District</span>
                     <span *ngIf="propertyData.district && !propertyData.taluka">District selected &bull; Now select Tehsil</span>
@@ -567,7 +567,7 @@
 
                   <div *ngIf="isAgriculturalCategory() && propertyData.village && propertyData.khasraNumber && propertyData.latLong"
                     style="position: absolute; top: 50px; left: 50%; transform: translateX(-50%); z-index: 500; background: rgba(22, 101, 52, 0.92); color: #fff; padding: 6px 16px; border-radius: 20px; font-size: 12px; font-weight: 600; display: flex; align-items: center; gap: 8px; backdrop-filter: blur(4px); border: 1px solid rgba(255, 255, 255, 0.3); pointer-events: none; box-shadow: 0 4px 12px rgba(0,0,0,0.2); white-space: nowrap;">
-                    <i class="fa-solid fa-satellite" style="color: #86efac;"></i>
+                    <i class="fa-solid fa-satellite" style="color: #c9c5f2;"></i>
                     <span>Farmland Mapped: Khasra {{ propertyData.khasraNumber }}, Village {{ propertyData.village }}</span>
                   </div>
 
@@ -585,10 +585,10 @@
                 <div class="form-group">
                   <label>
                     Address
-                    <span *ngIf="propertyData.category === 'Agricultural'" style="font-size: 11px; color: #166534; font-weight: normal; margin-left: 6px;">
+                    <span *ngIf="propertyData.category === 'Agricultural'" style="font-size: 11px; color: #4034b0; font-weight: normal; margin-left: 6px;">
                       (Auto-synced from Khasra, Village, Tehsil, District, PIN)
                     </span>
-                    <span *ngIf="propertyData.category !== 'Agricultural'" style="font-size: 11px; color: #0284c7; font-weight: normal; margin-left: 6px;">
+                    <span *ngIf="propertyData.category !== 'Agricultural'" style="font-size: 11px; color: #5144cc; font-weight: normal; margin-left: 6px;">
                       (Type business / address &amp; pick from the list for exact pin, or click on map)
                     </span>
                   </label>
@@ -610,7 +610,7 @@
                         (mouseenter)="activeSuggestionIndex = i"
                         [style.background]="i === activeSuggestionIndex ? '#e0f2fe' : '#fff'"
                         style="display: flex; gap: 10px; align-items: flex-start; padding: 8px 12px; cursor: pointer; line-height: 1.35;">
-                        <i class="fa-solid fa-location-dot" style="color: #0284c7; margin-top: 3px;"></i>
+                        <i class="fa-solid fa-location-dot" style="color: #5144cc; margin-top: 3px;"></i>
                         <span style="min-width: 0;">
                           <span style="display: block; font-weight: 600; font-size: 13px; color: #0f172a;">{{ sg.mainText }}</span>
                           <span style="display: block; font-size: 12px; color: #64748b;">{{ sg.secondaryText }}</span>
@@ -621,7 +621,7 @@
                     </div>
 
                     <button *ngIf="propertyData.category !== 'Agricultural'" type="button" class="btn-add-contact-inline"
-                      style="white-space: nowrap; background: #0284c7;" (click)="geocodeAddress(true)">
+                      style="white-space: nowrap; background: #5144cc;" (click)="geocodeAddress(true)">
                       <i class="fa-solid fa-location-crosshairs"></i>
                       AUTO-FETCH DATA
                     </button>
@@ -632,7 +632,7 @@
                   <div class="form-group">
                     <label>
                       Lat and Long
-                      <span *ngIf="propertyData.category === 'Agricultural'" style="font-size: 11px; color: #166534; font-weight: normal; margin-left: 6px;">
+                      <span *ngIf="propertyData.category === 'Agricultural'" style="font-size: 11px; color: #4034b0; font-weight: normal; margin-left: 6px;">
                         (Auto-populated from map click, Village or Khasra No.)
                       </span>
                     </label>
@@ -642,7 +642,7 @@
                         [placeholder]="propertyData.category === 'Agricultural' ? 'e.g. 20.350531, 79.551932 (click map or enter Village/Khasra)' : '21.145800, 79.088200'"
                         class="form-control-input">
                       <button *ngIf="propertyData.latLong" type="button" class="btn btn-sm"
-                        style="background: #0284c7; color: white; border: none; border-radius: 6px; padding: 6px 12px; font-size: 12px; font-weight: 600; cursor: pointer; white-space: nowrap; display: inline-flex; align-items: center; gap: 4px;"
+                        style="background: #5144cc; color: white; border: none; border-radius: 6px; padding: 6px 12px; font-size: 12px; font-weight: 600; cursor: pointer; white-space: nowrap; display: inline-flex; align-items: center; gap: 4px;"
                         (click)="focusMapOnCoordinates()" title="Center Map on Lat-Long">
                         <i class="fa-solid fa-crosshairs"></i> View
                       </button>
@@ -677,7 +677,7 @@
                           <option *ngFor="let st of stateOptions" [value]="st">{{ st }}</option>
                         </select>
                         <span *ngIf="isStateLoading"
-                          style="position: absolute; right: 28px; color: #0284c7; pointer-events: none; font-size: 12px;"
+                          style="position: absolute; right: 28px; color: #5144cc; pointer-events: none; font-size: 12px;"
                           title="Loading states...">
                           <i class="fa-solid fa-spinner fa-spin"></i>
                         </span>
@@ -696,7 +696,7 @@
                           <option *ngFor="let dst of districtOptions" [value]="dst">{{ dst }}</option>
                         </select>
                         <span *ngIf="isDistrictLoading"
-                          style="position: absolute; right: 28px; color: #0284c7; pointer-events: none; font-size: 12px;">
+                          style="position: absolute; right: 28px; color: #5144cc; pointer-events: none; font-size: 12px;">
                           <i class="fa-solid fa-spinner fa-spin"></i>
                         </span>
                       </div>
@@ -711,7 +711,7 @@
                           <option *ngFor="let tal of talukaOptions" [value]="tal">{{ tal }}</option>
                         </select>
                         <span *ngIf="isTalukaLoading"
-                          style="position: absolute; right: 28px; color: #0284c7; pointer-events: none; font-size: 12px;">
+                          style="position: absolute; right: 28px; color: #5144cc; pointer-events: none; font-size: 12px;">
                           <i class="fa-solid fa-spinner fa-spin"></i>
                         </span>
                       </div>
@@ -732,7 +732,7 @@
                           <option *ngFor="let v of villageOptions" [value]="v.name">{{ v.name }}{{ v.pincode ? ' (PIN: ' + v.pincode + ')' : '' }}</option>
                         </datalist>
                         <span *ngIf="isVillageLoading"
-                          style="position: absolute; right: 10px; color: #0284c7; font-size: 13px;"
+                          style="position: absolute; right: 10px; color: #5144cc; font-size: 13px;"
                           title="Fetching villages from API...">
                           <i class="fa-solid fa-spinner fa-spin"></i>
                         </span>
@@ -742,7 +742,7 @@
                     <div class="form-group">
                       <label>
                         Pin Code
-                        <span style="font-size: 11px; color: #166534; font-weight: normal; margin-left: 4px;">
+                        <span style="font-size: 11px; color: #4034b0; font-weight: normal; margin-left: 4px;">
                           (Auto-fetched from Village)
                         </span>
                       </label>
@@ -751,12 +751,12 @@
                           autocomplete="off" placeholder="Auto-fetched PIN (e.g. 441110)" (input)="onPinCodeInput()"
                           (blur)="onPinCodeBlur()" class="form-control-input" style="padding-right: 36px;">
                         <span *ngIf="isPincodeLoading"
-                          style="position: absolute; right: 10px; color: #0284c7; font-size: 13px;"
+                          style="position: absolute; right: 10px; color: #5144cc; font-size: 13px;"
                           title="Fetching PIN Code from Postal API...">
                           <i class="fa-solid fa-spinner fa-spin"></i>
                         </span>
                         <span *ngIf="!isPincodeLoading && propertyData.pinCode && propertyData.pinCode.length === 6"
-                          style="position: absolute; right: 10px; color: #16a34a; font-size: 13px;" title="PIN verified">
+                          style="position: absolute; right: 10px; color: #5144cc; font-size: 13px;" title="PIN verified">
                           <i class="fa-solid fa-circle-check"></i>
                         </span>
                       </div>
@@ -769,7 +769,7 @@
                     <div class="form-group">
                       <label>
                         Khasra No.<span class="required">*</span>
-                        <span style="font-size: 11px; color: #166534; font-weight: normal; margin-left: 4px;">
+                        <span style="font-size: 11px; color: #4034b0; font-weight: normal; margin-left: 4px;">
                           (Pins farmland on map)
                         </span>
                       </label>
@@ -779,7 +779,7 @@
                           (input)="onKhasraNumberChange()" (change)="onKhasraNumberChange()" style="padding-right: 75px;">
                         <button type="button" *ngIf="propertyData.khasraNumber && propertyData.village"
                           (click)="onKhasraNumberChange()"
-                          style="position: absolute; right: 6px; background: #166534; color: white; border: none; border-radius: 5px; padding: 4px 10px; font-size: 11px; font-weight: 600; cursor: pointer; display: inline-flex; align-items: center; gap: 4px;"
+                          style="position: absolute; right: 6px; background: #4034b0; color: white; border: none; border-radius: 5px; padding: 4px 10px; font-size: 11px; font-weight: 600; cursor: pointer; display: inline-flex; align-items: center; gap: 4px;"
                           title="Pin on Map">
                           <i class="fa-solid fa-map-pin"></i> Pin
                         </button>
@@ -800,18 +800,18 @@
 
                   <!-- Agricultural Area Selected Badge & Actions -->
                   <div *ngIf="propertyData.village || propertyData.khasraNumber || propertyData.latLong"
-                    style="margin-top: 14px; margin-bottom: 8px; padding: 12px 16px; background: #f0fdf4; border: 1px solid #86efac; border-radius: 10px; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px;">
+                    style="margin-top: 14px; margin-bottom: 8px; padding: 12px 16px; background: #f5f6fa; border: 1px solid #c9c5f2; border-radius: 10px; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px;">
                     <div style="display: flex; align-items: center; gap: 12px;">
-                      <span style="width: 34px; height: 34px; border-radius: 50%; background: #166534; color: white; display: flex; align-items: center; justify-content: center; font-size: 14px;">
+                      <span style="width: 34px; height: 34px; border-radius: 50%; background: #4034b0; color: white; display: flex; align-items: center; justify-content: center; font-size: 14px;">
                         <i class="fa-solid fa-seedling"></i>
                       </span>
                       <div>
-                        <div style="font-weight: 700; color: #166534; font-size: 14px; display: flex; align-items: center; gap: 6px;">
+                        <div style="font-weight: 700; color: #4034b0; font-size: 14px; display: flex; align-items: center; gap: 6px;">
                           <span *ngIf="propertyData.khasraNumber">Khasra No. {{ propertyData.khasraNumber }} • </span>
                           <span>Village: {{ propertyData.village || '-' }}</span>
-                          <span style="font-size: 11px; background: #bbf7d0; color: #14532d; padding: 2px 8px; border-radius: 12px; font-weight: 600;">Area Selected</span>
+                          <span style="font-size: 11px; background: #dfe4ed; color: #14532d; padding: 2px 8px; border-radius: 12px; font-weight: 600;">Area Selected</span>
                         </div>
-                        <div style="font-size: 12px; color: #15803d; margin-top: 2px;">
+                        <div style="font-size: 12px; color: #5144cc; margin-top: 2px;">
                           Tehsil: <b>{{ propertyData.taluka || '-' }}</b> | Dist: <b>{{ propertyData.district || '-' }}</b> | State: <b>{{ propertyData.state || '-' }}</b>
                           <span *ngIf="propertyData.pinCode"> | PIN: <b>{{ propertyData.pinCode }}</b></span>
                           <span *ngIf="propertyData.latLong" style="color: #0369a1; font-weight: 600; margin-left: 6px;"><i class="fa-solid fa-crosshairs"></i> {{ propertyData.latLong }}</span>
@@ -820,7 +820,7 @@
                     </div>
                     <div style="display: flex; gap: 8px; align-items: center;">
                       <button type="button" class="btn btn-sm"
-                        style="background: #166534; color: #fff; font-size: 12px; font-weight: 600; padding: 6px 14px; border-radius: 6px; border: none; cursor: pointer; display: inline-flex; align-items: center; gap: 6px;"
+                        style="background: #4034b0; color: #fff; font-size: 12px; font-weight: 600; padding: 6px 14px; border-radius: 6px; border: none; cursor: pointer; display: inline-flex; align-items: center; gap: 6px;"
                         (click)="applyAgriArea()" title="Center map on this Khasra / Village">
                         <i class="fa-solid fa-location-crosshairs"></i> Center on Map
                       </button>
@@ -893,7 +893,7 @@
                           <option *ngFor="let st of stateOptions" [value]="st">{{ st }}</option>
                         </select>
                         <span *ngIf="isStateLoading"
-                          style="position: absolute; right: 28px; color: #0284c7; pointer-events: none; font-size: 12px;"
+                          style="position: absolute; right: 28px; color: #5144cc; pointer-events: none; font-size: 12px;"
                           title="Loading states...">
                           <i class="fa-solid fa-spinner fa-spin"></i>
                         </span>
@@ -912,7 +912,7 @@
                           <option *ngFor="let city of cityOptions" [value]="city">{{ city }}</option>
                         </datalist>
                         <span *ngIf="isCityLoading"
-                          style="position: absolute; right: 10px; color: #0284c7; font-size: 13px;"
+                          style="position: absolute; right: 10px; color: #5144cc; font-size: 13px;"
                           title="Loading cities for state from API...">
                           <i class="fa-solid fa-spinner fa-spin"></i>
                         </span>
@@ -929,12 +929,12 @@
                           <option *ngFor="let pin of cityPinCodes" [value]="pin">{{ pin }}</option>
                         </datalist>
                         <span *ngIf="isPincodeLoading"
-                          style="position: absolute; right: 10px; color: #0284c7; font-size: 13px;"
+                          style="position: absolute; right: 10px; color: #5144cc; font-size: 13px;"
                           title="Fetching State, City & Areas from Postal API...">
                           <i class="fa-solid fa-spinner fa-spin"></i>
                         </span>
                         <span *ngIf="!isPincodeLoading && propertyData.pinCode && propertyData.pinCode.length === 6"
-                          style="position: absolute; right: 10px; color: #16a34a; font-size: 13px;" title="PIN verified">
+                          style="position: absolute; right: 10px; color: #5144cc; font-size: 13px;" title="PIN verified">
                           <i class="fa-solid fa-circle-check"></i>
                         </span>
                       </div>
@@ -945,7 +945,7 @@
                 <div *ngIf="pincodeMatchedAreas.length > 0" class="form-group"
                   style="margin-top: -4px; margin-bottom: 14px;">
                   <label
-                    style="font-size: 12px; color: #059669; font-weight: bold; width: 180px; min-width: 180px; text-align: right; padding-right: 25px;">
+                    style="font-size: 12px; color: #4034b0; font-weight: bold; width: 180px; min-width: 180px; text-align: right; padding-right: 25px;">
                     <i class="fa-solid fa-map-pin"></i> Areas in PIN:
                   </label>
                   <div style="flex: 1; display: flex; flex-wrap: wrap; gap: 6px; align-items: center;">
@@ -971,14 +971,14 @@
                       style="display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 10px; min-height: 28px;">
 
                       <span *ngFor="let loc of getSelectedLocalities()" class="locality-pill-badge"
-                        style="background: #e6f4ea; color: #062b1b; border: 1px solid #86efac; padding: 4px 10px; border-radius: 16px; font-size: 12px; font-weight: 600; display: inline-flex; align-items: center; gap: 6px;">
+                        style="background: #eef0f8; color: #141d35; border: 1px solid #c9c5f2; padding: 4px 10px; border-radius: 16px; font-size: 12px; font-weight: 600; display: inline-flex; align-items: center; gap: 6px;">
 
-                        <i class="fa-solid fa-location-dot" style="font-size: 11px; color: #166534;">
+                        <i class="fa-solid fa-location-dot" style="font-size: 11px; color: #4034b0;">
                         </i>
 
                         {{ loc }}
 
-                        <i class="fa-solid fa-xmark" style="cursor: pointer; font-size: 11px; color: #166534;"
+                        <i class="fa-solid fa-xmark" style="cursor: pointer; font-size: 11px; color: #4034b0;"
                           (click)="removeLocality(loc)">
                         </i>
 
@@ -1018,7 +1018,7 @@
                           (keyup.enter)="addCustomLocality()">
 
                         <button type="button" class="btn-add-contact-inline"
-                          style="background: #062b1b; padding: 0 14px; white-space: nowrap;"
+                          style="background: #141d35; padding: 0 14px; white-space: nowrap;"
                           (click)="addCustomLocality()">
 
                           <i class="fa-solid fa-plus"></i>
@@ -1091,9 +1091,9 @@
                   </div>
 
                   <div *ngIf="getHectareConversionPreview()"
-                    style="margin-top: 8px; padding: 7px 14px; background: #f0fdf4; border: 1px solid #86efac; border-radius: 8px; font-size: 13px; color: #166534; font-weight: 600; display: inline-flex; align-items: center; gap: 8px;">
-                    <i class="fa-solid fa-calculator" style="color: #16a34a; font-size: 14px;"></i>
-                    <span>Converted: <b>{{ getHectareConversionPreview() }}</b> <span style="color: #15803d; font-weight: normal; margin-left: 4px;">(~ {{ getHectareTotalAcres() }} Total Acres)</span></span>
+                    style="margin-top: 8px; padding: 7px 14px; background: #f5f6fa; border: 1px solid #c9c5f2; border-radius: 8px; font-size: 13px; color: #4034b0; font-weight: 600; display: inline-flex; align-items: center; gap: 8px;">
+                    <i class="fa-solid fa-calculator" style="color: #5144cc; font-size: 14px;"></i>
+                    <span>Converted: <b>{{ getHectareConversionPreview() }}</b> <span style="color: #5144cc; font-weight: normal; margin-left: 4px;">(~ {{ getHectareTotalAcres() }} Total Acres)</span></span>
                   </div>
 
                 </div>
@@ -1254,7 +1254,7 @@
 
                     <label>
                       Rate
-                      <span *ngIf="isAgriculturalCategory() || isAcreOrHectareUnit()" style="font-size: 11px; color: #16a34a; font-weight: 600; margin-left: 4px;">
+                      <span *ngIf="isAgriculturalCategory() || isAcreOrHectareUnit()" style="font-size: 11px; color: #5144cc; font-weight: 600; margin-left: 4px;">
                         (per Acre)
                       </span>
                     </label>
@@ -1267,8 +1267,8 @@
                 </div>
 
                 <div *ngIf="getAgriculturalPricingBreakdown()"
-                  style="margin-top: -8px; margin-bottom: 14px; padding: 7px 12px; background: #f0fdf4; border: 1px solid #86efac; border-radius: 8px; font-size: 12px; color: #166534; display: flex; align-items: center; gap: 8px;">
-                  <i class="fa-solid fa-calculator" style="color: #16a34a; font-size: 13px;"></i>
+                  style="margin-top: -8px; margin-bottom: 14px; padding: 7px 12px; background: #f5f6fa; border: 1px solid #c9c5f2; border-radius: 8px; font-size: 12px; color: #4034b0; display: flex; align-items: center; gap: 8px;">
+                  <i class="fa-solid fa-calculator" style="color: #5144cc; font-size: 13px;"></i>
                   <span><b>Pricing Calculation:</b> {{ getAgriculturalPricingBreakdown() }}</span>
                 </div>
 
@@ -1677,7 +1677,7 @@
         class="form-control-input height-num">
       <span style="font-weight: 600;">in</span>
       <span *ngIf="propertyData.floorToCeilingHeight"
-        style="background: #ecfdf5; color: #065f46; border: 1px solid #a7f3d0; padding: 4px 10px; border-radius: 6px; font-size: 13px; font-weight: 600;">
+        style="background: #f5f6fa; color: #4034b0; border: 1px solid #d5dceb; padding: 4px 10px; border-radius: 6px; font-size: 13px; font-weight: 600;">
         {{ propertyData.floorToCeilingHeight }}
       </span>
     </div>
@@ -1697,7 +1697,7 @@
         class="form-control-input height-num">
       <span style="font-weight: 600;">in</span>
       <span *ngIf="propertyData.floorToBeamBottomHeight"
-        style="background: #ecfdf5; color: #065f46; border: 1px solid #a7f3d0; padding: 4px 10px; border-radius: 6px; font-size: 13px; font-weight: 600;">
+        style="background: #f5f6fa; color: #4034b0; border: 1px solid #d5dceb; padding: 4px 10px; border-radius: 6px; font-size: 13px; font-weight: 600;">
         {{ propertyData.floorToBeamBottomHeight }}
       </span>
     </div>
@@ -2004,20 +2004,20 @@
 
                   <div style="display: flex; align-items: center; justify-content: space-between; border-bottom: 2px solid #e2e8f0; padding-bottom: 12px; margin-bottom: 20px;">
                     <div style="display: flex; align-items: center; gap: 10px;">
-                      <i class="fa-solid fa-warehouse" style="color: #2563eb; font-size: 20px;"></i>
+                      <i class="fa-solid fa-warehouse" style="color: #5144cc; font-size: 20px;"></i>
                       <div>
                         <h4 style="margin: 0; font-size: 16px; font-weight: 700; color: #0f172a;">Warehouse Specifications & Logistics Annexure</h4>
                         <span style="font-size: 12px; color: #64748b;">Industrial & Logistics Park Technical Standards</span>
                       </div>
                     </div>
-                    <span style="padding: 4px 10px; background: #eff6ff; border: 1px solid #bfdbfe; color: #1d4ed8; font-size: 11px; font-weight: 700; border-radius: 20px;">
+                    <span style="padding: 4px 10px; background: #eff6ff; border: 1px solid #bfdbfe; color: #4034b0; font-size: 11px; font-weight: 700; border-radius: 20px;">
                       Industrial Warehouse Only
                     </span>
                   </div>
 
                   <!-- Sub-section 1: Annexure 3 - Area Statement & Proposed Block -->
                   <div class="form-section-header-strip" style="background: #f1f5f9; color: #1e293b; font-weight: 700; padding: 8px 12px; border-radius: 6px; margin-bottom: 16px;">
-                    <i class="fa-solid fa-ruler-combined" style="color: #0284c7; margin-right: 6px;"></i>
+                    <i class="fa-solid fa-ruler-combined" style="color: #5144cc; margin-right: 6px;"></i>
                     Annexure-3 : Area Calculation & Block Layout
                   </div>
 
@@ -2057,7 +2057,7 @@
                   <div class="form-grid-two-column">
                     <div class="form-group">
                       <label>Chargeable Area (Sq. Ft.)</label>
-                      <input type="number" [(ngModel)]="propertyData.whChargeableArea" name="whChargeableArea" placeholder="e.g. 86257 (Total Built-Up / Efficiency)" class="form-control-input" style="background: #f0fdf4; font-weight: 700; color: #15803d; border-color: #86efac;">
+                      <input type="number" [(ngModel)]="propertyData.whChargeableArea" name="whChargeableArea" placeholder="e.g. 86257 (Total Built-Up / Efficiency)" class="form-control-input" style="background: #f5f6fa; font-weight: 700; color: #5144cc; border-color: #c9c5f2;">
                     </div>
                     <div class="form-group">
                       <label>Clear Height at Eave</label>
@@ -2067,7 +2067,7 @@
 
                   <!-- Sub-section 2: Annexure 2 - Specification Sheet -->
                   <div class="form-section-header-strip" style="background: #f1f5f9; color: #1e293b; font-weight: 700; padding: 8px 12px; border-radius: 6px; margin-top: 16px; margin-bottom: 16px;">
-                    <i class="fa-solid fa-list-check" style="color: #0284c7; margin-right: 6px;"></i>
+                    <i class="fa-solid fa-list-check" style="color: #5144cc; margin-right: 6px;"></i>
                     Annexure-2 : Structural & Building Specifications
                   </div>
 
@@ -2180,7 +2180,7 @@
 
                   <!-- Sub-section 3: Infrastructure & Parking -->
                   <div class="form-section-header-strip" style="background: #f1f5f9; color: #1e293b; font-weight: 700; padding: 8px 12px; border-radius: 6px; margin-top: 16px; margin-bottom: 16px;">
-                    <i class="fa-solid fa-truck" style="color: #0284c7; margin-right: 6px;"></i>
+                    <i class="fa-solid fa-truck" style="color: #5144cc; margin-right: 6px;"></i>
                     Infrastructure & Parking Development
                   </div>
 
@@ -2255,7 +2255,7 @@
 
                   <!-- Sub-section 4: Park Level Amenities -->
                   <div class="form-section-header-strip" style="background: #f1f5f9; color: #1e293b; font-weight: 700; padding: 8px 12px; border-radius: 6px; margin-bottom: 12px;">
-                    <i class="fa-solid fa-tree-city" style="color: #0284c7; margin-right: 6px;"></i>
+                    <i class="fa-solid fa-tree-city" style="color: #5144cc; margin-right: 6px;"></i>
                     Park Level Amenities
                   </div>
 
@@ -2292,7 +2292,7 @@
                   <h4
                     style="margin: 0 0 16px 0; font-size: 15px; font-weight: 700; color: #1e293b; display: flex; align-items: center; gap: 8px; border-bottom: 1px solid #f1f5f9; padding-bottom: 10px;">
 
-                    <i class="fas fa-file-signature" style="color: #2563eb;">
+                    <i class="fas fa-file-signature" style="color: #5144cc;">
                     </i>
 
                     Legal Verification & Certificates
@@ -2348,7 +2348,7 @@
                           <ng-container *ngIf="getBoxDoc(box) as bdoc">
 
                             <button type="button" (click)="openCertDocPreview(bdoc.url, box.label)"
-                              style="background: #059669; color: white; border: none; border-radius: 6px; padding: 6px 12px; font-size: 12px; cursor: pointer; font-weight: 600;">
+                              style="background: #4034b0; color: white; border: none; border-radius: 6px; padding: 6px 12px; font-size: 12px; cursor: pointer; font-weight: 600;">
 
                               <i class="fas fa-eye" style="margin-right: 4px;">
                               </i>
@@ -2369,7 +2369,7 @@
                         </div>
 
                         <div *ngIf="getBoxDoc(box) as bdoc"
-                          style="margin-top: 6px; font-size: 11px; color: #059669; font-weight: 600; display: flex; align-items: center; gap: 4px;">
+                          style="margin-top: 6px; font-size: 11px; color: #4034b0; font-weight: 600; display: flex; align-items: center; gap: 4px;">
 
                           <i class="fas fa-check-circle"></i>
 
@@ -2433,7 +2433,7 @@
                             <ng-container *ngIf="getBoxDoc(box) as bdoc">
 
                               <button type="button" (click)="openCertDocPreview(bdoc.url, box.label)"
-                                style="background: #059669; color: white; border: none; border-radius: 6px; padding: 6px 12px; font-size: 12px; cursor: pointer; font-weight: 600;">
+                                style="background: #4034b0; color: white; border: none; border-radius: 6px; padding: 6px 12px; font-size: 12px; cursor: pointer; font-weight: 600;">
 
                                 <i class="fas fa-eye" style="margin-right: 4px;">
                                 </i>
@@ -2454,7 +2454,7 @@
                           </div>
 
                           <div *ngIf="getBoxDoc(box) as bdoc"
-                            style="margin-top: 6px; font-size: 11px; color: #059669; font-weight: 600; display: flex; align-items: center; gap: 4px;">
+                            style="margin-top: 6px; font-size: 11px; color: #4034b0; font-weight: 600; display: flex; align-items: center; gap: 4px;">
 
                             <i class="fas fa-check-circle"></i>
 
@@ -2477,7 +2477,7 @@
                     <h5
                       style="margin: 0 0 12px 0; font-size: 14px; font-weight: 700; color: #334155; display: flex; align-items: center; gap: 8px;">
 
-                      <i class="fas fa-folder-plus" style="color: #6366f1;">
+                      <i class="fas fa-folder-plus" style="color: #5144cc;">
                       </i>
 
                       Additional Legal Verification Documents
@@ -2540,7 +2540,7 @@
                           accept=".pdf,.png,.jpg,.jpeg,.webp,.doc,.docx" style="display: none;">
 
                         <button type="button" class="btn btn-sm" (click)="customDocInput.click()"
-                          style="background: #4f46e5; color: white; border: none; border-radius: 6px; padding: 8px 16px; font-size: 13px; font-weight: 600; cursor: pointer; display: inline-flex; align-items: center; gap: 6px;">
+                          style="background: #5144cc; color: white; border: none; border-radius: 6px; padding: 8px 16px; font-size: 13px; font-weight: 600; cursor: pointer; display: inline-flex; align-items: center; gap: 6px;">
 
                           <i class="fas fa-file-upload"></i>
                           Choose Document Files (multiple)
@@ -2548,7 +2548,7 @@
                         </button>
 
                         <button type="button" (click)="addCustomLegalDocs()" [disabled]="newDocFiles.length === 0"
-                          style="background: #059669; color: white; border: none; border-radius: 6px; padding: 8px 18px; font-size: 13px; font-weight: 700; cursor: pointer; margin-left: auto; display: inline-flex; align-items: center; gap: 6px;"
+                          style="background: #4034b0; color: white; border: none; border-radius: 6px; padding: 8px 18px; font-size: 13px; font-weight: 700; cursor: pointer; margin-left: auto; display: inline-flex; align-items: center; gap: 6px;"
                           [style.opacity]="newDocFiles.length > 0 ? '1' : '0.5'">
 
                           <i class="fas fa-plus-circle"></i>
@@ -2564,7 +2564,7 @@
                         style="margin-top: 10px; display: flex; flex-wrap: wrap; gap: 8px;">
 
                         <span *ngFor="let f of newDocFiles; let fi = index"
-                          style="background: #ecfdf5; color: #065f46; border: 1px solid #a7f3d0; padding: 4px 10px; border-radius: 16px; font-size: 12px; font-weight: 600; display: inline-flex; align-items: center; gap: 6px;">
+                          style="background: #f5f6fa; color: #4034b0; border: 1px solid #d5dceb; padding: 4px 10px; border-radius: 16px; font-size: 12px; font-weight: 600; display: inline-flex; align-items: center; gap: 6px;">
 
                           <i class="fas fa-check-circle"></i>
 
@@ -2619,7 +2619,7 @@
                       <ng-container *ngIf="getKmlDoc() as kdoc">
 
                         <span
-                          style="font-size: 12px; color: #059669; font-weight: 600; display: inline-flex; align-items: center; gap: 4px;">
+                          style="font-size: 12px; color: #4034b0; font-weight: 600; display: inline-flex; align-items: center; gap: 4px;">
 
                           <i class="fas fa-check-circle"></i>
 
@@ -2628,7 +2628,7 @@
                         </span>
 
                         <button type="button" (click)="downloadDoc(kdoc.url, kdoc.name)"
-                          style="background: #2563eb; color: white; border: none; border-radius: 6px; padding: 6px 12px; font-size: 12px; font-weight: 600; cursor: pointer;">
+                          style="background: #5144cc; color: white; border: none; border-radius: 6px; padding: 6px 12px; font-size: 12px; font-weight: 600; cursor: pointer;">
 
                           <i class="fas fa-download"></i>
                           Download
@@ -2687,7 +2687,7 @@
 
                     <label style="display: flex; align-items: center; gap: 6px; font-weight: 600; color: #1e293b;">
 
-                      <i class="fas fa-key" style="color: #059669;">
+                      <i class="fas fa-key" style="color: #4034b0;">
                       </i>
 
                       Keywords (Multiple)
@@ -2731,7 +2731,7 @@
                       style="margin-top: 10px; display: flex; flex-wrap: wrap; gap: 8px;">
 
                       <span class="keyword-chip-pill" *ngFor="let kw of chosenFinalKeywords"
-                        style="background: #ecfdf5; color: #065f46; border: 1px solid #a7f3d0; padding: 4px 12px; border-radius: 16px; font-size: 12px; font-weight: 600; display: inline-flex; align-items: center; gap: 6px;">
+                        style="background: #f5f6fa; color: #4034b0; border: 1px solid #d5dceb; padding: 4px 12px; border-radius: 16px; font-size: 12px; font-weight: 600; display: inline-flex; align-items: center; gap: 6px;">
 
                         {{ kw }}
 
@@ -3424,7 +3424,7 @@
 
         <div *ngIf="!previewDocModal.isImage && !previewDocModal.isPdf" style="text-align: center; padding: 30px;">
 
-          <i class="fas fa-file-alt" style="font-size: 48px; color: #6366f1; margin-bottom: 16px;">
+          <i class="fas fa-file-alt" style="font-size: 48px; color: #5144cc; margin-bottom: 16px;">
           </i>
 
           <h5 style="margin: 0 0 8px 0; color: #1e293b; font-weight: 600;">
@@ -3441,7 +3441,7 @@
           </p>
 
           <a [href]="previewDocModal.url" target="_blank" download
-            style="display: inline-flex; align-items: center; gap: 8px; background: #4f46e5; color: white; padding: 10px 20px; border-radius: 8px; text-decoration: none; font-weight: 600; font-size: 14px;">
+            style="display: inline-flex; align-items: center; gap: 8px; background: #5144cc; color: white; padding: 10px 20px; border-radius: 8px; text-decoration: none; font-weight: 600; font-size: 14px;">
 
             <i class="fas fa-download"></i>
 
@@ -3457,7 +3457,7 @@
         style="background: #ffffff; padding: 14px 20px; border-top: 1px solid #e2e8f0; display: flex; justify-content: space-between; align-items: center;">
 
         <a [href]="previewDocModal.url" target="_blank"
-          style="color: #2563eb; text-decoration: none; font-size: 13px; font-weight: 600; display: flex; align-items: center; gap: 6px;">
+          style="color: #5144cc; text-decoration: none; font-size: 13px; font-weight: 600; display: flex; align-items: center; gap: 6px;">
 
           <i class="fas fa-external-link-alt"></i>
 

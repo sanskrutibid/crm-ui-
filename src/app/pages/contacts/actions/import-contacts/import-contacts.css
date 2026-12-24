@@ -76,13 +76,13 @@
 }
 
 .brand-badge {
-  background: #eff6ff;
-  color: #2563eb;
+  background: #f5f6fa;
+  color: #5144cc;
   font-size: 0.75rem;
   font-weight: 600;
   padding: 3px 9px;
   border-radius: 6px;
-  border: 1px solid #bfdbfe;
+  border: 1px solid #dfe4ed;
 }
 
 .close-widget-btn {
@@ -110,7 +110,7 @@
   transform: rotate(90deg);
 }
 .close-widget-btn:hover {
-  background: #f1f5f9;
+  background: #f5f6fa;
   color: #0f172a;
 }
 
@@ -147,7 +147,7 @@
 }
 
 .upload-dropzone:hover {
-  border-color: #2563eb;
+  border-color: #5144cc;
   background: #f0f5ff;
 }
 
@@ -162,7 +162,7 @@
 
   font-size: 15px;
 
-  color: #334155;
+  color: #3b4660;
 
   margin-bottom: 6px;
 }
@@ -176,7 +176,7 @@
 
 .upload-subtext {
 
-  color: #64748b;
+  color: #596781;
 
   font-size: 13px;
 }
@@ -223,7 +223,7 @@
 .file-name {
   font-size: 0.85rem;
   font-weight: 500;
-  color: #1e293b;
+  color: #17223b;
   flex-grow: 1;
   white-space: nowrap;
   overflow: hidden;
@@ -233,7 +233,7 @@
 .remove-file-btn {
   background: transparent;
   border: none;
-  color: #64748b;
+  color: #596781;
   cursor: pointer;
   font-size: 0.8rem;
 }
@@ -253,7 +253,7 @@
 
   font-size: 13px;
 
-  color: #64748b;
+  color: #596781;
 }
 
 .download-link {
@@ -272,7 +272,7 @@
 }
 
 .download-link {
-  color: #2563eb;
+  color: #5144cc;
   text-decoration: none;
   font-weight: 500;
   cursor: pointer;
@@ -387,9 +387,9 @@
 
 .btn-upload-submit:disabled {
 
-  background: #cbd5e1;
+  background: #d4dbea;
 
-  color: #94a3b8;
+  color: #8491a8;
 
   cursor: not-allowed;
 

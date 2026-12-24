@@ -4,7 +4,7 @@
 .crm-container {
   display: flex;
   height: calc(100vh - 60px); /* Adjust based on top header height if any */
-  font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+  font-family: var(--font-sans, 'Plus Jakarta Sans', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif);
   background-color: #ffffff;
   color: #333333;
 }
@@ -14,7 +14,7 @@
    ========================================================================== */
 .sidebar {
   width: 320px;
-  min-width: 320px;
+  min-width: min(100%, 320px);
   border-right: 1px solid #e0e0e0;
   background: #ffffff;
   display: flex;
@@ -63,8 +63,9 @@
 
 /* Active State Styles (image_a7a3c1.png blueprint) */
 .report-list li.active {
-  /* background-color: #008cd3; */
-  border-bottom-color: #008cd3;
+  background-color: #eef0f8;
+  border-left: 3px solid #5144cc;
+  border-bottom-color: #dfe4ed;
 }
 
 .report-item-layout {
@@ -75,12 +76,12 @@
 }
 
 .sidebar-icon {
-  font-size: 18px;
-  color: #8c8c8c;
+  font-size: 16px;
+  color: #596781;
 }
 
 .report-list li.active .sidebar-icon {
-  color: #ffffff;
+  color: #5144cc;
 }
 
 .report-info {
@@ -93,21 +94,21 @@
 .report-title {
   font-size: 13px;
   font-weight: 600;
-  color: #555555;
+  color: #17223b;
   line-height: 1.4;
 }
 
 .report-list li.active .report-title {
-  color: #ffffff;
+  color: #141d35;
 }
 
 .next-run-sub {
   font-size: 11px;
-  color: #777777;
+  color: #596781;
 }
 
 .report-list li.active .next-run-sub {
-  color: #e0f2fe;
+  color: #495371;
 }
 
 /* Badges for ADHOC / MONTHLY */
@@ -121,12 +122,12 @@
 }
 
 .badge.adhoc {
-  background-color: #4caf50;
+  background-color: #5144cc;
   color: #ffffff;
 }
 
 .badge.monthly {
-  background-color: #4caf50; /* Matches active list visual tags */
+  background-color: #5144cc; /* Matches active list visual tags */
   color: #ffffff;
 }
 
@@ -164,7 +165,7 @@
 }
 
 .btn-text:hover {
-  color: #008cd3;
+  color: #4034b0;
 }
 
 .workspace-body {
@@ -263,7 +264,7 @@ textarea.form-control {
 }
 
 .btn-save {
-  background-color: #062b1b;
+  background-color: #5144cc;
   color: #ffffff;
   border: none;
   padding: 8px 20px;
@@ -318,7 +319,7 @@ textarea.form-control {
 }
 
 .active-badge {
-  background-color: #4caf50;
+  background-color: #5144cc;
   color: #ffffff;
   display: inline-block;
   align-self: flex-start;
@@ -345,7 +346,7 @@ textarea.form-control {
 }
 
 .btn-download {
-  background-color: #008cd3;
+  background-color: #4034b0;
 }
 
 .btn-drive {
@@ -461,7 +462,7 @@ textarea.form-control {
 }
 
 .btn-search {
-  background-color: #062b1b;
+  background-color: #5144cc;
   color: #ffffff;
   border: none;
   padding: 8px 22px;
@@ -557,7 +558,7 @@ textarea.form-control {
 .btn-clear-all {
   background: none;
   border: none;
-  color: #008cd3;
+  color: #4034b0;
   font-size: 11px;
   font-weight: 600;
   cursor: pointer;
@@ -798,7 +799,7 @@ textarea.form-control {
 /* [NEW] Export to Excel button in preview header */
 .btn-export-excel {
   margin-left: auto;
-  background: #16a34a;
+  background: #5144cc;
   color: #fff;
   border: none;
   border-radius: 6px;
@@ -810,5 +811,5 @@ textarea.form-control {
   align-items: center;
   gap: 6px;
 }
-.btn-export-excel:hover:not(:disabled) { background: #15803d; }
+.btn-export-excel:hover:not(:disabled) { background: #5144cc; }
 .btn-export-excel:disabled { opacity: .6; cursor: not-allowed; }

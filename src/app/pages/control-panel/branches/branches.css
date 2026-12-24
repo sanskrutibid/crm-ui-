@@ -3,7 +3,7 @@
 .branch-page{
     display:flex;
     height:calc(100vh - 70px);
-    background:#f5f7fb;
+    background:#f5f6fa;
     overflow:hidden;
 }
 
@@ -42,7 +42,7 @@
     height:42px;
     border:none;
     border-radius:12px;
-    background:#1f7a5b;
+    background:#5144cc;
     color:#fff;
     cursor:pointer;
     transition:.3s;
@@ -68,7 +68,7 @@
 }
 
 .sidebar-search input:focus{
-    border-color:#1f7a5b;
+    border-color:#5144cc;
     box-shadow:0 0 0 4px rgba(31,122,91,.08);
 }
 
@@ -98,7 +98,7 @@
 
 .branch-card.active{
     background:#eaf8f2;
-    border-color:#1f7a5b;
+    border-color:#5144cc;
 }
 
 .branch-icon{
@@ -108,7 +108,7 @@
     display:flex;
     align-items:center;
     justify-content:center;
-    background:#1f7a5b;
+    background:#5144cc;
     color:#fff;
     font-size:20px;
 }
@@ -165,7 +165,7 @@
 
 .primary-btn,
 .save-btn{
-    background:#1f7a5b;
+    background:#5144cc;
     color:#fff;
     border:none;
     border-radius:12px;
@@ -277,7 +277,7 @@
 
 .form-control:focus,
 .form-select:focus{
-    border-color:#1f7a5b;
+    border-color:#5144cc;
     box-shadow:0 0 0 4px rgba(31,122,91,.08);
 }
 

@@ -5,7 +5,7 @@
   margin: 0;
   padding: 0;
   box-sizing: border-box;
-  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  font-family: var(--font-sans, 'Plus Jakarta Sans', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif);
 }
 
 /* Master full viewport wrapper canvas */
@@ -15,7 +15,7 @@
   display:flex;
   gap:20px;
   padding:20px;
-  background:#f1f5f9;
+  background:#f5f6fa;
   overflow:hidden;
 }
 
@@ -24,7 +24,7 @@
    ========================================================================== */
 .contacts-sidebar{
   width:350px;
-  min-width:350px;
+  min-width: min(100%, 350px);
   border:none;
   border-radius:24px;
   overflow:hidden;
@@ -35,7 +35,7 @@
 
 /* Metadata title strip container */
 .sidebar-top{
-  background: linear-gradient(135deg, var(--primary-color, #062b1b), #093c26);
+  background: linear-gradient(135deg, var(--primary-color, #5144cc), #141d35);
   padding:24px;
 }
 
@@ -105,7 +105,7 @@
   background: #ffffff;
   border-radius: 12px;
   box-shadow: 0 10px 30px rgba(15, 23, 42, 0.1);
-  border: 1px solid #cbd5e1;
+  border: 1px solid #d4dbea;
   z-index: 9999; /* Higher layer index value ensures visibility above records list */
   padding: 6px 0;
   overflow: hidden;
@@ -114,7 +114,7 @@
 .dropdown-menu p {
   padding: 10px 16px;
   font-size: 13px;
-  color: #334155;
+  color: #3b4660;
   cursor: pointer;
   margin: 0;
   text-align: left;
@@ -122,8 +122,8 @@
 }
 
 .dropdown-menu p:hover {
-  background-color: #f1f5f9;
-  color: var(--primary-color, #0284c7);
+  background-color: #f5f6fa;
+  color: var(--primary-color, #4034b0);
 }
 
 /* Scroll management node for overflow index matching */
@@ -152,7 +152,7 @@
 }
 
 .contact-card.active-card {
-  background: linear-gradient(135deg, var(--primary-color, #062b1b), #093c26) !important;
+  background: linear-gradient(135deg, var(--primary-color, #5144cc), #141d35) !important;
   border-color: transparent;
   box-shadow: 0 10px 25px rgba(6, 43, 27, 0.15);
 }
@@ -184,7 +184,7 @@
 }
 .contact-info h4 {
   font-size: 13px;
-  color: #334155;
+  color: #3b4660;
   font-weight: 600;
   display: flex;
   align-items: center;
@@ -194,14 +194,14 @@
   width: 8px;
   height: 8px;
   border-radius: 50%;
-  background: #22c55e;
+  background: #5144cc;
   margin-right: 6px;
   display: inline-block;
 }
 
 .contact-info p {
   font-size: 12px;
-  color: #64748b;
+  color: #596781;
   margin-top: 2px;
 }
 
@@ -221,11 +221,11 @@
 
 .contact-right .date {
   font-size: 11px;
-  color: #94a3b8;
+  color: #8491a8;
 }
 
 .contact-right p.assignee {
-  color: #64748b;
+  color: #596781;
   font-size: 11px;
   margin: 0;
 }
@@ -238,9 +238,9 @@
   font-size: 10px;
   font-weight: 600;
 }
-.tag.toufique { background: #475569; }
-.tag.google { background: #64748b; }
-.tag.employee { background: #475569; }
+.tag.toufique { background: #495371; }
+.tag.google { background: #596781; }
+.tag.employee { background: #495371; }
 
 /* ==========================================================================
    3. RIGHT CONTENT SECTION STYLING (NAVBAR & INTERACTION MATRIX)
@@ -269,6 +269,13 @@
   border:none;
 }
 
+.contacts-main > .top-actions {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  flex: 0 0 auto;
+}
+
 .top-actions button{
   height:44px;
   padding:0 18px;
@@ -279,7 +286,7 @@
 }
 
 .top-actions button:hover{
-  background:#062b1b;
+  background:#5144cc;
   color:#fff;
 }
 
@@ -299,7 +306,7 @@
   height: 34px;
   padding: 0 12px;
   border: none;
-  background: #0284c7; /* UI Blueprint Blue */
+  background: #4034b0; /* UI Blueprint Blue */
   color: #ffffff;
   border-radius: 4px;
   cursor: pointer;
@@ -314,7 +321,7 @@
 /* फ़िल्टर एरो आइकॉन का एनीमेशन */
 .filter-arrow {
   font-size: 11px;
-  color: #062b1b;
+  color: #5144cc;
   transition: transform 0.2s ease-in-out;
   display: inline-block;
 }
@@ -329,7 +336,7 @@
   background: #ffffff;
   border-radius: 4px;
   box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
-  border: 1px solid #cbd5e1;
+  border: 1px solid #d4dbea;
   z-index: 9999; /* सबसे ज़रूरी: ताकि यह नीचे वाले कांटेक्ट कार्ड्स के ऊपर दिखाई दे */
   margin-top: 5px;
   padding: 4px 0;
@@ -349,7 +356,7 @@
 .custom-filter-menu p {
   padding: 10px 12px;
   font-size: 13px;
-  color: #334155;
+  color: #3b4660;
   cursor: pointer;
   margin: 0;
   text-align: left;
@@ -358,8 +365,8 @@
 
 /* ऑप्शन्स पर होवर इफ़ेक्ट */
 .custom-filter-menu p:hover {
-  background-color: #f1f5f9;
-  color: #0284c7;
+  background-color: #f5f6fa;
+  color: #4034b0;
 }
 /* ==========================================================================
    4. CENTRAL WORKSPACE CENTER LAYOUT MATRIX
@@ -371,18 +378,18 @@
   align-items:center;
   justify-content:flex-start;
   padding:60px;
-  background:#f8fafc;
+  background:#f5f6fa;
 }
 
 .avatar-group-icon {
   font-size: 44px;
-  color: #94a3b8;
+  color: #8491a8;
   margin-bottom: 5px;
 }
 
 .dashboard-title {
   font-size: 22px;
-  color: #475569;
+  color: #495371;
   font-weight: 600;
   margin-bottom: 15px;
 }
@@ -404,7 +411,7 @@
 
 .desc-text {
   font-size: 13px;
-  color: #64748b;
+  color: #596781;
   line-height: 1.6;
   margin: 0;
 }
@@ -414,19 +421,19 @@
   height: 54px;
   border: none;
   border-radius: 50%;
-  background: #062b1b;   /* Blueprint Blue Theme */
+  background: #5144cc;   /* Blueprint Blue Theme */
   color: #ffffff;
   cursor: pointer;
   font-size: 20px;       /* Mic icon perfectly visible and sharp */
   display: flex;
   align-items: center;
   justify-content: center;
-  box-shadow: 0 4px 10px rgba(2, 132, 199, 0.2);
+  box-shadow: 0 4px 10px rgba(81, 68, 204, 0.2);
   transition: all 0.2s ease-in-out;
 }
 
 .mic-btn:hover {
-  background: #0369a1;
+  background: #5144cc;
   transform: scale(1.05);
   box-shadow: 0 6px 14px rgba(3, 105, 161, 0.3);
 }
@@ -436,9 +443,9 @@
 }
 
 .search-container{
-  width:550px;
+  width: 100%; max-width: 550px;
   height:60px;
-  background:#f8fafc;
+  background:#f5f6fa;
   border:1px solid #e5e7eb;
   border-radius:16px;
   display:flex;
@@ -499,7 +506,7 @@
 .panel-icon-circle{
   width:65px;
   height:65px;
-  background:#062b1b;
+  background:#5144cc;
   color:#fff;
   font-size:22px;
 }
@@ -520,12 +527,12 @@
 
 .panel-data h2{
   font-size:34px;
-  color:#062b1b;
+  color:#5144cc;
 }
 
 .panel-data p{
   font-size:14px;
-  color:#64748b;
+  color:#596781;
 }
 
 /* ==========================================================================
@@ -542,7 +549,7 @@
     width: 100%;
     height: 320px;
     border-right: none;
-    border-bottom: 1px solid #cbd5e1;
+    border-bottom: 1px solid #d4dbea;
   }
 
   .stats-grid {
@@ -580,13 +587,13 @@
 }
 
 .folder-btn:hover {
-  color: #0284c7;
+  color: #4034b0;
 }
 
 /* जब यह बटन एक्टिव स्टेट में हो */
 .folder-btn.active-btn {
-  color: #0284c7 !important;
-  border-bottom: 2px solid #0284c7;
+  color: #4034b0 !important;
+  border-bottom: 2px solid #4034b0;
   border-radius: 0;
 }
 
@@ -606,7 +613,7 @@
   background: #ffffff;
   border-radius: 4px;
   box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
-  border: 1px solid #e2e8f0;
+  border: 1px solid #dfe4ed;
   z-index: 9999; /* सबसे ज़रूरी: ताकि राइट सेक्शन के फॉर्म या कंटेंट के ऊपर तैरती हुई दिखे */
   margin-top: 2px;
   padding: 6px 0;
@@ -629,7 +636,7 @@
   gap: 8px;
   padding: 10px 16px;
   font-size: 13px;
-  color: #334155;
+  color: #3b4660;
   text-decoration: none;
   cursor: pointer;
   transition: background-color 0.2s, color 0.2s;
@@ -637,8 +644,8 @@
 
 /* 'Create Folder' लिंक पर होवर करने पर ब्लू थीम इफ़ेक्ट */
 .folder-menu-list a:hover {
-  background-color: #f1f5f9;
-  color: #0284c7;
+  background-color: #f5f6fa;
+  color: #4034b0;
 }
 
 
@@ -706,7 +713,7 @@
   background: #ffffff;
   border-radius: 6px;
   box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.1), 0 8px 10px -6px rgba(0, 0, 0, 0.05);
-  border: 1px solid #e2e8f0;
+  border: 1px solid #dfe4ed;
   z-index: 9999;
   margin-top: 4px;
   padding: 6px 0;
@@ -732,12 +739,12 @@
   display: block;
   padding: 10px 16px;
   text-decoration: none;
-  color: #334155;
+  color: #3b4660;
   transition: background-color 0.15s ease;
 }
 
 .dropdown-menu-list li a:hover {
-  background-color: #f8fafc;
+  background-color: #f5f6fa;
 }
 
 /* बूटस्ट्रैप मीडिया लेआउट अलाइनमेंट फिक्स */
@@ -749,7 +756,7 @@
 
 .dropdown-menu-list .media-left {
   flex-shrink: 0;
-  color: #64748b;
+  color: #596781;
   font-size: 14px;
   width: 24px;
   text-align: center;
@@ -757,7 +764,7 @@
 
 /* होवर करने पर आइकॉन का कलर भी चेंज होगा */
 .dropdown-menu-list li a:hover .media-left {
-  color: #0284c7;
+  color: #4034b0;
 }
 
 .dropdown-menu-list .media-body {
@@ -769,12 +776,12 @@
 
 .dropdown-menu-list .d-b {
   font-size: 13px;
-  color: #1e293b;
+  color: #17223b;
 }
 
 .dropdown-menu-list small {
   font-size: 11px;
-  color: #94a3b8;
+  color: #8491a8;
   margin-top: 1px;
 }
 
@@ -782,7 +789,7 @@
   width:60px;
   height:60px;
   border-radius:50%;
-  background:#062b1b;
+  background:#5144cc;
   color:#fff;
   border:none;
   font-size:20px;
@@ -805,7 +812,7 @@
 
 /* Success status: Jisme conversation ho gayi ho */
 .green-text {
-  color: #22c55e !important; /* Perfect WhatsApp/Lead Green (#22c55e) */
+  color: #5144cc !important; /* Perfect WhatsApp/Lead Green (#5144cc) */
 }
 
 /* Alert/Failed status: Phone unreachable ya switched off */
@@ -816,14 +823,14 @@
 /* Action Badge: "Follow-Up Scheduled" ya "Call for Property" text ka color */
 .action-badge {
   font-weight: 600;
-  color: #475569; /* Sleek corporate slate color */
-  background: #f1f5f9; /* Muted background pill text background */
+  color: #495371; /* Sleek corporate slate color */
+  background: #f5f6fa; /* Muted background pill text background */
   padding: 1px 5px;
   border-radius: 3px;
   font-size: 10px;
   margin-left: 4px;
   display: inline-block;
-  border: 1px solid #e2e8f0;
+  border: 1px solid #dfe4ed;
 }
 
 /* Right Side: Lead Priority Badges */
@@ -839,15 +846,15 @@
 
 /* Cold Lead Tag */
 .cold-tag {
-  background: #64748b; /* Soft dark gray jaisa image me dikh raha hai */
+  background: #596781; /* Soft dark gray jaisa image me dikh raha hai */
   color: #ffffff;
 }
 
 /* In Progress Pipeline Tag */
 .progress-tag {
-  background: #f8fafc;
-  color: #475569;
-  border: 1px solid #cbd5e1;
+  background: #f5f6fa;
+  color: #495371;
+  border: 1px solid #d4dbea;
   font-size: 9px;
   letter-spacing: 0.3px;
 }
@@ -856,7 +863,7 @@
    MOCKUP PROFILE VIEWPORT ALIGNMENTS (IMAGE 2 MATCH)
    ========================================================================== */
 .contact-card.active-card {
-  /* background-color: #0284c7 !important;  */
+  /* background-color: #4034b0 !important;  */
   color: #ffffff !important;
 }
 .contact-card.active-card h4, 
@@ -869,14 +876,14 @@
 /* Header bar styling tweak for Profile Mode navigation */
 .profile-mode-actions {
   background: #ffffff !important;
-  border-bottom: 1px solid #e2e8f0;
+  border-bottom: 1px solid #dfe4ed;
 }
 .profile-mode-actions button {
-  color: #475569 !important;
+  color: #495371 !important;
   font-weight: 500;
 }
 .profile-mode-actions button:hover {
-  color: #0284c7 !important;
+  color: #4034b0 !important;
 }
 
 /* Master Workspace Container for Details */
@@ -885,7 +892,7 @@
   flex: 1;
   overflow-y: auto;
   padding: 24px 32px;
-  background: #f8fafc;
+  background: #f5f6fa;
   border-radius: 24px;
   animation: fadeIn 0.4s cubic-bezier(0.16, 1, 0.3, 1);
 }
@@ -905,7 +912,7 @@
   padding: 30px;
   border-radius: 24px;
   box-shadow: 0 10px 30px rgba(15, 23, 42, 0.03);
-  border: 1px solid #f1f5f9;
+  border: 1px solid #f5f6fa;
   transition: box-shadow 0.3s ease;
 }
 
@@ -919,7 +926,7 @@
   width: 110px;
   height: 110px;
   border-radius: 50%;
-  background: linear-gradient(135deg, #062b1b, #10b981);
+  background: linear-gradient(135deg, #5144cc, #5144cc);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -950,7 +957,7 @@
   grid-column: 2;
   grid-row: 2;
   font-size: 15px;
-  color: #64748b;
+  color: #596781;
   margin: 0;
   font-weight: 500;
 }
@@ -959,7 +966,7 @@
   grid-column: 2;
   grid-row: 3;
   font-size: 13px;
-  color: #475569;
+  color: #495371;
   margin: 4px 0 0 0;
   line-height: 1.5;
 }
@@ -971,16 +978,16 @@
   grid-column: 1 / span 2;
   grid-row: 4;
   font-size: 13px;
-  color: #22c55e;
+  color: #5144cc;
   margin-top: 15px;
-  border-top: 1px solid #f1f5f9;
+  border-top: 1px solid #f5f6fa;
   padding-top: 15px;
   display: flex;
   align-items: center;
   gap: 8px;
 }
 
-.next-follow { color: #475569; font-weight: 500; }
+.next-follow { color: #495371; font-weight: 500; }
 
 /* Horizontal Pill Stack Styles */
 .hero-badges-row {
@@ -994,7 +1001,7 @@
 }
 
 .pill-badge-dark {
-  background: #062b1b;
+  background: #5144cc;
   color: #ffffff;
   padding: 6px 14px;
   border-radius: 30px;
@@ -1005,8 +1012,8 @@
 }
 
 .pill-badge-outline {
-  border: 1px solid #e2e8f0;
-  color: #475569;
+  border: 1px solid #dfe4ed;
+  color: #495371;
   padding: 6px 14px;
   border-radius: 30px;
   font-size: 11px;
@@ -1016,12 +1023,12 @@
 }
 
 .pill-badge-outline:hover {
-  background: #f8fafc;
-  border-color: #cbd5e1;
+  background: #f5f6fa;
+  border-color: #d4dbea;
   color: #0f172a;
 }
 
-.pill-badge-hash { color: #cbd5e1; letter-spacing: 1.5px; font-size: 12px; margin-left: 4px; }
+.pill-badge-hash { color: #d4dbea; letter-spacing: 1.5px; font-size: 12px; margin-left: 4px; }
 
 /* Round Communication utilities layout grid line bar */
 .utility-circular-bar {
@@ -1038,9 +1045,9 @@
   width: 44px;
   height: 44px;
   border-radius: 50%;
-  border: 1px solid #e2e8f0;
+  border: 1px solid #dfe4ed;
   background: #ffffff;
-  color: #475569;
+  color: #495371;
   font-size: 15px;
   cursor: pointer;
   display: flex;
@@ -1051,9 +1058,9 @@
 }
 
 .circle-btn:hover {
-  background: #062b1b;
+  background: #5144cc;
   color: #ffffff;
-  border-color: #062b1b;
+  border-color: #5144cc;
   transform: translateY(-2px);
   box-shadow: 0 6px 15px rgba(6, 43, 27, 0.2);
 }
@@ -1092,7 +1099,7 @@
 }
 
 .info-cell-icon {
-  color: #062b1b;
+  color: #5144cc;
   background: rgba(6, 43, 27, 0.06);
   width: 38px;
   height: 38px;
@@ -1106,7 +1113,7 @@
 }
 
 .table-info-row:hover .info-cell-icon {
-  background: #062b1b;
+  background: #5144cc;
   color: #ffffff;
 }
 
@@ -1121,20 +1128,20 @@
   font-size: 11px;
   text-transform: uppercase;
   letter-spacing: 0.5px;
-  color: #64748b;
+  color: #596781;
   font-weight: 600;
 }
 
 .row-desc-val {
   font-size: 14px;
-  color: #1e293b;
+  color: #17223b;
   font-weight: 500;
   margin: 0;
   word-break: break-word;
 }
 
 .highlight-blue {
-  color: #3b82f6 !important;
+  color: #5144cc !important;
   font-weight: 600;
 }
 
@@ -1143,26 +1150,26 @@
 /* Alert Strips error message states colors - AI Summary Block styled as a premium feature card */
 .table-info-row.alert-light-pink {
   grid-column: 1 / -1;
-  background: linear-gradient(135deg, #eff6ff, #f0fdf4);
+  background: linear-gradient(135deg, #f5f6fa, #f5f6fa);
   border: 1px dashed rgba(6, 43, 27, 0.2);
 }
 
 .table-info-row.alert-light-pink:hover {
-  border-color: #062b1b;
+  border-color: #5144cc;
 }
 
 .table-info-row.alert-light-pink .info-cell-icon {
-  background: rgba(59, 130, 246, 0.1);
-  color: #3b82f6;
+  background: rgba(81, 68, 204, 0.1);
+  color: #5144cc;
 }
 
 .table-info-row.alert-light-pink:hover .info-cell-icon {
-  background: #3b82f6;
+  background: #5144cc;
   color: #ffffff;
 }
 
 .table-info-row.alert-light-pink .text-pink-error {
-  color: #1e293b;
+  color: #17223b;
   font-size: 13.5px;
   font-weight: 500;
   line-height: 1.6;
@@ -1219,8 +1226,8 @@
 
 /* User aur Date metadata labels block */
 .badge-user {
-  background: #e2e8f0;
-  color: #475569;
+  background: #dfe4ed;
+  color: #495371;
   padding: 2px 6px;
   border-radius: 3px;
   font-size: 11px;
@@ -1230,14 +1237,14 @@
 }
 
 .badge-date {
-  color: #64748b;
+  color: #596781;
   font-size: 12px;
   font-style: italic;
   margin-left: 6px;
 }
 
 .email-empty {
-  color: #cbd5e1;
+  color: #d4dbea;
   margin-left: 10px;
 }
 
@@ -1251,26 +1258,26 @@
   border-radius:20px;
   padding:22px;
   box-shadow:0 8px 25px rgba(0,0,0,.06);
-  color:#1e293b;
+  color:#17223b;
 }
 
 .panel-icon-circle{
   width:55px;
   height:55px;
-  background: var(--primary-color, #062b1b);
+  background: var(--primary-color, #5144cc);
   color:#fff;
 }
 
 .panel-data p{
-  color:#64748b;
+  color:#596781;
 }
 
 .panel-data h2{
-  color: var(--primary-color, #062b1b);
+  color: var(--primary-color, #5144cc);
 }
 
 .pill-badge-dark{
-  background: var(--primary-color, #062b1b);
+  background: var(--primary-color, #5144cc);
   border-radius:30px;
   padding:8px 14px;
 }
@@ -1294,13 +1301,13 @@
 }
 
 .circle-btn:hover{
-  background: var(--primary-color, #062b1b);
+  background: var(--primary-color, #5144cc);
   color:#fff;
 }
 
 .dashboard-hero{
   width:100%;
-  max-width:900px;
+  max-width:1000px;
   margin:auto;
   background:#fff;
   border-radius:28px;
@@ -1313,14 +1320,14 @@
 .dashboard-title{
   font-size:36px;
   font-weight:700;
-  color: var(--primary-color, #062b1b);
+  color: var(--primary-color, #5144cc);
   margin-bottom:12px;
 }
 
 .desc-text{
   max-width:600px;
   margin:auto;
-  color:#64748b;
+  color:#596781;
   font-size:15px;
   line-height:1.8;
 }
@@ -1330,8 +1337,8 @@
   height:90px;
   margin:0 auto 20px;
   border-radius:50%;
-  background:#f0fdf4;
-  color: var(--primary-color, #062b1b);
+  background:#f5f6fa;
+  color: var(--primary-color, #5144cc);
   display:flex;
   align-items:center;
   justify-content:center;
@@ -1349,7 +1356,7 @@
 .search-container{
   width:100%;
   height:60px;
-  background:#f8fafc;
+  background:#f5f6fa;
   border:1px solid #e5e7eb;
   border-radius:16px;
   display:flex;
@@ -1393,7 +1400,7 @@ flex-shrink:0;
 
 .search-lens{
   margin-right:12px;
-  color:#64748b;
+  color:#596781;
 }
 
 .mic-btn{
@@ -1401,7 +1408,7 @@ flex-shrink:0;
   height:60px;
   border-radius:50%;
   border:none;
-  background:#062b1b;
+  background:#5144cc;
   color:#fff;
   cursor:pointer;
   flex-shrink:0;

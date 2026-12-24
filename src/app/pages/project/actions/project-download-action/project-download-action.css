@@ -4,7 +4,7 @@
   --vault-gold-light: #f5efe4;
 
   --text-dark: #1f2937;
-  --text-light: #64748b;
+  --text-light: #596781;
 
   --border: #e5e7eb;
   --white: #fff;
@@ -105,12 +105,12 @@
   font-size: 13px;
   font-weight: 700;
   text-transform: uppercase;
-  color: #475569;
+  color: #495371;
 }
 
 .widget-select {
   height: 48px;
-  border: 1px solid #e2e8f0;
+  border: 1px solid #dfe4ed;
   border-radius: 12px;
   padding: 0 15px;
   background: #fafafa;
@@ -175,7 +175,7 @@
 
 .card-meta p {
   margin: 0;
-  color: #64748b;
+  color: #596781;
   font-size: 13px;
 }
 
@@ -188,7 +188,7 @@
 
 .widget-footer p {
   margin: 0;
-  color: #64748b;
+  color: #596781;
   font-size: 13px;
 }
 

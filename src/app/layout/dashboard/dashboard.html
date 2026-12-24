@@ -14,8 +14,8 @@
         >
 
         <div>
-          <h5>{{ user.firstName === 'User' && !user.lastName && user.email ? user.email.split('@')[0] : user.firstName + ' ' + (user.lastName || '') }}</h5>
-          <p>{{ user.isOwner ? 'Owner' : user.role }}</p>
+          <h5>{{ user.firstName }} {{ user.lastName }}</h5>
+          <p>{{ user.role }}</p>
         </div>
       </div>
 

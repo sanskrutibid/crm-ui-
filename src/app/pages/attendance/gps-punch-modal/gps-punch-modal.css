@@ -94,7 +94,7 @@
 .custom-select {
   width: 100%;
   padding: 8px 12px;
-  border: 1px solid #0088cc;
+  border: 1px solid #5144cc;
   border-radius: 4px;
   font-size: 14px;
   color: #1f2937;
@@ -140,7 +140,7 @@
   height: 80px;
   border-radius: 6px;
   object-fit: cover;
-  border: 2px solid #0088cc;
+  border: 2px solid #5144cc;
 }
 
 .gps-modal-footer {

@@ -80,9 +80,9 @@ label span{
 
 .form-select:focus{
 
-    border-color:#2563eb;
+    border-color:#5144cc;
 
-    box-shadow:0 0 0 .15rem rgba(37,99,235,.15);
+    box-shadow:0 0 0 .15rem rgba(81, 68, 204,.15);
 
 }
 
@@ -120,7 +120,7 @@ input[type=file]{
 
 .btn-primary{
 
-    background:#2563eb;
+    background:#5144cc;
 
     border:none;
 
@@ -128,7 +128,7 @@ input[type=file]{
 
 .btn-primary:hover{
 
-    background:#1d4ed8;
+    background:#141d35;
 
 }
 

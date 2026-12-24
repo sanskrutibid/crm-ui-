@@ -109,11 +109,11 @@
 /* ================= Card Colors ================= */
 
 .present::before {
-    background: #22c55e;
+    background: #5144cc;
 }
 
 .present i {
-    background: #22c55e;
+    background: #5144cc;
 }
 
 .absent::before {
@@ -125,11 +125,11 @@
 }
 
 .leave::before {
-    background: #8b5cf6;
+    background: #4034b0;
 }
 
 .leave i {
-    background: #8b5cf6;
+    background: #4034b0;
 }
 
 .late::before {
@@ -141,19 +141,19 @@
 }
 
 .halfday::before {
-    background: #06b6d4;
+    background: #5144cc;
 }
 
 .halfday i {
-    background: #06b6d4;
+    background: #5144cc;
 }
 
 .total::before {
-    background: #2563eb;
+    background: #5144cc;
 }
 
 .total i {
-    background: #2563eb;
+    background: #5144cc;
 }
 
 /* ==========================================================
@@ -198,7 +198,7 @@
 
 .table thead {
 
-    background: #f5f7fb;
+    background: #f5f6fa;
 
 }
 
@@ -228,7 +228,7 @@
 
 .table tbody tr:hover {
 
-    background: #f8fbff;
+    background: #f5f6fa;
 
 }
 

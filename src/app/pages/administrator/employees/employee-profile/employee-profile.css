@@ -4,7 +4,7 @@
 
 .employee-profile-page{
     padding:25px;
-    background:#f5f7fb;
+    background:#f5f6fa;
     min-height:100vh;
 }
 
@@ -90,7 +90,7 @@
 
     background:#eef4ff;
 
-    color:#2563eb;
+    color:#5144cc;
 
     font-weight:600;
 
@@ -116,9 +116,9 @@
 
 .status.active{
 
-    background:#dcfce7;
+    background:#eef0f8;
 
-    color:#16a34a;
+    color:#5144cc;
 
 }
 
@@ -184,7 +184,7 @@
 
     background:#eef4ff;
 
-    color:#2563eb;
+    color:#5144cc;
 
     display:flex;
 
@@ -260,7 +260,7 @@
 
     border-radius:50%;
 
-    background:#2563eb;
+    background:#5144cc;
 
     color:#fff;
 
@@ -328,7 +328,7 @@ label{
 
 .table thead{
 
-    background:#f4f7fb;
+    background:#f5f6fa;
 
 }
 
@@ -380,7 +380,7 @@ label{
 
 .btn-primary{
 
-    background:#2563eb;
+    background:#5144cc;
 
     border:none;
 
@@ -388,7 +388,7 @@ label{
 
 .btn-primary:hover{
 
-    background:#1d4ed8;
+    background:#141d35;
 
 }
 

@@ -13,7 +13,7 @@
 /* --- Menu Branding Section Styles --- */
 .logo-section {
   height: 70px;
-  background: #0b94d8;
+  background: #4034b0;
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -49,9 +49,9 @@
 .sidebar-menu { display: flex; flex-direction: column; }
 .menu-title { padding: 18px 20px 10px; color: #999; font-size: 11px; font-weight: 700; }
 .sidebar-menu a { padding: 13px 20px; text-decoration: none; color: #555; display: flex; align-items: center; gap: 12px; font-size: 14px; transition: 0.3s; cursor: pointer; }
-.sidebar-menu a:hover { background: #f4f8fc; color: #0b94d8; }
+.sidebar-menu a:hover { background: #f5f6fa; color: #4034b0; }
 
-.active { background: #eef7fd; color: #0b94d8 !important; border-left: 4px solid #0b94d8; font-weight: 600; }
+.active { background: #eef0f8; color: #4034b0 !important; border-left: 4px solid #4034b0; font-weight: 600; }
 .right-icon { margin-left: auto; font-size: 11px; }
 .new-badge { background: red; color: white; font-size: 10px; padding: 2px 6px; border-radius: 20px; margin-left: auto; margin-right: 10px; }
 
@@ -59,16 +59,16 @@
 .submenu-container { display: flex; flex-direction: column; width: 100%; }
 .submenu-state-check { display: none !important; }
 .dropdown-trigger-label { padding: 13px 20px; color: #555; display: flex; align-items: center; gap: 12px; font-size: 14px; cursor: pointer; margin-bottom: 0; }
-.dropdown-trigger-label:hover { background: #f4f8fc; color: #0b94d8; }
+.dropdown-trigger-label:hover { background: #f5f6fa; color: #4034b0; }
 .menu-text-label { flex-grow: 1; }
 .submenu-links-wrapper { max-height: 0; overflow: hidden; background-color: #fafafa; transition: max-height 0.25s ease-out; padding-left: 10px; }
 .sidebar-menu .submenu-link { padding: 10px 20px !important; font-size: 13px !important; color: #666 !important; }
 .sub-bullet-icon { font-size: 9px; color: #999; }
-.active-sub { color: #0b94d8 !important; background-color: #eef7fd; font-weight: 600; }
+.active-sub { color: #4034b0 !important; background-color: #eef0f8; font-weight: 600; }
 
 .submenu-state-check:checked ~ .submenu-links-wrapper { max-height: 1000px; }
-.submenu-state-check:checked ~ .dropdown-trigger-label { color: #0b94d8; background: #f4f8fc; }
-.submenu-state-check:checked ~ .dropdown-trigger-label .toggle-arrow { transform: rotate(90deg); color: #0b94d8; }
+.submenu-state-check:checked ~ .dropdown-trigger-label { color: #4034b0; background: #f5f6fa; }
+.submenu-state-check:checked ~ .dropdown-trigger-label .toggle-arrow { transform: rotate(90deg); color: #4034b0; }
 .toggle-arrow { transition: transform 0.2s ease; }
 .footer-copyright-link { font-size: 13px !important; color: #aba7a7 !important; pointer-events: none; margin-top: 15px; text-align: center; }
 
@@ -83,7 +83,7 @@
     align-items: center;
     justify-content: space-between;
     height: 60px;
-    background: #0b94d8;
+    background: #4034b0;
     color: white;
     padding: 0 15px;
     position: fixed;
@@ -220,7 +220,7 @@
 }
 
 .social-icons i:hover {
-  color: #8a6fa8;
+  color: #5144cc;
 }
 
 /* MOBILE */

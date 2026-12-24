@@ -4,7 +4,7 @@
   --vault-gold-light: #f5efe4;
 
   --text-dark: #1f2937;
-  --text-light: #64748b;
+  --text-light: #596781;
   --border: #e5e7eb;
   --white: #fff;
 }
@@ -95,7 +95,7 @@
 
   height: 52px;
 
-  border: 1px solid #e2e8f0;
+  border: 1px solid #dfe4ed;
   border-radius: 12px;
 
   background: #fafafa;
@@ -121,12 +121,12 @@
 }
 
 .sms-form-control:focus {
-  border-color: #4f46e5;
-  box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.15);
+  border-color: #5144cc;
+  box-shadow: 0 0 0 3px rgba(81, 68, 204, 0.15);
 }
 
 .sms-form-control::placeholder {
-  color: #94a3b8;
+  color: #8491a8;
 }
 
 .sms-textarea-control {
@@ -161,7 +161,7 @@ select.sms-form-control {
   gap: 16px;
   margin-top: 12px;
   padding-top: 20px;
-  border-top: 1px solid #f1f5f9; 
+  border-top: 1px solid #f5f6fa; 
   width: 100%;
 }
 
@@ -177,8 +177,8 @@ select.sms-form-control {
 }
 
 .sms-btn-cancel {
- background-color: #f1f5f9;
-  color: #475569;
+ background-color: #f5f6fa;
+  color: #495371;
   border: 1px solid grey;
 }
 
@@ -187,8 +187,8 @@ select.sms-form-control {
 }
 
 .sms-btn-submit {
-  background-color: #f1f5f9;
-  color: #475569;
+  background-color: #f5f6fa;
+  color: #495371;
   border: 1px solid grey;
 }
 
@@ -217,7 +217,7 @@ select.sms-form-control {
 .sms-weekday-pill{
   border:1px solid #ddd;
   background:#fff;
-  color:#475569;
+  color:#495371;
   border-radius:30px;
 }
 
@@ -231,10 +231,10 @@ select.sms-form-control {
 }
 
 .sms-weekday-pill.selected {
-  background-color: #4f46e5;
+  background-color: #5144cc;
   color: #ffffff;
-  border-color: #4f46e5;
-  box-shadow: 0 2px 4px rgba(79, 70, 229, 0.2);
+  border-color: #5144cc;
+  box-shadow: 0 2px 4px rgba(81, 68, 204, 0.2);
 }
 
 .sms-days-grid {
@@ -247,7 +247,7 @@ select.sms-form-control {
 
 
 .sms-day-pill {
-  color: #475569;
+  color: #495371;
   width: 36px;
   height: 36px;
   display: flex;
@@ -273,15 +273,15 @@ select.sms-form-control {
 }
 
 .sms-day-pill:hover {
-  background-color: #f1f5f9;
-  border-color: #94a3b8;
+  background-color: #f5f6fa;
+  border-color: #8491a8;
 }
 
 .sms-day-pill.selected {
-  background-color: #4f46e5;
+  background-color: #5144cc;
   color: #ffffff;
-  border-color: #4f46e5;
-  box-shadow: 0 2px 4px rgba(79, 70, 229, 0.2);
+  border-color: #5144cc;
+  box-shadow: 0 2px 4px rgba(81, 68, 204, 0.2);
 }
 
 .sms-schedule-grid {
@@ -310,8 +310,8 @@ select.sms-form-control {
 }
 
 .sms-status-message.success{
-  background:#f0fdf4;
-  border-left:4px solid #22c55e;
+  background:#f5f6fa;
+  border-left:4px solid #5144cc;
 }
 
 .sms-status-message.error{
@@ -320,9 +320,9 @@ select.sms-form-control {
 }
 
 .sms-status-message:not(.success):not(.error) {
-  background-color: #f0f9ff;
+  background-color: #f5f6fa;
   color: #075985;
-  border: 1px solid #bae6fd;
+  border: 1px solid #dfe4ed;
 }
 
 
@@ -348,7 +348,7 @@ select.sms-form-control {
 .sms-btn-cancel{
   background:#f8f9fa;
   border:1px solid #d1d5db;
-  color:#475569;
+  color:#495371;
 }
 
 .sms-btn-cancel:hover{

@@ -51,7 +51,7 @@
 }
 
 .table th{
-  background:#f5f7fb;
+  background:#f5f6fa;
   padding:16px;
   font-weight:700;
 }
@@ -91,7 +91,7 @@
 }
 
 .table tbody tr:hover{
-  background:#f8fbff;
+  background:#f5f6fa;
 }
 
 /* ===== Buttons ===== */
@@ -114,7 +114,7 @@
 }
 
 body .deductions-page .btn.btn-primary{
-  background:#2563eb !important;
+  background:#5144cc !important;
   border:none !important;
   color:#fff !important;
 }

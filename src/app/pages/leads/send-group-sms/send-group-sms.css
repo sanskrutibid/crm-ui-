@@ -13,7 +13,7 @@
 }
 
 .sms-header{
-  background:linear-gradient(135deg,#062b1b,#0f5132);
+  background:linear-gradient(135deg,#5144cc,#4034b0);
   color:#fff;
   text-align:center;
   padding:28px;
@@ -26,7 +26,7 @@
 }
 
 .sms-header span{
-  color:#10b981;
+  color:#5144cc;
 }
 
 .sms-header p{
@@ -46,7 +46,7 @@
   display:block;
   margin-bottom:8px;
   font-weight:600;
-  color:#334155;
+  color:#3b4660;
 }
 
 .form-group span{
@@ -71,14 +71,14 @@
 .form-group select:focus,
 .form-group textarea:focus{
   outline:none;
-  border-color:#10b981;
-  box-shadow:0 0 0 4px rgba(16,185,129,.12);
+  border-color:#5144cc;
+  box-shadow:0 0 0 4px rgba(81, 68, 204,.12);
 }
 
 .char-count{
   margin-top:8px;
   text-align:right;
-  color:#64748b;
+  color:#596781;
   font-size:13px;
 }
 
@@ -127,7 +127,7 @@
   height:48px;
   border:none;
   border-radius:12px;
-  background:#062b1b;
+  background:#5144cc;
   color:#fff;
   cursor:pointer;
 }

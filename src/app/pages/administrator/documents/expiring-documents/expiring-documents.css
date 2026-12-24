@@ -76,7 +76,7 @@
 
 .success{
 
-    background:#22c55e;
+    background:#5144cc;
 
 }
 
@@ -100,7 +100,7 @@
 
 .table th{
 
-    background:#f5f7fb;
+    background:#f5f6fa;
 
     padding:16px;
 
@@ -176,7 +176,7 @@
 
 .table tbody tr:hover{
 
-    background:#f8fbff;
+    background:#f5f6fa;
 
 }
 

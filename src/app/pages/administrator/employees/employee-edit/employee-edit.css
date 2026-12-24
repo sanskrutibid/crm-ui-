@@ -3,7 +3,7 @@
 =================================================== */
 
 .employee-edit-page {
-    background: #f5f7fb;
+    background: #f5f6fa;
     padding: 25px;
 }
 
@@ -43,7 +43,7 @@
     width: 48px;
     height: 48px;
     border-radius: 50%;
-    background: #2563eb;
+    background: #5144cc;
     color: #fff;
     display: flex;
     justify-content: center;
@@ -114,13 +114,13 @@ label span {
 
 .form-control:hover,
 .form-select:hover {
-    border-color: #2563eb;
+    border-color: #5144cc;
 }
 
 .form-control:focus,
 .form-select:focus {
-    border-color: #2563eb;
-    box-shadow: 0 0 0 .20rem rgba(37,99,235,.15);
+    border-color: #5144cc;
+    box-shadow: 0 0 0 .20rem rgba(81, 68, 204,.15);
 }
 
 textarea.form-control {
@@ -156,12 +156,12 @@ input[type=file] {
 }
 
 .btn-primary {
-    background: #2563eb;
+    background: #5144cc;
     border: none;
 }
 
 .btn-primary:hover {
-    background: #1d4ed8;
+    background: #141d35;
 }
 
 .btn-warning {
@@ -181,7 +181,7 @@ input[type=file] {
 }
 
 .is-valid {
-    border-color: #28a745 !important;
+    border-color: #5144cc !important;
 }
 
 .invalid-feedback {
@@ -214,13 +214,13 @@ input[type=file] {
 }
 
 .upload-box:hover {
-    border-color: #2563eb;
-    background: #f8fbff;
+    border-color: #5144cc;
+    background: #f5f6fa;
 }
 
 .upload-box i {
     font-size: 32px;
-    color: #2563eb;
+    color: #5144cc;
     margin-bottom: 10px;
 }
 

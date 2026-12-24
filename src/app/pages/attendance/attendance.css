@@ -1,9 +1,9 @@
 .attendance-dashboard-container {
   padding: 24px;
-  background-color: #f8fafc;
+  background-color: #f5f6fa;
   min-height: 100vh;
-  font-family: 'Inter', sans-serif;
-  color: #1e293b;
+  font-family: var(--font-sans, 'Plus Jakarta Sans', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif);
+  color: #17223b;
 }
 
 /* HEADER PANEL */
@@ -12,7 +12,7 @@
   justify-content: space-between;
   align-items: center;
   margin-bottom: 24px;
-  border-bottom: 1px solid #e2e8f0;
+  border-bottom: 1px solid #dfe4ed;
   padding-bottom: 16px;
 }
 
@@ -25,7 +25,7 @@
 
 .header-info p {
   margin: 0;
-  color: #64748b;
+  color: #596781;
   font-size: 14px;
 }
 
@@ -40,16 +40,16 @@
   font-weight: 700;
   padding: 6px 12px;
   border-radius: 9999px;
-  background-color: #cbd5e1;
-  color: #475569;
+  background-color: #d4dbea;
+  color: #495371;
   letter-spacing: 0.05em;
   transition: all 0.3s ease;
 }
 
 .status-indicator.active-status {
-  background-color: #d1fae5;
-  color: #065f46;
-  border: 1px solid #a7f3d0;
+  background-color: #eef0f8;
+  color: #4034b0;
+  border: 1px solid #d5dceb;
 }
 
 .geo-warning-badge {
@@ -66,14 +66,14 @@
   background: white;
   border-radius: 12px;
   box-shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.05), 0 1px 2px -1px rgba(0, 0, 0, 0.05);
-  border: 1px solid #e2e8f0;
+  border: 1px solid #dfe4ed;
   margin-bottom: 20px;
   overflow: hidden;
 }
 
 .card-header {
   padding: 16px 20px;
-  border-bottom: 1px solid #e2e8f0;
+  border-bottom: 1px solid #dfe4ed;
   background-color: #fafbfc;
 }
 
@@ -81,7 +81,7 @@
   font-size: 16px;
   font-weight: 600;
   margin: 0;
-  color: #334155;
+  color: #3b4660;
 }
 
 .card-body {
@@ -105,7 +105,7 @@
 .shift-state {
   text-align: center;
   padding: 16px;
-  background-color: #f1f5f9;
+  background-color: #f5f6fa;
   border-radius: 8px;
   margin-bottom: 20px;
 }
@@ -113,7 +113,7 @@
 .shift-label {
   font-size: 12px;
   text-transform: uppercase;
-  color: #64748b;
+  color: #596781;
   margin: 0 0 6px 0;
   font-weight: 600;
   letter-spacing: 0.05em;
@@ -122,11 +122,11 @@
 .shift-value {
   font-size: 20px;
   font-weight: 700;
-  color: #64748b;
+  color: #596781;
 }
 
 .shift-value.active-text {
-  color: #10b981;
+  color: #5144cc;
 }
 
 .punch-actions {
@@ -159,12 +159,12 @@
 }
 
 .btn-primary {
-  background-color: #2563eb;
+  background-color: #5144cc;
   color: white;
 }
 
 .btn-primary:hover {
-  background-color: #1d4ed8;
+  background-color: #141d35;
 }
 
 .btn-danger {
@@ -177,13 +177,13 @@
 }
 
 .btn-secondary {
-  background-color: #f1f5f9;
-  color: #334155;
-  border: 1px solid #cbd5e1;
+  background-color: #f5f6fa;
+  color: #3b4660;
+  border: 1px solid #d4dbea;
 }
 
 .btn-secondary:hover {
-  background-color: #e2e8f0;
+  background-color: #dfe4ed;
 }
 
 .btn-sm {
@@ -194,7 +194,7 @@
 /* SIMULATOR PANEL */
 .simulator-panel {
   margin-top: 24px;
-  border-top: 1px dashed #cbd5e1;
+  border-top: 1px dashed #d4dbea;
   padding-top: 20px;
 }
 
@@ -202,12 +202,12 @@
   font-size: 14px;
   font-weight: 600;
   margin: 0 0 4px 0;
-  color: #475569;
+  color: #495371;
 }
 
 .simulator-desc {
   font-size: 11px;
-  color: #94a3b8;
+  color: #8491a8;
   margin: 0 0 16px 0;
   line-height: 1.4;
 }
@@ -219,7 +219,7 @@
   background-color: #fafbfc;
   padding: 10px;
   border-radius: 6px;
-  border: 1px solid #f1f5f9;
+  border: 1px solid #f5f6fa;
   font-family: monospace;
   margin-bottom: 16px;
 }
@@ -240,7 +240,7 @@
 .toggle-label {
   font-size: 13px;
   font-weight: 500;
-  color: #475569;
+  color: #495371;
 }
 
 /* TOGGLE SLIDER */
@@ -280,7 +280,7 @@
 }
 
 input:checked + .slider {
-  background-color: #2563eb;
+  background-color: #5144cc;
 }
 
 input:checked + .slider:before {
@@ -297,9 +297,9 @@ input:checked + .slider:before {
 
 .alert-info-box {
   margin-top: 16px;
-  background-color: #eff6ff;
-  border: 1px solid #bfdbfe;
-  color: #1e40af;
+  background-color: #f5f6fa;
+  border: 1px solid #dfe4ed;
+  color: #141d35;
   padding: 10px 14px;
   border-radius: 6px;
   font-size: 12px;
@@ -329,22 +329,22 @@ input:checked + .slider:before {
 .filter-group label {
   font-size: 12px;
   font-weight: 600;
-  color: #475569;
+  color: #495371;
   text-transform: uppercase;
 }
 
 .form-control {
   border-radius: 6px;
-  border: 1px solid #cbd5e1;
+  border: 1px solid #d4dbea;
   padding: 8px 12px;
   font-size: 14px;
-  color: #334155;
+  color: #3b4660;
   width: 100%;
   box-sizing: border-box;
 }
 
 .form-control:focus {
-  border-color: #2563eb;
+  border-color: #5144cc;
   outline: none;
 }
 
@@ -371,7 +371,7 @@ input:checked + .slider:before {
   left: 0;
   width: 100%;
   height: 100%;
-  background: #f1f5f9;
+  background: #f5f6fa;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -381,12 +381,12 @@ input:checked + .slider:before {
 
 .placeholder-icon {
   font-size: 48px;
-  color: #cbd5e1;
+  color: #d4dbea;
   margin-bottom: 12px;
 }
 
 .map-placeholder p {
-  color: #64748b;
+  color: #596781;
   font-weight: 500;
   font-size: 14px;
 }
@@ -418,13 +418,13 @@ input:checked + .slider:before {
 }
 
 .metric-icon.blue {
-  background-color: #eff6ff;
-  color: #2563eb;
+  background-color: #f5f6fa;
+  color: #5144cc;
 }
 
 .metric-icon.green {
-  background-color: #ecfdf5;
-  color: #10b981;
+  background-color: #f5f6fa;
+  color: #5144cc;
 }
 
 .metric-icon.red {
@@ -450,7 +450,7 @@ input:checked + .slider:before {
 
 .metric-lbl {
   font-size: 12px;
-  color: #64748b;
+  color: #596781;
   font-weight: 500;
   margin-top: 2px;
 }
@@ -459,7 +459,7 @@ input:checked + .slider:before {
 .timeline-list {
   position: relative;
   padding-left: 32px;
-  border-left: 2px solid #e2e8f0;
+  border-left: 2px solid #dfe4ed;
   margin-left: 12px;
 }
 
@@ -492,19 +492,19 @@ input:checked + .slider:before {
 .timeline-title {
   font-size: 15px;
   font-weight: 600;
-  color: #334155;
+  color: #3b4660;
   margin: 0 0 4px 0;
 }
 
 .timeline-duration {
   font-size: 14px;
-  color: #475569;
+  color: #495371;
   margin: 0 0 6px 0;
 }
 
 .timeline-time {
   font-size: 12px;
-  color: #64748b;
+  color: #596781;
   display: flex;
   align-items: center;
   gap: 6px;
@@ -513,7 +513,7 @@ input:checked + .slider:before {
 
 .timeline-coords {
   font-size: 11px;
-  color: #94a3b8;
+  color: #8491a8;
   font-family: monospace;
   display: flex;
   align-items: center;

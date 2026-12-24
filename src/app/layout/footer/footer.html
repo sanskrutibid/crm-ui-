@@ -5,7 +5,7 @@
   @if (currentUser$ | async; as user) {
     <span class="who">
       <i class="fas fa-user-shield"></i>
-      {{ user.firstName === 'User' && !user.lastName && user.email ? user.email.split('@')[0] : user.firstName + ' ' + (user.lastName || '') }}
+      {{ user.firstName }} {{ user.lastName }}
       <b class="role-pill">{{ user.isOwner ? 'Owner' : (user.role || 'Employee') }}</b>
     </span>
   }

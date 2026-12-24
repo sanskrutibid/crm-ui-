@@ -29,7 +29,7 @@
     margin:0;
     font-size:22px;
     font-weight:700;
-    color:#18372d;
+    color:#141d35;
 }
 
 .sidebar-header span{
@@ -42,14 +42,14 @@
     height:44px;
     border:none;
     border-radius:12px;
-    background:#157347;
+    background:#5144cc;
     color:#fff;
     cursor:pointer;
     transition:.3s;
 }
 
 .add-btn:hover{
-    background:#0f5d39;
+    background:#4034b0;
     transform:translateY(-2px);
 }
 
@@ -69,7 +69,7 @@
 }
 
 .sidebar-search input:focus{
-    border-color:#157347;
+    border-color:#5144cc;
     box-shadow:0 0 0 4px rgba(21,115,71,.08);
 }
 
@@ -99,15 +99,15 @@
 }
 
 .backup-card.active{
-    background:#eef9f2;
-    border-color:#157347;
+    background:#f5f6fa;
+    border-color:#5144cc;
 }
 
 .backup-icon{
     width:50px;
     height:50px;
     border-radius:14px;
-    background:#157347;
+    background:#5144cc;
     color:#fff;
     display:flex;
     justify-content:center;
@@ -137,8 +137,8 @@
 }
 
 .completed{
-    background:#d4edda;
-    color:#198754;
+    background:#eef0f8;
+    color:#5144cc;
 }
 
 .pending{
@@ -163,7 +163,7 @@
 
 .page-header h2{
     margin:0;
-    color:#18372d;
+    color:#141d35;
     font-size:28px;
 }
 
@@ -177,7 +177,7 @@
 .primary-btn,
 .save-btn{
     border:none;
-    background:#157347;
+    background:#5144cc;
     color:#fff;
     padding:12px 24px;
     border-radius:12px;
@@ -187,7 +187,7 @@
 
 .primary-btn:hover,
 .save-btn:hover{
-    background:#0f5d39;
+    background:#4034b0;
 }
 
 .cancel-btn,
@@ -219,12 +219,12 @@
     height:100px;
     margin:auto;
     border-radius:50%;
-    background:#eef9f2;
+    background:#f5f6fa;
     display:flex;
     justify-content:center;
     align-items:center;
     font-size:42px;
-    color:#157347;
+    color:#5144cc;
     margin-bottom:25px;
 }
 
@@ -257,7 +257,7 @@ textarea.form-control{
 
 .form-control:focus,
 .form-select:focus{
-    border-color:#157347;
+    border-color:#5144cc;
     box-shadow:0 0 0 4px rgba(21,115,71,.08);
 }
 

@@ -48,7 +48,7 @@
 
     margin-bottom:25px;
 
-    border:1px solid #edf2f7;
+    border:1px solid #e8eeeb;
 
 }
 
@@ -60,7 +60,7 @@
 
     font-weight:700;
 
-    color:#2563eb;
+    color:#5144cc;
 
     margin-bottom:25px;
 
@@ -116,9 +116,9 @@ label span{
 
 .form-select:focus{
 
-    border-color:#2563eb;
+    border-color:#5144cc;
 
-    box-shadow:0 0 0 .15rem rgba(37,99,235,.15);
+    box-shadow:0 0 0 .15rem rgba(81, 68, 204,.15);
 
 }
 
@@ -126,7 +126,7 @@ label span{
 
 input[readonly]{
 
-    background:#f5f7fb;
+    background:#f5f6fa;
 
     font-weight:700;
 
@@ -148,9 +148,9 @@ textarea.form-control{
 
 .summary-box{
 
-    background:#f8fbff;
+    background:#f5f6fa;
 
-    border:1px solid #dbeafe;
+    border:1px solid #eef0f8;
 
     border-radius:15px;
 
@@ -178,7 +178,7 @@ textarea.form-control{
 
     padding:12px 0;
 
-    border-bottom:1px dashed #dbeafe;
+    border-bottom:1px dashed #eef0f8;
 
 }
 
@@ -192,7 +192,7 @@ textarea.form-control{
 
     font-size:17px;
 
-    color:#2563eb;
+    color:#5144cc;
 
 }
 
@@ -224,7 +224,7 @@ textarea.form-control{
 
 .btn-primary{
 
-    background:#2563eb;
+    background:#5144cc;
 
     border:none;
 
@@ -232,7 +232,7 @@ textarea.form-control{
 
 .btn-primary:hover{
 
-    background:#1d4ed8;
+    background:#141d35;
 
     transform:translateY(-2px);
 
@@ -240,7 +240,7 @@ textarea.form-control{
 
 .btn-success{
 
-    background:#22c55e;
+    background:#5144cc;
 
     border:none;
 
@@ -248,7 +248,7 @@ textarea.form-control{
 
 .btn-success:hover{
 
-    background:#16a34a;
+    background:#5144cc;
 
     transform:translateY(-2px);
 

@@ -38,7 +38,7 @@
             <span class="new-tag-pill" *ngIf="project.status">{{ project.status }}</span>
             <span class="new-tag-pill" *ngIf="!project.status">Available</span>
           </div>
-          <button type="button" class="card-quick-edit-btn" (click)="editProject(project.id || project._id); $event.stopPropagation()" title="Edit Project" style="background: #f1f5f9; color: #2563eb; border: 1px solid #cbd5e1; border-radius: 4px; padding: 2px 7px; font-size: 11px; font-weight: 600; cursor: pointer; display: inline-flex; align-items: center; gap: 4px;">
+          <button type="button" class="card-quick-edit-btn" (click)="editProject(project.id || project._id); $event.stopPropagation()" title="Edit Project" style="background: #f1f5f9; color: #5144cc; border: 1px solid #cbd5e1; border-radius: 4px; padding: 2px 7px; font-size: 11px; font-weight: 600; cursor: pointer; display: inline-flex; align-items: center; gap: 4px;">
             <i class="fas fa-edit"></i> Edit
           </button>
         </div>
@@ -165,28 +165,28 @@
         </button>
         <div class="actions-menu project-actions-dropdown" *ngIf="showActions" (click)="$event.stopPropagation()" style="position: absolute; right: 0; top: 100%; display: block; z-index: 1000; max-height: 480px; overflow-y: auto; box-shadow: 0 10px 30px rgba(0,0,0,0.15); border-radius: 12px; width: 320px; border: 1px solid #e2e8f0;">
           <a (click)="editProject(); showActions = false;">
-            <i class="fas fa-edit" style="color: #2563eb;"></i>
+            <i class="fas fa-edit" style="color: #5144cc;"></i>
             <div>
               <h6>Edit Project Details</h6>
               <span>Edit all information & photos</span>
             </div>
           </a>
           <a (click)="openStatusModal()">
-            <i class="fas fa-check-circle" style="color: #10b981;"></i>
+            <i class="fas fa-check-circle" style="color: #5144cc;"></i>
             <div>
               <h6>Change Status</h6>
               <span>Change status</span>
             </div>
           </a>
           <a (click)="openPublishModal()">
-            <i class="fas fa-globe" style="color: #3b82f6;"></i>
+            <i class="fas fa-globe" style="color: #5144cc;"></i>
             <div>
               <h6>Publish</h6>
               <span>Publish property on website</span>
             </div>
           </a>
           <a (click)="openTowersModal()">
-            <i class="fas fa-building" style="color: #6366f1;"></i>
+            <i class="fas fa-building" style="color: #5144cc;"></i>
             <div>
               <h6>Towers/Block</h6>
               <span>View, add, modify,delete towers</span>
@@ -200,7 +200,7 @@
             </div>
           </a>
           <a (click)="openChargesModal()">
-            <i class="fas fa-rupee-sign" style="color: #10b981;"></i>
+            <i class="fas fa-rupee-sign" style="color: #5144cc;"></i>
             <div>
               <h6>Project Charges</h6>
               <span>View, add, modify,delete Project charges</span>
@@ -277,7 +277,7 @@
 
       <div class="search-btns-row">
         <button class="btn-search-blue" (click)="triggerSearch()">SEARCH</button>
-        <button class="btn-search-blue">ADVANCE SEARCH</button>
+        <button class="btn-search-blue">Advanced Search</button>
       </div>
 
       <div class="stats-grid">
@@ -417,7 +417,7 @@
 
         <!-- Opportunities Found Match -->
         <div class="opportunities-found-wrapper" style="text-align: center; margin-top: 18px;" *ngIf="matchingOpportunitiesCount > 0">
-          <button class="opportunities-btn" (click)="openMatchingOpportunitiesModal()" style="background-color: #22c55e; color: white; border: none; padding: 6px 16px; border-radius: 20px; font-size: 11px; font-weight: 700; text-transform: uppercase; cursor: pointer; display: inline-flex; align-items: center; gap: 6px;">
+          <button class="opportunities-btn" (click)="openMatchingOpportunitiesModal()" style="background-color: #5144cc; color: white; border: none; padding: 6px 16px; border-radius: 20px; font-size: 11px; font-weight: 700; text-transform: uppercase; cursor: pointer; display: inline-flex; align-items: center; gap: 6px;">
             <i class="fas fa-check-circle"></i> {{ matchingOpportunitiesCount }} OPPORTUNITIES FOUND
           </button>
         </div>
@@ -815,7 +815,7 @@
           <div style="margin-bottom: 22px;">
             <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 12px;">
               <span style="font-size: 13px; font-weight: 700; color: #0f172a; display: flex; align-items: center; gap: 8px;">
-                <i class="fas fa-images" style="color: #059669;"></i> Project Gallery Images
+                <i class="fas fa-images" style="color: #4034b0;"></i> Project Gallery Images
                 <span style="font-size: 11px; background: #e0f2fe; color: #0369a1; padding: 2px 8px; border-radius: 12px; font-weight: 600;">
                   {{ projectImages ? projectImages.length : 0 }} attached
                 </span>
@@ -836,7 +836,7 @@
                   <div style="font-size: 11px; font-weight: 600; color: #1e293b; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;" [title]="img.name">{{ img.name }}</div>
                   <div style="font-size: 10px; color: #64748b; margin-top: 2px; display: flex; justify-content: space-between;">
                     <span>{{ img.size || 'Image' }}</span>
-                    <span style="color: #2563eb;"><i class="fas fa-search-plus"></i> View</span>
+                    <span style="color: #5144cc;"><i class="fas fa-search-plus"></i> View</span>
                   </div>
                 </div>
               </div>
@@ -861,7 +861,7 @@
             <div *ngIf="projectDocuments && projectDocuments.length > 0" style="display: flex; flex-direction: column; gap: 8px;">
               <div *ngFor="let doc of projectDocuments" style="display: flex; align-items: center; justify-content: space-between; background: #fff; border: 1px solid #e2e8f0; border-radius: 8px; padding: 10px 14px;">
                 <div style="display: flex; align-items: center; gap: 10px;">
-                  <div style="width: 36px; height: 36px; border-radius: 6px; background: #eff6ff; color: #2563eb; display: flex; align-items: center; justify-content: center; font-size: 18px;">
+                  <div style="width: 36px; height: 36px; border-radius: 6px; background: #eff6ff; color: #5144cc; display: flex; align-items: center; justify-content: center; font-size: 18px;">
                     <i class="fas" [ngClass]="doc.name?.toLowerCase()?.endsWith('.pdf') ? 'fa-file-pdf' : (doc.name?.toLowerCase()?.endsWith('.doc') || doc.name?.toLowerCase()?.endsWith('.docx') ? 'fa-file-word' : 'fa-file-alt')"></i>
                   </div>
                   <div>
@@ -874,7 +874,7 @@
                   </div>
                 </div>
                 <div style="display: flex; align-items: center; gap: 8px;">
-                  <button type="button" (click)="openDocPreview(doc)" style="background: #eff6ff; color: #2563eb; border: 1px solid #bfdbfe; font-size: 12px; font-weight: 600; cursor: pointer; padding: 5px 12px; border-radius: 6px; display: inline-flex; align-items: center; gap: 5px;">
+                  <button type="button" (click)="openDocPreview(doc)" style="background: #eff6ff; color: #5144cc; border: 1px solid #bfdbfe; font-size: 12px; font-weight: 600; cursor: pointer; padding: 5px 12px; border-radius: 6px; display: inline-flex; align-items: center; gap: 5px;">
                     <i class="fas fa-eye"></i> Preview / View File
                   </button>
                 </div>
@@ -952,7 +952,7 @@
           </div>
         </div>
         <div class="redesign-action-buttons-row" style="margin-left: 140px;">
-          <button class="submit-redesign-btn" (click)="submitStatusUpdate()" style="background-color: #0284c7; color: white; border: none; padding: 8px 16px; font-size: 13px; font-weight: bold; border-radius: 2px; cursor: pointer; text-transform: uppercase; box-shadow: 0 1px 3px rgba(0,0,0,0.12), 0 1px 2px rgba(0,0,0,0.24); transition: all 0.2s ease;">SUBMIT</button>
+          <button class="submit-redesign-btn" (click)="submitStatusUpdate()" style="background-color: #5144cc; color: white; border: none; padding: 8px 16px; font-size: 13px; font-weight: bold; border-radius: 2px; cursor: pointer; text-transform: uppercase; box-shadow: 0 1px 3px rgba(0,0,0,0.12), 0 1px 2px rgba(0,0,0,0.24); transition: all 0.2s ease;">SUBMIT</button>
         </div>
       </div>
     </div>
@@ -969,11 +969,11 @@
         <div class="redesign-form-row" style="display: flex; align-items: center; margin-bottom: 20px; margin-left: 140px;">
           <div class="redesign-radio-group" style="display: flex; align-items: center;">
             <label class="redesign-radio-label" style="display: flex; align-items: center; cursor: pointer; font-size: 13px; color: #666; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; margin-right: 20px;">
-              <input type="radio" [value]="true" [(ngModel)]="publishStatus" name="publishStatusRadio" style="margin-right: 6px; width: 16px; height: 16px; accent-color: #0284c7;" />
+              <input type="radio" [value]="true" [(ngModel)]="publishStatus" name="publishStatusRadio" style="margin-right: 6px; width: 16px; height: 16px; accent-color: #5144cc;" />
               Publish
             </label>
             <label class="redesign-radio-label" style="display: flex; align-items: center; cursor: pointer; font-size: 13px; color: #666; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;">
-              <input type="radio" [value]="false" [(ngModel)]="publishStatus" name="publishStatusRadio" style="margin-right: 6px; width: 16px; height: 16px; accent-color: #0284c7;" />
+              <input type="radio" [value]="false" [(ngModel)]="publishStatus" name="publishStatusRadio" style="margin-right: 6px; width: 16px; height: 16px; accent-color: #5144cc;" />
               Unpublish
             </label>
           </div>
@@ -994,18 +994,18 @@
         <!-- Checkboxes -->
         <div class="redesign-form-row" style="display: flex; flex-direction: column; margin-bottom: 20px; margin-left: 140px; gap: 8px;">
           <label class="redesign-checkbox-label" style="display: flex; align-items: center; cursor: pointer; font-size: 13px; color: #666; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;">
-            <input type="checkbox" [(ngModel)]="doNotPublishPrice" style="margin-right: 8px; width: 14px; height: 14px; accent-color: #0284c7;" />
+            <input type="checkbox" [(ngModel)]="doNotPublishPrice" style="margin-right: 8px; width: 14px; height: 14px; accent-color: #5144cc;" />
             Do not publish price information
           </label>
           <label class="redesign-checkbox-label" style="display: flex; align-items: center; cursor: pointer; font-size: 13px; color: #666; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;">
-            <input type="checkbox" [(ngModel)]="stayOnPageAfterSubmit" style="margin-right: 8px; width: 14px; height: 14px; accent-color: #0284c7;" />
+            <input type="checkbox" [(ngModel)]="stayOnPageAfterSubmit" style="margin-right: 8px; width: 14px; height: 14px; accent-color: #5144cc;" />
             Stay on this page after submission
           </label>
         </div>
 
         <!-- Action buttons -->
         <div class="redesign-action-buttons-row" style="margin-left: 140px; display: flex; gap: 10px;">
-          <button class="submit-redesign-btn" (click)="submitPublish()" style="background-color: #0284c7; color: white; border: none; padding: 8px 16px; font-size: 13px; font-weight: bold; border-radius: 2px; cursor: pointer; text-transform: uppercase; box-shadow: 0 1px 3px rgba(0,0,0,0.12);">PUBLISH</button>
+          <button class="submit-redesign-btn" (click)="submitPublish()" style="background-color: #5144cc; color: white; border: none; padding: 8px 16px; font-size: 13px; font-weight: bold; border-radius: 2px; cursor: pointer; text-transform: uppercase; box-shadow: 0 1px 3px rgba(0,0,0,0.12);">PUBLISH</button>
           <button class="cancel-redesign-btn" (click)="showPublishModal = false" style="background-color: #6c757d; color: white; border: none; padding: 8px 16px; font-size: 13px; font-weight: bold; border-radius: 2px; cursor: pointer; text-transform: uppercase; box-shadow: 0 1px 3px rgba(0,0,0,0.12);">CANCEL</button>
         </div>
       </div>
@@ -1022,8 +1022,8 @@
       <div class="modal-body-clean" style="padding: 20px;">
         <!-- Add Tower Button styled like mock -->
         <div class="redesign-add-btn-wrapper" style="margin-bottom: 20px;">
-          <button class="redesign-add-tower-btn" (click)="enterAddTower()" style="display: inline-flex; align-items: stretch; padding: 0; border: none; border-radius: 2px; overflow: hidden; background: #0284c7; color: white; cursor: pointer; font-size: 13px; font-weight: bold; box-shadow: 0 1px 3px rgba(0,0,0,0.12);">
-            <span class="plus-icon-block" style="background: #0271ab; display: flex; align-items: center; justify-content: center; width: 34px; height: 34px;"><i class="fas fa-plus"></i></span>
+          <button class="redesign-add-tower-btn" (click)="enterAddTower()" style="display: inline-flex; align-items: stretch; padding: 0; border: none; border-radius: 2px; overflow: hidden; background: #5144cc; color: white; cursor: pointer; font-size: 13px; font-weight: bold; box-shadow: 0 1px 3px rgba(0,0,0,0.12);">
+            <span class="plus-icon-block" style="background: #4034b0; display: flex; align-items: center; justify-content: center; width: 34px; height: 34px;"><i class="fas fa-plus"></i></span>
             <span class="btn-text-block" style="display: flex; align-items: center; padding: 0 16px; height: 34px;">ADD TOWER</span>
           </button>
         </div>
@@ -1043,8 +1043,8 @@
                 <td style="padding: 12px; color: #555;">{{ t.completionDate || '—' }}</td>
                 <td style="padding: 12px;">
                   <!-- Icon buttons inside blue boxes -->
-                  <button class="redesign-action-icon-btn edit" (click)="editTower(idx)" style="background: #0284c7; border: none; color: white; padding: 6px 8px; border-radius: 2px; cursor: pointer; margin-right: 6px; font-size: 12px;"><i class="fas fa-edit"></i></button>
-                  <button class="redesign-action-icon-btn delete" (click)="deleteTower(idx)" style="background: #0284c7; border: none; color: white; padding: 6px 8px; border-radius: 2px; cursor: pointer; font-size: 12px;"><i class="fas fa-trash-alt"></i></button>
+                  <button class="redesign-action-icon-btn edit" (click)="editTower(idx)" style="background: #5144cc; border: none; color: white; padding: 6px 8px; border-radius: 2px; cursor: pointer; margin-right: 6px; font-size: 12px;"><i class="fas fa-edit"></i></button>
+                  <button class="redesign-action-icon-btn delete" (click)="deleteTower(idx)" style="background: #5144cc; border: none; color: white; padding: 6px 8px; border-radius: 2px; cursor: pointer; font-size: 12px;"><i class="fas fa-trash-alt"></i></button>
                 </td>
               </tr>
               <tr *ngIf="projectTowers.length === 0">
@@ -1080,7 +1080,7 @@
 
         <!-- Buttons row -->
         <div class="redesign-action-buttons-row" style="margin-left: 160px; display: flex; gap: 10px;">
-          <button class="submit-redesign-btn" (click)="addOrUpdateTower()" style="background-color: #0284c7; color: white; border: none; padding: 8px 16px; font-size: 13px; font-weight: bold; border-radius: 2px; cursor: pointer; text-transform: uppercase; box-shadow: 0 1px 3px rgba(0,0,0,0.12);">SUBMIT</button>
+          <button class="submit-redesign-btn" (click)="addOrUpdateTower()" style="background-color: #5144cc; color: white; border: none; padding: 8px 16px; font-size: 13px; font-weight: bold; border-radius: 2px; cursor: pointer; text-transform: uppercase; box-shadow: 0 1px 3px rgba(0,0,0,0.12);">SUBMIT</button>
           <button class="cancel-redesign-btn" (click)="cancelTowerForm()" style="background-color: #6c757d; color: white; border: none; padding: 8px 16px; font-size: 13px; font-weight: bold; border-radius: 2px; cursor: pointer; text-transform: uppercase; box-shadow: 0 1px 3px rgba(0,0,0,0.12);">CANCEL</button>
         </div>
       </div>
@@ -1101,8 +1101,8 @@
         
         <!-- Add Plan Button Styled like Tower -->
         <div class="redesign-add-btn-wrapper" style="margin-bottom: 20px;">
-          <button class="redesign-add-tower-btn" (click)="enterAddPlan()" style="display: inline-flex; align-items: stretch; padding: 0; border: none; border-radius: 2px; overflow: hidden; background: #0284c7; color: white; cursor: pointer; font-size: 13px; font-weight: bold; box-shadow: 0 1px 3px rgba(0,0,0,0.12);">
-            <span class="plus-icon-block" style="background: #0271ab; display: flex; align-items: center; justify-content: center; width: 34px; height: 34px;"><i class="fas fa-plus"></i></span>
+          <button class="redesign-add-tower-btn" (click)="enterAddPlan()" style="display: inline-flex; align-items: stretch; padding: 0; border: none; border-radius: 2px; overflow: hidden; background: #5144cc; color: white; cursor: pointer; font-size: 13px; font-weight: bold; box-shadow: 0 1px 3px rgba(0,0,0,0.12);">
+            <span class="plus-icon-block" style="background: #4034b0; display: flex; align-items: center; justify-content: center; width: 34px; height: 34px;"><i class="fas fa-plus"></i></span>
             <span class="btn-text-block" style="display: flex; align-items: center; padding: 0 16px; height: 34px;">ADD PLAN</span>
           </button>
         </div>
@@ -1113,10 +1113,10 @@
             
             <!-- Card Header -->
             <div class="plan-card-header" style="display: flex; justify-content: space-between; align-items: center; padding: 10px 15px; border-bottom: 1px solid #c8d6e5; background: #f8f9fa;">
-              <span style="font-weight: bold; color: #0284c7; font-size: 14px;">{{ p.propertyType }}</span>
+              <span style="font-weight: bold; color: #5144cc; font-size: 14px;">{{ p.propertyType }}</span>
               <div style="display: flex; gap: 5px;">
-                <button (click)="editPlan(idx)" style="background: #0284c7; border: none; color: white; padding: 6px 8px; border-radius: 2px; cursor: pointer; font-size: 12px;"><i class="fas fa-edit"></i></button>
-                <button (click)="deletePlan(idx)" style="background: #0284c7; border: none; color: white; padding: 6px 8px; border-radius: 2px; cursor: pointer; font-size: 12px;"><i class="fas fa-trash-alt"></i></button>
+                <button (click)="editPlan(idx)" style="background: #5144cc; border: none; color: white; padding: 6px 8px; border-radius: 2px; cursor: pointer; font-size: 12px;"><i class="fas fa-edit"></i></button>
+                <button (click)="deletePlan(idx)" style="background: #5144cc; border: none; color: white; padding: 6px 8px; border-radius: 2px; cursor: pointer; font-size: 12px;"><i class="fas fa-trash-alt"></i></button>
               </div>
             </div>
             
@@ -1400,7 +1400,7 @@
 
         <!-- Action Buttons -->
         <div class="redesign-action-buttons-row" style="margin-left: 160px; display: flex; gap: 10px;">
-          <button class="submit-redesign-btn" (click)="addOrUpdatePlan()" style="background-color: #0284c7; color: white; border: none; padding: 8px 16px; font-size: 13px; font-weight: bold; border-radius: 2px; cursor: pointer; text-transform: uppercase; box-shadow: 0 1px 3px rgba(0,0,0,0.12);">SUBMIT</button>
+          <button class="submit-redesign-btn" (click)="addOrUpdatePlan()" style="background-color: #5144cc; color: white; border: none; padding: 8px 16px; font-size: 13px; font-weight: bold; border-radius: 2px; cursor: pointer; text-transform: uppercase; box-shadow: 0 1px 3px rgba(0,0,0,0.12);">SUBMIT</button>
           <button class="cancel-redesign-btn" (click)="cancelPlanForm()" style="background-color: #6c757d; color: white; border: none; padding: 8px 16px; font-size: 13px; font-weight: bold; border-radius: 2px; cursor: pointer; text-transform: uppercase; box-shadow: 0 1px 3px rgba(0,0,0,0.12);">CANCEL</button>
         </div>
 
@@ -1439,7 +1439,7 @@
             <label style="display: block; font-size: 11px; font-weight: 600; color: #475569; margin-bottom: 4px;">Remarks / Description</label>
             <input type="text" [(ngModel)]="newCharge.description" placeholder="e.g. One-time fee, payable at possession" style="width: 100%; padding: 8px 12px; border: 1px solid #cbd5e1; border-radius: 6px; font-size: 13px;" />
           </div>
-          <button class="modal-submit-btn" (click)="addOrUpdateCharge()" style="background: #2563eb; color: white; border: none; padding: 8px 16px; border-radius: 6px; font-size: 13px; font-weight: 600; cursor: pointer; transition: background 0.2s; margin-bottom: 20px;">
+          <button class="modal-submit-btn" (click)="addOrUpdateCharge()" style="background: #5144cc; color: white; border: none; padding: 8px 16px; border-radius: 6px; font-size: 13px; font-weight: 600; cursor: pointer; transition: background 0.2s; margin-bottom: 20px;">
             {{ editingChargeIndex !== null ? 'Update Charge' : 'Add Charge' }}
           </button>
         </div>
@@ -1459,12 +1459,12 @@
               <tr *ngFor="let c of projectCharges; let idx = index" style="border-bottom: 1px solid #f1f5f9;">
                 <td style="padding: 10px 14px; font-weight: 600; color: #0f172a;">{{ c.name }}</td>
                 <td style="padding: 10px 14px; color: #475569;">{{ c.type }}</td>
-                <td style="padding: 10px 14px; color: #10b981; font-weight: 500;">
+                <td style="padding: 10px 14px; color: #5144cc; font-weight: 500;">
                   {{ c.type === 'Fixed' ? formatPriceCr(c.amount) : c.amount + '%' }}
                 </td>
                 <td style="padding: 10px 14px; color: #475569;">{{ c.description || '—' }}</td>
                 <td style="padding: 10px 14px; text-align: right;">
-                  <button class="icon-edit-btn" (click)="editCharge(idx)" style="background: none; border: none; color: #2563eb; cursor: pointer; margin-right: 10px;"><i class="fas fa-edit"></i></button>
+                  <button class="icon-edit-btn" (click)="editCharge(idx)" style="background: none; border: none; color: #5144cc; cursor: pointer; margin-right: 10px;"><i class="fas fa-edit"></i></button>
                   <button class="icon-delete-btn" (click)="deleteCharge(idx)" style="background: none; border: none; color: #ef4444; cursor: pointer;"><i class="fas fa-trash-alt"></i></button>
                 </td>
               </tr>
@@ -1505,7 +1505,7 @@
             <label style="display: block; font-size: 11px; font-weight: 600; color: #475569; margin-bottom: 4px;">Detailed Description</label>
             <input type="text" [(ngModel)]="newPaymentPlan.description" placeholder="e.g. Foundation layout and slab pouring completion" style="width: 100%; padding: 8px 12px; border: 1px solid #cbd5e1; border-radius: 6px; font-size: 13px;" />
           </div>
-          <button class="modal-submit-btn" (click)="addOrUpdatePaymentPlan()" style="background: #2563eb; color: white; border: none; padding: 8px 16px; border-radius: 6px; font-size: 13px; font-weight: 600; cursor: pointer; transition: background 0.2s; margin-bottom: 20px;">
+          <button class="modal-submit-btn" (click)="addOrUpdatePaymentPlan()" style="background: #5144cc; color: white; border: none; padding: 8px 16px; border-radius: 6px; font-size: 13px; font-weight: 600; cursor: pointer; transition: background 0.2s; margin-bottom: 20px;">
             {{ editingPaymentPlanIndex !== null ? 'Update Milestone' : 'Add Milestone' }}
           </button>
         </div>
@@ -1528,7 +1528,7 @@
                 <td style="padding: 10px 14px; color: #475569;">{{ p.event || '—' }}</td>
                 <td style="padding: 10px 14px; color: #475569;">{{ p.description || '—' }}</td>
                 <td style="padding: 10px 14px; text-align: right;">
-                  <button class="icon-edit-btn" (click)="editPaymentPlan(idx)" style="background: none; border: none; color: #2563eb; cursor: pointer; margin-right: 10px;"><i class="fas fa-edit"></i></button>
+                  <button class="icon-edit-btn" (click)="editPaymentPlan(idx)" style="background: none; border: none; color: #5144cc; cursor: pointer; margin-right: 10px;"><i class="fas fa-edit"></i></button>
                   <button class="icon-delete-btn" (click)="deletePaymentPlan(idx)" style="background: none; border: none; color: #ef4444; cursor: pointer;"><i class="fas fa-trash-alt"></i></button>
                 </td>
               </tr>
@@ -1554,7 +1554,7 @@
           <i class="fas fa-images upload-icon" style="font-size: 32px; color: #94a3b8; margin-bottom: 10px; display: block;"></i>
           <p style="margin: 0 0 14px 0; font-size: 13px; color: #475569;">Select project photographs, floorplans, or renders to upload</p>
           <input type="file" (change)="onImageFileSelected($event)" accept="image/*" class="file-input-element" id="image-upload-input" style="display: none;" />
-          <label for="image-upload-input" class="file-upload-label-btn" style="background: #2563eb; color: white; border: none; padding: 8px 16px; border-radius: 6px; font-size: 13px; font-weight: 600; cursor: pointer; display: inline-block;">Choose Image File</label>
+          <label for="image-upload-input" class="file-upload-label-btn" style="background: #5144cc; color: white; border: none; padding: 8px 16px; border-radius: 6px; font-size: 13px; font-weight: 600; cursor: pointer; display: inline-block;">Choose Image File</label>
         </div>
 
         <div class="images-gallery-grid" style="display: grid; grid-template-columns: repeat(auto-fill, minmax(130px, 1fr)); gap: 12px; max-height: 250px; overflow-y: auto; padding: 4px;">
@@ -1585,7 +1585,7 @@
           <i class="fas fa-file-pdf upload-icon" style="font-size: 32px; color: #ef4444; margin-bottom: 10px; display: block;"></i>
           <p style="margin: 0 0 14px 0; font-size: 13px; color: #475569;">Select brochure PDFs, maps, contract templates or spreadsheets</p>
           <input type="file" (change)="onDocumentFileSelected($event)" class="file-input-element" id="doc-upload-input" style="display: none;" />
-          <label for="doc-upload-input" class="file-upload-label-btn" style="background: #2563eb; color: white; border: none; padding: 8px 16px; border-radius: 6px; font-size: 13px; font-weight: 600; cursor: pointer; display: inline-block;">Choose Document File</label>
+          <label for="doc-upload-input" class="file-upload-label-btn" style="background: #5144cc; color: white; border: none; padding: 8px 16px; border-radius: 6px; font-size: 13px; font-weight: 600; cursor: pointer; display: inline-block;">Choose Document File</label>
         </div>
 
         <div class="documents-list-wrapper" style="display: flex; flex-direction: column; gap: 8px; max-height: 250px; overflow-y: auto;">
@@ -1598,7 +1598,7 @@
               </div>
             </div>
             <div class="doc-actions" style="display: flex; gap: 8px; flex-shrink: 0;">
-              <button class="doc-btn download" (click)="downloadDocument(doc)" style="background: #f1f5f9; border: none; border-radius: 4px; padding: 6px 10px; color: #2563eb; cursor: pointer; font-size: 12px;" title="Download"><i class="fas fa-download"></i></button>
+              <button class="doc-btn download" (click)="downloadDocument(doc)" style="background: #f1f5f9; border: none; border-radius: 4px; padding: 6px 10px; color: #5144cc; cursor: pointer; font-size: 12px;" title="Download"><i class="fas fa-download"></i></button>
               <button class="doc-btn delete" (click)="deleteDocument(idx)" style="background: #fdf2f2; border: none; border-radius: 4px; padding: 6px 10px; color: #ef4444; cursor: pointer; font-size: 12px;" title="Delete"><i class="fas fa-trash-alt"></i></button>
             </div>
           </div>
@@ -1645,10 +1645,10 @@
 
         <!-- General File Info Preview (e.g. Word, Excel, etc.) -->
         <div *ngIf="!previewModalDoc.isPdf && !previewModalDoc.isImage" style="text-align: center; padding: 40px 20px;">
-          <i class="fas fa-file-word" style="font-size: 48px; color: #2563eb; margin-bottom: 16px;"></i>
+          <i class="fas fa-file-word" style="font-size: 48px; color: #5144cc; margin-bottom: 16px;"></i>
           <h4 style="margin: 0 0 8px; color: #0f172a;">{{ previewModalDoc.name }}</h4>
           <p style="color: #64748b; font-size: 13px; margin: 0 0 20px;">Category: {{ previewModalDoc.category }} &bull; Size: {{ previewModalDoc.size }}</p>
-          <a [href]="previewModalDoc.data" [download]="previewModalDoc.name" class="btn-primary-blue" style="display: inline-flex; align-items: center; gap: 8px; text-decoration: none; padding: 8px 20px; font-size: 13px; border-radius: 6px; background: #2563eb; color: #fff;">
+          <a [href]="previewModalDoc.data" [download]="previewModalDoc.name" class="btn-primary-blue" style="display: inline-flex; align-items: center; gap: 8px; text-decoration: none; padding: 8px 20px; font-size: 13px; border-radius: 6px; background: #5144cc; color: #fff;">
             <i class="fas fa-download"></i> Download File
           </a>
         </div>
@@ -1693,7 +1693,7 @@
           <i class="fas fa-file-alt" style="font-size: 64px; color: #60a5fa;"></i>
           <h4 style="margin: 0; font-size: 18px;">{{ selectedDetailMediaModal.name }}</h4>
           <p style="margin: 0; color: #94a3b8; font-size: 13px;" *ngIf="selectedDetailMediaModal.size">Size: {{ selectedDetailMediaModal.size }}</p>
-          <button type="button" (click)="downloadDocument(selectedDetailMediaModal)" style="background: #2563eb; color: #fff; border: none; padding: 10px 20px; border-radius: 8px; font-weight: 600; cursor: pointer; display: inline-flex; align-items: center; gap: 8px;">
+          <button type="button" (click)="downloadDocument(selectedDetailMediaModal)" style="background: #5144cc; color: #fff; border: none; padding: 10px 20px; border-radius: 8px; font-weight: 600; cursor: pointer; display: inline-flex; align-items: center; gap: 8px;">
             <i class="fas fa-download"></i> Download Document
           </button>
         </div>

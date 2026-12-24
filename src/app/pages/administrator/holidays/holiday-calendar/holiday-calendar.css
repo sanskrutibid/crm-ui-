@@ -96,7 +96,7 @@
 
 .legend.national{
 
-    background:#2563eb;
+    background:#5144cc;
 
 }
 
@@ -108,7 +108,7 @@
 
 .legend.company{
 
-    background:#22c55e;
+    background:#5144cc;
 
 }
 
@@ -140,7 +140,7 @@
 
 .calendar-table th{
 
-    background:#2563eb;
+    background:#5144cc;
 
     color:#fff;
 
@@ -204,7 +204,7 @@
 
 .calendar-table td:hover{
 
-    background:#f8fbff;
+    background:#f5f6fa;
 
     cursor:pointer;
 

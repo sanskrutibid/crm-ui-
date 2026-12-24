@@ -75,7 +75,7 @@
 
       <!-- NEW SECTION: PROPERTY TYPE (below Project Name) -->
       <div class="form-row-group property-type-section">
-        <label class="form-label-lbl"><i class="fas fa-building" style="color: #062b1b; margin-right: 6px;"></i>Property Type</label>
+        <label class="form-label-lbl"><i class="fas fa-building" style="color: #141d35; margin-right: 6px;"></i>Property Type</label>
         <select class="form-dropdown-ctrl" style="width: 100%; max-width: 360px;" [ngModel]="projectData.propertyType" (ngModelChange)="onPropertyTypeChange($event)">
           <option value="">Select Property Type</option>
           <option *ngFor="let pt of propertyTypeOptions" [value]="pt">{{ pt }}</option>
@@ -256,7 +256,7 @@
             </div>
 
             <!-- Price preview / error -->
-            <div *ngIf="projectData.price" style="font-size: 13px; color: #166534; margin-top: 6px;">
+            <div *ngIf="projectData.price" style="font-size: 13px; color: #4034b0; margin-top: 6px;">
               = {{ formatPrice(projectData.price) }} ({{ projectData.price | number:'1.0-0' }})
             </div>
             <div *ngIf="basePriceTouched && basePriceText && !projectData.price" style="font-size: 12px; color: #e11d48; margin-top: 6px;">
@@ -274,7 +274,7 @@
               <div style="font-size: 15px; color: #0f172a;">
                 <strong>{{ cfg.bhk }}</strong>
                 <span style="margin: 0 6px; color: #0f172a;">-</span>
-                <span style="color: #166534;">Base Price: {{ formatPrice(cfg.price) }}</span>
+                <span style="color: #4034b0;">Base Price: {{ formatPrice(cfg.price) }}</span>
               </div>
               <button type="button" (click)="removeBhkConfig(i)" title="Remove" style="background: transparent; color: #e11d48; border: none; font-size: 15px; cursor: pointer; padding: 4px 8px;">
                 <i class="fas fa-trash-alt"></i>
@@ -299,7 +299,7 @@
             (blur)="basePriceTouched = true"
             (keydown.enter)="$event.preventDefault()"
           />
-          <div *ngIf="projectData.price" style="font-size: 12px; color: #166534; margin-top: 4px;">
+          <div *ngIf="projectData.price" style="font-size: 12px; color: #4034b0; margin-top: 4px;">
             = {{ formatPrice(projectData.price) }} ({{ projectData.price | number:'1.0-0' }})
           </div>
           <div *ngIf="basePriceTouched && basePriceText && !projectData.price" style="font-size: 12px; color: #e11d48; margin-top: 4px;">
@@ -415,7 +415,7 @@
       <div class="form-row-group upload-section-box" style="display: block; background: #f8fafc; border: 1px dashed #cbd5e1; padding: 18px; border-radius: 12px; margin-bottom: 20px;">
         <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 12px; flex-wrap: wrap; gap: 10px;">
           <h4 style="margin: 0; font-size: 14px; font-weight: 700; color: #0f172a; display: flex; align-items: center; gap: 8px;">
-            <i class="fas fa-images" style="color: #062b1b;"></i> Project Gallery Images
+            <i class="fas fa-images" style="color: #141d35;"></i> Project Gallery Images
             <span style="font-size: 11px; font-weight: 600; color: #0369a1; background: #e0f2fe; padding: 2px 8px; border-radius: 12px;">
               Max 8 images ({{ projectData.images.length }}/8)
             </span>
@@ -447,7 +447,7 @@
       <div class="form-row-group upload-section-box" style="display: block; background: #f8fafc; border: 1px dashed #cbd5e1; padding: 18px; border-radius: 12px; margin-bottom: 20px;">
         <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 12px; flex-wrap: wrap; gap: 10px;">
           <h4 style="margin: 0; font-size: 14px; font-weight: 700; color: #0f172a; display: flex; align-items: center; gap: 8px;">
-            <i class="fas fa-file-pdf" style="color: #062b1b;"></i> Project Documents & Attachments
+            <i class="fas fa-file-pdf" style="color: #141d35;"></i> Project Documents & Attachments
             <span style="font-size: 11px; font-weight: 600; color: #0369a1; background: #e0f2fe; padding: 2px 8px; border-radius: 12px;">
               Max 8 documents ({{ projectData.documents.length }}/8)
             </span>
@@ -470,7 +470,7 @@
         <div *ngIf="projectData.documents.length > 0" class="documents-list-grid" style="display: flex; flex-direction: column; gap: 8px; margin-top: 10px;">
           <div *ngFor="let doc of projectData.documents; let idx = index" style="display: flex; align-items: center; justify-content: space-between; background: #fff; padding: 10px 14px; border: 1px solid #e2e8f0; border-radius: 8px;">
             <div style="display: flex; align-items: center; gap: 10px;">
-              <i class="fas fa-file-alt" style="color: #2563eb; font-size: 18px;"></i>
+              <i class="fas fa-file-alt" style="color: #5144cc; font-size: 18px;"></i>
               <div>
                 <div style="font-size: 13px; font-weight: 600; color: #1e293b;">{{ doc.name }}</div>
                 <div style="font-size: 11px; color: #64748b; display: flex; gap: 10px; margin-top: 2px;">
@@ -481,7 +481,7 @@
               </div>
             </div>
             <div style="display: flex; align-items: center; gap: 8px;">
-              <button type="button" (click)="openDocPreview(doc)" title="Preview Document" style="background: #eff6ff; color: #2563eb; border: 1px solid #bfdbfe; font-size: 12px; font-weight: 600; cursor: pointer; padding: 4px 10px; border-radius: 6px; display: inline-flex; align-items: center; gap: 4px;">
+              <button type="button" (click)="openDocPreview(doc)" title="Preview Document" style="background: #eff6ff; color: #5144cc; border: 1px solid #bfdbfe; font-size: 12px; font-weight: 600; cursor: pointer; padding: 4px 10px; border-radius: 6px; display: inline-flex; align-items: center; gap: 4px;">
                 <i class="fas fa-eye"></i> Preview
               </button>
               <button type="button" (click)="removeDocument(idx)" title="Remove Document" style="background: transparent; color: #ef4444; border: none; font-size: 14px; cursor: pointer; padding: 4px 8px;">
@@ -536,7 +536,7 @@
 
         <!-- GPS Locate Me Button -->
         <button type="button" (click)="locateCurrentPosition()" title="Detect current GPS location"
-          style="position: absolute; top: 10px; right: 10px; z-index: 500; background: #ffffff; color: #0284c7; border: 1px solid #cbd5e1; border-radius: 8px; padding: 6px 12px; font-size: 12px; font-weight: 600; cursor: pointer; box-shadow: 0 2px 6px rgba(0,0,0,0.15); display: flex; align-items: center; gap: 6px;">
+          style="position: absolute; top: 10px; right: 10px; z-index: 500; background: #ffffff; color: #5144cc; border: 1px solid #cbd5e1; border-radius: 8px; padding: 6px 12px; font-size: 12px; font-weight: 600; cursor: pointer; box-shadow: 0 2px 6px rgba(0,0,0,0.15); display: flex; align-items: center; gap: 6px;">
           <i class="fas fa-location-arrow"></i>
           <span>My Location</span>
         </button>
@@ -572,7 +572,7 @@
                 (mouseenter)="activeSuggestionIndex = i"
                 [style.background]="i === activeSuggestionIndex ? '#e0f2fe' : '#fff'"
                 style="display: flex; gap: 10px; align-items: flex-start; padding: 8px 12px; cursor: pointer; line-height: 1.35;">
-                <i class="fas fa-map-marker-alt" style="color: #0284c7; margin-top: 3px;"></i>
+                <i class="fas fa-map-marker-alt" style="color: #5144cc; margin-top: 3px;"></i>
                 <span style="min-width: 0;">
                   <span style="display: block; font-weight: 600; font-size: 13px; color: #0f172a;">{{ sg.mainText }}</span>
                   <span style="display: block; font-size: 12px; color: #64748b;">{{ sg.secondaryText }}</span>
@@ -709,10 +709,10 @@
       </div>
 
       <!-- Dynamic Matching Opportunity Alert -->
-      <div class="dynamic-matches-alert" style="margin-top: 15px; margin-bottom: 20px; background-color: #f0fdf4; border: 1px solid #bbf7d0; padding: 12px 16px; border-radius: 8px; display: flex; align-items: center; gap: 10px;">
-        <i class="fas fa-check-circle" style="color: #22c55e; font-size: 20px;"></i>
+      <div class="dynamic-matches-alert" style="margin-top: 15px; margin-bottom: 20px; background-color: #f5f6fa; border: 1px solid #dfe4ed; padding: 12px 16px; border-radius: 8px; display: flex; align-items: center; gap: 10px;">
+        <i class="fas fa-check-circle" style="color: #5144cc; font-size: 20px;"></i>
         <div>
-          <h4 style="margin: 0; color: #166534; font-size: 13px; font-weight: 700;">{{ getMatchingOpportunitiesCount() }} MATCHING OPPORTUNITIES FOUND</h4>
+          <h4 style="margin: 0; color: #4034b0; font-size: 13px; font-weight: 700;">{{ getMatchingOpportunitiesCount() }} MATCHING OPPORTUNITIES FOUND</h4>
           <p style="margin: 3px 0 0; color: #1e293b; font-size: 11px;">Based on the city, locality, price, area, type, and BHK config of this project.</p>
         </div>
       </div>
@@ -722,7 +722,7 @@
         <div style="display: flex; align-items: center; justify-content: space-between; border-bottom: 1px solid #e2e8f0; padding-bottom: 12px; margin-bottom: 16px; flex-wrap: wrap; gap: 10px;">
           <div>
             <h4 style="margin: 0; font-size: 15px; font-weight: 700; color: #0f172a; display: flex; align-items: center; gap: 8px;">
-              <i class="fas fa-folder-open" style="color: #2563eb;"></i> Attached Images & Documents Details
+              <i class="fas fa-folder-open" style="color: #5144cc;"></i> Attached Images & Documents Details
             </h4>
             <span style="font-size: 11px; color: #64748b; font-weight: 500;">
               Review all media files that will be saved with this project record.
@@ -732,7 +732,7 @@
             <span style="font-size: 12px; font-weight: 600; color: #0369a1; background: #e0f2fe; padding: 4px 10px; border-radius: 20px; display: inline-flex; align-items: center; gap: 5px;">
               <i class="fas fa-database"></i> Total Size: {{ getTotalPayloadSizeFormatted() }}
             </span>
-            <button type="button" (click)="goToStep(3)" style="background: #eff6ff; color: #2563eb; border: 1px solid #bfdbfe; font-size: 12px; font-weight: 600; cursor: pointer; padding: 5px 12px; border-radius: 6px; display: inline-flex; align-items: center; gap: 5px;">
+            <button type="button" (click)="goToStep(3)" style="background: #eff6ff; color: #5144cc; border: 1px solid #bfdbfe; font-size: 12px; font-weight: 600; cursor: pointer; padding: 5px 12px; border-radius: 6px; display: inline-flex; align-items: center; gap: 5px;">
               <i class="fas fa-edit"></i> Modify Files in Step 3
             </button>
           </div>
@@ -742,7 +742,7 @@
         <div style="margin-bottom: 20px;">
           <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 10px;">
             <span style="font-size: 13px; font-weight: 700; color: #334155; display: flex; align-items: center; gap: 6px;">
-              <i class="fas fa-images" style="color: #059669;"></i> Gallery Images ({{ projectData.images.length }}/8)
+              <i class="fas fa-images" style="color: #4034b0;"></i> Gallery Images ({{ projectData.images.length }}/8)
             </span>
           </div>
 
@@ -760,7 +760,7 @@
                 <div style="font-size: 11px; font-weight: 600; color: #1e293b; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;" [title]="img.name">{{ img.name }}</div>
                 <div style="font-size: 10px; color: #64748b; margin-top: 2px; display: flex; justify-content: space-between;">
                   <span>{{ img.size }}</span>
-                  <span style="color: #2563eb;"><i class="fas fa-search-plus"></i> View</span>
+                  <span style="color: #5144cc;"><i class="fas fa-search-plus"></i> View</span>
                 </div>
               </div>
             </div>
@@ -782,7 +782,7 @@
           <div *ngIf="projectData.documents.length > 0" style="display: flex; flex-direction: column; gap: 8px;">
             <div *ngFor="let doc of projectData.documents; let idx = index" style="display: flex; align-items: center; justify-content: space-between; background: #fff; border: 1px solid #e2e8f0; border-radius: 8px; padding: 10px 14px;">
               <div style="display: flex; align-items: center; gap: 10px;">
-                <div style="width: 34px; height: 34px; border-radius: 6px; background: #eff6ff; color: #2563eb; display: flex; align-items: center; justify-content: center; font-size: 16px;">
+                <div style="width: 34px; height: 34px; border-radius: 6px; background: #eff6ff; color: #5144cc; display: flex; align-items: center; justify-content: center; font-size: 16px;">
                   <i class="fas" [ngClass]="doc.name.toLowerCase().endsWith('.pdf') ? 'fa-file-pdf' : (doc.name.toLowerCase().endsWith('.doc') || doc.name.toLowerCase().endsWith('.docx') ? 'fa-file-word' : 'fa-file-alt')"></i>
                 </div>
                 <div>
@@ -795,7 +795,7 @@
                 </div>
               </div>
               <div style="display: flex; align-items: center; gap: 8px;">
-                <button type="button" (click)="openDocPreview(doc)" style="background: #eff6ff; color: #2563eb; border: 1px solid #bfdbfe; font-size: 11px; font-weight: 600; cursor: pointer; padding: 4px 10px; border-radius: 6px; display: inline-flex; align-items: center; gap: 4px;">
+                <button type="button" (click)="openDocPreview(doc)" style="background: #eff6ff; color: #5144cc; border: 1px solid #bfdbfe; font-size: 11px; font-weight: 600; cursor: pointer; padding: 4px 10px; border-radius: 6px; display: inline-flex; align-items: center; gap: 4px;">
                   <i class="fas fa-eye"></i> Preview
                 </button>
               </div>
@@ -852,7 +852,7 @@
 
         <!-- General File Info Preview (e.g. Word, Excel, etc.) -->
         <div *ngIf="!previewModalDoc.isPdf && !previewModalDoc.isImage" style="text-align: center; padding: 40px 20px;">
-          <i class="fas fa-file-word" style="font-size: 48px; color: #2563eb; margin-bottom: 16px;"></i>
+          <i class="fas fa-file-word" style="font-size: 48px; color: #5144cc; margin-bottom: 16px;"></i>
           <h4 style="margin: 0 0 8px; color: #0f172a;">{{ previewModalDoc.name }}</h4>
           <p style="color: #64748b; font-size: 13px; margin: 0 0 20px;">Category: {{ previewModalDoc.category }} &bull; Size: {{ previewModalDoc.size }}</p>
           <a [href]="previewModalDoc.data" [download]="previewModalDoc.name" class="btn-primary-blue" style="display: inline-flex; align-items: center; gap: 8px; text-decoration: none; padding: 8px 20px; font-size: 13px;">

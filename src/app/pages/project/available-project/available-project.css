@@ -8,11 +8,11 @@
   grid-column: span 2 !important;
   font-size: 13px !important;
   font-weight: 600 !important;
-  color: #0d5a38 !important;
+  color: #5144cc !important;
   margin-top: 20px !important;
   margin-bottom: 5px !important;
   padding-bottom: 5px !important;
-  border-bottom: 2px solid #edf2f7 !important;
+  border-bottom: 2px solid #e8eeeb !important;
   display: flex !important;
   align-items: center !important;
   gap: 8px !important;
@@ -28,9 +28,9 @@
 }
 
 .amenity-chip-pill {
-  background: #f0fdf4 !important;
-  color: #166534 !important;
-  border: 1px solid #bbf7d0 !important;
+  background: #f5f6fa !important;
+  color: #4034b0 !important;
+  border: 1px solid #dfe4ed !important;
   padding: 4px 10px !important;
   border-radius: 20px !important;
   font-size: 12px !important;
@@ -61,7 +61,7 @@
   padding: 24px 20px;
   border-radius: 16px;
   background: #ffffff;
-  border: 1px solid #edf2f7;
+  border: 1px solid #e8eeeb;
   margin-bottom: 24px;
   box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.02), 0 2px 4px -1px rgba(0, 0, 0, 0.01);
 }
@@ -69,7 +69,7 @@
 .project-hero-title-row {
   font-size: 20px !important;
   font-weight: 700 !important;
-  color: #1e293b !important;
+  color: #17223b !important;
   margin-bottom: 8px !important;
   display: flex !important;
   align-items: center !important;
@@ -80,13 +80,13 @@
 
 .title-details-suffix {
   font-weight: 500 !important;
-  color: #64748b !important;
+  color: #596781 !important;
   font-size: 16px !important;
 }
 
 .project-hero-locality {
   font-size: 13px !important;
-  color: #475569 !important;
+  color: #495371 !important;
   margin-bottom: 16px !important;
   display: flex !important;
   align-items: center !important;
@@ -120,15 +120,15 @@
 }
 
 .hero-pill-badge.published {
-  background-color: #22c55e !important;
+  background-color: #5144cc !important;
 }
 
 .hero-pill-badge.available {
-  background-color: #3b82f6 !important;
+  background-color: #5144cc !important;
 }
 
 .hero-pill-badge.shared {
-  background-color: #64748b !important;
+  background-color: #596781 !important;
 }
 
 .project-action-icons-row {
@@ -143,9 +143,9 @@
   width: 40px !important;
   height: 40px !important;
   border-radius: 50% !important;
-  border: 1px solid #cbd5e1 !important;
+  border: 1px solid #d4dbea !important;
   background: #ffffff !important;
-  color: #0284c7 !important;
+  color: #4034b0 !important;
   font-size: 16px !important;
   cursor: pointer !important;
   display: flex !important;
@@ -159,7 +159,7 @@
 }
 
 .action-circle-btn:hover {
-  background: #f1f5f9 !important;
+  background: #f5f6fa !important;
   transform: translateY(-2px) !important;
   box-shadow: 0 4px 10px rgba(0, 0, 0, 0.08) !important;
 }
@@ -176,7 +176,7 @@
   left: 50% !important;
   transform: translateX(-50%) !important;
   background: #ffffff !important;
-  border: 1px solid #e2e8f0 !important;
+  border: 1px solid #dfe4ed !important;
   border-radius: 8px !important;
   box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05) !important;
   z-index: 999 !important;
@@ -189,7 +189,7 @@
 .share-menu-list a {
   padding: 8px 16px !important;
   font-size: 12px !important;
-  color: #334155 !important;
+  color: #3b4660 !important;
   display: flex !important;
   align-items: center !important;
   gap: 8px !important;
@@ -200,16 +200,16 @@
 }
 
 .share-menu-list a:hover {
-  background-color: #f8fafc !important;
-  color: #0284c7 !important;
+  background-color: #f5f6fa !important;
+  color: #4034b0 !important;
 }
 
 /* Premium Project Details Grid & Row Overrides */
 .profile-details-workspace {
-  background: #f8fafc !important;
+  background: #f5f6fa !important;
   border-radius: 24px !important;
   padding: 30px !important;
-  border: 1px solid #e2e8f0 !important;
+  border: 1px solid #dfe4ed !important;
   box-shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.05) !important;
 }
 
@@ -217,11 +217,11 @@
   grid-column: span 2 !important;
   font-size: 14px !important;
   font-weight: 700 !important;
-  color: #1e293b !important;
+  color: #17223b !important;
   margin-top: 32px !important;
   margin-bottom: 12px !important;
   padding-bottom: 8px !important;
-  border-bottom: 1px solid #e2e8f0 !important;
+  border-bottom: 1px solid #dfe4ed !important;
   display: flex !important;
   align-items: center !important;
   gap: 8px !important;
@@ -234,7 +234,7 @@
   align-items: center !important;
   gap: 16px !important;
   background: #ffffff !important;
-  border: 1px solid #e2e8f0 !important;
+  border: 1px solid #dfe4ed !important;
   border-radius: 12px !important;
   padding: 16px 20px !important;
   box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.02), 0 2px 4px -1px rgba(0, 0, 0, 0.01) !important;
@@ -245,13 +245,13 @@
 .table-info-row:hover {
   transform: translateY(-2px) !important;
   box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.04), 0 4px 6px -2px rgba(0, 0, 0, 0.02) !important;
-  border-color: #cbd5e1 !important;
+  border-color: #d4dbea !important;
 }
 
 .info-cell-icon {
-  color: #0d5a38 !important;
+  color: #5144cc !important;
   font-size: 14px !important;
-  background: #f0fdf4 !important;
+  background: #f5f6fa !important;
   width: 34px !important;
   height: 34px !important;
   display: flex !important;
@@ -259,7 +259,7 @@
   justify-content: center !important;
   border-radius: 8px !important;
   margin-right: 0 !important;
-  border: 1px solid #dcfce7 !important;
+  border: 1px solid #eef0f8 !important;
   flex-shrink: 0 !important;
   margin-top: 0 !important;
 }
@@ -267,7 +267,7 @@
 .row-title-lbl {
   font-size: 10px !important;
   font-weight: 600 !important;
-  color: #64748b !important;
+  color: #596781 !important;
   text-transform: uppercase !important;
   letter-spacing: 0.5px !important;
   margin-bottom: 2px !important;
@@ -275,14 +275,14 @@
 
 .row-desc-val {
   font-size: 13px !important;
-  color: #1e293b !important;
+  color: #17223b !important;
   font-weight: 500 !important;
   margin: 0 !important;
 }
 
 .google-map-embed-row {
   border-radius: 16px !important;
-  border: 1px solid #e2e8f0 !important;
+  border: 1px solid #dfe4ed !important;
   box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.04) !important;
 }
 
@@ -321,25 +321,25 @@
 
 .matching-opportunities-modal-content .modal-header {
   padding: 20px 24px !important;
-  border-bottom: 1px solid #e2e8f0 !important;
+  border-bottom: 1px solid #dfe4ed !important;
   display: flex !important;
   justify-content: space-between !important;
   align-items: center !important;
-  background: #f8fafc !important;
+  background: #f5f6fa !important;
 }
 
 .matching-opportunities-modal-content .modal-header h3 {
   margin: 0 !important;
   font-size: 1.25rem !important;
   font-weight: 700 !important;
-  color: #1e293b !important;
+  color: #17223b !important;
 }
 
 .matching-opportunities-modal-content .modal-header .close-btn {
   background: none !important;
   border: none !important;
   font-size: 1.75rem !important;
-  color: #64748b !important;
+  color: #596781 !important;
   cursor: pointer !important;
   padding: 0 !important;
   line-height: 1 !important;
@@ -354,12 +354,12 @@
   padding: 24px !important;
   overflow-y: auto !important;
   flex-grow: 1 !important;
-  background: #f1f5f9 !important;
+  background: #f5f6fa !important;
 }
 
 .matching-opportunity-card {
   background: #ffffff !important;
-  border: 1px solid #e2e8f0 !important;
+  border: 1px solid #dfe4ed !important;
   border-radius: 12px !important;
   padding: 16px !important;
   margin-bottom: 16px !important;
@@ -378,7 +378,7 @@
   justify-content: space-between !important;
   align-items: center !important;
   margin-bottom: 12px !important;
-  border-bottom: 1px solid #f1f5f9 !important;
+  border-bottom: 1px solid #f5f6fa !important;
   padding-bottom: 8px !important;
 }
 
@@ -392,12 +392,12 @@
 }
 
 .opp-client-name i {
-  color: #0d5a38 !important;
+  color: #5144cc !important;
 }
 
 .opp-purpose-badge {
-  background: #dbeafe !important;
-  color: #1e40af !important;
+  background: #eef0f8 !important;
+  color: #141d35 !important;
   font-size: 0.75rem !important;
   font-weight: 700 !important;
   padding: 4px 8px !important;
@@ -408,28 +408,28 @@
 .opp-card-details p {
   margin: 6px 0 !important;
   font-size: 0.85rem !important;
-  color: #475569 !important;
+  color: #495371 !important;
   line-height: 1.4 !important;
 }
 
 .opp-card-details strong {
-  color: #334155 !important;
+  color: #3b4660 !important;
 }
 
 .budget-highlight {
-  color: #2563eb !important;
+  color: #5144cc !important;
   font-weight: 600 !important;
 }
 
 .no-matches {
   text-align: center !important;
   padding: 40px 20px !important;
-  color: #64748b !important;
+  color: #596781 !important;
 }
 
 .no-matches i {
   font-size: 3rem !important;
   margin-bottom: 16px !important;
-  color: #cbd5e1 !important;
+  color: #d4dbea !important;
   display: block !important;
 }

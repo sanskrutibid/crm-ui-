@@ -6,7 +6,7 @@
   padding: 20px;
   background: #f6f8fc;
   min-height: 100vh;
-  font-family: 'Outfit', 'Inter', sans-serif;
+  font-family: var(--font-sans, 'Plus Jakarta Sans', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif);
 }
 
 /* LEFT SIDEBAR */
@@ -20,7 +20,7 @@
   position: sticky;
   top: 20px;
   height: fit-content;
-  border: 1px solid #edf2f7;
+  border: 1px solid #e8eeeb;
 }
 
 .sidebar-header h3 {
@@ -31,7 +31,7 @@
 }
 
 .sidebar-header span {
-  color: #64748b;
+  color: #596781;
   font-size: 14px;
 }
 
@@ -46,7 +46,7 @@
   margin-bottom: 12px;
   border-radius: 16px;
   background: #fff;
-  border: 1px solid #e2e8f0;
+  border: 1px solid #dfe4ed;
   cursor: pointer;
   transition: .3s;
 }
@@ -60,8 +60,8 @@
   width: 48px;
   height: 48px;
   border-radius: 14px;
-  background: #f1f5f9;
-  color: #475569;
+  background: #f5f6fa;
+  color: #495371;
   font-weight: 700;
   display: flex;
   align-items: center;
@@ -72,18 +72,18 @@
 .process-step h5 {
   font-size: 15px;
   font-weight: 600;
-  color: #1e293b;
+  color: #17223b;
   margin: 0 0 2px 0;
 }
 
 .process-step p {
   font-size: 12px;
-  color: #64748b;
+  color: #596781;
   margin: 0;
 }
 
 .process-step.active {
-  background: linear-gradient(135deg, #062b1b, #0f766e);
+  background: linear-gradient(135deg, #5144cc, #0f766e);
   border: none;
 }
 
@@ -94,7 +94,7 @@
 
 .process-step.active .step-number {
   background: #fff;
-  color: #062b1b;
+  color: #5144cc;
 }
 
 /* RIGHT FORM PANEL */
@@ -105,7 +105,7 @@
   border-radius: 24px;
   padding: 35px;
   box-shadow: 0 10px 35px rgba(15, 23, 42, .08);
-  border: 1px solid #edf2f7;
+  border: 1px solid #e8eeeb;
 }
 
 .form-heading {
@@ -114,7 +114,7 @@
   color: #0f172a;
   margin: 0 0 30px 0;
   padding-bottom: 20px;
-  border-bottom: 1px solid #e2e8f0;
+  border-bottom: 1px solid #dfe4ed;
 }
 
 /* FORM ROWS & LABELS */
@@ -131,7 +131,7 @@
   min-width: 220px;
   font-size: 14px;
   font-weight: 600;
-  color: #334155;
+  color: #3b4660;
   padding-top: 14px;
 }
 
@@ -197,15 +197,15 @@
   display: flex;
   align-items: center;
   gap: 10px;
-  background: #f8fafc;
-  border: 1px solid #e2e8f0;
+  background: #f5f6fa;
+  border: 1px solid #dfe4ed;
   padding: 12px 18px;
   border-radius: 12px;
   cursor: pointer;
   transition: .3s;
   font-size: 14px;
   font-weight: 500;
-  color: #334155;
+  color: #3b4660;
   user-select: none;
 }
 
@@ -221,7 +221,7 @@
 .checkbox-label:hover,
 .radio-label:hover {
   border-color: #0f766e;
-  background: #f1f5f9;
+  background: #f5f6fa;
 }
 
 /* ERROR VALIDATIONS */
@@ -248,11 +248,11 @@
 /* GPS CONTAINER */
 
 .gps-disclaimer {
-  background: #eff6ff;
-  border: 1px solid #bfdbfe;
+  background: #f5f6fa;
+  border: 1px solid #dfe4ed;
   padding: 16px;
   border-radius: 14px;
-  color: #1d4ed8;
+  color: #141d35;
   font-size: 14px;
   font-weight: 500;
   display: flex;
@@ -273,7 +273,7 @@
   display: flex;
   justify-content: flex-end;
   gap: 12px;
-  border-top: 1px solid #e2e8f0;
+  border-top: 1px solid #dfe4ed;
   padding-top: 25px;
 }
 
@@ -282,15 +282,15 @@
   padding: 0 26px;
   border: none;
   border-radius: 14px;
-  background: #f1f5f9;
-  color: #475569;
+  background: #f5f6fa;
+  color: #495371;
   font-weight: 600;
   cursor: pointer;
   transition: .3s;
 }
 
 .cancel-btn:hover {
-  background: #e2e8f0;
+  background: #dfe4ed;
 }
 
 .contact-btn {
@@ -298,7 +298,7 @@
   padding: 0 20px;
   border: none;
   border-radius: 14px;
-  background: #22c55e;
+  background: #5144cc;
   color: #fff;
   font-weight: 600;
   cursor: pointer;
@@ -306,7 +306,7 @@
 }
 
 .contact-btn:hover {
-  background: #16a34a;
+  background: #5144cc;
   transform: translateY(-2px);
 }
 
@@ -315,7 +315,7 @@
   padding: 0 30px;
   border: none;
   border-radius: 14px;
-  background: linear-gradient(135deg, #062b1b, #0f766e);
+  background: linear-gradient(135deg, #5144cc, #0f766e);
   color: #fff;
   font-weight: 700;
   box-shadow: 0 8px 20px rgba(15, 118, 110, .25);
@@ -340,17 +340,17 @@
   padding: 12px 20px;
   border: none;
   border-radius: 12px;
-  background: #f8fafc;
+  background: #f5f6fa;
   color: #0f172a;
   font-weight: 600;
   cursor: pointer;
   transition: .3s;
-  border: 1px solid #e2e8f0;
+  border: 1px solid #dfe4ed;
 }
 
 .top-back-btn button:hover {
-  background: #f1f5f9;
-  border-color: #cbd5e1;
+  background: #f5f6fa;
+  border-color: #d4dbea;
 }
 
 .top-back-btn i {

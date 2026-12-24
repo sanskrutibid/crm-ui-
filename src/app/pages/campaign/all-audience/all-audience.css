@@ -3,7 +3,7 @@
    ========================================================================== */
 .marketing-workspace {
   padding: 30px;
-  background-color: #f8fafc;
+  background-color: #f5f6fa;
   min-height: 100vh;
 }
 
@@ -12,13 +12,13 @@
   margin: 0 auto 40px auto;
   background: #ffffff;
   border-radius: 12px;
-  border: 1px solid #e2e8f0;
+  border: 1px solid #dfe4ed;
   padding: 24px;
   box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
 }
 
 .page-top-header {
-  border-bottom: 1px solid #edf2f7;
+  border-bottom: 1px solid #e8eeeb;
   padding-bottom: 16px;
   margin-bottom: 20px;
 }
@@ -33,12 +33,12 @@
 }
 
 .page-title i {
-  color: #062b1b;
+  color: #5144cc;
 }
 
 .page-subtitle {
   font-size: 13.5px;
-  color: #64748b;
+  color: #596781;
   margin-top: 4px;
 }
 
@@ -54,7 +54,7 @@
   flex: 1;
   max-width: 450px;
   height: 40px;
-  border: 1px solid #cbd5e1;
+  border: 1px solid #d4dbea;
   border-radius: 6px;
   display: flex;
   align-items: center;
@@ -64,7 +64,7 @@
 }
 
 .search-container-box i {
-  color: #94a3b8;
+  color: #8491a8;
 }
 
 .search-container-box input {
@@ -72,14 +72,14 @@
   border: none;
   outline: none;
   font-size: 13.5px;
-  color: #334155;
+  color: #3b4660;
 }
 
 .action-blue-btn {
   height: 40px;
   padding: 0 16px;
   border: none;
-  background: #062b1b;;
+  background: #5144cc;;
   color: #ffffff;
   border-radius: 6px;
   font-size: 13px;
@@ -94,7 +94,7 @@
 
 
 .data-table-placeholder {
-  border: 2px dashed #e2e8f0;
+  border: 2px dashed #dfe4ed;
   border-radius: 8px;
   padding: 40px 20px;
   text-align: center;
@@ -103,18 +103,18 @@
 
 .empty-state-content h3 {
   font-size: 16px;
-  color: #334155;
+  color: #3b4660;
   margin: 12px 0 4px 0;
 }
 
 .empty-state-content p {
   font-size: 13px;
-  color: #64748b;
+  color: #596781;
 }
 
 .empty-icon {
   font-size: 40px;
-  color: #cbd5e1;
+  color: #d4dbea;
 }
 
 /* --- Modal Base (Premium Overlay) --- */
@@ -144,11 +144,11 @@
 
 .section-divider {
   font-size: 12px;
-  color: #0284c7;
+  color: #4034b0;
   text-transform: uppercase;
   font-weight: 800;
   letter-spacing: 1px;
-  border-bottom: 2px solid #f1f5f9;
+  border-bottom: 2px solid #f5f6fa;
   padding-bottom: 6px;
   margin: 20px 0 15px 0;
 }
@@ -171,7 +171,7 @@
 /* --- Dynamic Data Table Layout --- */
 .audience-table-wrapper {
   margin-top: 15px;
-  border: 1px solid #e2e8f0;
+  border: 1px solid #dfe4ed;
   border-radius: 8px;
   overflow: hidden;
   background: #ffffff;
@@ -184,35 +184,35 @@
 }
 
 .audience-grid-table th {
-  background: #f8fafc;
+  background: #f5f6fa;
   padding: 12px 16px;
   font-size: 13px;
   font-weight: 700;
-  color: #475569;
-  border-bottom: 2px solid #e2e8f0;
+  color: #495371;
+  border-bottom: 2px solid #dfe4ed;
 }
 
 .audience-grid-table td {
   padding: 14px 16px;
   font-size: 13.5px;
-  color: #334155;
-  border-bottom: 1px solid #f1f5f9;
+  color: #3b4660;
+  border-bottom: 1px solid #f5f6fa;
   vertical-align: middle;
 }
 
 .audience-grid-table tbody tr:hover {
-  background-color: #f8fafc;
+  background-color: #f5f6fa;
 }
 
 /* --- Badges, Status Dots & Inner Actions --- */
 .segment-pill {
-  background: #e0f2fe;
-  color: #0369a1;
+  background: #eef0f8;
+  color: #5144cc;
   padding: 4px 10px;
   border-radius: 12px;
   font-size: 12px;
   font-weight: 600;
-  border: 1px solid #bae6fd;
+  border: 1px solid #dfe4ed;
 }
 
 .status-dot {
@@ -222,16 +222,16 @@
   border-radius: 50%;
   margin-right: 6px;
 }
-.dot-active { background: #16a34a; }
-.dot-inactive { background: #94a3b8; }
+.dot-active { background: #5144cc; }
+.dot-inactive { background: #8491a8; }
 
 .view-profile-btn {
-  background: #f1f5f9;
-  border: 1px solid #cbd5e1;
+  background: #f5f6fa;
+  border: 1px solid #d4dbea;
   padding: 6px 12px;
   border-radius: 6px;
   font-size: 12.5px;
-  color: #334155;
+  color: #3b4660;
   font-weight: 600;
   cursor: pointer;
   display: inline-flex;
@@ -240,15 +240,15 @@
   transition: all 0.2s;
 }
 .view-profile-btn:hover {
-  background: #e2e8f0;
+  background: #dfe4ed;
   color: #0f172a;
-  border-color: #94a3b8;
+  border-color: #8491a8;
 }
 
 /* --- Modal Layout Internal Elements --- */
 .modal-header {
   padding: 16px 24px;
-  border-bottom: 1px solid #f1f5f9;
+  border-bottom: 1px solid #f5f6fa;
   display: flex;
   justify-content: space-between;
   align-items: center;
@@ -267,7 +267,7 @@
   background: none;
   border: none;
   font-size: 24px;
-  color: #94a3b8;
+  color: #8491a8;
   cursor: pointer;
   line-height: 1;
 }
@@ -293,14 +293,14 @@
 
 .detail-grid div {
   font-size: 13.5px;
-  color: #64748b;
+  color: #596781;
   display: flex;
   flex-direction: column;
   gap: 3px;
 }
 
 .detail-grid div strong {
-  color: #334155;
+  color: #3b4660;
   font-weight: 600;
 }
 
@@ -310,16 +310,16 @@
 
 .modal-footer {
   padding: 12px 24px;
-  border-top: 1px solid #f1f5f9;
+  border-top: 1px solid #f5f6fa;
   display: flex;
   justify-content: flex-end;
 }
 
 .close-bottom-btn {
-  background: #64748b;
+  background: #596781;
 }
 .close-bottom-btn:hover {
-  background: #475569;
+  background: #495371;
 }
 
 /* --- Profile Hero Card inside Modal --- */
@@ -327,16 +327,16 @@
   display: flex;
   align-items: center;
   gap: 16px;
-  background: #f8fafc;
+  background: #f5f6fa;
   padding: 16px;
   border-radius: 10px;
-  border: 1px solid #e2e8f0;
+  border: 1px solid #dfe4ed;
   margin-bottom: 15px;
 }
 
 .profile-avatar-box i {
   font-size: 48px;
-  color: #cbd5e1;
+  color: #d4dbea;
   display: block;
 }
 
@@ -349,7 +349,7 @@
 
 .profile-hero-text p {
   font-size: 13px;
-  color: #64748b;
+  color: #596781;
   margin: 0 0 6px 0;
 }
 
@@ -362,7 +362,7 @@
   width: fit-content;
   display: inline-block;
 }
-.bg-success { background: #16a34a; }
+.bg-success { background: #5144cc; }
 .bg-danger { background: #dc2626; }
 
 /* --- Tags Layout Styling --- */
@@ -373,12 +373,12 @@
 }
 
 .audience-tag-item {
-  background: #f1f5f9;
-  border: 1px solid #e2e8f0;
+  background: #f5f6fa;
+  border: 1px solid #dfe4ed;
   padding: 4px 10px;
   border-radius: 4px;
   font-size: 12px;
-  color: #475569;
+  color: #495371;
   font-weight: 600;
   display: flex;
   align-items: center;
@@ -386,7 +386,7 @@
 }
 .no-tags-text {
   font-size: 12.5px;
-  color: #94a3b8;
+  color: #8491a8;
   font-style: italic;
 }
 
@@ -398,7 +398,7 @@
 
 .stat-box-mini {
   background: #ffffff;
-  border: 1px solid #e2e8f0;
+  border: 1px solid #dfe4ed;
   padding: 12px;
   border-radius: 8px;
   text-align: center;
@@ -411,13 +411,13 @@
   font-size: 18px;
   font-weight: 800;
 }
-.text-blue { color: #0284c7; }
-.text-green { color: #16a34a; }
+.text-blue { color: #4034b0; }
+.text-green { color: #5144cc; }
 .text-orange { color: #ea580c; }
 
 .stat-label {
   font-size: 11px;
-  color: #64748b;
+  color: #596781;
   font-weight: 600;
   text-transform: uppercase;
   letter-spacing: 0.3px;

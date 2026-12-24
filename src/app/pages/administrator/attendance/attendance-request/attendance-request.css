@@ -48,7 +48,7 @@
 }
 
 .table th{
-    background:#f4f7fb;
+    background:#f5f6fa;
     padding:16px;
     font-weight:700;
     border:none;
@@ -97,7 +97,7 @@
 }
 
 .table tbody tr:hover{
-    background:#f8fbff;
+    background:#f5f6fa;
 }
 
 @media(max-width:768px){
@@ -125,7 +125,7 @@
 .req-modal {
   position: fixed; top: 50%; left: 50%;
   transform: translate(-50%, -50%);
-  width: 420px; max-width: 92vw;
+  width: 100%; max-width: 420px; max-width: 92vw;
   background: #fff; border-radius: 10px;
   box-shadow: 0 10px 30px rgba(0,0,0,0.3);
   z-index: 1060;

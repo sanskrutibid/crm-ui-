@@ -26,7 +26,7 @@
 
 .group-transfer-card .header {
 
- background:linear-gradient(135deg,#062b1b,#0f5132);
+ background:linear-gradient(135deg,#5144cc,#4034b0);
   color:#fff;
   padding: 22px 28px;
 
@@ -107,7 +107,7 @@
 
 .record-box strong {
 
-  color: #0f5132;
+  color: #4034b0;
 
   font-size: 22px;
 
@@ -187,7 +187,7 @@
 
   width: 100%;
 
-  border: 1px solid #e2e8f0;
+  border: 1px solid #dfe4ed;
 
   border-radius: 12px;
 
@@ -281,9 +281,9 @@
 
   border: 1px solid #d1d5db;
 
-  background: #f8fafc;
+  background: #f5f6fa;
 
-  color: #475569;
+  color: #495371;
 
   font-weight: 600;
 
@@ -314,7 +314,7 @@
 
   cursor: pointer;
 
-  background: #0f5132;
+  background: #4034b0;
 
   transition: .3s;
 }
@@ -358,7 +358,7 @@
 }
 
 .header{
-  background:linear-gradient(135deg,#062b1b,#0b4a2f);
+  background:linear-gradient(135deg,#5144cc,#4034b0);
   padding:18px 24px;
 
   display:flex;

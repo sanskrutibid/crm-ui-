@@ -46,7 +46,7 @@
           </div>
           <div class="contact-info">
             <h4>
-              <span class="online-dot" [style.background]="task.status === 'Open' ? '#5144cc' : '#dc2626'"></span>
+              <span class="online-dot" [style.background]="task.status === 'Open' ? '#22c55e' : '#ef4444'"></span>
               {{ task.task || task.title }}
             </h4>
             <p>{{ task.description || 'No description' }}</p>
@@ -56,7 +56,7 @@
         <div class="contact-right">
           <span class="date">{{ task.scheduledDate || task.dueDate }}</span>
           <p class="assignee">{{ task.assignedTo?.firstName ? (task.assignedTo.firstName + ' ' + (task.assignedTo.lastName || '')) : 'Unassigned' }}</p>
-          <span class="tag" [style.background]="task.status === 'Open' ? '#5144cc' : '#dc2626'">
+          <span class="tag" [style.background]="task.status === 'Open' ? '#10b981' : '#ef4444'">
             {{ task.status }}
           </span>
         </div>

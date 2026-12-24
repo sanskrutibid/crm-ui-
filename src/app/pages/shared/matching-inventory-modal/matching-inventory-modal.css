@@ -33,11 +33,11 @@
 
 .matching-modal-header {
   padding: 20px 24px;
-  border-bottom: 1px solid #e2e8f0;
+  border-bottom: 1px solid #dfe4ed;
   display: flex;
   align-items: center;
   justify-content: space-between;
-  background: #f8fafc;
+  background: #f5f6fa;
 }
 
 .header-title-box h3 {
@@ -53,14 +53,14 @@
 .header-title-box p {
   margin: 4px 0 0 0;
   font-size: 13px;
-  color: #64748b;
+  color: #596781;
 }
 
 .close-btn {
   background: transparent;
   border: none;
   font-size: 24px;
-  color: #94a3b8;
+  color: #8491a8;
   cursor: pointer;
   line-height: 1;
   padding: 4px 8px;
@@ -68,14 +68,14 @@
 }
 
 .close-btn:hover {
-  color: #1e293b;
-  background: #e2e8f0;
+  color: #17223b;
+  background: #dfe4ed;
 }
 
 .tabs-header {
   display: flex;
-  background: #f1f5f9;
-  border-bottom: 1px solid #e2e8f0;
+  background: #f5f6fa;
+  border-bottom: 1px solid #dfe4ed;
   padding: 0 24px;
 }
 
@@ -85,7 +85,7 @@
   padding: 12px 20px;
   font-size: 13px;
   font-weight: 600;
-  color: #64748b;
+  color: #596781;
   cursor: pointer;
   border-bottom: 3px solid transparent;
   display: flex;
@@ -95,8 +95,8 @@
 }
 
 .tab-btn.active {
-  color: #059669;
-  border-bottom-color: #059669;
+  color: #4034b0;
+  border-bottom-color: #4034b0;
   background: #ffffff;
 }
 
@@ -109,7 +109,7 @@
 .empty-matches {
   text-align: center;
   padding: 40px 20px;
-  color: #94a3b8;
+  color: #8491a8;
 }
 
 .empty-icon {
@@ -124,7 +124,7 @@
 }
 
 .inventory-match-card {
-  border: 1px solid #e2e8f0;
+  border: 1px solid #dfe4ed;
   border-radius: 12px;
   padding: 16px;
   background: #ffffff;
@@ -133,8 +133,8 @@
 }
 
 .inventory-match-card:hover {
-  border-color: #10b981;
-  box-shadow: 0 4px 12px rgba(16, 185, 129, 0.12);
+  border-color: #5144cc;
+  box-shadow: 0 4px 12px rgba(81, 68, 204, 0.12);
   transform: translateY(-1px);
 }
 
@@ -149,18 +149,18 @@
   margin: 0 0 4px 0;
   font-size: 15px;
   font-weight: 700;
-  color: #1e293b;
+  color: #17223b;
 }
 
 .loc-sub {
   font-size: 12px;
-  color: #64748b;
+  color: #596781;
 }
 
 .price-badge {
-  background: #ecfdf5;
-  color: #059669;
-  border: 1px solid #a7f3d0;
+  background: #f5f6fa;
+  color: #4034b0;
+  border: 1px solid #d5dceb;
   padding: 4px 12px;
   border-radius: 20px;
   font-size: 12px;
@@ -175,8 +175,8 @@
 }
 
 .detail-pill {
-  background: #f1f5f9;
-  color: #475569;
+  background: #f5f6fa;
+  color: #495371;
   padding: 4px 10px;
   border-radius: 6px;
   font-size: 12px;
@@ -190,17 +190,17 @@
   display: flex;
   justify-content: space-between;
   align-items: center;
-  border-top: 1px dashed #e2e8f0;
+  border-top: 1px dashed #dfe4ed;
   padding-top: 12px;
 }
 
 .owner-lbl {
   font-size: 12px;
-  color: #94a3b8;
+  color: #8491a8;
 }
 
 .btn-redirect {
-  background: #10b981;
+  background: #5144cc;
   color: #ffffff;
   border: none;
   padding: 6px 14px;
@@ -215,5 +215,5 @@
 }
 
 .btn-redirect:hover {
-  background: #059669;
+  background: #4034b0;
 }

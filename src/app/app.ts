@@ -5,6 +5,7 @@ import { NgApexchartsModule } from "ng-apexcharts";
 import { Header } from './layout/header/header';
 import { AuthService } from './pages/auth/auth.service';
 import { Footer } from './layout/footer/footer';
+import { environment } from './environments/environment';
 
 @Component({
   selector: 'app-root',
@@ -33,7 +34,7 @@ export class App implements OnInit {
   }
 
   shouldShowSidebarAndHeader(): boolean {
-    return this.authService.isAuthenticated() && !this.isAuthPage();
+    return !this.isAuthPage() && (!environment.production || this.authService.isAuthenticated());
   }
   ngOnInit() {
     if (typeof window !== 'undefined') {

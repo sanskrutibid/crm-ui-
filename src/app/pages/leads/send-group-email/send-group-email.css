@@ -36,7 +36,7 @@
 }
 
 .email-header{
-  background:linear-gradient(135deg,#062b1b,#0f5132);
+  background:linear-gradient(135deg,#5144cc,#4034b0);
   color:#fff;
   text-align:center;
   padding:28px;
@@ -49,7 +49,7 @@
 }
 
 .email-header span{
-  color:#10b981;
+  color:#5144cc;
 }
 
 .email-header p{
@@ -71,7 +71,7 @@
   margin-bottom:8px;
   font-size:14px;
   font-weight:600;
-  color:#334155;
+  color:#3b4660;
 }
 
 .form-group input,
@@ -88,8 +88,8 @@
 .form-group input:focus,
 .form-group select:focus{
   outline:none;
-  border-color:#10b981;
-  box-shadow:0 0 0 4px rgba(16,185,129,.12);
+  border-color:#5144cc;
+  box-shadow:0 0 0 4px rgba(81, 68, 204,.12);
 }
 
 /* Quill Editor */
@@ -103,7 +103,7 @@
 ::ng-deep .ql-toolbar{
   border:none !important;
   border-bottom:1px solid #e5e7eb !important;
-  background:#f8fafc;
+  background:#f5f6fa;
 }
 
 ::ng-deep .ql-container{
@@ -132,7 +132,7 @@
   margin-bottom:8px;
   font-size:14px;
   font-weight:600;
-  color:#334155;
+  color:#3b4660;
 }
 
 .schedule-field input{
@@ -145,8 +145,8 @@
 
 .schedule-field input:focus{
   outline:none;
-  border-color:#10b981;
-  box-shadow:0 0 0 4px rgba(16,185,129,.12);
+  border-color:#5144cc;
+  box-shadow:0 0 0 4px rgba(81, 68, 204,.12);
 }
 
 /* Footer */
@@ -163,14 +163,14 @@
   border-radius:12px;
   border:1px solid #d1d5db;
   background:#fff;
-  color:#475569;
+  color:#495371;
   font-weight:600;
   cursor:pointer;
   transition:.3s;
 }
 
 .btn-discard:hover{
-  background:#f8fafc;
+  background:#f5f6fa;
 }
 
 .btn-send{
@@ -178,7 +178,7 @@
   height:48px;
   border:none;
   border-radius:12px;
-  background:#062b1b;
+  background:#5144cc;
   color:#fff;
   font-weight:600;
   cursor:pointer;
@@ -186,7 +186,7 @@
 }
 
 .btn-send:hover{
-  background:#0b3d27;
+  background:#4034b0;
   transform:translateY(-1px);
 }
 

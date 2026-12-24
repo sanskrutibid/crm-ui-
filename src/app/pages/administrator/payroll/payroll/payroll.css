@@ -2,7 +2,7 @@
 
     padding:25px;
 
-    background:#f5f7fb;
+    background:#f5f6fa;
 
     min-height:100vh;
 
@@ -78,7 +78,7 @@
 
 .payroll-tabs button:hover{
 
-    background:#2563eb;
+    background:#5144cc;
 
     color:#fff;
 
@@ -86,7 +86,7 @@
 
 .payroll-tabs button.active{
 
-    background:#2563eb;
+    background:#5144cc;
 
     color:#fff;
 

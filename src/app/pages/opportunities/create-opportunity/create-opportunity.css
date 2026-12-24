@@ -1,7 +1,7 @@
 .opportunity-wrapper {
   padding: 20px;
   background-color: #ffffff;
-  font-family: Arial, sans-serif;
+  font-family: var(--font-sans, 'Plus Jakarta Sans', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif);
 }
 
 .form-main-title {
@@ -22,7 +22,7 @@
 /* LEFT PANEL */
 .wizard-stepper-container{
   width: 300px;
-  min-width: 300px;
+  min-width: min(100%, 300px);
   background: #fff;
   border-radius: 16px;
   padding: 30px 25px;
@@ -66,7 +66,7 @@
 }
 
 .step-line.filled{
-  background: #062b1b;
+  background: #5144cc;
 }
 
 .step-node{
@@ -82,9 +82,9 @@
   width: 52px !important;
   height: 52px !important;
   border-radius: 50%;
-  border: 2px solid #062b1b;
+  border: 2px solid #5144cc;
   background: #fff;
-  color: #062b1b;
+  color: #5144cc;
   display: flex;
   justify-content: center;
   align-items: center;
@@ -101,36 +101,36 @@
 }
 
 .step-node.active .circle-icon{
-  background: #062b1b;
+  background: #5144cc;
   color: #fff;
   box-shadow: 0 0 15px rgba(6,43,27,.25);
 }
 
 .step-node.active .step-label{
-  color: #062b1b;
+  color: #5144cc;
   font-weight: 700;
 }
 
 .step-node.completed .circle-icon{
-  background: #062b1b;
+  background: #5144cc;
   color: #fff;
 }
 
 .step-node.completed .circle-icon {
-  background-color: #062b1b;
-  border-color: #062b1b;
+  background-color: #5144cc;
+  border-color: #5144cc;
   color: #fff;
 }
 
 .step-line{
   width: 3px;
   height: 45px;
-  background: #e2e8f0;
+  background: #dfe4ed;
   margin-left: 24px;
 }
 
 .step-line.filled{
-  background: #062b1b;
+  background: #5144cc;
 }
 
 .step-instruction-text {
@@ -180,7 +180,7 @@ select{
 .form-control-input:focus,
 .form-control-textarea:focus,
 select:focus{
-  border-color: #062b1b;
+  border-color: #5144cc;
   box-shadow: 0 0 0 3px rgba(6,43,27,.1);
 }
 
@@ -201,7 +201,7 @@ select:focus{
 
 .btn-continue,
 .btn-submit{
-  background: #062b1b;
+  background: #5144cc;
   height: 44px;
   padding: 0 24px;
   border-radius: 10px;
@@ -264,7 +264,7 @@ select:focus{
 }
 
 .btn-continue {
-  background-color: #062b1b;
+  background-color: #5144cc;
   color: white;
   border: none;
   padding: 8px 18px;
@@ -275,7 +275,7 @@ select:focus{
 }
 
 .btn-submit {
-  background-color: #062b1b;
+  background-color: #5144cc;
   color: white;
   border: none;
   padding: 8px 22px;
@@ -324,7 +324,7 @@ select:focus{
   display: flex;
   align-items: center;
   gap: 8px;
-  background: #062b1b;
+  background: #5144cc;
   color: #fff;
   border: none;
   border-radius: 8px;
@@ -429,7 +429,7 @@ select:focus{
 
   gap: 5px !important;
 
-  background: #062b1b !important;
+  background: #5144cc !important;
   color: #ffffff !important;
 
   border: none !important;
@@ -512,7 +512,7 @@ select:focus{
 
   border-radius: 7px !important;
 
-  color: #062b1b !important;
+  color: #5144cc !important;
 
   font-size: 13px !important;
 
@@ -535,7 +535,7 @@ select:focus{
 
   white-space: nowrap !important;
 
-  color: #062b1b !important;
+  color: #5144cc !important;
 
   font-size: 13px !important;
 

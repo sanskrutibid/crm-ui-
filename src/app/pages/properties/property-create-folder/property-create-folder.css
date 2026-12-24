@@ -1,7 +1,7 @@
 .create-folder-page{
 
     min-height:100vh;
-    background:#f4f7fb;
+    background:#f5f6fa;
 
     display:flex;
     justify-content:center;
@@ -12,7 +12,7 @@
 
 .folder-card{
 
-    width:700px;
+    width: 100%; max-width: 700px;
 
     background:#fff;
 
@@ -82,7 +82,7 @@
 
 .page-header span{
 
-    color:#062b1b;
+    color:#5144cc;
 
     font-weight:700;
 }
@@ -131,7 +131,7 @@
 
 .form-group select:focus{
 
-    border-color:#062b1b;
+    border-color:#5144cc;
 
     outline:none;
 
@@ -157,7 +157,7 @@
 
     height:18px;
 
-    accent-color:#062b1b;
+    accent-color:#5144cc;
 }
 
 .btn-group{
@@ -175,7 +175,7 @@
 
     border:none;
 
-    background:#062b1b;
+    background:#5144cc;
 
     color:#fff;
 
