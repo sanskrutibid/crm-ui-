@@ -782,6 +782,15 @@ app-dashboard .permission-btn span { color: white !important; }
   text-align: left !important;
 }
 .lead-hero-section :is(h1,h2,h3,.hero-name,.hero-phone),.profile-header .profile-info :is(h2,h3,p) { color: var(--ink) !important; }
+.lead-hero-section .hero-avatar {
+  background: var(--mist) !important;
+  border: 1px solid var(--line) !important;
+  color: var(--accent) !important;
+}
+.lead-hero-section .hero-avatar i { color: var(--accent) !important; }
+.lead-hero-section .assignment-stamp { color: var(--muted) !important; }
+.lead-hero-section .status-sub-line { color: var(--accent) !important; }
+.lead-hero-section .next-follow { color: var(--muted) !important; }
 .utility-circular-bar { flex-wrap: wrap; margin: 0 0 0 auto !important; }
 .lead-info-table-sheet { display: grid !important; grid-template-columns: repeat(auto-fit,minmax(min(100%,270px),1fr)) !important; gap: 1px !important; background: var(--line); }
 .lead-info-table-sheet .table-info-row { border: none !important; border-radius: 0 !important; box-shadow: none !important; background: white !important; padding: 16px !important; overflow-wrap: anywhere; }
@@ -1171,11 +1180,31 @@ body { scrollbar-color: #abb6cc transparent; }
   color: var(--ink) !important;
   box-shadow: inset 4px 0 var(--accent) !important;
 }
+.contact-list .contact-card:is(.active-card, .active) :is(h4, p, span, i) {
+  color: var(--ink) !important;
+}
 .contact-list .contact-card :is(.requirement-title, .client-name, .location-text) {
   color: var(--ink) !important;
 }
 .contact-list .contact-card :is(.creation-date-stamp, .card-footer-timestamp) {
   color: var(--muted) !important;
+}
+.contact-list .contact-card:is(.active-card, .active) :is(.creation-date-stamp, .location-pin-icon, .card-footer-timestamp, .card-footer-timestamp span, .card-footer-timestamp i) {
+  color: var(--muted) !important;
+}
+.contact-list .contact-card:is(.active-card, .active) .card-footer-timestamp {
+  border-top-color: var(--line) !important;
+}
+.contact-list .contact-card:is(.active-card, .active) :is(.user-avatar-icon, .card-status-pipeline, .card-status-pipeline span, .card-status-pipeline i) {
+  color: var(--accent) !important;
+}
+.contact-list .contact-card:is(.active-card, .active) .metric-badge {
+  background: #ffffff !important;
+  color: var(--ink) !important;
+  border: 1px solid var(--line) !important;
+}
+.contact-list .contact-card:is(.active-card, .active) .metric-badge i {
+  color: var(--accent) !important;
 }
 .contact-list .card-header-row { flex-wrap: wrap !important; gap: 6px !important; }
 .contact-list .new-tag-pill {
@@ -1827,9 +1856,30 @@ body.dark-mode .top-actions > a {
 body.dark-mode .main-content :is(h1,h2,h3,h4,h5,h6,.dashboard-title,.sa-big,.sa-mini b,.panel-data h2,.panel-data p,.stat-value,.kpi-value,.hero-name,.requirement-title,.client-name,.page-title,.row-desc-val,.step-label) {
   color: #edf1fa !important;
 }
-body.dark-mode .main-content :is(p,small,.subtitle,.desc-text,.sa-muted,.sa-lbl,.creation-date-stamp,.card-footer-timestamp,.location-text) {
+body.dark-mode .main-content :is(p,small,.subtitle,.desc-text,.sa-muted,.sa-lbl,.creation-date-stamp,.card-footer-timestamp,.location-text,.assignment-stamp,.next-follow) {
   color: #9aa8c7 !important;
 }
+body.dark-mode .contact-list .contact-card:is(.active-card, .active) {
+  background: #232f50 !important;
+  color: #edf1fa !important;
+}
+body.dark-mode .contact-list .contact-card:is(.active-card, .active) :is(h4, p, span, i) {
+  color: #edf1fa !important;
+}
+body.dark-mode .contact-list .contact-card:is(.active-card, .active) :is(.creation-date-stamp, .location-pin-icon, .card-footer-timestamp, .card-footer-timestamp span, .card-footer-timestamp i) {
+  color: #9aa8c7 !important;
+}
+body.dark-mode .contact-list .contact-card:is(.active-card, .active) .metric-badge {
+  background: #1a233d !important;
+  color: #edf1fa !important;
+  border-color: #2f3e63 !important;
+}
+body.dark-mode .lead-hero-section .hero-avatar {
+  background: #232f50 !important;
+  border-color: #32416a !important;
+  color: #a99fff !important;
+}
+body.dark-mode .lead-hero-section .hero-avatar i { color: #a99fff !important; }
 body.dark-mode .main-content .page-header,
 body.dark-mode .main-content .page-top-header {
   background: transparent !important;
