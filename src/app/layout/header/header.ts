@@ -26,7 +26,7 @@ export class Header implements OnInit {
   public notificationService = inject(NotificationService);
   public gpsTrackingService = inject(GpsTrackingService);
   public globalSearchService = inject(GlobalSearchService);
-  private elementRef = inject(ElementRef);
+  private elementRef = inject<ElementRef<HTMLElement>>(ElementRef);
   private dashboardFilterService = inject(DashboardFilterService);
 
   userName = '';
@@ -68,17 +68,26 @@ openSubMenu: string | null = null;
     } else if (event.key === '/' && document.activeElement?.tagName !== 'INPUT' && document.activeElement?.tagName !== 'TEXTAREA') {
       event.preventDefault();
       this.focusSearchInput();
-    } else if (event.key === 'Escape' && this.isSearchDropdownOpen) {
-      this.closeSearchDropdown();
+    } else if (event.key === 'Escape') {
+      if (this.isSearchDropdownOpen) {
+        this.closeSearchDropdown();
+      }
+      if (this.mobileMenuOpen) {
+        this.closeMobileMenu();
+      }
     }
   }
-@HostListener('document:click')
-onDocumentClick() {
+@HostListener('document:click', ['$event'])
+onDocumentClick(event: MouseEvent) {
   this.openMenu = null;
   this.openSubMenu = null;
   this.isMenuOpen = false;
   this.isThemeMenuOpen = false;
   this.isNotificationOpen = false;
+
+  if (event.target instanceof Node && !this.elementRef.nativeElement.contains(event.target)) {
+    this.mobileMenuOpen = false;
+  }
 }
 
   focusSearchInput(): void {
@@ -130,6 +139,16 @@ onDocumentClick() {
   }
 
   ngOnInit() {
+    if (typeof window !== 'undefined') {
+      const savedAutoHide = localStorage.getItem('vaultstone_sidebar_autohide') === 'true';
+      this.isSidebarAutoHide = savedAutoHide;
+      document.body.classList.toggle('sidebar-autohide', savedAutoHide);
+
+      const savedDark = localStorage.getItem('vaultstone_dark_mode') === 'true';
+      this.isDarkMode = savedDark;
+      document.body.classList.toggle('dark-mode', savedDark);
+    }
+
     // NEW: Owner ne access badla ho to naya login kiye bina fresh permissions mil jayein
     if (this.authService.isAuthenticated()) {
       this.authService.refreshAccess().subscribe({ error: () => {} });
@@ -163,7 +182,6 @@ onDocumentClick() {
   }
 
   isSidebarOpen = false;
-  isMobileMenuOpen = false;
   isNotificationOpen = false;
   isGpsModalOpen = false;
 
@@ -199,9 +217,14 @@ onDocumentClick() {
     this.isSidebarOpen = false;
   }
 
-  toggleMobileMenu(event: Event) {
+  toggleMobileMenu(event: Event): void {
     event.stopPropagation();
-    this.isMobileMenuOpen = !this.isMobileMenuOpen;
+    if (this.mobileMenuOpen) {
+      this.closeMobileMenu();
+      return;
+    }
+
+    this.mobileMenuOpen = true;
   }
 
   @Output() toggleSidebar = new EventEmitter<void>();
@@ -225,11 +248,57 @@ onDocumentClick() {
     document.body.classList.remove(
       'theme-red',
       'theme-blue',
-      'theme-green'
+      'theme-green',
+      'theme-dark'
     );
     document.body.classList.add(`theme-${themeName}`);
     localStorage.setItem('theme', themeName);
     this.isThemeMenuOpen = false;
+  }
+
+  // ---- Auto-hide / hover-reveal desktop navigation rail ----
+  isSidebarAutoHide = false;
+  private railHideTimer: ReturnType<typeof setTimeout> | null = null;
+
+  toggleSidebarAutoHide(): void {
+    this.isSidebarAutoHide = !this.isSidebarAutoHide;
+    document.body.classList.toggle('sidebar-autohide', this.isSidebarAutoHide);
+    document.body.classList.remove('sidebar-peek');
+    if (typeof window !== 'undefined') {
+      localStorage.setItem('vaultstone_sidebar_autohide', String(this.isSidebarAutoHide));
+    }
+  }
+
+  onRailPointerEnter(): void {
+    if (!this.isSidebarAutoHide) return;
+    if (this.railHideTimer) {
+      clearTimeout(this.railHideTimer);
+      this.railHideTimer = null;
+    }
+    document.body.classList.add('sidebar-peek');
+  }
+
+  onRailPointerLeave(): void {
+    if (!this.isSidebarAutoHide) return;
+    if (this.railHideTimer) clearTimeout(this.railHideTimer);
+    this.railHideTimer = setTimeout(() => {
+      if (!this.openMenu) {
+        document.body.classList.remove('sidebar-peek');
+      }
+      this.railHideTimer = null;
+    }, 200);
+  }
+
+  // ---- Persistent dark mode toggle ----
+  isDarkMode = false;
+
+  toggleDarkMode(): void {
+    this.isDarkMode = !this.isDarkMode;
+    document.body.classList.toggle('dark-mode', this.isDarkMode);
+    if (typeof window !== 'undefined') {
+      localStorage.setItem('vaultstone_dark_mode', String(this.isDarkMode));
+      window.dispatchEvent(new CustomEvent('vaultstone-theme-change', { detail: { dark: this.isDarkMode } }));
+    }
   }
 
   isDashboardOpen = false;
@@ -376,20 +445,64 @@ logout() {
   console.log('Logout');
 }
 
-toggleDropdown(menu: string) {
-  console.log('Clicked:', menu);
-
-  if (this.openMenu === menu) {
-    this.openMenu = null;
-  } else {
-    this.openMenu = menu;
-  }
-
-  console.log('Open Menu =', this.openMenu);
+closeMobileMenu(): void {
+  this.mobileMenuOpen = false;
+  this.openMenu = null;
+  this.openSubMenu = null;
 }
 
-toggleSubMenu(menu: string) {
+onNavigationClick(event: MouseEvent): void {
+  if (!this.mobileMenuOpen || !(event.target instanceof Element)) {
+    return;
+  }
+
+  if (event.target.closest('a[routerLink]')) {
+    this.closeMobileMenu();
+  }
+}
+
+toggleDropdown(menu: string): void {
+  if (this.openMenu === menu) {
+    this.openMenu = null;
+    this.openSubMenu = null;
+    return;
+  }
+
+  this.openMenu = menu;
+  this.openSubMenu = null;
+  this.revealExpandedMenu();
+}
+
+toggleSubMenu(menu: string): void {
   this.openSubMenu =
     this.openSubMenu === menu ? null : menu;
+
+  this.revealExpandedMenu();
+}
+
+private revealExpandedMenu(): void {
+  const isMobile = window.matchMedia('(max-width: 992px)').matches;
+  if (isMobile && !this.mobileMenuOpen) {
+    return;
+  }
+
+  window.setTimeout(() => {
+    const navigation = this.elementRef.nativeElement.querySelector<HTMLElement>('#primary-navigation');
+    const expandedMenu =
+      navigation?.querySelector<HTMLElement>('.submenu-level-2.show') ??
+      navigation?.querySelector<HTMLElement>('.dropdown-menu-custom.show');
+
+    if (!navigation || !expandedMenu || (window.matchMedia('(max-width: 992px)').matches && !this.mobileMenuOpen)) {
+      return;
+    }
+
+    const navigationBounds = navigation.getBoundingClientRect();
+    const expandedMenuBounds = expandedMenu.getBoundingClientRect();
+    const clippedBottom = expandedMenuBounds.bottom - navigationBounds.bottom;
+
+    if (clippedBottom > 0) {
+      navigation.scrollBy({ top: clippedBottom + 16, behavior: 'smooth' });
+    }
+  }, 320);
 }
 }

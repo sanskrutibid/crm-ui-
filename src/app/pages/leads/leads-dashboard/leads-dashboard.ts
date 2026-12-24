@@ -42,6 +42,16 @@ export class LeadsDashboard implements OnInit, OnDestroy {
   // iframe se sirf in routes par jaane ki permission hai
   private readonly allowedNav = ['/create-leads'];
 
+  private syncTheme = (ev?: Event) => {
+    const dark = ev instanceof CustomEvent
+      ? !!ev.detail?.dark
+      : document.body.classList.contains('dark-mode');
+    this.frame?.nativeElement.contentWindow?.postMessage(
+      { type: 'CRM_THEME', dark },
+      window.location.origin,
+    );
+  };
+
   private onMessage = (e: MessageEvent) => {
     if (e.origin !== window.location.origin) return;
     if (e.source !== this.frame?.nativeElement.contentWindow) return;
@@ -52,6 +62,7 @@ export class LeadsDashboard implements OnInit, OnDestroy {
         { type: 'CRM_INIT', apiUrl: environment.apiUrl, token: this.auth.token },
         window.location.origin,
       );
+      this.syncTheme();
     } else if (msg.type === 'NAVIGATE' && this.allowedNav.includes(msg.path)) {
       this.router.navigateByUrl(msg.path);
     } else if (msg.type === 'AUTH_EXPIRED') {
@@ -62,6 +73,7 @@ export class LeadsDashboard implements OnInit, OnDestroy {
   ngOnInit(): void {
     if (!isPlatformBrowser(this.platformId)) return; // SSR me iframe/postMessage nahi
     window.addEventListener('message', this.onMessage);
+    window.addEventListener('vaultstone-theme-change', this.syncTheme);
     this.src = this.sanitizer.bypassSecurityTrustResourceUrl(
       '/assets/leads-dashboard/index.html?v=' + Date.now(),
     );
@@ -70,6 +82,7 @@ export class LeadsDashboard implements OnInit, OnDestroy {
   ngOnDestroy(): void {
     if (isPlatformBrowser(this.platformId)) {
       window.removeEventListener('message', this.onMessage);
+      window.removeEventListener('vaultstone-theme-change', this.syncTheme);
     }
   }
 }

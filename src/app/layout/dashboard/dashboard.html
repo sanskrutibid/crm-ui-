@@ -14,8 +14,8 @@
         >
 
         <div>
-          <h5>{{ user.firstName }} {{ user.lastName }}</h5>
-          <p>{{ user.role }}</p>
+          <h5>{{ user.firstName === 'User' && !user.lastName && user.email ? user.email.split('@')[0] : user.firstName + ' ' + (user.lastName || '') }}</h5>
+          <p>{{ user.isOwner ? 'Owner' : user.role }}</p>
         </div>
       </div>
 
@@ -259,14 +259,24 @@
       <div class="sa-card">
         <h2>Lead conversion funnel</h2>
         <div class="sa-mt">
-          @for (s of data.funnel; track s.label; let i = $index) {
-            <div class="sa-fun">
-              <span>{{ s.label }}</span>
-              <div class="sa-bar"><i [style.width.%]="s.count ? barW(s.ofTotal, 100) || 1 : 0"></i></div>
-              <span class="sa-m">
-                <b>{{ fmtN(s.count) }}</b> · {{ s.ofTotal }}% of total
-                @if (i > 0) { <br>{{ s.ofPrev }}% of prev · {{ s.drop }}% drop }
-              </span>
+          @if (hasFunnelData()) {
+            @for (s of data.funnel; track s.label; let i = $index) {
+              <div class="sa-fun sa-funnel-row">
+                <span class="sa-funnel-stage">{{ s.label }}</span>
+                <div class="sa-bar sa-funnel-bar"><i [style.width.%]="barW(s.ofTotal, 100)" [style.background]="'var(--sa-acc)'"></i></div>
+                <div class="sa-funnel-metric">
+                  <strong>{{ fmtN(s.count) }}</strong>
+                  <span>{{ s.ofTotal }}% of total</span>
+                  @if (i > 0 && data.funnel[i - 1].count > 0) {
+                    <span>{{ s.ofPrev }}% of previous · {{ s.drop }}% drop</span>
+                  }
+                </div>
+              </div>
+            }
+          } @else {
+            <div class="sa-funnel-empty" role="status">
+              <strong>No leads in this range</strong>
+              <span>Adjust the date range or filters to see conversion stages.</span>
             </div>
           }
           <p class="sa-muted sa-xs">Stage history is not stored, so a lead counts for a stage when it is at, or beyond, that stage.</p>
@@ -397,7 +407,7 @@
     }
 
     <!-- ---------- Follow-ups + Opportunities ---------- -->
-    <div class="sa-sec sa-two">
+    <div class="sa-sec sa-analytics">
 
       <div>
         <h2 class="sa-mb">Follow-up analytics</h2>
@@ -447,10 +457,7 @@
         </div>
       </div>
 
-    </div>
-
-    <!-- ---------- Property + Project ---------- -->
-    <div class="sa-sec sa-two">
+      <!-- ---------- Property + Project ---------- -->
 
       <div>
         <h2 class="sa-mb">Property analytics</h2>
@@ -464,11 +471,11 @@
           </div>
           <h3 class="sa-h3">Type distribution</h3>
           @for (t of data.properties.types; track t.label; let i = $index) {
-            <div class="sa-hb"><span>{{ t.label }}</span><div class="sa-bar sm"><i [style.width.%]="barW(t.count, maxOf(data.properties.types))" [style.background]="color(i)"></i></div><b>{{ t.count }}</b></div>
+            <div class="sa-hb sa-distribution-row"><span>{{ t.label }}</span><div class="sa-bar sm"><i [style.width.%]="distributionShare(t.count, data.properties.types)" [style.background]="color(i)"></i></div><b>{{ fmtN(t.count) }} · {{ distributionShare(t.count, data.properties.types) | number:'1.0-1' }}%</b></div>
           }
           <h3 class="sa-h3">Location distribution</h3>
           @for (t of data.properties.locations; track t.label; let i = $index) {
-            <div class="sa-hb"><span>{{ t.label }}</span><div class="sa-bar sm"><i [style.width.%]="barW(t.count, maxOf(data.properties.locations))" [style.background]="color(i)"></i></div><b>{{ t.count }}</b></div>
+            <div class="sa-hb sa-distribution-row"><span>{{ t.label }}</span><div class="sa-bar sm"><i [style.width.%]="distributionShare(t.count, data.properties.locations)" [style.background]="color(i)"></i></div><b>{{ fmtN(t.count) }} · {{ distributionShare(t.count, data.properties.locations) | number:'1.0-1' }}%</b></div>
           }
         </div>
       </div>

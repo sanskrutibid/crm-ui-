@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Vaultstone Dashboard Preview</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <link rel="stylesheet" href="dashboard.css">
+  <style>
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: #dfe5ea;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ================= BANNER ================= -->
+  <div class="page-banner">
+
+    <div class="banner-left">
+      <div class="user-info">
+        <img
+          src="https://i.pravatar.cc/150?img=12"
+          class="user-avatar"
+          alt="User"
+        >
+        <div>
+          <h5>Yash</h5>
+          <p>ADMIN</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="banner-center">
+      <h2 class="welcome-title">Welcome to Vaultstone</h2>
+    </div>
+
+    <div class="banner-right">
+      <button type="button" class="permission-btn" title="Admin Access Management" aria-label="Admin Access">
+        <i class="fas fa-user-shield"></i>
+        <span>Admin Access</span>
+      </button>
+
+      <div class="breadcrumb-pill">
+        <i class="fas fa-home"></i>
+        <span>Vaultstone</span>
+        <span>/</span>
+        <span>Dashboard</span>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- ================= SUPER ADMIN DASHBOARD ================= -->
+  <div class="dashboard-content sa">
+
+    <!-- ---------- KPI cards + occasions ---------- -->
+    <div class="sa-top">
+
+      <div class="sa-kpis">
+
+        <!-- Total leads -->
+        <div class="sa-card sa-kpi2" role="button">
+          <div class="sa-kt">Total leads</div>
+          <div class="sa-kr">
+            <div class="sa-pills">
+              <span class="sa-pl">Assigned 6</span>
+              <span class="sa-pl r">Unassigned 5</span>
+            </div>
+            <div class="sa-big">11</div>
+          </div>
+          <div class="sa-s">
+            <span class="sa-pill up">new</span>
+            <span>vs 0</span>
+          </div>
+          <svg class="sa-spark" viewBox="0 0 100 26" preserveAspectRatio="none" aria-hidden="true">
+            <polygon points="0,25 78,25 84,8 90,18 96,25 100,25" fill="var(--sa-c8)" opacity=".15"/>
+            <polyline points="0,25 78,25 84,8 90,18 96,25 100,25" fill="none" stroke="var(--sa-c8)" stroke-width="1.5" vector-effect="non-scaling-stroke"/>
+          </svg>
+        </div>
+
+        <!-- New leads (period selector) -->
+        <div class="sa-card sa-kpi2">
+          <div class="sa-kr">
+            <span class="sa-kt">New leads</span>
+            <select class="sa-sel sa-chipsel" aria-label="Period">
+              <option>Today</option>
+              <option>This week</option>
+              <option>This month</option>
+            </select>
+          </div>
+          <div class="sa-kr" style="margin-top:auto">
+            <span class="sa-pill fl">– vs 0</span>
+            <div class="sa-big">0</div>
+          </div>
+        </div>
+
+        <!-- Opportunities -->
+        <div class="sa-card sa-kpi2" role="button">
+          <div class="sa-kt">Opportunities</div>
+          <div class="sa-kr">
+            <div class="sa-pills">
+              <span class="sa-pl">Open 5</span>
+              <span class="sa-pl r">Lost 0</span>
+            </div>
+            <div class="sa-big">5</div>
+          </div>
+          <div class="sa-s">
+            <span class="sa-pill up">new</span>
+            <span>vs 0</span>
+          </div>
+          <svg class="sa-spark" viewBox="0 0 100 26" preserveAspectRatio="none" aria-hidden="true">
+            <polygon points="0,25 78,25 84,8 90,18 96,25 100,25" fill="var(--sa-c8)" opacity=".15"/>
+            <polyline points="0,25 78,25 84,8 90,18 96,25 100,25" fill="none" stroke="var(--sa-c8)" stroke-width="1.5" vector-effect="non-scaling-stroke"/>
+          </svg>
+        </div>
+
+        <!-- Properties -->
+        <div class="sa-card sa-kpi2" role="button">
+          <div class="sa-kt">Properties</div>
+          <div class="sa-kr">
+            <div class="sa-pills">
+              <span class="sa-pl">Available 9</span>
+              <span class="sa-pl n">Sold 0</span>
+            </div>
+            <div class="sa-big">10</div>
+          </div>
+          <div class="sa-s">
+            <span class="sa-pill up">new</span>
+            <span>vs 0</span>
+          </div>
+          <svg class="sa-spark" viewBox="0 0 100 26" preserveAspectRatio="none" aria-hidden="true">
+            <polygon points="0,25 78,25 84,12 90,20 96,25 100,25" fill="var(--sa-c8)" opacity=".15"/>
+            <polyline points="0,25 78,25 84,12 90,20 96,25 100,25" fill="none" stroke="var(--sa-c8)" stroke-width="1.5" vector-effect="non-scaling-stroke"/>
+          </svg>
+        </div>
+
+        <!-- Projects -->
+        <div class="sa-card sa-kpi2" role="button">
+          <div class="sa-kt">Projects</div>
+          <div class="sa-kr">
+            <div class="sa-pills">
+              <span class="sa-pl">Available 4</span>
+              <span class="sa-pl n">Sold out 0</span>
+            </div>
+            <div class="sa-big">4</div>
+          </div>
+          <div class="sa-s">
+            <span class="sa-pill up">new</span>
+            <span>vs 0</span>
+          </div>
+          <svg class="sa-spark" viewBox="0 0 100 26" preserveAspectRatio="none" aria-hidden="true">
+            <polygon points="0,25 78,25 84,10 90,22 96,25 100,25" fill="var(--sa-c8)" opacity=".15"/>
+            <polyline points="0,25 78,25 84,10 90,22 96,25 100,25" fill="none" stroke="var(--sa-c8)" stroke-width="1.5" vector-effect="non-scaling-stroke"/>
+          </svg>
+        </div>
+
+        <!-- Employees -->
+        <div class="sa-card sa-kpi2" role="button">
+          <div class="sa-kt">Employees</div>
+          <div class="sa-kr">
+            <div class="sa-pills"><span class="sa-pl n">In organisation</span></div>
+            <div class="sa-big">6</div>
+          </div>
+        </div>
+
+        <!-- Revenue -->
+        <div class="sa-card sa-kpi2" role="button">
+          <div class="sa-kt">Revenue / deal value</div>
+          <div class="sa-kr">
+            <div class="sa-pills"><span class="sa-pl">Won deals 0</span></div>
+            <div class="sa-big">₹0</div>
+          </div>
+          <div class="sa-s">
+            <span class="sa-pill fl">–</span>
+            <span>vs ₹0</span>
+          </div>
+          <svg class="sa-spark" viewBox="0 0 100 26" preserveAspectRatio="none" aria-hidden="true">
+            <polygon points="0,25 100,25" fill="var(--sa-c8)" opacity=".15"/>
+            <polyline points="0,25 100,25" fill="none" stroke="var(--sa-c8)" stroke-width="1.5" vector-effect="non-scaling-stroke"/>
+          </svg>
+        </div>
+
+      </div>
+
+      <!-- Birthdays / special days / holidays -->
+      <aside class="sa-card sa-occ">
+        <h3>Birthdays, special days &amp; holidays</h3>
+        <div class="sa-tabs">
+          <button type="button" class="sa-tab">Today</button>
+          <button type="button" class="sa-tab on">This week</button>
+          <button type="button" class="sa-tab">This month</button>
+          <button type="button" class="sa-tab">All upcoming</button>
+        </div>
+        <div class="sa-occ-list">
+          <div class="sa-occrow today">
+            <div class="sa-ava">RJ</div>
+            <div class="sa-occt">
+              <b>riya joshi</b>
+              <span>Agent/Broker · Sales</span><br>
+              <span>Birthday · 23 Dec</span>
+            </div>
+            <span class="sa-pill up">Today</span>
+          </div>
+        </div>
+      </aside>
+
+    </div>
+
+    <!-- ---------- Lead status ---------- -->
+    <section class="sa-sec">
+      <h2>Lead status</h2>
+      <div class="sa-grid sa-sg">
+        <button type="button" class="sa-mini"><span class="sa-lbl">TOTAL LEADS</span><b>11</b><span class="sa-muted sa-xs">100%</span></button>
+        <button type="button" class="sa-mini"><span class="sa-lbl">TOTAL FOLLOW-UPS</span><b>11</b><span class="sa-muted sa-xs">by follow-up date</span></button>
+        <button type="button" class="sa-mini"><span class="sa-lbl">NEW</span><b>11</b><span class="sa-muted sa-xs">100%</span></button>
+        <button type="button" class="sa-mini"><span class="sa-lbl">POSITIVE</span><b>0</b><span class="sa-muted sa-xs">0%</span></button>
+        <button type="button" class="sa-mini"><span class="sa-lbl">POSITIVE – NOT CONNECTED</span><b>0</b><span class="sa-muted sa-xs">0%</span></button>
+        <button type="button" class="sa-mini"><span class="sa-lbl">NEGATIVE</span><b>0</b><span class="sa-muted sa-xs">0%</span></button>
+        <button type="button" class="sa-mini"><span class="sa-lbl">NOT INTERESTED</span><b>0</b><span class="sa-muted sa-xs">0%</span></button>
+        <button type="button" class="sa-mini"><span class="sa-lbl">CALLBACK REQUESTED</span><b>0</b><span class="sa-muted sa-xs">0%</span></button>
+        <button type="button" class="sa-mini"><span class="sa-lbl">DND</span><b>0</b><span class="sa-muted sa-xs">0%</span></button>
+        <button type="button" class="sa-mini"><span class="sa-lbl">INTERESTED</span><b>0</b><span class="sa-muted sa-xs">0%</span></button>
+        <button type="button" class="sa-mini"><span class="sa-lbl">SITE VISIT REQUIRED</span><b>0</b><span class="sa-muted sa-xs">0%</span></button>
+        <button type="button" class="sa-mini"><span class="sa-lbl">SITE VISIT SCHEDULED</span><b>0</b><span class="sa-muted sa-xs">0%</span></button>
+        <button type="button" class="sa-mini"><span class="sa-lbl">SITE VISIT COMPLETED</span><b>0</b><span class="sa-muted sa-xs">0%</span></button>
+        <button type="button" class="sa-mini"><span class="sa-lbl">CONVERTED</span><b>0</b><span class="sa-muted sa-xs">0%</span></button>
+      </div>
+    </section>
+
+  </div>
+
+</body>
+</html>

@@ -305,14 +305,14 @@
 
       <div class="search-btns-row">
         <button type="button" class="btn-search-blue" (click)="onSearchNewTab()">SEARCH</button>
-        <button type="button" class="btn-search-blue" (click)="openAdvancedSearch()">ADVANCE SEARCH</button>
+        <button type="button" class="btn-search-blue" (click)="openAdvancedSearch()">Advanced Search</button>
       </div>
 
       <div class="stats-grid">
         <div class="panel-card grey-style">
           <div class="panel-icon-circle"><i class="fas fa-user"></i></div>
           <div class="panel-data">
-            <p>Today's flollow-ups</p>
+            <p>Today's follow-ups</p>
             <h2>0</h2>
           </div>
         </div>
@@ -379,7 +379,7 @@ selectedLead &&
           <span class="next-follow">Next target followup scheduled on: {{ selectedLead.followUpDate }}</span>
         </p>
         <div class="opportunities-found-wrapper" style="text-align: center; margin-top: 18px;" *ngIf="totalInventoryMatches > 0">
-          <button type="button" (click)="openInventoryModal()" style="background: #10b981; color: white; border: none; padding: 6px 16px; border-radius: 20px; font-size: 11px; font-weight: 700; text-transform: uppercase; cursor: pointer; display: inline-flex; align-items: center; gap: 6px; box-shadow: 0 2px 4px rgba(16,185,129,0.3);">
+          <button type="button" (click)="openInventoryModal()" style="background: #5144cc; color: white; border: none; padding: 6px 16px; border-radius: 20px; font-size: 11px; font-weight: 700; text-transform: uppercase; cursor: pointer; display: inline-flex; align-items: center; gap: 6px; box-shadow: 0 2px 4px rgba(16,185,129,0.3);">
             <i class="fas fa-check-circle"></i> {{ totalInventoryMatches }} INVENTORY MATCHED
           </button>
         </div>

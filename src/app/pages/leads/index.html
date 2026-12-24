@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Leads Management – Real Estate CRM</title>
+<meta name="claude:search" content="Real estate CRM leads management module: sidebar of lead views, sortable lead table with filters and export, right-side lead detail panel, follow-ups, remarks, documents, activity timeline, five-step import wizard and role-based access (Super Admin, Admin, Employee). White and green theme.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+<style>
+:root{--g:#141d35;--g2:#5144cc;--gl:#eef0f8;--b:#dfe4ed;--t:#17223b;--m:#596781;--dw:clamp(420px,42vw,720px);color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}html,body{height:100%;margin:0}
+body{font:13px/1.5 'Plus Jakarta Sans','Inter',system-ui,"Segoe UI",Roboto,sans-serif;color:var(--t);background:#f5f6fa;-webkit-font-smoothing:antialiased}
+#app{height:100%}
+.h{height:54px;background:var(--g);color:#fff;display:flex;align-items:center;gap:14px;padding:0 18px}
+.logo{font-weight:700;letter-spacing:.4px;color:#fff;font-size:15px;white-space:nowrap}
+.h input{width:min(440px,40vw);border:0;border-radius:10px;padding:8px 14px}
+.sp{flex:1}.rl{font-size:12px;display:flex;align-items:center;gap:6px;white-space:nowrap}.rl select{width:auto}
+.wrap{display:flex;height:calc(100% - 54px)}
+aside{width:218px;border-right:1px solid var(--b);overflow:auto;padding:10px 8px;flex:none;background:#fff}
+.gt{font-weight:700;color:var(--g);padding:4px 10px 8px}
+.it{display:flex;justify-content:space-between;gap:8px;padding:7px 10px;border-radius:8px;cursor:pointer}
+.it:hover{background:var(--gl)}.it.on{background:var(--g2);color:#fff}.it i{font-style:normal;font-size:11px;opacity:.7}
+main{flex:1;overflow:auto;padding:16px 20px;min-width:0}
+body.dr main{margin-right:var(--dw)}
+h2{margin:0 0 4px;font-size:18px;color:var(--g)}h2 small{color:var(--m);font-weight:400}
+h5{margin:12px 0 6px;font-size:12px;color:var(--m)}
+.tb{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:8px 0}
+input,select,textarea{width:100%;padding:6px 8px;border:1px solid #d4dbea;border-radius:8px;font:inherit;background:#fff;color:var(--t)}
+input[type=checkbox]{width:auto}.tb select,.tb input{width:auto}
+.bt{border:1px solid var(--b);background:#fff;border-radius:8px;padding:6px 12px;cursor:pointer;font:inherit;color:var(--t)}
+.bt:hover{background:var(--gl)}.bt.p{background:var(--g2);border-color:var(--g2);color:#fff}.bt:disabled{opacity:.45;cursor:default}
+.bulk{display:flex;gap:8px;align-items:center;background:var(--gl);padding:8px 12px;border-radius:8px;margin-bottom:8px}
+.tw{overflow:auto;border:1px solid var(--b);border-radius:10px;background:#fff}
+table{border-collapse:collapse;width:100%}#tbl table{min-width:1600px}
+th{background:#eef1f8;text-align:left;padding:9px 10px;font-weight:600;white-space:nowrap;cursor:pointer;border-bottom:1px solid var(--b);position:sticky;top:0;color:#495371}
+td{padding:8px 10px;border-bottom:1px solid #e9edf5;white-space:nowrap}
+tr.r:hover{background:#f5f6fa;cursor:pointer}tr.sel,tr.cur{background:var(--gl)}
+.mt th{cursor:default;position:static;font-size:11.5px}.mt td{padding:6px 8px;white-space:normal}.nw{white-space:nowrap}
+.bd{padding:2px 9px;border-radius:12px;font-size:11.5px;border:1px solid;white-space:nowrap}
+.good{color:#5144cc;background:#eef0f8;border-color:#c9c5f2}.bad{color:#b02a2a;background:#fdecec;border-color:#f1b5b5}.warn{color:#8a5a00;background:#fff4de;border-color:#efcf8c}.neu{color:#495371;background:#f1f3f8;border-color:#d4dbea}
+.od{color:#b02a2a;font-weight:600}.red{color:#b02a2a}.mu{color:var(--m)}
+.ac{display:flex;gap:4px}.ib{width:26px;height:26px;border-radius:50%;border:1px solid var(--g2);background:#fff;color:var(--g2);cursor:pointer;padding:0;font-size:12px}.ib:hover{background:var(--g2);color:#fff}
+.pg{display:flex;gap:8px;align-items:center;justify-content:flex-end;margin-top:10px}
+.empty{padding:50px;text-align:center;color:var(--m);border:1px dashed var(--b);border-radius:10px;background:#fff}
+#dr{position:fixed;top:calc(54px + env(safe-area-inset-top,0px));right:0;bottom:0;width:var(--dw);background:#fff;border-left:1px solid var(--b);box-shadow:-6px 0 20px rgba(20,29,53,.10);display:none;flex-direction:column;z-index:10}
+#dr.on{display:flex}
+.dh{background:var(--g);color:#fff;padding:12px 16px;display:flex;justify-content:space-between;align-items:start}.dh h3{margin:0}
+.x{background:none;border:0;color:#fff;font-size:18px;cursor:pointer}
+.da{display:flex;gap:6px;padding:10px 16px;border-bottom:1px solid var(--b);flex-wrap:wrap}
+.db{overflow:auto;padding:14px 16px;flex:1}
+section{border:1px solid var(--b);border-left:3px solid var(--g2);border-radius:10px;padding:12px;margin-bottom:12px}
+section h4{margin:0 0 10px;color:var(--g);font-size:13.5px}
+.gr{display:grid;grid-template-columns:1fr 1fr;gap:8px 14px;margin-bottom:6px}
+.kv small{display:block;color:var(--m);font-size:11px}.kv b{font-weight:500}label.kv{display:block}
+.row{display:flex;gap:8px;align-items:center;margin:8px 0;flex-wrap:wrap}.row select,.row input[type=file]{width:auto;flex:1;min-width:120px}
+.ls{list-style:none;margin:6px 0;padding:0}.ls li{padding:6px 0;border-bottom:1px solid #e9edf5}
+.ls small,.tl small{display:block;color:var(--m)}
+.tl{list-style:none;margin:0;padding:0 0 0 14px;border-left:2px solid var(--gl)}.tl li{padding:0 0 10px 8px}
+.chip{background:var(--gl);border-radius:12px;padding:2px 10px}a{color:var(--g2);cursor:pointer}
+.tw2{overflow:auto}
+.stp{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0 16px}.stp span{padding:6px 14px;border-radius:20px;background:#eef0f8}.stp .on{background:var(--g2);color:#fff}.stp .dn{background:var(--gl)}
+.dz{border:2px dashed #c9c5f2;border-radius:12px;padding:34px;text-align:center;background:#f5f6fa;margin-bottom:10px}.dz input{width:auto}
+.sm{display:flex;gap:10px;flex-wrap:wrap;margin:10px 0}.sm div{border:1px solid var(--b);border-radius:10px;padding:10px 16px;min-width:120px}.sm b{font-size:20px;display:block}
+#md{position:fixed;inset:0;background:rgba(20,29,53,.45);display:none;place-items:center;z-index:30}#md.on{display:grid}
+.mc{background:#fff;padding:20px;border-radius:12px;width:min(440px,92vw)}.mc h3{margin-top:0}.rt{display:flex;gap:8px;justify-content:flex-end;margin-top:14px}
+#ts{position:fixed;bottom:calc(20px + env(safe-area-inset-bottom,0px));left:50%;transform:translateX(-50%);background:var(--g);color:#fff;padding:9px 16px;border-radius:8px;display:none;z-index:40;max-width:90vw}
+@media(max-width:800px){.wrap{flex-direction:column}aside{width:auto;display:flex;overflow-x:auto;border-right:0;border-bottom:1px solid var(--b)}.gt{display:none}.it{white-space:nowrap}body.dr main{margin-right:0}#dr{width:100%}.h input{width:36vw}}
+
+/* Embedded leads workspace */
+:root { --g:#273352; --g2:#5144cc; --gl:#efedff; --b:#dfe4ed; --t:#17223b; --m:#596781; }
+body { background:#f5f6fa; }
+.h { background:#141d35; padding:0 20px; }
+.h .logo { flex-shrink:0; display:inline-block !important; color:#fff; font-weight:700; letter-spacing:.02em; }
+.tb select { -webkit-appearance:none; appearance:none; padding:8px 30px 8px 12px; background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%23596781' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E") no-repeat right 10px center/12px 12px; }
+aside { background:white; padding:16px 10px; }
+.it { margin-bottom:3px; padding:10px 12px; }
+.it.on { background:var(--gl); color:var(--g2); font-weight:700; }
+.tw { background:white; border-radius:14px; }
+th { background:#eef1f8; font-size:12px; padding:14px; }
+td { padding:12px 14px; }
+tr.r:hover { background:#f6f5ff; }
+.tb { margin:16px 0; }
+.bt { padding:8px 13px; }
+/* Dark mode synced from parent VaultStone CRM shell */
+body.dark-mode { --g:#0b101f; --g2:#6b5ee0; --gl:#222d4a; --b:#283451; --t:#edf1fa; --m:#98a6c4; background:#0f1526; color:var(--t); color-scheme:dark; }
+body.dark-mode aside, body.dark-mode .tw, body.dark-mode .mc, body.dark-mode #dr, body.dark-mode .empty { background:#171f36; color:var(--t); border-color:var(--b); }
+body.dark-mode .h { background:#0b101f; border-bottom:1px solid var(--b); }
+body.dark-mode .h input, body.dark-mode input, body.dark-mode select, body.dark-mode textarea, body.dark-mode .bt { background:#1f2a46; color:#edf1fa; border-color:#303e61; }
+body.dark-mode .tb select { background:#1f2a46 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%23a6b4d0' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E") no-repeat right 10px center/12px 12px; color:#edf1fa; border-color:#303e61; -webkit-appearance:none; appearance:none; }
+body.dark-mode .bt.p { background:var(--g2); color:#fff; border-color:var(--g2); }
+body.dark-mode th { background:#1f2a46; color:#c8d2e8; }
+body.dark-mode td { border-color:#24304b; }
+body.dark-mode tr.r:hover { background:#202b47; }
+body.dark-mode .gt, body.dark-mode h2 { color:#edf1fa; }
+body.dark-mode #ld { background:#0f1526 !important; color:#98a6c4 !important; }
+@media(min-width:1100px) {
+  .wrap { display:grid; grid-template-columns:190px minmax(0,1fr); }
+  aside { width:auto; }
+  main { padding:24px; }
+}
+/* CRM ke andar: apna top search bar nahi, header wala search use hota hai */
+body.live .h{display:none}body.live .wrap{height:100%}body.live #dr{top:env(safe-area-inset-top,0px)}
+</style></head><body>
+<div id="app"><header class="h"><span class="logo">Estate CRM</span><input id="q" placeholder="Search leads (Ctrl K)" oninput="gs(this.value)"><span class="sp"></span></header>
+<div class="wrap"><aside id="sd"></aside><main id="main"></main></div></div>
+<div id="dr"></div><div id="md" onclick="if(event.target==this)closeM()"></div><div id="ts"></div>
+<script>
+/* BACKEND INTEGRATION POINTS — replace api.* with REST calls and enforce every rule server-side (row-level security on assigned employee):
+ GET /leads?view&status&emp&branch&from&to&q&sort&page · GET|PATCH /leads/:id · POST /leads/:id/{remarks,followups,documents}
+ POST /leads/transfer (admin only) · DELETE /leads (super only) · POST /imports (validate → assign → commit) · GET /leads/export
+ INT.call → click-to-call (CTI) · INT.sms → SMS/WhatsApp gateway · call records and durations → telephony webhooks. */
+const LIVE=window.parent!==window; /* iframe (Angular) = real backend, warna demo */
+const $=id=>document.getElementById(id),pad=n=>String(n).padStart(2,'0');
+const iso=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
+const addD=n=>{const d=new Date();d.setDate(d.getDate()+n);return iso(d)},now=()=>new Date().toISOString();
+const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fd=s=>s?new Date(s.length==10?s+'T00:00':s).toLocaleDateString('en-GB',{day:'2-digit',month:'short',year:'numeric'}):'—';
+const ft=s=>new Date(s).toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit'});
+const inr=n=>'₹'+(n>=1e7?(n/1e7).toFixed(2)+' Cr':Math.round(n/1e5)+' L'),dur=s=>s?Math.floor(s/60)+'m '+s%60+'s':'0s';
+const STATUS=['New','Positive','Negative','Follow-up Required','Not Connected','Call Back Requested','Interested','Not Interested','DND','Site Visit Required','Site Visit Scheduled','Site Visit Completed','Converted','Invalid Number'];
+const OUT=['Interested in Property','Budget Issue','Location Issue','Price Negotiation','Wants More Details','Wants Site Visit','Call Back Requested','Not Reachable','Not Interested','Wrong Number','Other'];
+const BR=['Nagpur – Dharampeth','Nagpur – Wardha Road','Pune – Baner','Mumbai – Andheri'];
+const FOLD=['KYC Documents','Aadhaar Card','PAN Card','Property Documents','Payment Proof','Agreement','Other Documents'];
+const USERS=[{id:'SA01',name:'Rohan Mehta',role:'super',lb:'Super Admin'},{id:'AD01',name:'Priya Kulkarni',role:'admin',lb:'Admin'},{id:'EMP001',name:'Aman',role:'emp',lb:'Employee'},{id:'EMP002',name:'Sakshi',role:'emp',lb:'Employee'},{id:'EMP003',name:'Simran',role:'emp',lb:'Employee'}];
+const EMPS=USERS.filter(u=>u.role=='emp'),nm=id=>(USERS.find(u=>u.id==id)||{}).name||'Unassigned';
+const VIEWS=[['all','All Leads'],['import','Import Leads'],['mine','My Assigned Leads'],['fu','Follow-up Required'],['Positive','Positive Leads'],['Not Connected'],['Call Back Requested'],['Not Interested'],['DND'],['Interested'],['Site Visit Required'],['Site Visit Scheduled'],['Site Visit Completed'],['Converted','Converted Leads'],['unas','Unassigned Leads']].map(v=>[v[0],v[1]||v[0]]);
+const GOOD=['Positive','Interested','Converted','Site Visit Required','Site Visit Scheduled','Site Visit Completed'],BAD=['Negative','Not Interested','DND','Invalid Number'],WARN=['Follow-up Required','Call Back Requested','Not Connected'];
+const bd=s=>`<span class="bd ${GOOD.includes(s)?'good':BAD.includes(s)?'bad':WARN.includes(s)?'warn':'neu'}">${esc(s)}</span>`;
+const opts=(a,sel)=>(a||[]).map(x=>{const[v,l]=Array.isArray(x)?x:[x,x];return`<option value="${esc(v)}"${v==sel?' selected':''}>${esc(l)}</option>`}).join('');
+const DB={leads:[],imports:[],cfg:{empExport:false,custom:[]},seq:10001};
+const S={user:USERS[0],view:'all',q:'',f:{},sort:{c:12,d:-1},page:0,sel:new Set(),open:null,edit:false,er:null,imp:{step:0,hdr:[],rows:[],map:{},alloc:{},res:null,file:''}};
+const PERMS={admin:{view:1,edit:1,share:1,import:1,export:1,upload:1,remark:1,status:1,followup:1,docdel:1,call:1},emp:{view:1,edit:1,upload:1,remark:1,status:1,followup:1,call:1}};
+const api={ /* mock API: stands in for server-side authorisation */
+ can(u,a,l){if(u.role=='super')return true;if(u.role=='emp'&&l&&l.emp!==u.id)return false;if(u.role=='emp'&&a=='export')return DB.cfg.empExport;return!!PERMS[u.role][a]},
+ list(u){return DB.leads.filter(l=>api.can(u,'view',l))},
+ get(u,id){return api.list(u).find(l=>l.id==id)},
+ mut(a,id,fn,type,text){const u=S.user,l=DB.leads.find(x=>x.id==id);if(!l||!api.can(u,a,l)){toast('403 – you do not have permission for this action');return false}fn(l);l.upd=now();if(type)l.act.unshift({type,by:u.name,ts:l.upd,text:text||''});return true}};
+const INT={ /* integration points — nothing is logged as done until a connected service confirms it */
+ call:l=>{open('tel:'+l.phone,'_self');toast('Dialer opened. Connect your calling platform to start and log calls.')},
+ wa:l=>open('https://wa.me/91'+l.phone.replace(/\D/g,'').slice(-10),'_blank','noopener'),
+ mail:l=>open('mailto:'+l.email,'_self'),sms:l=>toast('No messaging provider is connected yet (INT.sms).')};
+const parseB=v=>{const m=String(v).toLowerCase().match(/([\d.]+)\s*(cr|l|lakh|lac)?/);if(!m)return 0;const n=+m[1];return m[2]=='cr'?n*1e7:m[2]?n*1e5:n};
+function newLead(o){const id='LD-'+(DB.seq++),t=now(),e=EMPS.find(x=>x.id==o.emp),td=iso(new Date()),mb=parseB(o.budget);
+ return{id,name:o.name,phone:o.phone,alt:'',email:o.email||'',city:'',state:'',pref:'Call',req:o.req||'Buy',seg:'Residential',ptype:o.ptype||'Apartment',loc:o.loc||'',prj:'',minB:mb,maxB:mb,bhk:(String(o.bhk).match(/\d/)||['NA'])[0],size:'',purpose:'Self Use',poss:'Flexible',loan:'No',note:o.rem||'',st:'New',out:'',emp:o.emp||null,ad:e?td:'',br:o.br||BR[0],cr:td,by:S.user.name,upd:t,fu:{req:false,date:'',time:'',emp:o.emp||'',rem:''},fh:[],calls:[],rk:[],docs:[],fo:[...FOLD],cu:{},hist:e?[{d:td,f:'—',t:e.name,by:S.user.name}]:[],act:[...(e?[{type:'Lead Assigned',by:S.user.name,ts:t,text:'Assigned to '+e.name}]:[]),{type:'Lead Created',by:S.user.name,ts:t,text:o.src?'Source: '+o.src:''}]}}
+/* sample data */
+let seed=7;const rnd=()=>(seed=seed*16807%2147483647)/2147483647,pick=a=>a[Math.floor(rnd()*a.length)];
+const NM=['Rahul Deshmukh','Sneha Joshi','Amit Patil','Neha Gupta','Vikram Rathod','Pooja Bhoyar','Sanjay Thakre','Anjali Wankhede','Rohit Sharma','Kavita Jain','Manoj Agrawal','Divya Nair','Suresh Kale','Meera Iyer','Nikhil Raut','Swati Chavan','Arjun Mishra','Pallavi Dixit','Harsh Vora','Ritu Saxena'];
+const LOC=['Dharampeth','Manish Nagar','Wardha Road','Besa','Civil Lines','Hingna','Ramdaspeth','Baner','Andheri West'],PRJ=['Green Valley','Orchid Residency','Lake View Towers','Sunrise Plaza','Palm Meadows'];
+for(let i=0;i<(LIVE?0:60);i++){const e=i%9?pick(EMPS):null,n=NM[i%20],d=Math.floor(rnd()*14),mn=(30+Math.floor(rnd()*60))*1e5;
+ const l=newLead({name:n,phone:'98'+String(22000000+i*18731).padStart(8,'0'),email:n.split(' ')[0].toLowerCase()+i+'@example.com',emp:e&&e.id,br:pick(BR),loc:pick(LOC),ptype:pick(['Apartment','Apartment','Villa','Plot','Office','Shop']),budget:String(mn),bhk:pick(['1','2','3','4']),src:'Sample data'});
+ Object.assign(l,{st:pick(STATUS),out:pick(OUT),req:pick(['Buy','Buy','Rent','Invest']),seg:rnd()<.85?'Residential':'Commercial',prj:pick(PRJ),maxB:Math.round(mn*1.3),size:String(600+Math.floor(rnd()*1800)),purpose:pick(['Self Use','Investment']),poss:pick(['Ready','Under Construction','Within 1 Year','Flexible']),loan:pick(['Yes','No']),city:'Nagpur',state:'Maharashtra',cr:addD(-d-6),by:pick(['Rohan Mehta','Priya Kulkarni'])});
+ l.upd=l.cr+'T09:30:00';l.act.forEach(a=>a.ts=l.upd);
+ if(e){l.ad=addD(-d);l.hist=[{d:l.ad,f:'—',t:e.name,by:l.by}];
+  l.calls=Array.from({length:Math.floor(rnd()*5)},(_,k)=>{const c=rnd()<.65;return{d:addD(-k),dur:c?30+Math.floor(rnd()*420):0,c,o:c?pick(OUT):'Not Reachable',r:c?'Discussed requirement and budget':'No answer'}});
+  l.fu={req:l.st=='Follow-up Required'||rnd()<.25,date:addD(Math.floor(rnd()*9)-3),time:'11:00',emp:e.id,rem:'Discuss pricing and site visit'};
+  l.rk=[{t:'Customer asked for brochure and payment plan.',ty:'Call',by:e.name,emp:e.name,ts:l.ad+'T11:15:00'}]}else{l.st='New';l.out=''}
+ DB.leads.push(l)}
+/* table */
+const last=l=>l.hist[l.hist.length-1],td=()=>iso(new Date());
+const COLS=[{h:'Lead ID',v:l=>l.code||l.id},{h:'Customer Name',v:l=>l.name},{h:'Phone Number',v:l=>l.phone},{h:'Last Assigned To',v:l=>last(l)?last(l).t:''},{h:'Last Assigned Date',v:l=>last(l)?last(l).d:'',f:fd},{h:'Total Call Duration',v:l=>l.calls.reduce((a,c)=>a+c.dur,0),f:dur},{h:'Requirement',v:l=>(l.bhk!='NA'?l.bhk+' BHK ':'')+l.ptype+' · '+l.loc},{h:'Lead Status',v:l=>l.st,b:1},{h:'Outcome',v:l=>l.out},{h:'Follow-up Date',v:l=>l.fu.req?l.fu.date:'',f:fd,od:1},{h:'Branch',v:l=>l.br},{h:'Assigned Employee',v:l=>l.emp?nm(l.emp):''},{h:'Created Date',v:l=>l.cr,f:fd},{h:'Created By',v:l=>l.by},{h:'Last Updated Date',v:l=>l.upd.slice(0,10),f:fd}];
+const cell=(c,l)=>{const v=c.v(l);if(c.b)return bd(v);if(c.od&&v&&v<td())return`<span class="od">${fd(v)} · Overdue</span>`;return esc(c.f?c.f(v):v)||'—'};
+const pv=(v,l)=>v=='all'||(v=='mine'?l.emp==S.user.id:v=='fu'?l.fu.req:v=='unas'?!l.emp:l.st==v);
+const AB=[['call','☎','Call'],['wa','💬','WhatsApp'],['mail','✉','Email'],['sms','✆','Message'],['find','⌕','Search'],['edit','✎','Edit'],['share','⇄','Share']];
+const acts=l=>AB.filter(a=>(a[0]!='share'||api.can(S.user,'share',l))&&(a[0]!='edit'||api.can(S.user,'edit',l))).map(a=>`<button class="ib" title="${a[2]}" onclick="event.stopPropagation();act('${a[0]}','${l.id}')">${a[1]}</button>`).join('');
+function side(){const m=api.list(S.user);$('sd').innerHTML='<div class="gt">Leads</div>'+VIEWS.filter(v=>v[0]!='import'||api.can(S.user,'import')).map(v=>`<div class="it${S.view==v[0]?' on':''}" onclick="go('${v[0]}')"><span>${v[1]}</span>${v[0]=='import'?'':`<i>${m.filter(l=>pv(v[0],l)).length}</i>`}</div>`).join('')}
+function go(v){S.view=v;S.page=0;S.sel.clear();S.f={};side();v=='import'?renderImp():renderMain()}
+function gs(v){S.q=v;S.page=0;if(S.view=='import'){S.view='all';side();renderMain()}else renderTable()}
+function renderMain(){const a=S.user.role!='emp';$('main').innerHTML=`<h2>${VIEWS.find(v=>v[0]==S.view)[1]} <small id="cnt"></small></h2><div class="tb">
+${S.view=='all'?`<select onchange="sf('st',this.value)"><option value="">All statuses</option>${opts(STATUS,S.f.st)}</select>`:''}
+${a?`<select onchange="sf('emp',this.value)"><option value="">All employees</option>${opts(EMPS.map(e=>[e.id,e.name]),S.f.emp)}</select>`:''}
+<select onchange="sf('br',this.value)"><option value="">All branches</option>${opts(BR,S.f.br)}</select>
+<input type="date" value="${S.f.d1||''}" title="Created from" onchange="sf('d1',this.value)"><input type="date" value="${S.f.d2||''}" title="Created to" onchange="sf('d2',this.value)">
+<button class="bt" onclick="resetF()">Reset</button>${LIVE&&api.can(S.user,'import')?'<button class="bt p" onclick="newLeadPage()">+ New Lead</button>':''}<span class="sp"></span>
+${api.can(S.user,'export')?`<button class="bt" onclick="exp('csv')">Export CSV</button><button class="bt" onclick="exp('xlsx')">Export Excel</button>`:''}
+${S.user.role=='super'?`<label><input type="checkbox" ${DB.cfg.empExport?'checked':''} onchange="setEmpExport(this.checked)"> Employees can export</label>`:''}</div><div id="bk"></div><div id="tbl"></div>`;renderTable()}
+function resetF(){S.f={};S.q='';$('q').value='';S.page=0;if(LIVE)parent.postMessage({type:'CLEAR_SEARCH'},location.origin);renderMain()}
+const sf=(k,v)=>{S.f[k]=v;S.page=0;renderTable()};
+function rows(){let r=api.list(S.user).filter(l=>pv(S.view,l));const f=S.f,q=S.q.toLowerCase();
+ if(f.st)r=r.filter(l=>l.st==f.st);if(f.emp)r=r.filter(l=>l.emp==f.emp);if(f.br)r=r.filter(l=>l.br==f.br);if(f.d1)r=r.filter(l=>l.cr>=f.d1);if(f.d2)r=r.filter(l=>l.cr<=f.d2);
+ if(q)r=r.filter(l=>((l.code||'')+l.id+l.name+l.phone+l.email+l.loc+l.prj+l.br+l.city).toLowerCase().includes(q));
+ const c=COLS[S.sort.c],d=S.sort.d;return r.sort((a,b)=>{const x=c.v(a),y=c.v(b);return(x<y?-1:x>y?1:0)*d})}
+function renderTable(){if(!$('tbl'))return;const r=rows(),n=r.length,P=10;S.page=Math.min(S.page,Math.max(0,Math.ceil(n/P)-1));const pg=S.page,v=S.pv=r.slice(pg*P,pg*P+P),adm=api.can(S.user,'share');
+ $('cnt').textContent='('+n+')';
+ $('bk').innerHTML=S.sel.size?`<div class="bulk"><b>${S.sel.size} selected</b><button class="bt" onclick="share([...S.sel])">Transfer</button>${api.can(S.user,'delete')?'<button class="bt" onclick="bulkDel()">Delete</button>':''}<button class="bt" onclick="S.sel.clear();renderTable()">Clear</button></div>`:'';
+ $('tbl').innerHTML=n?`<div class="tw"><table><thead><tr>${adm?'<th><input type="checkbox" onchange="selAll(this.checked)"></th>':''}${COLS.map((c,i)=>`<th onclick="srt(${i})">${c.h}${S.sort.c==i?(S.sort.d>0?' ▲':' ▼'):''}</th>`).join('')}<th>Actions</th></tr></thead><tbody>${v.map(l=>`<tr class="r${S.sel.has(l.id)?' sel':''}${S.open==l.id?' cur':''}" onclick="openL('${l.id}')">${adm?`<td onclick="event.stopPropagation()"><input type="checkbox" ${S.sel.has(l.id)?'checked':''} onchange="tg('${l.id}',this.checked)"></td>`:''}${COLS.map(c=>`<td>${cell(c,l)}</td>`).join('')}<td class="ac" onclick="event.stopPropagation()">${acts(l)}</td></tr>`).join('')}</tbody></table></div><div class="pg"><span>${pg*P+1}–${Math.min(n,pg*P+P)} of ${n}</span><button class="bt" ${pg?'':'disabled'} onclick="S.page--;renderTable()">Prev</button><button class="bt" ${(pg+1)*P<n?'':'disabled'} onclick="S.page++;renderTable()">Next</button></div>`
+ :`<div class="empty">No leads in this view.${S.user.role=='emp'?' You only see leads assigned to you.':''}</div>`}
+const srt=i=>{S.sort=S.sort.c==i?{c:i,d:-S.sort.d}:{c:i,d:1};renderTable()},tg=(id,c)=>{c?S.sel.add(id):S.sel.delete(id);renderTable()},selAll=c=>{S.pv.forEach(l=>c?S.sel.add(l.id):S.sel.delete(l.id));renderTable()};
+const refresh=()=>{side();renderTable();dr()},cur=()=>api.get(S.user,S.open);
+/* actions, modals */
+let tt,CB;function toast(m){const t=$('ts');t.textContent=m;t.style.display='block';clearTimeout(tt);tt=setTimeout(()=>t.style.display='none',3400)}
+const modal=h=>{$('md').innerHTML='<div class="mc">'+h+'</div>';$('md').classList.add('on')},closeM=()=>$('md').classList.remove('on');
+const confirmBox=(m,cb)=>{CB=cb;modal(`<p>${m}</p><div class="rt"><button class="bt" onclick="closeM()">Cancel</button><button class="bt p" onclick="closeM();CB()">Confirm</button></div>`)};
+const ask=(t,v,cb)=>{CB=cb;modal(`<h3>${t}</h3><input id="ai" value="${esc(v)}"><div class="rt"><button class="bt" onclick="closeM()">Cancel</button><button class="bt p" onclick="const x=$('ai').value.trim();if(x){closeM();CB(x)}">Save</button></div>`)};
+function act(a,id){const l=api.get(S.user,id);if(!l)return toast('403 – not allowed');
+ if(a=='call')INT.call(l);else if(a=='wa'){INT.wa(l);api.mut('call',id,()=>0,'WhatsApp Interaction','Chat opened (sending is not confirmed)');refresh()}
+ else if(a=='mail')INT.mail(l);else if(a=='sms')INT.sms(l);
+ else if(a=='find'){S.q=l.phone;$('q').value=l.phone;S.view='all';S.page=0;side();renderMain()}
+ else if(a=='edit'){S.open=id;S.edit=true;dr();renderTable()}else if(a=='share')share([id])}
+function share(ids){if(!api.can(S.user,'share'))return toast('403 – only admins can share or transfer leads');S.sh=ids;modal(`<h3>Transfer ${ids.length} lead${ids.length>1?'s':''}</h3><label class="kv"><small>Transfer to</small><select id="te">${opts(EMPS.map(e=>[e.id,e.name+' ('+e.id+')']))}</select></label><div class="rt"><button class="bt" onclick="closeM()">Cancel</button><button class="bt p" onclick="doShare()">Transfer</button></div>`)}
+function doShare(){const e=EMPS.find(x=>x.id==$('te').value);let n=0;S.sh.forEach(id=>{const o=DB.leads.find(x=>x.id==id),t=o&&o.emp?'Lead Transferred':'Lead Assigned';if(api.mut('share',id,l=>{const f=l.emp?nm(l.emp):'—';l.emp=e.id;l.ad=td();l.hist.push({d:l.ad,f,t:e.name,by:S.user.name})},t,'To '+e.name))n++});closeM();S.sel.clear();toast(n+' lead(s) now assigned to '+e.name);refresh()}
+function bulkDel(){confirmBox('Delete '+S.sel.size+' lead(s) permanently?',()=>{if(!api.can(S.user,'delete'))return toast('403 – super admin only');DB.leads=DB.leads.filter(l=>!S.sel.has(l.id));S.sel.clear();if(!cur())S.open=null;refresh()})}
+const toCsv=a=>a.map(r=>r.map(x=>'"'+String(x==null?'':x).replace(/"/g,'""')+'"').join(',')).join('\n');
+async function saveFile(b,n){const d=window.claude?await claude.use('downloads').catch(()=>null):null;if(!d)return toast('Saving files is not available in this view.');try{await d.save({filename:n,data:b})}catch(e){if(e.code!='declined')toast('Could not save: '+e.message)}}
+function exp(k){if(!api.can(S.user,'export'))return toast('403 – export not permitted');const r=S.sel.size?rows().filter(l=>S.sel.has(l.id)):rows(),A=[COLS.map(c=>c.h),...r.map(l=>COLS.map(c=>c.v(l)))];
+ if(k=='xlsx'&&window.XLSX){const wb=XLSX.utils.book_new();XLSX.utils.book_append_sheet(wb,XLSX.utils.aoa_to_sheet(A),'Leads');saveFile(new Blob([XLSX.write(wb,{type:'array',bookType:'xlsx'})]),'leads.xlsx')}else saveFile(new Blob([toCsv(A)],{type:'text/csv'}),'leads.csv')}
+/* drawer */
+const FP=[['name','Full Name'],['phone','Mobile Number'],['alt','Alternate Mobile'],['email','Email ID'],['city','City'],['state','State'],['pref','Preferred Contact',['Call','WhatsApp','Email','SMS']]];
+const FQ=[['req','Property Requirement',['Buy','Rent','Invest']],['seg','Residential / Commercial',['Residential','Commercial']],['ptype','Property Type',['Apartment','Villa','Plot','Office','Shop']],['loc','Preferred Location'],['prj','Preferred Project'],['minB','Minimum Budget (₹)','number'],['maxB','Maximum Budget (₹)','number'],['bhk','BHK',['1','2','3','4','NA']],['size','Size (sq ft)','number'],['purpose','Purchase Purpose',['Self Use','Investment']],['poss','Possession',['Ready','Under Construction','Within 1 Year','Flexible']],['loan','Loan Required',['Yes','No']],['note','Additional Requirements']];
+const kv=(a,b,h)=>{b=b==null||b===''?'—':b;return`<div class="kv"><small>${a}</small><b>${h?b:esc(b)}</b></div>`},sec=(t,b)=>`<section><h4>${t}</h4>${b}</section>`;
+const gv=(l,k)=>k.startsWith('cu:')?l.cu[k.slice(3)]:l[k];
+function fld(l,f,ed){const[k,lab,o]=f,v=gv(l,k)==null?'':gv(l,k);if(!ed)return kv(lab,(k=='minB'||k=='maxB')&&v?inr(v):v);
+ return`<label class="kv"><small>${lab}</small>${Array.isArray(o)?`<select data-k="${esc(k)}">${opts(o,v)}</select>`:`<input data-k="${esc(k)}" type="${o=='number'?'number':'text'}" value="${esc(v)}">`}</label>`}
+function openL(id){S.open=id;S.edit=false;S.er=null;dr();$('db').scrollTop=0;renderTable()}
+function closeDr(){S.open=null;dr();renderTable()}
+function dr(){const el=$('dr'),l=S.open&&cur();if(!l){S.open=null;el.classList.remove('on');document.body.classList.remove('dr');el.innerHTML='';return}
+ const u=S.user,c=a=>api.can(u,a,l),ed=S.edit&&c('edit'),y=$('db')?$('db').scrollTop:0,cs=l.calls,cc=cs.filter(x=>x.c).length;
+ const days=l.ad?Math.round((new Date(td()+'T00:00')-new Date(l.ad+'T00:00'))/864e5):0,od=l.fu.req&&l.fu.date&&l.fu.date<td(),dis=c('followup')?'':'disabled';
+ const prev=[...new Set(l.hist.map(h=>h.t))].filter(t=>t!=nm(l.emp)).join(', ');
+ el.innerHTML=`<div class="dh"><div><h3>${esc(l.name)}</h3><small>${l.code||l.id} · ${bd(l.st)}</small></div><button class="x" onclick="closeDr()">✕</button></div>
+<div class="da">${acts(l)}${ed?'<button class="bt p" onclick="save()">Save changes</button><button class="bt" onclick="S.edit=false;dr()">Cancel</button>':''}</div><div class="db" id="db">
+${sec('Personal information','<div class="gr">'+kv('Lead ID',l.code||l.id)+FP.map(f=>fld(l,f,ed)).join('')+'</div>')}
+${sec('Property requirements','<div class="gr">'+[...FQ,...DB.cfg.custom.map(x=>['cu:'+x,x])].map(f=>fld(l,f,ed)).join('')+kv('Budget range',l.minB||l.maxB?inr(l.minB)+' – '+inr(l.maxB):'')+'</div>'+(u.role=='super'?'<div class="row"><input id="cf" placeholder="New requirement field"><button class="bt" onclick="addCF()">Add field</button></div>':''))}
+${sec('Assignment information',`<div class="gr">${kv('Current assigned employee',l.emp?nm(l.emp):'Unassigned')}${kv('Employee ID',l.emp)}${kv('Assigned date',l.ad?fd(l.ad):'')}${kv('Days since assignment',l.ad?days+(days==1?' day':' days'):'')}${kv('Last assigned to',last(l)?last(l).t:'')}${kv('Last assigned date',last(l)?fd(last(l).d):'')}${kv('Previous employees',prev)}${kv('Branch',l.br)}</div><h5>Assignment history</h5>${l.hist.length?`<table class="mt"><tr><th>Date</th><th>From</th><th>To</th><th>By</th></tr>${l.hist.slice().reverse().map(h=>`<tr><td>${fd(h.d)}</td><td>${esc(h.f)}</td><td>${esc(h.t)}</td><td>${esc(h.by)}</td></tr>`).join('')}</table>`:'<p class="mu">Not assigned yet.</p>'}`)}
+${sec('Call information',`<div class="gr">${kv('Total calls',cs.length)}${kv('Total call duration',dur(cs.reduce((a,x)=>a+x.dur,0)))}${kv('Last call date',cs[0]?fd(cs[0].d):'')}${kv('Last call duration',cs[0]?dur(cs[0].dur):'')}${kv('Last call outcome',cs[0]?cs[0].o:'')}${kv('Connected / not connected',cc+' / '+(cs.length-cc))}</div>${kv('Call remarks',cs[0]?cs[0].r:'')}<p class="mu">Sample call records. In production these come only from your calling platform.</p>`)}
+${sec('Status & outcome',`<div class="gr"><label class="kv"><small>Lead status</small><select ${c('status')?'':'disabled'} onchange="setS('st',this.value)">${opts(STATUS,l.st)}</select></label><label class="kv"><small>Outcome</small><select ${c('status')?'':'disabled'} onchange="setS('out',this.value)"><option value="">Select outcome</option>${opts(OUT,l.out)}</select></label></div>`)}
+${sec('Follow-up management',`${od?'<div class="od">Overdue follow-up</div>':''}<div class="gr"><label class="kv"><small>Follow-up required</small><select id="fr" ${dis}><option${l.fu.req?'':' selected'}>No</option><option${l.fu.req?' selected':''}>Yes</option></select></label><label class="kv"><small>Date</small><input id="fd" type="date" value="${l.fu.date}" ${dis}></label><label class="kv"><small>Time</small><input id="ft" type="time" value="${l.fu.time}" ${dis}></label><label class="kv"><small>Assigned to</small><select id="fe" ${dis}>${opts((u.role=='emp'?[u]:EMPS).map(e=>[e.id,e.name]),l.fu.emp)}</select></label></div><label class="kv"><small>Remarks</small><input id="fm" value="${esc(l.fu.rem)}" ${dis}></label><div class="row"><button class="bt p" onclick="saveFu()" ${dis}>Save follow-up</button></div>${kv('Last follow-up date',l.fh[0]?fd(l.fh[0].date):'')}${l.fh.length?`<h5>Previous follow-ups</h5><ul class="ls">${l.fh.map(h=>`<li>${fd(h.date)} ${esc(h.time)} · ${esc(nm(h.emp))} — ${esc(h.rem)}</li>`).join('')}</ul>`:''}`)}
+${sec('Remarks',`${c('remark')?`<div class="row"><select id="rty">${opts(['Call','Property','Negotiation','Customer feedback','General'])}</select></div><textarea id="rt" rows="2" placeholder="Add a remark"></textarea><div class="row"><button class="bt p" onclick="addRk()">${S.er!=null?'Update remark':'Add remark'}</button></div>`:''}<ul class="ls">${l.rk.map((r,i)=>`<li>${esc(r.t)}${r.ed?' <em>(edited)</em>':''}<small>${esc(r.ty||'')} · Added by ${esc(r.by)} · Employee ${esc(r.emp)} · ${fd(r.ts)} ${ft(r.ts)}${c('remark')&&(r.by==u.name||u.role!='emp')?` · <a onclick="editRk(${i})">Edit</a>`:''}</small></li>`).join('')||'<li class="mu">No remarks yet.</li>'}</ul>`)}
+${sec('Documents & folders',`${c('upload')?`<div class="row"><select id="df">${opts(l.fo)}</select><input id="dfile" type="file" accept=".pdf,.jpg,.jpeg,.png,.doc,.docx,.xls,.xlsx"><button class="bt p" onclick="upl()">Upload</button></div><div class="row">${l.fo.map((f,i)=>`<span class="chip">${esc(f)} <a onclick="renF(${i})">✎</a></span>`).join('')}<button class="bt" onclick="newF()">+ Folder</button></div>`:''}${l.docs.length?`<div class="tw2"><table class="mt"><tr><th>File</th><th>Folder</th><th>Uploaded by</th><th>Uploaded</th><th>Updated</th><th>Updated by</th><th>Status</th><th></th></tr>${l.docs.map((d,i)=>`<tr><td>${esc(d.n)}</td><td>${esc(d.fo)}</td><td>${esc(d.by)}</td><td>${fd(d.d)}</td><td>${fd(d.u)}</td><td>${esc(d.ub)}</td><td>${u.role=='emp'?esc(d.s):`<select onchange="docS(${i},this.value)">${opts(['Uploaded','Updated','Verified','Rejected'],d.s)}</select>`}</td><td class="nw"><a href="${d.url}" target="_blank" rel="noopener">View</a> <a onclick="dlDoc(${i})">Download</a>${c('upload')?` <a onclick="S.ud=${i};$('ru').click()">Update</a>`:''}${c('docdel')?` <a class="red" onclick="delDoc(${i})">Delete</a>`:''}</td></tr>`).join('')}</table></div>`:'<p class="mu">No documents uploaded.</p>'}<input id="ru" type="file" hidden onchange="updDoc(this)">`)}
+${sec('Activity history','<ul class="tl">'+l.act.map(a=>`<li><b>${esc(a.type)}</b> ${esc(a.text)}<small>${esc(a.by)} · ${fd(a.ts)} ${ft(a.ts)}</small></li>`).join('')+'</ul>')}
+</div>`;
+ $('db').scrollTop=y;document.body.classList.add('dr');el.classList.add('on')}
+function save(){const v={};document.querySelectorAll('#dr [data-k]').forEach(e=>v[e.dataset.k]=e.value);
+ if(!/^\d{10}$/.test(v.phone))return toast('Enter a valid 10-digit mobile number');if(v.email&&!/^\S+@\S+\.\S+$/.test(v.email))return toast('Enter a valid email address');
+ if(api.mut('edit',S.open,l=>{for(const k in v){if(k.startsWith('cu:'))l.cu[k.slice(3)]=v[k];else l[k]=k=='minB'||k=='maxB'?+v[k]||0:v[k]}},'Lead Updated','Details edited')){S.edit=false;toast('Lead saved');refresh()}}
+const addCF=()=>{const v=$('cf').value.trim();if(v&&!DB.cfg.custom.includes(v)){DB.cfg.custom.push(v);cfgSave();dr()}};
+function setS(k,v){const l=cur(),o=l[k];api.mut('status',S.open,x=>x[k]=v,k=='st'&&v=='Converted'?'Lead Converted':'Status Changed',(k=='st'?'Status: ':'Outcome: ')+(o||'—')+' → '+(v||'—'));refresh()}
+function saveFu(){const v=id=>$(id).value;if(v('fr')=='Yes'&&!v('fd'))return toast('Pick a follow-up date');
+ if(api.mut('followup',S.open,l=>{if(l.fu.date)l.fh.unshift({...l.fu});l.fu={req:v('fr')=='Yes',date:v('fd'),time:v('ft'),emp:v('fe'),rem:v('fm')}},'Follow-up Scheduled',v('fd')?fd(v('fd'))+' '+v('ft'):'No follow-up needed')){toast('Follow-up saved');refresh()}}
+function addRk(){const t=$('rt').value.trim();if(!t)return toast('Write a remark first');const ty=$('rty').value;
+ const ok=S.er!=null?api.mut('remark',S.open,l=>{const r=l.rk[S.er];r.t=t;r.ed=now()},'Remark Added','Remark edited'):api.mut('remark',S.open,l=>l.rk.unshift({t,ty,by:S.user.name,emp:nm(l.emp),ts:now()}),'Remark Added',ty+' remark');if(ok){S.er=null;refresh()}}
+function editRk(i){S.er=i;dr();$('rt').value=cur().rk[i].t;$('rt').focus()}
+function upl(){const f=$('dfile').files[0];if(!f)return toast('Choose a file first');const x=f.name.split('.').pop().toLowerCase();if(!['pdf','jpg','jpeg','png','doc','docx','xls','xlsx'].includes(x))return toast('Unsupported file type');const fo=$('df').value;
+ if(api.mut('upload',S.open,l=>l.docs.unshift({n:f.name,fo,by:S.user.name,d:now(),u:now(),ub:S.user.name,s:'Uploaded',url:URL.createObjectURL(f),file:f}),'Document Uploaded',f.name+' → '+fo))dr()}
+function updDoc(i){const f=i.files[0];if(!f)return;if(api.mut('upload',S.open,l=>{const d=l.docs[S.ud];d.n=f.name;d.file=f;d.url=URL.createObjectURL(f);d.u=now();d.ub=S.user.name;d.s='Updated'},'Document Updated',f.name))dr();i.value=''}
+const docS=(i,v)=>{api.mut('edit',S.open,l=>l.docs[i].s=v,'Document Updated','Status → '+v);dr()},dlDoc=i=>{const d=cur().docs[i];d.file?saveFile(d.file,d.n):open(d.url,'_blank','noopener')};
+const delDoc=i=>confirmBox('Delete this document?',()=>{api.mut('docdel',S.open,l=>l.docs.splice(i,1),'Document Updated','Document deleted');dr()});
+const renF=i=>ask('Rename folder',cur().fo[i],v=>{api.mut('upload',S.open,l=>{const o=l.fo[i];l.fo[i]=v;l.docs.forEach(d=>{if(d.fo==o)d.fo=v})},'Document Updated','Folder renamed to '+v);dr()});
+const newF=()=>ask('New folder name','',v=>{api.mut('upload',S.open,l=>l.fo.push(v),'Document Updated','Folder created: '+v);dr()});
+/* import wizard */
+const CRMF=[['name','Customer Name',1],['phone','Phone Number',1],['email','Email'],['req','Property Requirement'],['ptype','Property Type'],['loc','Preferred Location'],['budget','Budget'],['bhk','BHK'],['br','Branch'],['src','Lead Source'],['rem','Remarks']];
+const SAMPLE=[CRMF.map(f=>f[1]),['Aarav Kulkarni','9822011122','aarav@example.com','Buy','Apartment','Dharampeth','55 L','3 BHK','Nagpur – Dharampeth','Website','Wants site visit'],['Isha Pande','9822011133','isha@example.com','Rent','Office','Wardha Road','60000','NA','Nagpur – Wardha Road','Facebook','Needs 800 sq ft'],['Meera Rao','9822011144','meera@example.com','Buy','Villa','Besa','1.2 Cr','4 BHK','Pune – Baner','Referral',''],['Bad Number','12345','bad@','Buy','Villa','Besa','1 Cr','4 BHK','','',''],['Aarav Kulkarni','9822011122','','Buy','Apartment','Dharampeth','55 L','3 BHK','','','']];
+const csv=t=>{t=t.replace(/^\uFEFF/,'');const L=t.split(/\r?\n/).filter(x=>x.trim()),h=L[0]||'',dl=[',',';','\t'].map(c=>[c,h.split(c).length]).sort((a,b)=>b[1]-a[1])[0][0]; /* comma / semicolon / tab khud pehchano */
+ return L.map(r=>{const o=[];let c='',q=0;for(const ch of r){if(ch=='"')q=!q;else if(ch==dl&&!q){o.push(c);c=''}else c+=ch}o.push(c);return o})};
+function load(f){if(!f)return;const x=f.name.split('.').pop().toLowerCase();if(!['csv','xlsx','xls'].includes(x))return toast('Incorrect file format. Upload .xlsx, .xls or .csv');const r=new FileReader();
+ r.onload=e=>{if(x!='csv'&&!window.XLSX)return toast('Excel reader could not load (check internet). Save the file as .csv and upload again.');try{setData(x=='csv'?csv(e.target.result):XLSX.utils.sheet_to_json(XLSX.read(e.target.result,{type:'array'}).Sheets[XLSX.read(e.target.result,{type:'array'}).SheetNames[0]],{header:1,defval:''}),f.name)}catch(_){toast('Could not read this file')}};x=='csv'?r.readAsText(f):r.readAsArrayBuffer(f)}
+function setData(rows,name){const I=S.imp;if(!rows.length)return toast('The file is empty');I.hdr=rows[0].map(String);I.rows=rows.slice(1).filter(r=>r.some(x=>String(x).trim()));I.file=name;I.map={};I.res=null;
+ CRMF.forEach(f=>{const k=f[1].toLowerCase().replace(/[^a-z]/g,'');I.map[f[0]]=I.hdr.findIndex(h=>{const n=h.toLowerCase().replace(/[^a-z]/g,'');return n==k||(n.length>2&&k.includes(n))})});autoMap();autoRun()}
+/* Column naam alag ho (Mobile, Contact, Full Name...) tab bhi Name/Phone khud pehchano:
+   pehle naam ke shabdo se, phir data dekh kar (10-digit number wala column = phone). */
+function autoMap(){const I=S.imp,nz=h=>String(h).toLowerCase().replace(/[^a-z]/g,''),
+ al={name:['name','customer','client','person'],phone:['phone','mobile','mob','contact','cell','whatsapp','number','tel']};
+ ['name','phone'].forEach(k=>{if(I.map[k]>=0)return;I.map[k]=I.hdr.findIndex((h,i)=>al[k].some(x=>nz(h).includes(x))&&!Object.values(I.map).includes(i))});
+ if(!(I.map.phone>=0)){let best=-1,bc=0;I.hdr.forEach((h,i)=>{const c=I.rows.filter(r=>/^[6-9]\d{9}$/.test(String(r[i]==null?'':r[i]).replace(/\D/g,'').slice(-10))).length;if(c>bc&&!Object.values(I.map).includes(i)){bc=c;best=i}});if(bc>0)I.map.phone=best}
+ if(!(I.map.name>=0)){const used=Object.values(I.map);I.map.name=I.hdr.findIndex((h,i)=>!used.includes(i)&&I.rows.some(r=>/[A-Za-z]{2,}/.test(String(r[i]==null?'':r[i])))&&!I.rows.some(r=>/@/.test(String(r[i]==null?'':r[i]))))}}
+/* upload ke baad Map columns + Validate khud ho jate hain; seedha Assign employees khulta hai.
+   Agar Name/Phone column mil nahi paya to purana Map columns step khulta hai (fallback). */
+function autoRun(){const I=S.imp,m=I.map;if(m.name>=0&&m.phone>=0)runVal(true);else{I.step=0;renderImp();toast('Name / Phone column not found in this file. Columns found: '+I.hdr.join(', '))}}
+const tmpl=()=>saveFile(new Blob([toCsv(SAMPLE.slice(0,2))],{type:'text/csv'}),'lead-import-template.csv');
+function runVal(skip){const I=S.imp,m=I.map;if(!(m.name>=0)||!(m.phone>=0))return toast('Map Customer Name and Phone Number first');
+ const g=(r,k)=>m[k]>=0?String(r[m[k]]==null?'':r[m[k]]).trim():'',have=new Set(DB.leads.map(l=>l.phone)),seen=new Set(),ok=[],bad=[],dup=[];
+ I.rows.forEach((r,i)=>{const o={n:i+2};CRMF.forEach(f=>o[f[0]]=g(r,f[0]));o.phone=o.phone.replace(/\D/g,'').slice(-10);const e=[];
+  if(!o.name)e.push('Missing name');if(!o.phone)e.push('Missing phone');else if(!/^[6-9]\d{9}$/.test(o.phone))e.push('Invalid phone');if(o.email&&!/^\S+@\S+\.\S+$/.test(o.email))e.push('Invalid email');
+  if(e.length){o.err=e.join(', ');bad.push(o)}else if(have.has(o.phone)||seen.has(o.phone)){o.err='Duplicate phone';dup.push(o)}else{seen.add(o.phone);ok.push(o)}});
+ I.res={ok,bad,dup};I.alloc={};if(skip){if(ok.length)stp(3);else{const w=[...bad,...dup][0];I.step=0;renderImp();toast('No valid leads found ('+bad.length+' invalid, '+dup.length+' duplicate'+(w?' - '+w.err+', row '+w.n:'')+')')}}else stp(2)}
+function stp(n){const I=S.imp;if(n==4&&rem()<0)return toast('You assigned more leads than are available');I.step=n;renderImp()}
+function rem(){const I=S.imp,r=I.res.ok.length-EMPS.reduce((a,e)=>a+(I.alloc[e.id]||0),0);if($('rem')){$('rem').textContent=r;$('rem').style.color=r<0?'#b02a2a':''}return r}
+function evenSplit(){const I=S.imp,n=I.res.ok.length;EMPS.forEach((e,i)=>I.alloc[e.id]=Math.floor(n/EMPS.length)+(i<n%EMPS.length?1:0));renderImp()}
+function renderImp(){if(!api.can(S.user,'import')){S.view='all';return renderMain()}const I=S.imp,R=I.res,st=[[0,'Upload'],[3,'Assign employees'],[4,'Confirm']];let b='';
+ if(I.step==0)b=`<div class="dz" ondragover="event.preventDefault()" ondrop="event.preventDefault();load(event.dataTransfer.files[0])"><p><b>Drag and drop an Excel or CSV file here</b></p><input type="file" accept=".xlsx,.xls,.csv" onchange="load(this.files[0])"><p class="mu">Accepted: .xlsx, .xls, .csv</p></div><div class="row"><button class="bt" onclick="tmpl()">Download sample template</button><button class="bt" onclick="setData(SAMPLE,'sample-leads.csv')">Try with sample data</button></div>${I.rows.length?`<p><b>${esc(I.file)}</b> — ${I.rows.length} rows loaded.</p><button class="bt p" onclick="autoRun()">Next: assign employees</button>`:''}<h5>Import history</h5>${DB.imports.length?`<table class="mt"><tr><th>ID</th><th>File</th><th>By</th><th>Date</th><th>Total</th><th>Imported</th><th>Invalid</th><th>Duplicate</th><th>Unassigned</th></tr>${DB.imports.map(h=>`<tr><td>${h.id}</td><td>${esc(h.file)}</td><td>${esc(h.by)}</td><td>${fd(h.ts)} ${ft(h.ts)}</td><td>${h.total}</td><td>${h.ok}</td><td>${h.bad}</td><td>${h.dup}</td><td>${h.un}</td></tr>`).join('')}</table>`:'<p class="mu">No imports yet.</p>'}`;
+ else if(I.step==1)b=`<table class="mt"><tr><th>CRM field</th><th>Column in your file</th></tr>${CRMF.map(f=>`<tr><td>${f[1]}${f[2]?' *':''}</td><td><select onchange="S.imp.map['${f[0]}']=+this.value"><option value="-1">— not mapped —</option>${I.hdr.map((h,i)=>`<option value="${i}"${I.map[f[0]]==i?' selected':''}>${esc(h)}</option>`).join('')}</select></td></tr>`).join('')}</table><div class="row"><button class="bt" onclick="stp(0)">Back</button><button class="bt p" onclick="runVal()">Next: validate</button></div>`;
+ else if(I.step==2)b=`<div class="sm"><div>Total records<b>${I.rows.length}</b></div><div>Valid<b>${R.ok.length}</b></div><div>Invalid<b>${R.bad.length}</b></div><div>Duplicate<b>${R.dup.length}</b></div></div>${R.bad.length+R.dup.length?`<table class="mt"><tr><th>Row</th><th>Name</th><th>Phone</th><th>Issue</th></tr>${[...R.bad,...R.dup].slice(0,50).map(o=>`<tr><td>${o.n}</td><td>${esc(o.name)}</td><td>${esc(o.phone)}</td><td class="red">${o.err}</td></tr>`).join('')}</table>`:''}<div class="row"><button class="bt" onclick="stp(1)">Back</button><button class="bt p" ${R.ok.length?'':'disabled'} onclick="stp(3)">Next: assign employees</button></div>`;
+ else if(I.step==3)b=`<p>${R.ok.length} valid leads. Still unassigned: <b id="rem"></b></p>${R.bad.length+R.dup.length?`<p class="mu">${R.bad.length} invalid and ${R.dup.length} duplicate rows will be skipped.</p>`:''}<table class="mt"><tr><th>Employee ID</th><th>Employee name</th><th>Leads to assign</th></tr>${EMPS.map(e=>`<tr><td>${e.id}</td><td>${e.name}</td><td><input type="number" min="0" value="${I.alloc[e.id]||0}" oninput="S.imp.alloc['${e.id}']=Math.max(0,+this.value||0);rem()"></td></tr>`).join('')}</table><div class="row"><button class="bt" onclick="stp(0)">Back</button><button class="bt" onclick="evenSplit()">Split evenly</button><button class="bt p" onclick="stp(4)">Next: review</button></div>`;
+ else{const t=EMPS.reduce((a,e)=>a+(I.alloc[e.id]||0),0);b=`<div class="sm"><div>Leads to import<b>${R.ok.length}</b></div><div>Unassigned<b>${R.ok.length-t}</b></div><div>Invalid<b>${R.bad.length}</b></div><div>Duplicate<b>${R.dup.length}</b></div></div><table class="mt"><tr><th>Employee</th><th>Leads</th></tr>${EMPS.map(e=>`<tr><td>${e.name} (${e.id})</td><td>${I.alloc[e.id]||0}</td></tr>`).join('')}</table><p class="mu">Invalid and duplicate records are skipped.</p><div class="row"><button class="bt" onclick="stp(3)">Back</button><button class="bt p" onclick="confirmBox('Import ${R.ok.length} leads now?',doImport)">Import leads</button></div>`}
+ $('main').innerHTML=`<h2>Import Leads</h2><div class="stp">${st.map((s,i)=>`<span class="${s[0]==I.step?'on':s[0]<I.step?'dn':''}">${i+1}. ${s[1]}</span>`).join('')}</div>${b}`;if(I.step==3)rem()}
+function doImport(){if(!api.can(S.user,'import'))return toast('403 – not allowed');const I=S.imp,{ok,bad,dup}=I.res;let i=0;
+ EMPS.forEach(e=>{for(let k=0;k<(I.alloc[e.id]||0)&&i<ok.length;k++)ok[i++].emp=e.id});ok.forEach(o=>DB.leads.unshift(newLead(o)));
+ DB.imports.unshift({id:'IMP-'+String(DB.imports.length+1).padStart(3,'0'),file:I.file,by:S.user.name,ts:now(),total:I.rows.length,ok:ok.length,bad:bad.length,dup:dup.length,un:ok.length-i});
+ S.imp={step:0,hdr:[],rows:[],map:{},alloc:{},res:null,file:''};toast(ok.length+' leads imported');go('all')}
+function setUser(id){S.user=USERS.find(u=>u.id==id);S.sel.clear();S.f={};S.open=null;S.edit=false;S.page=0;if(S.view=='mine'&&false)S.view='all';side();S.view=='import'?renderImp():renderMain();dr()}
+addEventListener('keydown',e=>{if((e.ctrlKey||e.metaKey)&&e.key=='k'){e.preventDefault();LIVE?parent.postMessage({type:'FOCUS_SEARCH'},location.origin):$('q').focus()}});
+if(!LIVE){side();renderMain()}
+</script>
+<script>
+/* =====================================================================
+   LIVE MODE — Angular iframe + real backend (/api/v1/leads-dashboard/*)
+   Upar ka poora dashboard code same hai; ye block sirf api ko server se jodta hai.
+   Demo mode (file direct kholne par) me ye sab skip ho jata hai.
+   ===================================================================== */
+let API='',TOK='',booted=false;
+const ORIGIN=()=>{try{return new URL(API).origin}catch(_){return ''}};
+async function rq(path,o={}){
+  const r=await fetch(API+path,{method:o.method||'GET',headers:{'Content-Type':'application/json',Authorization:'Bearer '+TOK},body:o.body?JSON.stringify(o.body):undefined});
+  let j=null;try{j=await r.json()}catch(_){}
+  if(r.status==401){parent.postMessage({type:'AUTH_EXPIRED'},location.origin)}
+  if(!r.ok){const m=j&&(Array.isArray(j.message)?j.message.join(', '):j.message)||('Request failed ('+r.status+')');throw new Error(m)}
+  return j&&typeof j=='object'&&'data' in j?j.data:j;
+}
+const b64=f=>new Promise((res,rej)=>{const r=new FileReader();r.onload=()=>res(r.result);r.onerror=rej;r.readAsDataURL(f)});
+const snap=l=>JSON.parse(JSON.stringify(l,(k,v)=>k=='file'?undefined:v));
+function norm(l){['fh','calls','rk','docs','fo','hist','act'].forEach(k=>l[k]=l[k]||[]);l.cu=l.cu||{};l.fu=l.fu||{req:false,date:'',time:'',emp:'',rem:''};
+  l.docs.forEach(d=>{if(d.url&&d.url[0]=='/')d.url=ORIGIN()+d.url});return l}
+function typing(){const a=document.activeElement;return a&&$('dr').contains(a)&&/INPUT|TEXTAREA|SELECT/.test(a.tagName)}
+function put(n){n=norm(n);const i=DB.leads.findIndex(x=>x.id==n.id);if(i>=0)DB.leads[i]=n;else DB.leads.unshift(n);side();renderTable();if(!typing())dr()}
+async function reload(){DB.leads=(await rq('/leads-dashboard')).map(norm);refresh()}
+
+async function loadAll(){
+  const m=await rq('/leads-dashboard/meta');
+  USERS.length=0;m.users.forEach(u=>USERS.push(u));
+  EMPS.length=0;USERS.filter(u=>u.role=='emp').forEach(u=>EMPS.push(u));
+  BR.length=0;m.branches.forEach(b=>BR.push(b));
+  DB.cfg.empExport=m.cfg.empExport;DB.cfg.custom=m.cfg.custom||[];
+  S.user=USERS.find(u=>u.id==m.me.id)||m.me;
+  const rl=document.querySelector('.rl');if(rl)rl.innerHTML='Signed in as <b>'+esc(m.me.name)+'</b> · '+esc(m.me.lb);
+  const lg=document.querySelector('.logo');if(lg)lg.style.display='none';
+  DB.leads=(await rq('/leads-dashboard')).map(norm);
+  DB.imports=api.can(S.user,'import')?await rq('/leads-dashboard/imports').catch(()=>[]):[];
+  const ld=$('ld');if(ld)ld.remove();
+  side();renderMain();
+}
+function liveBoot(){
+  document.body.insertAdjacentHTML('beforeend','<div id="ld" style="position:fixed;inset:0;display:grid;place-items:center;background:#fff;z-index:50;color:#596781">Loading leads…</div>');
+  addEventListener('message',async e=>{
+    if(e.origin!==location.origin||!e.data)return;
+    if(e.data.type==='CRM_THEME'){document.body.classList.toggle('dark-mode',!!e.data.dark);return;}
+    if(e.data.type==='CRM_SEARCH'){gs(String(e.data.q||''));return;}
+    if(e.data.type!=='CRM_INIT'||booted)return;
+    booted=true;API=e.data.apiUrl;TOK=e.data.token;
+    try{await loadAll()}catch(err){booted=false;const ld=$('ld');if(ld)ld.textContent=err.message||'Could not load leads'}
+  });
+  parent.postMessage({type:'CRM_READY'},location.origin);
+}
+
+/* config (empExport + custom fields) — demo me sirf local, LIVE me server */
+function cfgSave(){if(!LIVE)return;rq('/leads-dashboard/config',{method:'PUT',body:{empExport:DB.cfg.empExport,customFields:DB.cfg.custom}}).catch(e=>toast(e.message))}
+function setEmpExport(v){DB.cfg.empExport=v;cfgSave();toast('Employee export '+(v?'enabled':'disabled'))}
+function newLeadPage(){parent.postMessage({type:'NAVIGATE',path:'/create-leads'},location.origin)}
+
+if(LIVE){
+  document.body.classList.add('live');
+  /* 1) file download: browser ka normal download (claude downloads API yaha nahi hai) */
+  window.saveFile=async(b,n)=>{if(!b)return toast('Nothing to save');const u=URL.createObjectURL(b),a=document.createElement('a');a.href=u;a.download=n;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),3000)};
+
+  /* 2) har lead-action: pehle screen par turant dikhao, phir server se confirm karke replace */
+  const _mut=api.mut;
+  api.mut=function(a,id,fn,type,text){
+    const l=DB.leads.find(x=>x.id==id);if(!l)return false;
+    const before=snap(l),ok=_mut(a,id,fn,type,text);
+    if(ok)push(a,id,before,l,type,text);
+    return ok;
+  };
+  async function push(a,id,b,l,type,text){
+    try{
+      let p={};
+      if(a=='edit'){
+        const K=['name','phone','alt','email','city','state','pref','req','seg','ptype','loc','prj','minB','maxB','bhk','size','purpose','poss','loan','note'];
+        p={fields:Object.fromEntries(K.map(k=>[k,l[k]])),cu:l.cu,docStatus:l.docs.map((d,i)=>b.docs[i]&&d.id&&d.s!==b.docs[i].s?{id:d.id,s:d.s}:null).filter(Boolean)};
+      }else if(a=='status')p={st:l.st,out:l.out};
+      else if(a=='followup')p={fu:l.fu};
+      else if(a=='remark'){
+        if(l.rk.length>b.rk.length)p={op:'add',t:l.rk[0].t,ty:l.rk[0].ty};
+        else{const i=l.rk.findIndex((r,k)=>r.t!==b.rk[k].t);p={op:'edit',index:i,t:l.rk[i].t}}
+      }else if(a=='upload'){
+        if(l.fo.length>b.fo.length)p={op:'folderAdd',name:l.fo[l.fo.length-1]};
+        else if(l.fo.some((f,i)=>f!==b.fo[i])){const i=l.fo.findIndex((f,k)=>f!==b.fo[k]);p={op:'folderRename',from:b.fo[i],to:l.fo[i]}}
+        else if(l.docs.length>b.docs.length){const d=l.docs[0];p={op:'add',n:d.n,fo:d.fo,dataUrl:await b64(d.file)}}
+        else{const i=l.docs.findIndex((d,k)=>d.n!==b.docs[k].n||d.u!==b.docs[k].u),d=l.docs[i];p={op:'replace',id:d.id,n:d.n,dataUrl:await b64(d.file)}}
+      }else if(a=='docdel'){const g=b.docs.find(d=>!l.docs.some(x=>x.id===d.id));p={id:g&&g.id}}
+      put(await rq('/leads-dashboard/'+id+'/mutate',{method:'POST',body:{action:a,type,text,patch:p}}));
+    }catch(e){toast(e.message||'Could not save');try{await reload()}catch(_){}}
+  }
+
+  /* 3) transfer / bulk delete / import — server par */
+  window.doShare=async function(){
+    try{const r=await rq('/leads-dashboard/transfer',{method:'POST',body:{ids:S.sh,to:$('te').value}});
+      closeM();S.sel.clear();toast(r.count+' lead(s) now assigned to '+r.to);await reload()}catch(e){toast(e.message)}
+  };
+  window.bulkDel=function(){
+    confirmBox('Delete '+S.sel.size+' lead(s) permanently?',async()=>{
+      if(!api.can(S.user,'delete'))return toast('403 – super admin only');
+      try{await rq('/leads-dashboard/bulk-delete',{method:'POST',body:{ids:[...S.sel]}});
+        DB.leads=DB.leads.filter(l=>!S.sel.has(l.id));S.sel.clear();if(!cur())S.open=null;refresh()}catch(e){toast(e.message)}
+    })
+  };
+  window.doImport=async function(){
+    if(!api.can(S.user,'import'))return toast('403 – not allowed');
+    const I=S.imp,{ok,bad,dup}=I.res;let i=0;
+    EMPS.forEach(e=>{for(let k=0;k<(I.alloc[e.id]||0)&&i<ok.length;k++)ok[i++].emp=e.id});
+    try{
+      const r=await rq('/leads-dashboard/import/commit',{method:'POST',body:{file:I.file,total:I.rows.length,items:[...ok,...bad,...dup]}});
+      r.leads.forEach(n=>DB.leads.unshift(norm(n)));DB.imports.unshift(r.history);
+      S.imp={step:0,hdr:[],rows:[],map:{},alloc:{},res:null,file:''};
+      toast(r.imported+' leads imported'+(r.rejected.length?' · '+r.rejected.length+' skipped':''));go('all');
+    }catch(e){toast(e.message)}
+  };
+  liveBoot();
+}
+</script></body></html>

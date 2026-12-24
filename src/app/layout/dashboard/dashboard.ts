@@ -157,8 +157,17 @@ export class Dashboard implements OnInit, OnDestroy {
     return max ? Math.max(0, Math.min(100, (v / max) * 100)) : 0;
   }
 
+  distributionShare(value: number, items: { count: number }[]): number {
+    const total = (items || []).reduce((sum, item) => sum + (Number(item.count) || 0), 0);
+    return total ? Math.max(0, Math.min(100, (Number(value) / total) * 100)) : 0;
+  }
+
   maxOf(list: any[], key = 'count'): number {
     return Math.max(1, ...(list || []).map(x => Number(x[key]) || 0));
+  }
+
+  hasFunnelData(): boolean {
+    return (this.data?.funnel || []).some((stage: { count: number }) => Number(stage.count) > 0);
   }
 
   initials(name: string): string {

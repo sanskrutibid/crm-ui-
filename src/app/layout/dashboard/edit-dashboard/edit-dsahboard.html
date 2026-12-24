@@ -473,11 +473,11 @@
           </div>
           <h3 class="sa-h3">Type distribution</h3>
           @for (t of data.properties.types; track t.label; let i = $index) {
-            <div class="sa-hb"><span>{{ t.label }}</span><div class="sa-bar sm"><i [style.width.%]="barW(t.count, maxOf(data.properties.types))" [style.background]="color(i)"></i></div><b>{{ t.count }}</b></div>
+            <div class="sa-hb sa-distribution-row"><span>{{ t.label }}</span><div class="sa-bar sm"><i [style.width.%]="distributionShare(t.count, data.properties.types)" [style.background]="color(i)"></i></div><b>{{ fmtN(t.count) }} · {{ distributionShare(t.count, data.properties.types) | number:'1.0-1' }}%</b></div>
           }
           <h3 class="sa-h3">Location distribution</h3>
           @for (t of data.properties.locations; track t.label; let i = $index) {
-            <div class="sa-hb"><span>{{ t.label }}</span><div class="sa-bar sm"><i [style.width.%]="barW(t.count, maxOf(data.properties.locations))" [style.background]="color(i)"></i></div><b>{{ t.count }}</b></div>
+            <div class="sa-hb sa-distribution-row"><span>{{ t.label }}</span><div class="sa-bar sm"><i [style.width.%]="distributionShare(t.count, data.properties.locations)" [style.background]="color(i)"></i></div><b>{{ fmtN(t.count) }} · {{ distributionShare(t.count, data.properties.locations) | number:'1.0-1' }}%</b></div>
           }
         </div>
       </div>

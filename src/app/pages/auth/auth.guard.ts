@@ -7,15 +7,8 @@ import { permissionForUrl } from '../control-panel/models/permission-modules';
 /**
  * Guard to restrict access to authenticated users only.
  */
-export const authGuard: CanActivateFn = (route, state) => {
-  const authService = inject(AuthService);
-  const router = inject(Router);
-
-  if (authService.isAuthenticated()) {
-    return true;
-  }
-
-  return router.parseUrl('/login');
+export const authGuard: CanActivateFn = () => {
+  return inject(AuthService).isAuthenticated() || inject(Router).parseUrl('/login');
 };
 
 /**

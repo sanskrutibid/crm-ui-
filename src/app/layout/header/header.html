@@ -6,11 +6,27 @@
   <!-- LEFT -->
   <div class="header-left">
 
-    <button class="mobile-menu-btn" (click)="mobileMenuOpen = !mobileMenuOpen">
+    <button
+      class="mobile-menu-btn"
+      type="button"
+      (click)="toggleMobileMenu($event)"
+      [attr.aria-expanded]="mobileMenuOpen"
+      aria-controls="primary-navigation"
+      [attr.aria-label]="mobileMenuOpen ? 'Close navigation' : 'Open navigation'">
 
       <i class="fas" [class.fa-bars]="!mobileMenuOpen" [class.fa-times]="mobileMenuOpen">
       </i>
 
+    </button>
+
+    <button
+      class="sidebar-toggle-btn"
+      type="button"
+      (click)="toggleSidebarAutoHide()"
+      [attr.aria-pressed]="isSidebarAutoHide"
+      [title]="isSidebarAutoHide ? 'Pin menu open' : 'Auto-hide menu (hover left edge to reveal)'"
+      [attr.aria-label]="isSidebarAutoHide ? 'Pin menu open' : 'Auto-hide menu'">
+      <i class="fas" [class.fa-bars]="isSidebarAutoHide" [class.fa-angles-left]="!isSidebarAutoHide"></i>
     </button>
 
     <a class="logo-box" routerLink="/dashboard" title="Dashboard">
@@ -69,7 +85,7 @@
 
       <!-- Phone -->
       <a title="Contact">
-        <i class="fas fa-phone-alt"></i>
+        <i class="fas fa-phone"></i>
       </a>
 
       <!-- WhatsApp -->
@@ -96,6 +112,16 @@
 
   <!-- RIGHT -->
   <div class="header-right">
+
+    <button
+      class="dark-mode-btn"
+      type="button"
+      (click)="toggleDarkMode()"
+      [attr.aria-pressed]="isDarkMode"
+      [title]="isDarkMode ? 'Switch to light mode' : 'Switch to dark mode'"
+      [attr.aria-label]="isDarkMode ? 'Switch to light mode' : 'Switch to dark mode'">
+      <i class="fas" [class.fa-sun]="isDarkMode" [class.fa-moon]="!isDarkMode"></i>
+    </button>
 
     <div class="theme-switcher-wrapper" style="position: relative; display: inline-block;">
 
@@ -174,24 +200,62 @@
 
 <!-- ================= SECOND NAVBAR ================= -->
 
+<button
+  *ngIf="mobileMenuOpen"
+  class="mobile-nav-backdrop"
+  type="button"
+  aria-label="Close navigation"
+  (click)="closeMobileMenu()">
+</button>
 
-<div class="top-navbar" [class.mobile-open]="mobileMenuOpen">
+<div
+  class="rail-edge-trigger"
+  *ngIf="isSidebarAutoHide"
+  (mouseenter)="onRailPointerEnter()"
+  aria-hidden="true">
+</div>
+
+<nav
+  id="primary-navigation"
+  class="top-navbar"
+  [class.mobile-open]="mobileMenuOpen"
+  aria-label="Primary navigation"
+  (click)="onNavigationClick($event)"
+  (mouseenter)="onRailPointerEnter()"
+  (mouseleave)="onRailPointerLeave()">
+
+  <div class="mobile-nav-header">
+    <div>
+      <span class="mobile-nav-kicker">VAULTSTONE</span>
+      <h2>Navigation</h2>
+    </div>
+    <button class="mobile-nav-close" type="button" aria-label="Close navigation" (click)="closeMobileMenu()">
+      <i class="fas fa-times"></i>
+    </button>
+  </div>
 
   <!-- Dashboard -->
   <div class="nav-item">
 
-    <a class="nav-link"
-     (click)="toggleDropdown('dashboard'); $event.stopPropagation()">
+    <button
+      class="nav-link"
+      type="button"
+      [attr.aria-expanded]="openMenu === 'dashboard'"
+      aria-controls="nav-dashboard-panel"
+      (click)="toggleDropdown('dashboard'); $event.stopPropagation()">
 
     <i class="fas fa-chart-bar"></i>
-    DASHBOARD
+    <span class="nav-label">Dashboard</span>
     <i class="fas fa-chevron-down"></i>
 
-  </a>
+    </button>
 
     <!-- First Dropdown -->
-    <div class="dropdown-menu-custom"
-       [class.show]="openMenu === 'dashboard'">
+    <div
+      id="nav-dashboard-panel"
+      class="dropdown-menu-custom"
+      [class.show]="openMenu === 'dashboard'"
+      [attr.aria-hidden]="openMenu !== 'dashboard'">
 
       <!-- <div class="submenu-wrapper">
 
@@ -280,16 +344,23 @@
 
 
 
-      <a class="nav-link"
-     (click)="toggleDropdown('data'); $event.stopPropagation()">
+      <button
+        class="nav-link"
+        type="button"
+        [attr.aria-expanded]="openMenu === 'data'"
+        aria-controls="nav-data-panel"
+        (click)="toggleDropdown('data'); $event.stopPropagation()">
       <i class="fas fa-database"></i>
-      DATA MANAGEMENT
+      <span class="nav-label">Data Management</span>
       <i class="fas fa-chevron-down"></i>
-    </a>
+      </button>
 
     
-       <div class="dropdown-menu-custom mega-menu"
-       [class.show]="openMenu === 'data'">
+       <div
+         id="nav-data-panel"
+         class="dropdown-menu-custom mega-menu"
+         [class.show]="openMenu === 'data'"
+         [attr.aria-hidden]="openMenu !== 'data'">
 
       <!-- Contacts -->
       <div class="submenu-wrapper" [appNavLock]="!(permissionService.hasModulePermission('Contact Management'))">
@@ -418,16 +489,23 @@
   <!-- MARKETING & CAMPAIGN -->
   <div class="nav-item" [appNavLock]="!(permissionService.hasModulePermission('Marketing & Campaign Management'))">
 
-     <a class="nav-link"
-     (click)="toggleDropdown('marketing'); $event.stopPropagation()">
+     <button
+       class="nav-link"
+       type="button"
+       [attr.aria-expanded]="openMenu === 'marketing'"
+       aria-controls="nav-marketing-panel"
+       (click)="toggleDropdown('marketing'); $event.stopPropagation()">
       <i class="fas fa-bullhorn"></i>
-      MARKETING & CAMPAIGN
+      <span class="nav-label">Marketing &amp; Campaign</span>
       <i class="fas fa-chevron-down"></i>
-    </a>
+    </button>
 
     
-      <div class="dropdown-menu-custom mega-menu"
-       [class.show]="openMenu === 'marketing'">
+      <div
+        id="nav-marketing-panel"
+        class="dropdown-menu-custom mega-menu"
+        [class.show]="openMenu === 'marketing'"
+        [attr.aria-hidden]="openMenu !== 'marketing'">
 
       <!-- Templates -->
       <div class="submenu-wrapper">
@@ -485,14 +563,21 @@
   <!-- OFFICE OPERATIONS -->
   <div class="nav-item" [appNavLock]="!(permissionService.hasModulePermission('Agreement Management') || permissionService.hasModulePermission('Document Management') || permissionService.hasModulePermission('Report Management'))">
 
-      <a class="nav-link"
-     (click)="toggleDropdown('office'); $event.stopPropagation()">
+      <button
+        class="nav-link"
+        type="button"
+        [attr.aria-expanded]="openMenu === 'office'"
+        aria-controls="nav-office-panel"
+        (click)="toggleDropdown('office'); $event.stopPropagation()">
       <i class="fas fa-briefcase"></i>
-      OFFICE OPERATIONS
+      <span class="nav-label">Office Operations</span>
       <i class="fas fa-chevron-down"></i>
-    </a>
-       <div class="dropdown-menu-custom mega-menu"
-       [class.show]="openMenu === 'office'">
+      </button>
+       <div
+         id="nav-office-panel"
+         class="dropdown-menu-custom mega-menu"
+         [class.show]="openMenu === 'office'"
+         [attr.aria-hidden]="openMenu !== 'office'">
 
       <!-- Agreements -->
       <div class="submenu-wrapper" [appNavLock]="!(permissionService.hasModulePermission('Agreement Management'))">
@@ -561,16 +646,23 @@
   <!-- COMMUNICATION -->
   <div class="nav-item" [appNavLock]="!(permissionService.hasPermission('Other Permissions', 'Communication'))">
 
-    <a class="nav-link"
-     (click)="toggleDropdown('communication'); $event.stopPropagation()">
+    <button
+      class="nav-link"
+      type="button"
+      [attr.aria-expanded]="openMenu === 'communication'"
+      aria-controls="nav-communication-panel"
+      (click)="toggleDropdown('communication'); $event.stopPropagation()">
       <i class="fas fa-comments"></i>
-      COMMUNICATION
+      <span class="nav-label">Communication</span>
       <i class="fas fa-chevron-down"></i>
-    </a>
+    </button>
 
   
- <div class="dropdown-menu-custom mega-menu"
-       [class.show]="openMenu === 'communication'">
+ <div
+   id="nav-communication-panel"
+   class="dropdown-menu-custom mega-menu"
+   [class.show]="openMenu === 'communication'"
+   [attr.aria-hidden]="openMenu !== 'communication'">
       <!-- Mailbox -->
       <div class="submenu-wrapper">
 
@@ -636,16 +728,23 @@
   <div class="nav-item" [appNavLock]="!(permissionService.hasPermission('Other Permissions', 'API Configurations') || permissionService.hasPermission('Other Permissions', 'Control Panel') || permissionService.hasPermission('Other Permissions', 'Setup') || permissionService.hasPermission('Other Permissions', 'Data Security and Audit'))">
 
   <!-- Main Menu -->
-  <a class="nav-link"
-     (click)="toggleDropdown('control'); $event.stopPropagation()">
+  <button
+    class="nav-link"
+    type="button"
+    [attr.aria-expanded]="openMenu === 'control'"
+    aria-controls="nav-control-panel"
+    (click)="toggleDropdown('control'); $event.stopPropagation()">
     <i class="fas fa-cogs"></i>
-    CONTROL PANEL
+    <span class="nav-label">Control Panel</span>
     <i class="fas fa-chevron-down"></i>
-  </a>
+  </button>
 
   <!-- Main Dropdown -->
-  <div class="dropdown-menu-custom mega-menu"
-       [class.show]="openMenu === 'control'">
+  <div
+    id="nav-control-panel"
+    class="dropdown-menu-custom mega-menu"
+    [class.show]="openMenu === 'control'"
+    [attr.aria-hidden]="openMenu !== 'control'">
 
     <!-- API Configurations -->
     <!-- <div class="submenu-wrapper"
@@ -721,16 +820,23 @@
   <!-- Administrator PANEL -->
   <div class="nav-item" [appNavLock]="!(permissionService.hasModuleAny('admin'))">
 
-    <a class="nav-link"
-     (click)="toggleDropdown('administrator'); $event.stopPropagation()">
-      <i class="fas fa-cogs"></i>
-      ADMINISTRATOR
+    <button
+      class="nav-link"
+      type="button"
+      [attr.aria-expanded]="openMenu === 'administrator'"
+      aria-controls="nav-administrator-panel"
+      (click)="toggleDropdown('administrator'); $event.stopPropagation()">
+      <i class="fas fa-user-shield"></i>
+      <span class="nav-label">Administrator</span>
       <i class="fas fa-chevron-down"></i>
-    </a>
+    </button>
 
 
-<div class="dropdown-menu-custom mega-menu"
-       [class.show]="openMenu === 'administrator'">
+<div
+  id="nav-administrator-panel"
+  class="dropdown-menu-custom mega-menu"
+  [class.show]="openMenu === 'administrator'"
+  [attr.aria-hidden]="openMenu !== 'administrator'">
       <!-- API Configurations -->
       <div class="submenu-wrapper">
 
@@ -768,7 +874,7 @@
 
   </div>
 
-</div>
+</nav>
 
 <!-- ================= PAGE BANNER ================= -->
 
