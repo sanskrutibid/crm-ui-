@@ -1,4 +1,5 @@
 export const environment = {
   production: true,
-  apiUrl: 'https://your-live-domain.com/api/v1'
+  apiUrl: 'https://crm-app-backend-0r66.onrender.com/api/v1',
+  googleMapsApiKey: 'AIzaSyBBHjQpWTE-uXNZcmq8mSLUwRldWsGoPek'
 };

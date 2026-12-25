@@ -2208,3 +2208,149 @@ app-rera-project .contacts-main {
   min-width: 0 !important;
   overflow-x: hidden !important;
 }
+/* ==========================================================================
+   DASHBOARD: compact KPI cards (size chhota, content jitni hi height)
+   ========================================================================== */
+app-dashboard .sa,
+app-dashboard .sa-top {
+  height: auto !important;
+  min-height: 0 !important;
+  max-height: none !important;
+}
+app-dashboard .sa-top {
+  grid-auto-rows: auto !important;   /* 1fr hataya, rows content jitni */
+  align-content: start !important;   /* extra height me rows stretch nahi hongi */
+  align-items: stretch !important;   /* ek row ke cards barabar height ke */
+  flex: 0 0 auto !important;
+  align-self: flex-start !important;
+  gap: 12px !important;
+}
+app-dashboard .sa-kpis > .sa-kpi2,
+app-dashboard .sa-top > .sa-occ {
+  height: auto !important;
+  min-height: 0 !important;
+  max-height: 200px;
+  padding: 14px 16px !important;
+  gap: 6px !important;
+}
+app-dashboard .sa-kpi2 .sa-big {
+  font-size: 26px !important;
+  line-height: 1.1 !important;
+}
+app-dashboard .sa-kpi2 .sa-spark {
+  height: 18px !important;
+  margin-top: 4px !important;
+}
+app-dashboard .sa-kpi2 > :first-child {
+  min-height: 0 !important;
+}/* ==========================================================================
+   DASHBOARD: compact KPI cards + compact Birthday/Occasions card
+   ========================================================================== */
+
+/* Grid: rows content jitni, stretch band */
+app-dashboard .sa,
+app-dashboard .sa-top {
+  height: auto !important;
+  min-height: 0 !important;
+  max-height: none !important;
+}
+app-dashboard .sa-top {
+  grid-auto-rows: min-content !important;
+  align-content: start !important;
+  align-items: start !important;      /* har card apni content-height ka */
+  gap: 12px !important;
+}
+
+/* KPI cards */
+app-dashboard .sa-kpis > .sa-kpi2,
+app-dashboard .sa-top > .sa-kpi2 {
+  height: auto !important;
+  min-height: 0 !important;
+  max-height: none !important;
+  padding: 12px 14px !important;
+  gap: 4px !important;
+  align-self: start !important;
+}
+app-dashboard .sa-kpi2 .sa-big {
+  font-size: 24px !important;
+  line-height: 1.1 !important;
+}
+app-dashboard .sa-kpi2 .sa-kt { font-size: 12px !important; }
+app-dashboard .sa-kpi2 .sa-pl { font-size: 11px !important; padding: 2px 8px !important; }
+app-dashboard .sa-kpi2 > :first-child { min-height: 0 !important; }
+app-dashboard .sa-kpi2 .sa-spark {
+  height: 16px !important;
+  margin-top: 4px !important;          /* neeche chipakna band */
+}
+
+/* Birthday / Special days card */
+app-dashboard .sa-top > .sa-occ,
+app-dashboard .sa-occ {
+  grid-row: auto !important;
+  height: auto !important;
+  min-height: 0 !important;
+  max-height: 260px !important;
+  padding: 12px !important;
+  gap: 6px !important;
+  overflow-y: auto !important;
+  align-self: start !important;
+}
+app-dashboard .sa-occ .sa-occ-list {
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 6px !important;
+}
+app-dashboard .sa-occ .sa-occ-list > * {
+  display: grid !important;
+  grid-template-columns: 34px minmax(0, 1fr) auto !important;
+  align-items: center !important;
+  gap: 8px !important;
+  padding: 8px 10px !important;
+  min-height: 0 !important;
+  border-radius: 10px !important;
+}
+app-dashboard .sa-occ .sa-occ-list > * :is(img, .sa-av, .sa-avatar, [class*="avatar"]) {
+  width: 34px !important;
+  height: 34px !important;
+  min-width: 34px !important;
+  font-size: 12px !important;
+  border-radius: 9px !important;
+}
+app-dashboard .sa-occ .sa-occ-list > * :is(b, strong, h4, h5) {
+  font-size: 13px !important;
+  line-height: 1.2 !important;
+  white-space: nowrap !important;
+  overflow: hidden !important;
+  text-overflow: ellipsis !important;
+}
+app-dashboard .sa-occ .sa-occ-list > * :is(span, small, p, div):not([class*="avatar"]) {
+  font-size: 11.5px !important;
+  line-height: 1.3 !important;
+}
+app-dashboard .sa-occ .sa-occ-list > * :is(.sa-pill, .sa-pl, [class*="days"], [class*="badge"]) {
+  font-size: 11px !important;
+  padding: 2px 8px !important;
+  white-space: nowrap !important;
+}
+app-dashboard .sa-occ .sa-tabs { gap: 4px !important; }
+app-dashboard .sa-occ .sa-tab { font-size: 11px !important; padding: 3px 8px !important; }
+/* Dashboard: fixed compact row height + thin scrollbar on Birthday card */
+app-dashboard .sa-top {
+  grid-auto-rows: 136px !important;
+}
+app-dashboard .sa-top > .sa-kpi2,
+app-dashboard .sa-kpis > .sa-kpi2,
+app-dashboard .sa-top > .sa-occ {
+  height: 136px !important;
+  min-height: 136px !important;
+  max-height: 136px !important;
+  align-self: stretch !important;
+}
+app-dashboard .sa-occ {
+  overflow-y: auto !important;
+  scrollbar-width: thin;
+  scrollbar-color: #b9b3f0 transparent;
+}
+app-dashboard .sa-occ::-webkit-scrollbar { width: 6px; }
+app-dashboard .sa-occ::-webkit-scrollbar-thumb { background: #b9b3f0; border-radius: 999px; }
+app-dashboard .sa-occ::-webkit-scrollbar-button { display: none; width: 0; height: 0; }
