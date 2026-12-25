@@ -2354,3 +2354,33 @@ app-dashboard .sa-occ {
 app-dashboard .sa-occ::-webkit-scrollbar { width: 6px; }
 app-dashboard .sa-occ::-webkit-scrollbar-thumb { background: #b9b3f0; border-radius: 999px; }
 app-dashboard .sa-occ::-webkit-scrollbar-button { display: none; width: 0; height: 0; }
+/* ===== FINAL: dashboard cards same size ===== */
+body app-dashboard .sa-top {
+  grid-auto-rows: 170px !important;
+  height: auto !important;
+  align-content: start !important;
+}
+body app-dashboard .sa-top > .sa-kpi2,
+body app-dashboard .sa-top > .sa-kpis > .sa-kpi2,
+body app-dashboard .sa-top > .sa-occ {
+  height: 170px !important;
+  min-height: 170px !important;
+  max-height: 170px !important;
+  padding: 12px 14px !important;
+  box-sizing: border-box !important;
+}
+body app-dashboard .sa-top .sa-kpi2 {
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 4px !important;
+  overflow: hidden !important;
+}
+body app-dashboard .sa-top .sa-kpi2 .sa-big { font-size: 24px !important; line-height: 1.1 !important; }
+body app-dashboard .sa-top .sa-kpi2 .sa-kt { font-size: 12px !important; }
+body app-dashboard .sa-top .sa-kpi2 .sa-pl { font-size: 11px !important; padding: 2px 8px !important; }
+body app-dashboard .sa-top .sa-kpi2 > :first-child { min-height: 0 !important; }
+body app-dashboard .sa-top .sa-kpi2 .sa-spark {
+  height: 16px !important;
+  flex: 0 0 16px !important;
+  margin-top: auto !important;
+}
